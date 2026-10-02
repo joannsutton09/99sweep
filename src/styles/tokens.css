@@ -1,0 +1,106 @@
+:root {
+  /* 5.1 Colours */
+  --bg-base: #0a0a0f;
+  --bg-input: #10101a;
+  --bg-card-solid: #12121e;
+  --surface: rgba(20, 20, 32, 0.7);
+  --surface-input: rgba(20, 20, 32, 0.4);
+  --surface-chip: rgba(30, 30, 48, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --primary: #7c3aed;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --text-strong: #ffffff;
+  --text-heading: #f1f5f9;
+  --text-body: #94a3b8;
+  --text-muted: #64748b;
+  --text-hero-tag: #bfdbfe;
+  --gradient-brand: linear-gradient(90deg, #7c3aed 0%, #f59e0b 100%);
+
+  /* Tint Recipes */
+  --tint-purple-bg: rgba(124, 58, 237, 0.08);
+  --tint-purple-bg-badge: rgba(124, 58, 237, 0.12);
+  --tint-purple-border: rgba(124, 58, 237, 0.2);
+  --tint-purple-border-badge: rgba(124, 58, 237, 0.3);
+  --tint-purple-text: #f1f5f9;
+  --tint-purple-badge-text: #7c3aed;
+
+  --tint-amber-bg: rgba(245, 158, 11, 0.08);
+  --tint-amber-bg-jackpot: rgba(245, 158, 11, 0.1);
+  --tint-amber-bg-promo: rgba(245, 158, 11, 0.12);
+  --tint-amber-border: rgba(245, 158, 11, 0.2);
+  --tint-amber-border-promo: rgba(245, 158, 11, 0.3);
+  --tint-amber-text: #f59e0b;
+
+  --tint-green-bg: rgba(16, 185, 129, 0.08);
+  --tint-green-bg-promo: rgba(16, 185, 129, 0.12);
+  --tint-green-bg-result: rgba(16, 185, 129, 0.1);
+  --tint-green-border: rgba(16, 185, 129, 0.2);
+  --tint-green-border-ring: rgba(16, 185, 129, 0.25);
+  --tint-green-border-promo: rgba(16, 185, 129, 0.3);
+  --tint-green-text: #10b981;
+
+  --tint-nav-active-bg: rgba(124, 58, 237, 0.13);
+
+  /* 5.3 Radii */
+  --radius-pill: 9999px;
+  --radius-32: 32px;
+  --radius-24: 24px;
+  --radius-20: 20px;
+  --radius-16: 16px;
+  --radius-14: 14px;
+  --radius-12: 12px;
+  --radius-10: 10px;
+  --radius-8: 8px;
+  --radius-6: 6px;
+  --radius-2: 2px;
+
+  /* 5.4 Effects & Shadows */
+  --blur-glass-nav: 8px;
+  --blur-glass-auth: 12px;
+  --shadow-cta-glow: 0 8px 12px rgba(124, 58, 237, 0.25);
+  --shadow-green-glow: 0 8px 12px rgba(16, 185, 129, 0.2);
+  --shadow-green-glow-sm: 0 6px 8px rgba(16, 185, 129, 0.2);
+  --shadow-hero-card: 0 24px 48px rgba(0, 0, 0, 0.5);
+  --shadow-hero-left: -8px 16px 24px rgba(0, 0, 0, 0.37);
+  --shadow-hero-right: 8px 16px 24px rgba(0, 0, 0, 0.37);
+  --shadow-cta-banner: 0 16px 40px rgba(124, 58, 237, 0.15);
+  --opacity-step-num: 0.35;
+}
+
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-bg-input: var(--bg-input);
+  --color-bg-card-solid: var(--bg-card-solid);
+  --color-surface: var(--surface);
+  --color-surface-input: var(--surface-input);
+  --color-surface-chip: var(--surface-chip);
+  --color-border-default: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-text-strong: var(--text-strong);
+  --color-text-heading: var(--text-heading);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-hero-tag: var(--text-hero-tag);
+
+  --font-outfit: var(--font-outfit), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
+  --radius-pill: 9999px;
+  --radius-32: 32px;
+  --radius-24: 24px;
+  --radius-20: 20px;
+  --radius-16: 16px;
+  --radius-14: 14px;
+  --radius-12: 12px;
+  --radius-10: 10px;
+  --radius-8: 8px;
+  --radius-6: 6px;
+  --radius-2: 2px;
+}

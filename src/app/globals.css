@@ -1,1 +1,88 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+@layer base {
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-base);
+    color: var(--text-body);
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-body);
+    font-family: var(--font-inter), sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Skip link accessible styling */
+  .skip-to-content {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background: var(--primary);
+    color: var(--text-strong);
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    z-index: 9999;
+    font-weight: 700;
+    transition: top 0.2s ease;
+  }
+
+  .skip-to-content:focus {
+    top: 16px;
+    outline: 2px solid var(--text-strong);
+  }
+}
+
+/* Brand Utilities */
+.bg-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.text-gradient-brand {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shadow-cta-glow {
+  box-shadow: var(--shadow-cta-glow);
+}
+
+.shadow-green-glow {
+  box-shadow: var(--shadow-green-glow);
+}
+
+.shadow-hero-card {
+  box-shadow: var(--shadow-hero-card);
+}
+
+.shadow-cta-banner {
+  box-shadow: var(--shadow-cta-banner);
+}
+
+.glass-nav {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur-glass-nav));
+  -webkit-backdrop-filter: blur(var(--blur-glass-nav));
+  border: 1px solid var(--border);
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.glass-card-strong {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}

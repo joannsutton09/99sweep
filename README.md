@@ -1,34 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 99sweepstakes.com
 
-## Getting Started
+A dark-themed, gaming-style marketing and catalogue platform for an online promotional sweepstakes casino, built with Next.js (App Router), TypeScript, and Tailwind CSS based on the pixel-accurate Figma specification.
 
-First, run the development server:
+## 🛠 Tech Stack
+
+- **Framework**: Next.js (App Router, React 19)
+- **Language**: TypeScript (Strict Mode)
+- **Styling**: Tailwind CSS v4 + Design Tokens (`src/styles/tokens.css`)
+- **Typography**: Google Fonts via `next/font` (Outfit 400-900 & Inter 400-800)
+- **Quality Gates**: ESLint, Prettier, Vitest, React Testing Library, Playwright
+- **Package Manager**: `pnpm`
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js >= 20.0.0
+- pnpm >= 12.0.0
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+pnpm install
+
+# Setup environment variables
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development & Build Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Start local dev server (http://localhost:3000)
+pnpm dev
 
-## Learn More
+# Typecheck TypeScript files
+pnpm typecheck
 
-To learn more about Next.js, take a look at the following resources:
+# Run linter
+pnpm lint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Run unit tests
+pnpm test
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Run e2e tests
+pnpm test:e2e
 
-## Deploy on Vercel
+# Build production bundle
+pnpm build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Optimize design assets from design-assets-source/
+pnpm assets:optimize
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📐 Project Structure
+
+```
+├── .agents/             # Agent rules and IDE instructions
+├── .github/workflows/   # CI/CD Quality Gates
+├── docs/                # Build guide & specifications (docs/BUILD_GUIDE.md)
+├── e2e/                 # Playwright end-to-end tests
+├── public/              # Static assets (brand, games, blog, home, icons)
+├── scripts/             # Build scripts (asset optimizer, etc.)
+└── src/
+    ├── __tests__/       # Vitest unit test suite
+    ├── app/             # Next.js App Router (layout, pages, globals.css)
+    ├── content/         # Verbatim marketing copy, nav, footer, claims
+    └── styles/          # Design tokens (tokens.css)
+```
+
+## 📋 Build Guide & Phases
+
+Detailed specifications, rules, design tokens, and acceptance criteria are documented in [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md).
