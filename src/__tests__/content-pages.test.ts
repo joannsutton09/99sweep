@@ -1,0 +1,37 @@
+import { describe, it, expect } from 'vitest';
+import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
+import { AVG_MONTHLY_COMMISSION_PER_PLAYER } from '@/content/affiliate';
+import { promotionsList, freeSpinSteps } from '@/content/promotions';
+
+describe('Content Pages Models & Utilities', () => {
+  it('loads all 7 blog posts (1 featured + 6 grid articles)', () => {
+    expect(allBlogPosts.length).toBe(7);
+  });
+
+  it('retrieves a blog post by slug', () => {
+    const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos-2025');
+    expect(post).toBeDefined();
+    expect(post?.title).toBe('The Complete Guide to Sweepstakes Casinos in 2025');
+    expect(post?.author).toBe('99sweepstakes Team');
+  });
+
+  it('calculates affiliate commission correctly matching Figma 34:2065 ($1,250 for 100 players)', () => {
+    const players = 100;
+    const monthlyCommission = players * AVG_MONTHLY_COMMISSION_PER_PLAYER;
+    expect(monthlyCommission).toBe(1250);
+  });
+
+  it('provides all 3 Free Spin onboarding steps', () => {
+    expect(freeSpinSteps.length).toBe(3);
+    expect(freeSpinSteps[0].number).toBe('01');
+    expect(freeSpinSteps[1].number).toBe('02');
+    expect(freeSpinSteps[2].number).toBe('03');
+  });
+
+  it('provides all 3 active promotions with valid badge tints', () => {
+    expect(promotionsList.length).toBe(3);
+    promotionsList.forEach((promo) => {
+      expect(['purple', 'amber', 'green']).toContain(promo.badgeTint);
+    });
+  });
+});

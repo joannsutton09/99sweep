@@ -2,7 +2,8 @@ import React from 'react';
 import { GlassCard } from './glass-card';
 
 export interface StepCardProps {
-  step: string;
+  step?: string;
+  number?: string;
   title: string;
   description: string;
   isSolid?: boolean;
@@ -11,11 +12,14 @@ export interface StepCardProps {
 
 export const StepCard: React.FC<StepCardProps> = ({
   step,
+  number,
   title,
   description,
   isSolid = false,
   className = '',
 }) => {
+  const stepNumber = step || number || '01';
+
   return (
     <GlassCard
       isSolid={isSolid}
@@ -27,7 +31,7 @@ export const StepCard: React.FC<StepCardProps> = ({
         className="font-['Outfit'] text-4xl font-black text-[var(--primary)] opacity-35 select-none sm:text-5xl"
         aria-hidden="true"
       >
-        {step}
+        {stepNumber}
       </span>
       <h3 className="mt-4 font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
         {title}
