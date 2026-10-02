@@ -17,7 +17,12 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isAuthVariant = variant === 'auth';
+  const isAuthVariant =
+    variant === 'auth' ||
+    pathname === '/login' ||
+    pathname === '/signup' ||
+    pathname === '/forgot-password' ||
+    pathname === '/verify-email';
 
   return (
     <div className={`fixed top-6 right-0 left-0 z-50 flex justify-center px-4 ${className}`}>

@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Navbar } from '@/components/layout/navbar';
 import { AuthCard } from '@/components/auth/auth-card';
 import { TextField } from '@/components/auth/text-field';
 import { Button } from '@/components/ui/button';
@@ -33,11 +32,10 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-base)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden">
+    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
       <GlowBackground variant="auth" />
-      <Navbar variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-32 z-10">
+      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
         <AuthCard
           title="Reset Password"
           subtitle="Enter your email to receive recovery instructions"

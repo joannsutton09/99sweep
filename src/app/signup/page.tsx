@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Navbar } from '@/components/layout/navbar';
 import { AuthCard } from '@/components/auth/auth-card';
 import { TextField } from '@/components/auth/text-field';
 import { PasswordField } from '@/components/auth/password-field';
@@ -66,14 +65,11 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-base)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden">
+    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
       {/* Glows behind Auth Card */}
       <GlowBackground variant="auth" />
 
-      {/* Reduced Navbar with minimal auth variant */}
-      <Navbar variant="auth" />
-
-      <main className="flex-1 flex items-center justify-center px-4 py-32 z-10">
+      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
         <AuthCard
           title="Create Your Account"
           subtitle="Join 50,000+ players winning daily"

@@ -1,7 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
 import { AffiliatesView } from '@/components/affiliate/affiliates-view';
 import { affiliateHero } from '@/content/affiliate';
 
@@ -26,19 +24,12 @@ export default function AffiliatesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-white flex flex-col justify-between selection:bg-[var(--success)] selection:text-white">
+    <div className="pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <Navbar />
-
-      <main className="flex-1 pb-24 pt-28">
-        <AffiliatesView />
-      </main>
-
-      <Footer />
+      <AffiliatesView />
     </div>
   );
 }

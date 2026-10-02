@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { Mail, CheckCircle2 } from 'lucide-react';
-import { Navbar } from '@/components/layout/navbar';
 import { AuthCard } from '@/components/auth/auth-card';
 import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
@@ -18,11 +17,10 @@ export default function VerifyEmailPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-base)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden">
+    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
       <GlowBackground variant="auth" />
-      <Navbar variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-32 z-10">
+      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
         <AuthCard
           title="Verify Your Email"
           subtitle="Check your inbox to activate your account"

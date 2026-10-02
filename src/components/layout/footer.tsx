@@ -1,10 +1,31 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { footerContent } from '@/content/footer';
 
 export const Footer: React.FC = () => {
+  const pathname = usePathname();
+
+  // Hide 4-column footer on auth and blocked pages per design specs
+  const isAuthPage =
+    pathname === '/login' ||
+    pathname === '/signup' ||
+    pathname === '/forgot-password' ||
+    pathname === '/verify-email' ||
+    pathname === '/not-available';
+
+  if (isAuthPage) return null;
+
+  const handleOpenCookieSettings = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('open-cookie-settings'));
+    }
+  };
+
   return (
     <footer className="mt-24 w-full border-t border-[var(--border)] bg-[var(--surface)] backdrop-blur-md">
       <div className="mx-auto max-w-[1140px] px-6 py-16 sm:py-20">
@@ -51,7 +72,7 @@ export const Footer: React.FC = () => {
           <p className="font-['Inter'] text-[12px] text-[var(--text-muted)]">
             {footerContent.bottomBar.copyright}
           </p>
-          <div className="flex items-center gap-4 text-[12px] text-[var(--text-body)]">
+          <div className="flex flex-wrap items-center gap-4 text-[12px] text-[var(--text-body)]">
             {footerContent.bottomBar.links.map((link, idx) => (
               <React.Fragment key={link.label}>
                 <Link href={link.href} className="transition-colors hover:text-white">
@@ -62,6 +83,14 @@ export const Footer: React.FC = () => {
                 )}
               </React.Fragment>
             ))}
+            <span className="text-[var(--text-muted)]">·</span>
+            <button
+              type="button"
+              onClick={handleOpenCookieSettings}
+              className="text-[var(--text-body)] hover:text-white underline transition-colors"
+            >
+              Cookie Settings
+            </button>
           </div>
         </div>
       </div>
