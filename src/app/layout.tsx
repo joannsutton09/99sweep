@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Outfit, Inter } from 'next/font/google';
 import './globals.css';
+import { Navbar } from '@/components/layout/navbar';
+import { Footer } from '@/components/layout/footer';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -33,15 +35,11 @@ export default function RootLayout({
         <a href="#main" className="skip-to-content">
           Skip to main content
         </a>
-        <header id="site-header" role="banner">
-          {/* Phase 1 will replace with full Navbar component */}
-        </header>
-        <main id="main" role="main" tabIndex={-1}>
+        <Navbar />
+        <main id="main" role="main" tabIndex={-1} className="pt-[110px]">
           {children}
         </main>
-        <footer id="site-footer" role="contentinfo">
-          {/* Phase 1 will replace with full Footer component */}
-        </footer>
+        <Footer />
       </body>
     </html>
   );

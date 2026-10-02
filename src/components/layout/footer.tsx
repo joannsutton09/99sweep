@@ -1,0 +1,70 @@
+import React from 'react';
+import Link from 'next/link';
+import { ShieldCheck } from 'lucide-react';
+import { Logo } from '@/components/ui/logo';
+import { footerContent } from '@/content/footer';
+
+export const Footer: React.FC = () => {
+  return (
+    <footer className="mt-24 w-full border-t border-[var(--border)] bg-[var(--surface)] backdrop-blur-md">
+      <div className="mx-auto max-w-[1140px] px-6 py-16 sm:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Column 1: Brand & Responsible Gaming */}
+          <div className="flex flex-col items-start gap-4 lg:col-span-5">
+            <Logo size={36} showWordmark={true} />
+            <p className="max-w-sm font-['Inter'] text-[13px] leading-[22px] text-[var(--text-body)]">
+              {footerContent.description}
+            </p>
+            {/* Responsible Gaming Badge */}
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-3 py-1 font-['Inter'] text-[10px] font-bold tracking-wider text-[var(--accent)] uppercase">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>{footerContent.responsibleGamingBadge}</span>
+            </div>
+          </div>
+
+          {/* Columns 2-4: Games, Company, Legal */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+            {footerContent.columns.map((column) => (
+              <div key={column.title} className="flex flex-col gap-4">
+                <span className="font-['Outfit'] text-[12px] font-extrabold tracking-widest text-[var(--primary)] uppercase">
+                  {column.title}
+                </span>
+                <ul className="flex flex-col gap-2.5">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="font-['Inter'] text-[13px] text-[var(--text-body)] transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row">
+          <p className="font-['Inter'] text-[12px] text-[var(--text-muted)]">
+            {footerContent.bottomBar.copyright}
+          </p>
+          <div className="flex items-center gap-4 text-[12px] text-[var(--text-body)]">
+            {footerContent.bottomBar.links.map((link, idx) => (
+              <React.Fragment key={link.label}>
+                <Link href={link.href} className="transition-colors hover:text-white">
+                  {link.label}
+                </Link>
+                {idx < footerContent.bottomBar.links.length - 1 && (
+                  <span className="text-[var(--text-muted)]">·</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
