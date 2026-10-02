@@ -9,10 +9,14 @@ export const metadata: Metadata = {
   title: 'Explore All Games | 60+ Premium Sweepstakes Titles | 99sweepstakes',
   description:
     'Browse our extended roster of high-RNG community favorite sweepstakes games. 60+ titles including Juwa 2.0, Milky Ways, Orion Stars, and Game Vault.',
+  alternates: {
+    canonical: 'https://99sweepstakes.com/games',
+  },
   openGraph: {
     title: 'Explore All Games | 99sweepstakes',
     description:
       '60+ premium sweepstakes titles — slots, table games, jackpots, and more. Play free with daily login bonuses.',
+    url: 'https://99sweepstakes.com/games',
   },
 };
 

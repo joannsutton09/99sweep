@@ -7,14 +7,20 @@ import { CtaBanner } from '@/components/ui/cta-banner';
 import { seoSectionContent } from '@/content/site';
 import { homeFaqs } from '@/content/faqs';
 
+import { FaqPageJsonLd } from '@/components/seo/json-ld';
+
 export const metadata: Metadata = {
   title: 'About Us & Understanding Sweepstakes | 99sweepstakes',
   description:
     'Learn how 99sweepstakes operates under the promotional sweepstakes model across 45+ US states. Provably fair RNG, dual virtual currency, and secure real cash redemptions.',
+  alternates: {
+    canonical: 'https://99sweepstakes.com/about',
+  },
   openGraph: {
     title: 'About 99sweepstakes | Legal Sweepstakes Casino',
     description:
       'Discover how sweepstakes gaming works. 60+ games, no purchase necessary, and instant crypto and Cash App redemptions.',
+    url: 'https://99sweepstakes.com/about',
   },
 };
 
@@ -34,6 +40,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <FaqPageJsonLd faqs={homeFaqs} />
 
       {/* SEO Header & Understanding Sweepstakes Section (Figma 85:194) */}
       <section className="relative pt-8 pb-16 overflow-hidden">

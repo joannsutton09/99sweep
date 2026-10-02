@@ -34,6 +34,9 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
   return {
     title: `${game.title} – Free Sweepstakes ${game.genre || 'Game'} | 99sweepstakes`,
     description: game.description,
+    alternates: {
+      canonical: `https://99sweepstakes.com/games/${game.slug}`,
+    },
     openGraph: {
       title: `${game.title} | 99sweepstakes`,
       description: game.description,
@@ -53,7 +56,32 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
 
   const similarGames = getSimilarGames(game, 4);
 
-  const jsonLd = {
+  const breadcrumbsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://99sweepstakes.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'All Games',
+        item: 'https://99sweepstakes.com/games',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: game.title,
+        item: `https://99sweepstakes.com/games/${game.slug}`,
+      },
+    ],
+  };
+
+  const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: game.title,
@@ -64,18 +92,17 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
       price: '0.00',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: game.rating || 4.8,
-      ratingCount: 120,
-    },
   };
 
   return (
     <div className="pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
 
       {/* Breadcrumb Section (Figma 89:8, 56h) */}

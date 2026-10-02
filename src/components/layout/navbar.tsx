@@ -24,6 +24,17 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
     pathname === '/forgot-password' ||
     pathname === '/verify-email';
 
+  // Close mobile drawer on Escape key
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <div className={`fixed top-6 right-0 left-0 z-50 flex justify-center px-4 ${className}`}>
       <header
@@ -46,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-full px-4 py-2 font-['Inter'] text-[14px] transition-all duration-150 ${
+                  className={`flex min-h-[44px] items-center rounded-full px-4 py-2 font-['Inter'] text-[14px] transition-all duration-150 ${
                     isActive
                       ? 'bg-[var(--tint-nav-active-bg)] font-bold text-white shadow-sm'
                       : 'font-medium text-[var(--text-body)] hover:bg-white/[0.04] hover:text-white'
@@ -63,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href={navAuthButtons.signIn.href}
-            className="rounded-full px-4 py-2.5 font-['Inter'] text-[14px] font-semibold text-[var(--text-heading)] transition-colors hover:text-white"
+            className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[14px] font-semibold text-[var(--text-heading)] transition-colors hover:text-white"
           >
             {navAuthButtons.signIn.label}
           </Link>
@@ -81,56 +92,67 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-heading)] hover:bg-white/10 md:hidden"
-              aria-label="Toggle navigation menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-heading)] transition-colors hover:bg-white/10"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-drawer"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           )}
         </div>
       </header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer Overlay & Container */}
       {!isAuthVariant && mobileMenuOpen && (
-        <div
-          className="animate-in fade-in fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[#0E0E1A]/95 p-6 shadow-2xl backdrop-blur-xl duration-200 md:hidden"
-          role="dialog"
-          aria-label="Mobile Navigation Menu"
-        >
-          <div className="flex flex-col gap-2">
-            {navLinks.map((item) => {
-              const isActive =
-                item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+        <>
+          <div
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            id="mobile-navigation-drawer"
+            className="animate-in fade-in zoom-in-95 fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[#0E0E1A]/95 p-6 shadow-2xl backdrop-blur-xl duration-200 md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Menu"
+          >
+            <div className="flex flex-col gap-2">
+              {navLinks.map((item) => {
+                const isActive =
+                  item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex min-h-[44px] items-center rounded-xl px-4 py-3 font-['Inter'] text-base ${
+                      isActive
+                        ? 'bg-[var(--primary)] font-bold text-white'
+                        : 'text-[var(--text-body)] hover:bg-white/5 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border)] pt-4">
+                <Button
+                  href={navAuthButtons.join.href}
+                  variant="primary-gradient"
+                  size="md"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`rounded-xl px-4 py-3 font-['Inter'] text-base ${
-                    isActive
-                      ? 'bg-[var(--primary)] font-bold text-white'
-                      : 'text-[var(--text-body)] hover:bg-white/5 hover:text-white'
-                  }`}
+                  className="w-full"
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border)] pt-4">
-              <Button
-                href={navAuthButtons.join.href}
-                variant="primary-gradient"
-                size="md"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
-              >
-                {navAuthButtons.join.label}
-              </Button>
+                  {navAuthButtons.join.label}
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

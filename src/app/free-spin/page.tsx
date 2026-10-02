@@ -16,10 +16,14 @@ export const metadata: Metadata = {
   title: 'Daily Free Spins & Promotions | 99sweepstakes',
   description:
     'Spin the wheel every day for a guaranteed chance to win Gold Coins, Sweeps Coins, and exclusive multipliers. Free daily login bonuses with no purchase necessary.',
+  alternates: {
+    canonical: 'https://99sweepstakes.com/free-spin',
+  },
   openGraph: {
     title: 'Daily Free Spins | 99sweepstakes',
     description:
       'Spin the neon sweepstakes wheel every 24 hours. Unlock welcome bonuses and multiplier streaks.',
+    url: 'https://99sweepstakes.com/free-spin',
   },
 };
 

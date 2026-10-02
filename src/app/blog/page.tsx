@@ -9,10 +9,14 @@ export const metadata: Metadata = {
   title: 'Blog, News & Strategy Guides | 99sweepstakes',
   description:
     'Read the latest sweepstakes casino guides, game announcements, payout tutorials, and affiliate marketing strategies from the 99sweepstakes team.',
+  alternates: {
+    canonical: 'https://99sweepstakes.com/blog',
+  },
   openGraph: {
     title: '99sweepstakes Blog – Latest News & Guides',
     description:
       'Tips, strategies, and platform updates. Learn how to maximize your Sweeps Coins and win daily jackpots.',
+    url: 'https://99sweepstakes.com/blog',
   },
 };
 
