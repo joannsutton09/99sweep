@@ -280,7 +280,14 @@ export const GameCard: React.FC<GameCardProps> = ({
         <Button
           href={`/games/${game.slug}`}
           variant="card-play"
-          onClick={onPlay ? (e) => { e.preventDefault(); onPlay(game); } : undefined}
+          onClick={
+            onPlay
+              ? (e) => {
+                  e.preventDefault();
+                  onPlay(game);
+                }
+              : undefined
+          }
         >
           Play Now
         </Button>

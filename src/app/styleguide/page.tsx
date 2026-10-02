@@ -91,7 +91,7 @@ export default function StyleguidePage() {
             ]}
           />
           <Pill tint="purple">Design System v1.0</Pill>
-          <h1 className="mt-3 font-['Outfit'] text-4xl sm:text-5xl font-black text-white">
+          <h1 className="mt-3 font-['Outfit'] text-4xl font-black text-white sm:text-5xl">
             99sweepstakes Component Styleguide
           </h1>
           <p className="mt-2 text-sm text-[var(--text-muted)]">
@@ -121,7 +121,7 @@ export default function StyleguidePage() {
             subtitle="Surface translucency, borders, and radii (r16, r20, r24, r32)"
             align="left"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <GlassCard radius={16} className="p-6 text-center">
               <span className="font-bold text-white">Radius 16px</span>
             </GlassCard>
@@ -251,17 +251,28 @@ export default function StyleguidePage() {
           />
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <GameCard game={sampleGame} variant="catalogue" />
-            <GameCard game={{ ...sampleGame, title: 'Milky Ways', badge: 'NEW' }} variant="catalogue" />
-            <GameCard game={{ ...sampleGame, title: 'Orion Stars', badge: 'FEATURED' }} variant="catalogue" />
-            <GameCard game={{ ...sampleGame, title: 'Vegas Sweeps', badge: 'POPULAR' }} variant="catalogue" />
+            <GameCard
+              game={{ ...sampleGame, title: 'Milky Ways', badge: 'NEW' }}
+              variant="catalogue"
+            />
+            <GameCard
+              game={{ ...sampleGame, title: 'Orion Stars', badge: 'FEATURED' }}
+              variant="catalogue"
+            />
+            <GameCard
+              game={{ ...sampleGame, title: 'Vegas Sweeps', badge: 'POPULAR' }}
+              variant="catalogue"
+            />
           </div>
           <div className="mt-8">
             <h3 className="mb-4 font-['Outfit'] text-xl font-bold text-white">Spotlight Variant</h3>
             <GameCard game={sampleGame} variant="spotlight" className="max-w-2xl" />
           </div>
           <div className="mt-8">
-            <h3 className="mb-4 font-['Outfit'] text-xl font-bold text-white">Mini Sidebar Cards</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <h3 className="mb-4 font-['Outfit'] text-xl font-bold text-white">
+              Mini Sidebar Cards
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <GameCard game={sampleGame} variant="mini" />
               <GameCard game={{ ...sampleGame, title: 'Orion Stars' }} variant="mini" />
               <GameCard game={{ ...sampleGame, title: 'Milky Ways' }} variant="mini" />
@@ -276,14 +287,14 @@ export default function StyleguidePage() {
             subtitle="Onboarding steps, trust cards, and feature checklist items"
             align="left"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <StepCard step="01" title="Create Account" description="Sign up in seconds." isSolid />
             <StepCard step="02" title="Claim Free Coins" description="Get welcome bonus." isSolid />
             <StepCard step="03" title="Play Games" description="Spin 60+ top titles." isSolid />
             <StepCard step="04" title="Cash Out" description="Instant payouts." isSolid />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             <FeatureCard
               icon={<Zap className="h-6 w-6" />}
               title="Instant Payouts"
@@ -303,7 +314,7 @@ export default function StyleguidePage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6 sm:grid-cols-2">
             <FeatureBullet
               title="Free Spins Bonus"
               description="Unlock up to 25 free spins by landing 3 or more Scatter shells."
@@ -332,13 +343,13 @@ export default function StyleguidePage() {
             subtitle="Social proof elements, player quotes, and referral metric cards"
             align="left"
           />
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <MetricCard value="5%" label="Commission Rate" icon="percent" />
             <MetricCard value="Instant" label="Payout Speed" icon="zap" />
             <MetricCard value="Unlimited" label="Earning Potential" icon="infinity" />
             <MetricCard value="24/7" label="Support Available" icon="headset" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <TestimonialCard
               quote="Finally a platform that actually pays out. Automated withdrawal makes it incredibly seamless!"
               author="Marcus T."
@@ -365,9 +376,9 @@ export default function StyleguidePage() {
             subtitle="Real-time commission math and interactive promotional wheel"
             align="left"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
             <Calculator />
-            <div className="rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-8 flex flex-col items-center">
+            <div className="flex flex-col items-center rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-8">
               <h3 className="mb-6 font-['Outfit'] text-xl font-bold text-white">
                 Daily Free Spin Wheel
               </h3>
@@ -389,7 +400,9 @@ export default function StyleguidePage() {
               <Accordion items={homeFaqs.slice(0, 3)} layout="list" />
             </div>
             <div>
-              <h4 className="mb-4 font-['Outfit'] text-lg font-bold text-white">2-Column Grid Layout</h4>
+              <h4 className="mb-4 font-['Outfit'] text-lg font-bold text-white">
+                2-Column Grid Layout
+              </h4>
               <Accordion items={affiliateFaqs} layout="grid" />
             </div>
           </div>
@@ -403,7 +416,7 @@ export default function StyleguidePage() {
             align="left"
           />
           <FeaturedPostBanner post={samplePost} className="mb-8" />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <BlogCard post={samplePost} />
             <BlogCard post={{ ...samplePost, title: 'New Game Alert: Fire Kirin Live' }} />
             <BlogCard post={{ ...samplePost, title: 'How Cash App Withdrawals Work' }} />
@@ -427,17 +440,13 @@ export default function StyleguidePage() {
                 showForgotPassword
               />
               <PasswordStrength password={passwordInput} />
-              <DateField
-                label="Date of Birth"
-                value={dateInput}
-                onChange={setDateInput}
-              />
+              <DateField label="Date of Birth" value={dateInput} onChange={setDateInput} />
               <Checkbox
                 checked={checkedBox}
                 onChange={setCheckedBox}
                 label="I agree to the Terms of Service and Privacy Policy"
               />
-              <Button variant="primary-gradient" size="md" className="w-full mt-2">
+              <Button variant="primary-gradient" size="md" className="mt-2 w-full">
                 Submit Test Form
               </Button>
               <AuthDivider />
@@ -467,12 +476,8 @@ export default function StyleguidePage() {
             subtitle="Numbered pagination and blog next variants"
             align="left"
           />
-          <div className="flex flex-col gap-4 items-center rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
-            <Pagination
-              currentPage={currentPage}
-              totalPages={8}
-              onPageChange={setCurrentPage}
-            />
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+            <Pagination currentPage={currentPage} totalPages={8} onPageChange={setCurrentPage} />
             <Pagination
               currentPage={currentPage}
               totalPages={5}
