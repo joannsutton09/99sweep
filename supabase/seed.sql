@@ -302,3 +302,67 @@ INSERT INTO public.game_similar (game_id, similar_game_id, sort_order) VALUES
 ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000004', 3), -- Vegas Sweeps
 ('00000000-0000-0000-0000-000000000008', '00000000-0000-0000-0000-000000000008', 4)  -- Golden Treasure
 ON CONFLICT DO NOTHING;
+
+-- Seed Legal Documents (Draft Shells)
+INSERT INTO public.legal_documents (slug, title, version, effective_date, body_markdown, is_draft) VALUES
+(
+    'privacy',
+    'Privacy Policy',
+    '1.0',
+    '2026-10-02',
+    '## 1. Introduction & Scope\nThis Privacy Policy describes how 99sweepstakes collects and protects personal data.\n\n## 2. Information We Collect\nFull name, email address, date of birth, and telemetry for territory validation.',
+    true
+),
+(
+    'terms',
+    'Terms of Service',
+    '1.0',
+    '2026-10-02',
+    '## 1. Acceptance of Terms\nMust be aged 18+ and in an eligible US territory.\n\n## 2. Promotional Sweepstakes Model\nGold Coins for entertainment; Sweeps Coins for prize redemption eligibility with no purchase necessary.',
+    true
+),
+(
+    'responsible-play',
+    'Responsible Play Policy',
+    '1.0',
+    '2026-10-02',
+    '## 1. Our Commitment\nWe believe sweepstakes entertainment should remain safe and enjoyable for everyone.\n\n## 2. Player Protection Tools\nSelf-exclusion, session limits, and access to the National Problem Gambling Helpline (1-800-522-4700).',
+    true
+),
+(
+    'game-fairness',
+    'Game Fairness & Integrity',
+    '1.0',
+    '2026-10-02',
+    '## 1. Fair Play Guarantee\nAll games utilize provably fair random number generators.\n\n## 2. Payout Percentages\nTheoretical Return to Player (RTP) rates range from 96.0% to 98.5%.',
+    true
+),
+(
+    'rng-certification',
+    'RNG Certification',
+    '1.0',
+    '2026-10-02',
+    '## 1. Certification Standard\nOur gaming engines undergo independent statistical entropy testing.\n\n## 2. Ongoing Audits\nRegular test suites ensure non-predictability and unbiased card shuffles/reel outcomes.',
+    true
+),
+(
+    'sweepstakes-rules',
+    'Official Sweepstakes Rules',
+    '1.0',
+    '2026-10-02',
+    '## 1. No Purchase Necessary\nA purchase will not increase your chances of winning.\n\n## 2. Alternative Method of Entry (AMOE)\nComplimentary Sweeps Coins may be obtained by sending a handwritten mail-in request.',
+    true
+),
+(
+    'contact',
+    'Contact & Support',
+    '1.0',
+    '2026-10-02',
+    '## Support Desk\nEmail: support@99sweepstakes.com\nLive Chat: Available 24/7 for verified players.\nCorporate Inquiries: legal@99sweepstakes.com',
+    true
+)
+ON CONFLICT (slug) DO UPDATE SET
+    title = EXCLUDED.title,
+    body_markdown = EXCLUDED.body_markdown,
+    updated_at = NOW();
+
