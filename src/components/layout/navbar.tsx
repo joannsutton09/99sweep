@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
   return (
     <div className={`fixed top-6 right-0 left-0 z-50 flex justify-center px-4 ${className}`}>
       <header
-        className="glass-nav flex h-[76px] w-full max-w-[1140px] items-center justify-between rounded-full px-4 shadow-2xl sm:px-6"
+        className="glass-nav flex h-[76px] w-full max-w-[1140px] items-center justify-between rounded-full px-4 shadow-[0_12px_40px_rgba(4,5,14,0.55),0_0_30px_rgba(124,61,255,0.2)] sm:px-6"
         role="navigation"
         aria-label="Main Navigation"
       >
@@ -57,10 +57,10 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-full px-4 py-2 font-['Inter'] text-[14px] transition-all duration-150 ${
+                  className={`flex min-h-[44px] items-center rounded-full px-4 py-2 font-['Inter'] text-[15px] transition-all duration-150 ${
                     isActive
-                      ? 'bg-[var(--tint-nav-active-bg)] font-bold text-white shadow-sm'
-                      : 'font-medium text-[var(--text-body)] hover:bg-white/[0.04] hover:text-white'
+                      ? 'border border-[var(--tint-purple-border-badge)] bg-[var(--tint-nav-active-bg)] font-bold text-white shadow-[0_0_18px_rgba(124,61,255,0.35)]'
+                      : 'font-medium text-[var(--text-body)] hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href={navAuthButtons.signIn.href}
-            className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[14px] font-semibold text-[var(--text-heading)] transition-colors hover:text-white"
+            className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[15px] font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
           >
             {navAuthButtons.signIn.label}
           </Link>
@@ -97,7 +97,11 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           )}
         </div>
@@ -113,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
           />
           <div
             id="mobile-navigation-drawer"
-            className="animate-in fade-in zoom-in-95 fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[#0E0E1A]/95 p-6 shadow-2xl backdrop-blur-xl duration-200 md:hidden"
+            className="animate-in fade-in zoom-in-95 fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-overlay)] p-6 shadow-2xl backdrop-blur-xl duration-200 md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation Menu"
@@ -131,8 +135,8 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex min-h-[44px] items-center rounded-xl px-4 py-3 font-['Inter'] text-base ${
                       isActive
-                        ? 'bg-[var(--primary)] font-bold text-white'
-                        : 'text-[var(--text-body)] hover:bg-white/5 hover:text-white'
+                        ? 'bg-gradient-cta font-bold text-white'
+                        : 'text-[var(--text-body)] hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     {item.label}

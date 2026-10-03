@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Zap, ShieldCheck, Gift, Check } from 'lucide-react';
 import { Pill } from '@/components/ui/pill';
 import { Button } from '@/components/ui/button';
+import { HighlightIcon } from '@/components/ui/highlight-icon';
 import { SectionHeader } from '@/components/ui/section-header';
 import { StatsTicker } from '@/components/ui/stat-pill';
 import { FilterTabs } from '@/components/ui/filter-tabs';
@@ -57,7 +58,7 @@ export function HomeView() {
   });
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--bg-base)] text-[var(--text-body)]">
+    <div className="relative min-h-screen overflow-hidden text-[var(--text-body)]">
       {/* Background Soft Radial Glows */}
       <GlowBackground variant="home" />
 
@@ -68,16 +69,21 @@ export function HomeView() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Headline, Copy, CTAs */}
           <div className="flex flex-col items-start lg:col-span-6">
-            <Pill tint="purple" hasDot dotColor="green" className="mb-6">
+            <Pill
+              tint="purple"
+              hasDot
+              dotColor="green"
+              className="mb-6 shadow-[0_0_24px_rgba(124,61,255,0.35)]"
+            >
               {heroContent.statusTag}
             </Pill>
 
-            <h1 className="font-['Outfit'] text-4xl leading-[1.12] font-black tracking-tight text-[var(--text-heading)] sm:text-6xl lg:text-[56px]">
+            <h1 className="font-['Outfit'] text-5xl leading-[1.08] font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[68px]">
               {heroContent.h1White} <br />
               <span className="text-gradient-brand">{heroContent.h1Gradient}</span>
             </h1>
 
-            <p className="mt-5 max-w-[500px] font-['Inter'] text-base leading-[26px] text-[var(--text-body)] sm:text-lg">
+            <p className="mt-5 max-w-[520px] font-['Inter'] text-lg leading-[28px] text-[var(--text-body)] sm:text-xl sm:leading-[32px]">
               {heroContent.description}
             </p>
 
@@ -195,8 +201,8 @@ export function HomeView() {
         <div className="mt-12 flex justify-center">
           <Button
             href="/games"
-            variant="primary-solid"
-            size="md"
+            variant="primary-gradient"
+            size="lg"
             onClick={() => track('cta_click', { cta: 'More Games', location: 'Home Explore Grid' })}
           >
             {moreGamesHeader.cta}
@@ -209,13 +215,13 @@ export function HomeView() {
       ======================================================== */}
       <section className="relative z-10 mx-auto max-w-[1140px] px-6 py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="font-['Outfit'] text-[11px] font-bold tracking-[3px] text-[var(--primary)] uppercase">
+          <span className="font-['Outfit'] text-[13px] font-bold tracking-[3px] text-[var(--primary-text)] uppercase">
             {seoSectionContent.eyebrow}
           </span>
-          <h2 className="mt-3 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-[36px]">
+          <h2 className="mt-3 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl sm:text-[42px]">
             {seoSectionContent.title}
           </h2>
-          <div className="mt-6 flex flex-col gap-4 font-['Inter'] text-[15px] leading-[1.8] text-[var(--text-body)]">
+          <div className="mt-6 flex flex-col gap-4 font-['Inter'] text-[17px] leading-[1.75] text-[var(--text-body)]">
             {seoSectionContent.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -232,10 +238,11 @@ export function HomeView() {
               hoverable
               className="flex flex-col p-8 transition-transform"
             >
+              <HighlightIcon id={card.id} />
               <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
                 {card.title}
               </h3>
-              <p className="mt-3 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
+              <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
                 {card.description}
               </p>
             </GlassCard>
@@ -269,7 +276,7 @@ export function HomeView() {
           ))}
         </div>
 
-        <p className="mx-auto mt-12 max-w-3xl text-center font-['Inter'] text-sm leading-relaxed text-[var(--text-body)]">
+        <p className="mx-auto mt-12 max-w-3xl text-center font-['Inter'] text-base leading-relaxed text-[var(--text-body)]">
           {howToPlayContent.closing}
         </p>
       </section>
@@ -293,7 +300,7 @@ export function HomeView() {
             iconVariant="amber"
           />
           <FeatureCard
-            icon={<ShieldCheck className="h-6 w-6 text-[var(--primary)]" />}
+            icon={<ShieldCheck className="h-6 w-6 text-[var(--primary-text)]" />}
             title={trustContent.features[1].title}
             description={trustContent.features[1].description}
             iconVariant="purple"
@@ -345,7 +352,7 @@ export function HomeView() {
             <h2 className="font-['Outfit'] text-3xl leading-tight font-black text-[var(--text-heading)] sm:text-4xl lg:text-[44px]">
               {referralSectionContent.title}
             </h2>
-            <p className="mt-4 font-['Inter'] text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
+            <p className="mt-4 font-['Inter'] text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]">
               {referralSectionContent.description}
             </p>
 
@@ -353,9 +360,9 @@ export function HomeView() {
               {referralSectionContent.bullets.map((bullet, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center gap-3 text-sm text-[var(--text-heading)]"
+                  className="flex items-center gap-3 text-[15px] text-[var(--text-heading)]"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
                   <span>{bullet}</span>
@@ -367,7 +374,7 @@ export function HomeView() {
               <Button
                 href="/affiliates"
                 variant="success-green"
-                size="md"
+                size="lg"
                 onClick={() =>
                   track('cta_click', { cta: 'Join Affiliate Program', location: 'Home Referral' })
                 }

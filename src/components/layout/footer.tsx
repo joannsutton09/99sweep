@@ -27,17 +27,17 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="mt-24 w-full border-t border-[var(--border)] bg-[var(--surface)] backdrop-blur-md">
+    <footer className="mt-24 w-full border-t border-[var(--border)] border-t-[var(--border-strong)] bg-[var(--bg-deep)]/80 shadow-[0_-20px_60px_rgba(124,61,255,0.12)] backdrop-blur-md">
       <div className="mx-auto max-w-[1140px] px-6 py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Column 1: Brand & Responsible Gaming */}
           <div className="flex flex-col items-start gap-4 lg:col-span-5">
             <Logo size={36} showWordmark={true} />
-            <p className="max-w-sm font-['Inter'] text-[13px] leading-[22px] text-[var(--text-body)]">
+            <p className="max-w-sm font-['Inter'] text-[15px] leading-[24px] text-[var(--text-body)]">
               {footerContent.description}
             </p>
             {/* Responsible Gaming Badge */}
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-3 py-1 font-['Inter'] text-[10px] font-bold tracking-wider text-[var(--accent)] uppercase">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-3 py-1 font-['Inter'] text-[12px] font-bold tracking-wider text-[var(--accent)] uppercase">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>{footerContent.responsibleGamingBadge}</span>
             </div>
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {footerContent.columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-4">
-                <span className="font-['Outfit'] text-[12px] font-extrabold tracking-widest text-[var(--primary)] uppercase">
+                <span className="font-['Outfit'] text-[13px] font-extrabold tracking-widest text-[var(--accent)] uppercase">
                   {column.title}
                 </span>
                 <ul className="flex flex-col gap-2.5">
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="font-['Inter'] text-[13px] text-[var(--text-body)] transition-colors hover:text-white"
+                        className="font-['Inter'] text-[15px] text-[var(--text-body)] transition-colors hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -69,10 +69,10 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row">
-          <p className="font-['Inter'] text-[12px] text-[var(--text-muted)]">
+          <p className="font-['Inter'] text-[13px] text-[var(--text-muted)]">
             {footerContent.bottomBar.copyright}
           </p>
-          <div className="flex flex-wrap items-center gap-4 text-[12px] text-[var(--text-body)]">
+          <div className="flex flex-wrap items-center gap-4 text-[13px] text-[var(--text-body)]">
             {footerContent.bottomBar.links.map((link, idx) => (
               <React.Fragment key={link.label}>
                 <Link href={link.href} className="transition-colors hover:text-white">
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenCookieSettings}
-              className="text-[var(--text-body)] hover:text-white underline transition-colors"
+              className="text-[var(--text-body)] underline transition-colors hover:text-white"
             >
               Cookie Settings
             </button>

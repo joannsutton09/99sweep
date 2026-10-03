@@ -42,25 +42,23 @@ export default function GamesCataloguePage() {
       />
 
       {/* Hero Section (Figma 34:1239 / 34:1240, 244h) */}
-      <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-12 text-center overflow-hidden">
+      <section className="relative overflow-hidden pt-8 pb-10 text-center sm:pt-12 sm:pb-12">
         {/* Subtle Glow */}
         <div
-          className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[700px] h-[300px] opacity-15 blur-[120px] rounded-full bg-[var(--primary)]"
+          className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[860px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-35 blur-[120px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
-            <Pill tint="purple">
-              Premium Catalogue
-            </Pill>
+            <Pill tint="purple">Premium Catalogue</Pill>
           </div>
 
-          <h1 className="mt-4 font-['Outfit'] text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[var(--text-heading)]">
+          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
             Explore All Games
           </h1>
 
-          <p className="mt-4 mx-auto max-w-[640px] font-['Inter'] text-base sm:text-lg text-[var(--text-body)]">
+          <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
             60+ premium sweepstakes titles — slots, table games, jackpots, and more.
           </p>
         </div>
@@ -81,8 +79,8 @@ export default function GamesCataloguePage() {
 
       {/* SEO Text Block (Figma 85:1535 - Clean copy from 8.6) */}
       <section className="mx-auto mt-20 max-w-[1140px] px-6">
-        <div className="glass-card rounded-[24px] p-8 sm:p-10 border border-[var(--border)]">
-          <h2 className="font-['Outfit'] text-2xl sm:text-3xl font-extrabold text-[var(--text-heading)]">
+        <div className="glass-card rounded-[24px] border border-[var(--border)] p-8 sm:p-10">
+          <h2 className="font-['Outfit'] text-2xl font-extrabold text-[var(--text-heading)] sm:text-3xl">
             {seoSectionContent.title}
           </h2>
           <div className="mt-4 space-y-4 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">

@@ -47,7 +47,7 @@ export const GamesCatalogueView: React.FC = () => {
         router.push(`${pathname}${queryString ? `?${queryString}` : ''}`, { scroll: false });
       });
     },
-    [pathname, router]
+    [pathname, router],
   );
 
   // Debounced search effect
@@ -120,21 +120,16 @@ export const GamesCatalogueView: React.FC = () => {
       {result.games.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {result.games.map((game) => (
-            <GameCard
-              key={game.slug}
-              game={game}
-              variant="catalogue"
-              onPlay={handlePlayNow}
-            />
+            <GameCard key={game.slug} game={game} variant="catalogue" onPlay={handlePlayNow} />
           ))}
         </div>
       ) : (
         /* Empty State */
-        <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] py-16 px-6 text-center">
+        <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] px-6 py-16 text-center">
           <p className="font-['Outfit'] text-2xl font-bold text-[var(--text-heading)]">
             No games match your search.
           </p>
-          <p className="mt-2 font-['Inter'] text-[14px] text-[var(--text-muted)]">
+          <p className="mt-2 font-['Inter'] text-[15px] text-[var(--text-body)]">
             Try adjusting your search keywords or switching category filters.
           </p>
           <button
@@ -142,7 +137,7 @@ export const GamesCatalogueView: React.FC = () => {
               setSearchInput('');
               updateUrl('all', '', 1);
             }}
-            className="mt-6 rounded-full bg-[var(--primary)] px-6 py-2.5 font-['Inter'] text-[13px] font-bold text-white shadow-cta-glow transition-all hover:bg-opacity-90"
+            className="bg-gradient-cta shadow-cta-glow mt-6 min-h-[48px] rounded-xl px-7 font-['Inter'] text-[15px] font-extrabold text-white transition-all hover:brightness-105"
           >
             Reset Filters
           </button>

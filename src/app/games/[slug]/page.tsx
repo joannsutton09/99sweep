@@ -121,16 +121,16 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         <GlassCard
           radius={32}
           borderStrong
-          className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 sm:p-12 lg:p-14"
+          className="flex flex-col items-center gap-8 p-8 sm:p-12 lg:flex-row lg:gap-12 lg:p-14"
         >
           {/* Artwork 480x360 r24 */}
-          <div className="relative h-[260px] sm:h-[340px] lg:h-[360px] w-full lg:w-[480px] shrink-0 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[#141424]">
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-[#161628] via-[#202038] to-[#121220]">
-              <div className="text-center p-6">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--primary)]/20 text-3xl font-black font-['Outfit'] text-[var(--primary)]">
+          <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[24px] border-2 border-[var(--border-strong)] shadow-[0_0_50px_rgba(124,61,255,0.35)] sm:h-[340px] lg:h-[360px] lg:w-[480px]">
+            <div className="cover-art flex h-full w-full items-center justify-center">
+              <div className="p-6 text-center">
+                <div className="bg-gradient-cta shadow-cta-glow mx-auto flex h-20 w-20 items-center justify-center rounded-2xl font-['Outfit'] text-3xl font-black text-white">
                   {game.title.slice(0, 2).toUpperCase()}
                 </div>
-                <h3 className="mt-4 font-['Outfit'] text-2xl font-black text-white/40">
+                <h3 className="mt-4 font-['Outfit'] text-2xl font-black text-white/70">
                   {game.title}
                 </h3>
               </div>
@@ -144,29 +144,25 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           </div>
 
           {/* Content Column */}
-          <div className="flex flex-col justify-center w-full">
+          <div className="flex w-full flex-col justify-center">
             <div className="flex flex-wrap items-center gap-2.5">
-              <Pill tint="purple">
-                {game.genre || 'SLOTS'}
-              </Pill>
-              <Pill tint="amber">
-                FEATURED RELEASE
-              </Pill>
+              <Pill tint="purple">{game.genre || 'SLOTS'}</Pill>
+              <Pill tint="amber">FEATURED RELEASE</Pill>
             </div>
 
-            <h1 className="mt-4 font-['Outfit'] text-3xl sm:text-4xl lg:text-[48px] font-black tracking-tight text-[var(--text-strong)] leading-tight">
+            <h1 className="mt-4 font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-[var(--text-strong)] sm:text-4xl lg:text-[48px]">
               {game.title}
             </h1>
 
             <div className="mt-3 flex items-center gap-4">
               <StarRating rating={game.rating || 4.8} size={15} />
-              <span className="font-['Inter'] text-[14px] font-bold text-[var(--text-heading)]">
+              <span className="font-['Inter'] text-[15px] font-bold text-[var(--accent)]">
                 RTP: {game.detailRtp || game.rtp}
               </span>
               {/* Note: In Juwa 2.0, catalogue says 98.4% while detail says 96.5% */}
             </div>
 
-            <p className="mt-4 font-['Inter'] text-[15px] sm:text-[16px] leading-relaxed text-[var(--text-body)]">
+            <p className="mt-4 font-['Inter'] text-[17px] leading-relaxed text-[var(--text-body)] sm:text-[18px]">
               {game.description}
             </p>
 
@@ -181,10 +177,10 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
       <section className="mx-auto mt-12 max-w-[1140px] px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Column (740w approx 8 cols) */}
-          <div className="lg:col-span-8 flex flex-col gap-10">
+          <div className="flex flex-col gap-10 lg:col-span-8">
             {/* About This Game */}
-            <div className="glass-card rounded-[24px] p-8 sm:p-10 border border-[var(--border)]">
-              <h2 className="font-['Outfit'] text-2xl sm:text-[28px] font-black text-[var(--text-heading)]">
+            <div className="glass-card rounded-[24px] border border-[var(--border)] p-8 sm:p-10">
+              <h2 className="font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-[28px]">
                 About This Game
               </h2>
               <div className="mt-6 space-y-5 font-['Inter'] text-[15px] leading-[26px] text-[var(--text-body)]">
@@ -196,17 +192,13 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
 
             {/* Game Features */}
             {game.features && game.features.length > 0 && (
-              <div className="glass-card rounded-[24px] p-8 sm:p-10 border border-[var(--border)]">
-                <h2 className="font-['Outfit'] text-2xl sm:text-[24px] font-black text-[var(--text-heading)] mb-6">
+              <div className="glass-card rounded-[24px] border border-[var(--border)] p-8 sm:p-10">
+                <h2 className="mb-6 font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-[24px]">
                   Game Features
                 </h2>
                 <div className="space-y-6">
                   {game.features.map((feat, idx) => (
-                    <FeatureBullet
-                      key={idx}
-                      title={feat.title}
-                      description={feat.body}
-                    />
+                    <FeatureBullet key={idx} title={feat.title} description={feat.body} />
                   ))}
                 </div>
               </div>
@@ -223,17 +215,13 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           {/* Right Column / Similar Games Sidebar (360w approx 4 cols) */}
           <div className="lg:col-span-4">
             <div className="sticky top-28">
-              <div className="glass-card rounded-[24px] p-6 sm:p-7 border border-[var(--border)]">
-                <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)] mb-5">
+              <div className="glass-card rounded-[24px] border border-[var(--border)] p-6 sm:p-7">
+                <h3 className="mb-5 font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
                   Similar Games
                 </h3>
                 <div className="flex flex-col gap-3.5">
                   {similarGames.map((simGame) => (
-                    <GameCard
-                      key={simGame.slug}
-                      game={simGame}
-                      variant="similar"
-                    />
+                    <GameCard key={simGame.slug} game={simGame} variant="similar" />
                   ))}
                 </div>
               </div>

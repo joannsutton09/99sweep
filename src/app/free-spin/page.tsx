@@ -44,25 +44,25 @@ export default function FreeSpinPage() {
       />
 
       {/* Hero Section (Figma 34:1886) */}
-      <section className="relative pt-8 pb-12 text-center overflow-hidden">
+      <section className="relative overflow-hidden pt-8 pb-12 text-center">
         {/* Background Glow */}
         <div
-          className="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 w-[600px] h-[350px] opacity-20 blur-[130px] rounded-full bg-[var(--accent)]"
+          className="pointer-events-none absolute top-10 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-30 blur-[130px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
-            <Pill tint="amber">
+            <Pill tint="amber" className="shadow-[0_0_24px_rgba(255,197,46,0.3)]">
               {freeSpinHero.eyebrow}
             </Pill>
           </div>
 
-          <h1 className="mt-4 font-['Outfit'] text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[var(--text-heading)]">
+          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
             {freeSpinHero.title}
           </h1>
 
-          <p className="mt-4 mx-auto max-w-[720px] font-['Inter'] text-base sm:text-lg leading-relaxed text-[var(--text-body)]">
+          <p className="mx-auto mt-4 max-w-[720px] font-['Inter'] text-lg leading-relaxed text-[var(--text-body)] sm:text-xl">
             {freeSpinHero.subtitle}
           </p>
         </div>
@@ -77,11 +77,11 @@ export default function FreeSpinPage() {
 
       {/* How It Works (Figma 34:1895, H2 32) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             How It Works
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Three simple steps to unlock and claim your daily promotional rewards.
           </p>
         </div>
@@ -100,11 +100,11 @@ export default function FreeSpinPage() {
 
       {/* Current Promotions (Figma 34:1911) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             Current Promotions
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Maximize your coin rewards with recurring community events and welcome offers.
           </p>
         </div>
@@ -124,17 +124,17 @@ export default function FreeSpinPage() {
 
       {/* Terms Box (Figma 34:1930, r16, border) */}
       <section className="mx-auto max-w-[1140px] px-6 pt-8">
-        <div className="rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-          <h3 className="font-['Outfit'] text-xs font-bold tracking-wider text-[var(--text-body)] uppercase">
+        <div className="glass-card rounded-[20px] p-6 sm:p-8">
+          <h3 className="font-['Outfit'] text-sm font-bold tracking-wider text-[var(--accent)] uppercase">
             PROMOTIONAL SWEEPSTAKES TERMS & CONDITIONS
           </h3>
-          <p className="mt-3 font-['Inter'] text-xs leading-[20px] text-[var(--text-muted)]">
+          <p className="mt-3 font-['Inter'] text-sm leading-[22px] text-[var(--text-body)]">
             {sweepstakesTermsText}
           </p>
           <div className="mt-4">
             <Link
               href="/sweepstakes-rules"
-              className="font-['Inter'] text-xs font-bold text-[var(--primary)] underline hover:text-white"
+              className="font-['Inter'] text-sm font-bold text-[var(--primary-text)] underline hover:text-white"
             >
               Read Official Sweepstakes Rules & Free Alternate Route of Entry
             </Link>
