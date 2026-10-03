@@ -45,7 +45,7 @@ export const DateField: React.FC<DateFieldProps> = ({
     <div className={`flex w-full flex-col gap-1.5 ${className}`}>
       <label
         htmlFor={inputId}
-        className="font-['Inter'] text-[14px] font-semibold text-[var(--text-heading)]"
+        className="font-['Inter'] text-[15px] font-bold text-[var(--text-heading)]"
       >
         {label}
       </label>
@@ -59,14 +59,14 @@ export const DateField: React.FC<DateFieldProps> = ({
         maxLength={14}
         aria-invalid={!!error}
         aria-describedby={error ? `${inputId}-error` : undefined}
-        className={`h-12 w-full rounded-xl border bg-[var(--surface-input)] px-4 font-['Inter'] text-[14px] text-white transition-all duration-150 placeholder:text-[var(--text-muted)] focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`h-[52px] w-full rounded-xl border-2 bg-[var(--bg-input)] px-4 font-['Inter'] text-[16px] text-white shadow-inner transition-all duration-150 placeholder:text-[var(--text-muted)] focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
           error
-            ? 'border-[var(--danger)] focus:border-[var(--danger)] focus:ring-[var(--danger)]/20'
-            : 'border-[var(--border)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/20'
+            ? 'border-[var(--danger)] focus:border-[var(--danger)] focus:ring-4 focus:ring-[var(--danger)]/30'
+            : 'border-[var(--border-input)] hover:border-[var(--primary-text)]/60 focus:border-[var(--primary-hover)] focus:shadow-[0_0_24px_rgba(124,61,255,0.4)] focus:ring-4 focus:ring-[var(--primary)]/35'
         }`}
       />
       {error && (
-        <p id={`${inputId}-error`} className="text-xs font-semibold text-[var(--danger)]">
+        <p id={`${inputId}-error`} className="text-sm font-semibold text-[var(--danger-text)]">
           {error}
         </p>
       )}

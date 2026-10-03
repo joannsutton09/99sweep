@@ -16,39 +16,39 @@ export const metadata: Metadata = {
 
 export default function NotAvailablePage() {
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white px-4 py-12">
+    <div className="flex min-h-screen flex-col justify-between bg-[var(--bg-base)] px-4 py-12 text-white selection:bg-[var(--primary)] selection:text-white">
       <div className="flex justify-center">
         <Logo size={48} showWordmark={true} />
       </div>
 
-      <main className="flex-1 flex items-center justify-center py-12">
+      <main className="flex flex-1 items-center justify-center py-12">
         <GlassCard
           radius={32}
           borderStrong
-          className="w-full max-w-lg p-8 sm:p-12 text-center bg-[#121220]/90 shadow-2xl"
+          className="w-full max-w-lg bg-[var(--surface-overlay)] p-8 text-center shadow-2xl sm:p-12"
         >
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--danger)]/15 border border-[var(--danger)]/30 text-[var(--danger)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--danger)]/30 bg-[var(--danger)]/15 text-[var(--danger)]">
             <ShieldAlert className="h-8 w-8" />
           </div>
 
-          <h1 className="mt-6 font-['Outfit'] text-2xl sm:text-3xl font-black text-white">
+          <h1 className="mt-6 font-['Outfit'] text-2xl font-black text-white sm:text-3xl">
             Territory Restricted
           </h1>
 
-          <p className="mt-3 font-['Inter'] text-sm leading-relaxed text-[var(--text-body)]">
+          <p className="mt-3 font-['Inter'] text-base leading-relaxed text-[var(--text-body)]">
             Due to state-specific gaming regulations and promotional sweepstakes laws, 99sweepstakes
             services, coin distributions, and prize redemptions are currently not available in your
             territory or jurisdiction.
           </p>
 
-          <div className="mt-6 rounded-xl border border-[var(--border)] bg-[#18182C] p-4 text-xs font-['Inter'] text-[var(--text-muted)] text-left">
+          <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4 text-left font-['Inter'] text-sm text-[var(--text-body)]">
             <p>
               <strong>Territory Compliance:</strong> In accordance with our Official Sweepstakes
               Rules and applicable US regulations, access from restricted territories is prohibited.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="/sweepstakes-rules" variant="secondary-outline" size="md">
               View Eligibility Rules
             </Button>

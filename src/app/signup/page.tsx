@@ -65,11 +65,11 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
+    <div className="relative flex min-h-[calc(100vh-110px)] flex-col justify-between overflow-hidden pb-12 text-white selection:bg-[var(--primary)] selection:text-white">
       {/* Glows behind Auth Card */}
       <GlowBackground variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
+      <main className="z-10 flex flex-1 items-center justify-center px-4 py-8">
         <AuthCard
           title="Create Your Account"
           subtitle="Join 50,000+ players winning daily"
@@ -136,11 +136,17 @@ export default function SignupPage() {
                 label={
                   <span>
                     I agree to the{' '}
-                    <Link href="/terms" className="font-semibold text-white underline hover:text-[var(--primary)]">
+                    <Link
+                      href="/terms"
+                      className="font-semibold text-white underline hover:text-[var(--primary-text)]"
+                    >
                       Terms of Service
                     </Link>{' '}
                     and{' '}
-                    <Link href="/privacy" className="font-semibold text-white underline hover:text-[var(--primary)]">
+                    <Link
+                      href="/privacy"
+                      className="font-semibold text-white underline hover:text-[var(--primary-text)]"
+                    >
                       Privacy Policy
                     </Link>
                   </span>
@@ -152,9 +158,9 @@ export default function SignupPage() {
               <Button
                 type="submit"
                 variant="primary-gradient"
-                size="md"
+                size="lg"
                 disabled={isLoading}
-                className="w-full justify-center py-3.5 font-extrabold shadow-cta-glow rounded-[14px]"
+                className="w-full justify-center"
               >
                 {isLoading ? 'Creating Account...' : 'Create Account'}
               </Button>
@@ -189,11 +195,11 @@ export default function SignupPage() {
           </div>
 
           {/* Footer Navigation */}
-          <div className="mt-8 text-center font-['Inter'] text-[13px] text-[var(--text-body)]">
+          <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
             Already have an account?{' '}
             <Link
               href="/login"
-              className="font-bold text-[var(--primary)] hover:underline ml-1"
+              className="ml-1 font-bold text-[var(--primary-text)] hover:underline"
             >
               Sign In
             </Link>
@@ -201,7 +207,7 @@ export default function SignupPage() {
         </AuthCard>
       </main>
 
-      <footer className="py-6 text-center font-['Inter'] text-xs text-[var(--text-muted)] z-10">
+      <footer className="z-10 py-6 text-center font-['Inter'] text-sm text-[var(--text-muted)]">
         © 2026 99sweepstakes.com. All rights reserved.
       </footer>
     </div>

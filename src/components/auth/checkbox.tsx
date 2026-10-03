@@ -30,19 +30,19 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           aria-checked={checked}
           disabled={disabled}
           onClick={() => onChange(!checked)}
-          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:outline-none ${
+          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border-2 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:outline-none ${
             checked
               ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
-              : 'border-[var(--border-strong)] bg-[var(--surface-input)] hover:border-white/40'
+              : 'border-[var(--text-muted)] bg-[var(--bg-input)] hover:border-[var(--primary-text)]'
           } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
         >
           {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
         </button>
-        <span className="font-['Inter'] text-[13px] leading-snug text-[var(--text-body)]">
+        <span className="font-['Inter'] text-[14px] leading-snug text-[var(--text-body)]">
           {label}
         </span>
       </label>
-      {error && <p className="pl-8 text-xs font-semibold text-[var(--danger)]">{error}</p>}
+      {error && <p className="pl-9 text-sm font-semibold text-[var(--danger-text)]">{error}</p>}
     </div>
   );
 };

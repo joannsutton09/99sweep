@@ -57,7 +57,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
 
         <div className="mt-12 text-xs text-[var(--text-muted)]">
           Persistent issue? Reach out to our{' '}
-          <Link href="/contact" className="text-[var(--primary)] underline hover:text-white">
+          <Link href="/contact" className="text-[var(--primary-text)] underline hover:text-white">
             Support Desk
           </Link>
           .

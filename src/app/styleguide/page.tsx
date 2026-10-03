@@ -106,7 +106,7 @@ export default function StyleguidePage() {
             subtitle="Vector shield and typography across 36px, 40px, and 48px sizes"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-8 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Logo size={48} showWordmark={true} />
             <Logo size={40} showWordmark={true} />
             <Logo size={36} showWordmark={true} />
@@ -144,7 +144,7 @@ export default function StyleguidePage() {
             subtitle="All 8 variants with hover, loading, and disabled interaction states"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Button variant="primary-gradient" size="lg">
               Start Playing Free
             </Button>
@@ -179,7 +179,7 @@ export default function StyleguidePage() {
             subtitle="Color-coded status indicators, category tags, and promotional labels"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Pill tint="purple">Hot Releases</Pill>
             <Pill tint="amber">Daily Win Opportunity</Pill>
             <Pill tint="green" hasDot>
@@ -215,7 +215,7 @@ export default function StyleguidePage() {
             subtitle="Segmented filter pills and debounced search input"
             align="left"
           />
-          <div className="flex flex-col gap-6 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-col gap-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <FilterTabs
                 tabs={['All', 'Slots', 'Table', 'Jackpot', 'New']}
@@ -234,7 +234,7 @@ export default function StyleguidePage() {
             subtitle="Accessible rating component with amber fills"
             align="left"
           />
-          <div className="flex items-center gap-6 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex items-center gap-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <StarRating rating={5} showNumeric />
             <StarRating rating={4} showNumeric />
             <StarRating rating={3.5} showNumeric />
@@ -314,7 +314,7 @@ export default function StyleguidePage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6 sm:grid-cols-2">
             <FeatureBullet
               title="Free Spins Bonus"
               description="Unlock up to 25 free spins by landing 3 or more Scatter shells."
@@ -476,7 +476,7 @@ export default function StyleguidePage() {
             subtitle="Numbered pagination and blog next variants"
             align="left"
           />
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Pagination currentPage={currentPage} totalPages={8} onPageChange={setCurrentPage} />
             <Pagination
               currentPage={currentPage}

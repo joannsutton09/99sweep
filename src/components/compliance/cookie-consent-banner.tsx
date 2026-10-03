@@ -41,7 +41,8 @@ const getServerSnapshot = () => 'dismissed';
 export const CookieConsentBanner: React.FC = () => {
   const consentRaw = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getServerSnapshot);
   const [showPreferences, setShowPreferences] = useState(false);
-  const [customPreferences, setCustomPreferences] = useState<CookiePreferences>(DEFAULT_PREFERENCES);
+  const [customPreferences, setCustomPreferences] =
+    useState<CookiePreferences>(DEFAULT_PREFERENCES);
 
   useEffect(() => {
     // Listen for footer "Cookie Settings" trigger
@@ -87,22 +88,22 @@ export const CookieConsentBanner: React.FC = () => {
         <aside
           role="region"
           aria-label="Cookie Consent"
-          className="fixed bottom-6 left-6 right-6 z-50 mx-auto max-w-4xl animate-in slide-in-from-bottom duration-300"
+          className="animate-in slide-in-from-bottom fixed right-6 bottom-6 left-6 z-50 mx-auto max-w-4xl duration-300"
         >
           <GlassCard
             radius={24}
             borderStrong
-            className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 sm:p-7 bg-[#10101E]/95 shadow-2xl backdrop-blur-2xl"
+            className="flex flex-col items-center justify-between gap-6 bg-[var(--surface-overlay)] p-6 shadow-2xl backdrop-blur-2xl sm:p-7 md:flex-row"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 text-[var(--primary)]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/15 text-[var(--primary-text)]">
                 <Cookie className="h-5 w-5" />
               </div>
               <div>
                 <h4 className="font-['Outfit'] text-[17px] font-bold text-white">
                   Cookie &amp; Privacy Choices
                 </h4>
-                <p className="mt-1 font-['Inter'] text-xs sm:text-[13px] leading-relaxed text-[var(--text-body)]">
+                <p className="mt-1 font-['Inter'] text-xs leading-relaxed text-[var(--text-body)] sm:text-[13px]">
                   We use cookies and similar technologies to ensure site security, remember your
                   preferences, and optimize performance. Non-essential cookies load only with your
                   consent.
@@ -110,11 +111,11 @@ export const CookieConsentBanner: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto justify-end">
+            <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-3 md:w-auto">
               <button
                 type="button"
                 onClick={() => setShowPreferences(true)}
-                className="font-['Inter'] text-xs font-semibold text-[var(--text-body)] hover:text-white underline px-2 py-2"
+                className="px-2 py-2 font-['Inter'] text-xs font-semibold text-[var(--text-body)] underline hover:text-white"
               >
                 Preferences
               </button>
@@ -145,12 +146,12 @@ export const CookieConsentBanner: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cookie-preferences-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/75 animate-in fade-in duration-200"
+          className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md duration-200"
         >
           <GlassCard
             radius={24}
             borderStrong
-            className="relative w-full max-w-lg p-6 sm:p-8 bg-[#121220]/95 shadow-2xl"
+            className="relative w-full max-w-lg bg-[var(--surface-overlay)] p-6 shadow-2xl sm:p-8"
           >
             <button
               onClick={() => setShowPreferences(false)}
@@ -161,7 +162,7 @@ export const CookieConsentBanner: React.FC = () => {
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary)]/15 text-[var(--primary)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary)]/15 text-[var(--primary-text)]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <h3
@@ -174,9 +175,11 @@ export const CookieConsentBanner: React.FC = () => {
 
             <div className="mt-6 space-y-4">
               {/* Essential */}
-              <div className="rounded-xl border border-[var(--border)] bg-[#18182C] p-4 flex items-center justify-between">
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
                 <div>
-                  <h5 className="font-['Inter'] text-sm font-bold text-white">Strictly Necessary</h5>
+                  <h5 className="font-['Inter'] text-sm font-bold text-white">
+                    Strictly Necessary
+                  </h5>
                   <p className="mt-0.5 font-['Inter'] text-xs text-[var(--text-muted)]">
                     Required for core authentication, session security, and state persistence.
                   </p>
@@ -187,9 +190,11 @@ export const CookieConsentBanner: React.FC = () => {
               </div>
 
               {/* Analytics */}
-              <div className="rounded-xl border border-[var(--border)] bg-[#18182C] p-4 flex items-center justify-between">
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
                 <div>
-                  <h5 className="font-['Inter'] text-sm font-bold text-white">Performance &amp; Analytics</h5>
+                  <h5 className="font-['Inter'] text-sm font-bold text-white">
+                    Performance &amp; Analytics
+                  </h5>
                   <p className="mt-0.5 font-['Inter'] text-xs text-[var(--text-muted)]">
                     Aggregated metrics to help us enhance page speeds and discover broken flows.
                   </p>
@@ -200,15 +205,17 @@ export const CookieConsentBanner: React.FC = () => {
                   onChange={(e) =>
                     setCustomPreferences({ ...customPreferences, analytics: e.target.checked })
                   }
-                  className="h-5 w-5 rounded accent-[var(--primary)] cursor-pointer"
+                  className="h-5 w-5 cursor-pointer rounded accent-[var(--primary)]"
                   aria-label="Toggle analytics cookies"
                 />
               </div>
 
               {/* Marketing */}
-              <div className="rounded-xl border border-[var(--border)] bg-[#18182C] p-4 flex items-center justify-between">
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-raised)] p-4">
                 <div>
-                  <h5 className="font-['Inter'] text-sm font-bold text-white">Marketing &amp; Promotions</h5>
+                  <h5 className="font-['Inter'] text-sm font-bold text-white">
+                    Marketing &amp; Promotions
+                  </h5>
                   <p className="mt-0.5 font-['Inter'] text-xs text-[var(--text-muted)]">
                     Used to measure referral attribution for our VIP Partner Program.
                   </p>
@@ -219,25 +226,17 @@ export const CookieConsentBanner: React.FC = () => {
                   onChange={(e) =>
                     setCustomPreferences({ ...customPreferences, marketing: e.target.checked })
                   }
-                  className="h-5 w-5 rounded accent-[var(--primary)] cursor-pointer"
+                  className="h-5 w-5 cursor-pointer rounded accent-[var(--primary)]"
                   aria-label="Toggle marketing cookies"
                 />
               </div>
             </div>
 
             <div className="mt-8 flex items-center justify-end gap-3 border-t border-[var(--border)] pt-5">
-              <Button
-                variant="secondary-outline"
-                size="sm"
-                onClick={handleRejectNonEssential}
-              >
+              <Button variant="secondary-outline" size="sm" onClick={handleRejectNonEssential}>
                 Reject Non-Essential
               </Button>
-              <Button
-                variant="primary-solid"
-                size="sm"
-                onClick={handleSaveCustom}
-              >
+              <Button variant="primary-solid" size="sm" onClick={handleSaveCustom}>
                 Save Preferences
               </Button>
             </div>
