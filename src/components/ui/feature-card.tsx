@@ -17,10 +17,12 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
   className = '',
 }) => {
   const iconRingClasses = {
-    purple: 'border-[var(--tint-purple-border)] bg-[var(--tint-purple-bg)] text-[var(--primary)]',
+    purple:
+      'border-[var(--tint-purple-border)] bg-[var(--tint-purple-bg)] text-[var(--primary-text)] shadow-[0_0_18px_rgba(124,61,255,0.3)]',
     green:
-      'border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)] shadow-[0_0_12px_rgba(16,185,129,0.15)]',
-    amber: 'border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] text-[var(--accent)]',
+      'border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)] shadow-[0_0_18px_rgba(25,211,154,0.28)]',
+    amber:
+      'border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] text-[var(--accent)] shadow-[0_0_18px_rgba(255,197,46,0.28)]',
   }[iconVariant];
 
   return (
@@ -30,10 +32,10 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
       >
         {icon}
       </div>
-      <h3 className="mt-6 font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
+      <h3 className="mt-6 font-['Outfit'] text-[21px] font-extrabold text-[var(--text-heading)]">
         {title}
       </h3>
-      <p className="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
+      <p className="mt-2.5 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
         {description}
       </p>
     </GlassCard>

@@ -32,13 +32,13 @@ export const Calculator: React.FC<CalculatorProps> = ({
       <h3 className="font-['Outfit'] text-[24px] font-black text-[var(--text-heading)]">
         Commission Calculator
       </h3>
-      <p className="mt-1 font-['Inter'] text-[14px] text-[var(--text-body)]">
+      <p className="mt-1 font-['Inter'] text-[15px] text-[var(--text-body)]">
         Estimate your passive monthly income based on target referrals.
       </p>
 
       {/* Input Display Box */}
-      <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--bg-input)] p-5">
-        <span className="font-['Inter'] text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+      <div className="mt-6 rounded-xl border-2 border-[var(--border-input)] bg-[var(--bg-input)] p-5">
+        <span className="font-['Inter'] text-[12px] font-bold tracking-wider text-[var(--text-body)] uppercase">
           IF YOU REFER:
         </span>
         <div className="mt-2 flex items-center justify-between">
@@ -49,7 +49,7 @@ export const Calculator: React.FC<CalculatorProps> = ({
             <button
               type="button"
               onClick={increment}
-              className="flex h-6 w-6 items-center justify-center rounded bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="flex h-6 w-6 items-center justify-center rounded bg-white/15 text-white transition-colors hover:bg-[var(--primary)]"
               aria-label="Increase player count"
             >
               <ChevronUp className="h-4 w-4" />
@@ -57,7 +57,7 @@ export const Calculator: React.FC<CalculatorProps> = ({
             <button
               type="button"
               onClick={decrement}
-              className="flex h-6 w-6 items-center justify-center rounded bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="flex h-6 w-6 items-center justify-center rounded bg-white/15 text-white transition-colors hover:bg-[var(--primary)]"
               aria-label="Decrease player count"
             >
               <ChevronDown className="h-4 w-4" />
@@ -72,21 +72,23 @@ export const Calculator: React.FC<CalculatorProps> = ({
           step={10}
           value={players}
           onChange={(e) => setPlayers(Number(e.target.value))}
-          className="mt-4 w-full accent-[var(--success)]"
+          className="mt-4 w-full accent-[var(--gold)]"
           aria-label="Player count slider"
         />
       </div>
 
       {/* Result Box */}
-      <div className="mt-5 rounded-xl border border-[var(--tint-green-border)] bg-[var(--tint-green-bg-result)] p-6 text-center">
-        <span className="font-['Inter'] text-[11px] font-bold tracking-wider text-[var(--success)] uppercase">
+      <div className="mt-5 rounded-xl border-2 border-[var(--tint-amber-border-promo)] bg-[var(--tint-amber-bg-promo)] p-6 text-center shadow-[0_0_36px_rgba(255,197,46,0.2)]">
+        <span className="font-['Inter'] text-[12px] font-bold tracking-wider text-[var(--accent)] uppercase">
           ESTIMATED MONTHLY COMMISSION:
         </span>
-        <div className="mt-2 font-['Outfit'] text-3xl font-black text-[var(--success)] sm:text-4xl">
+        <div className="text-gradient-gold mt-2 font-['Outfit'] text-4xl font-black sm:text-5xl">
           {formattedEarnings}{' '}
-          <span className="text-lg font-medium text-[var(--text-body)]">/ month</span>
+          <span className="text-lg font-medium text-[var(--text-body)] [-webkit-text-fill-color:currentColor]">
+            / month
+          </span>
         </div>
-        <p className="mt-2 font-['Inter'] text-[12px] text-[var(--text-muted)]">
+        <p className="mt-2 font-['Inter'] text-[13px] text-[var(--text-body)]">
           * Assumes average play volume. Earnings are completely uncapped.
         </p>
       </div>

@@ -28,33 +28,37 @@ export const Badge: React.FC<BadgeProps> = ({
   const badgeConfig = {
     hot: {
       text: label || 'HOT',
-      className: 'bg-[var(--danger)] text-white shadow-sm',
-      icon: <Flame className="h-2.5 w-2.5" />,
+      className: 'bg-[var(--danger-strong)] text-white shadow-[0_2px_10px_rgba(214,40,57,0.45)]',
+      icon: <Flame className="h-3 w-3" />,
     },
     'hot-spotlight': {
       text: label || 'HOT SPOTLIGHT',
-      className: 'bg-[var(--danger)] text-white shadow-md font-black',
+      className:
+        'bg-[var(--danger-strong)] text-white shadow-[0_2px_12px_rgba(214,40,57,0.55)] font-black',
       icon: <Flame className="h-3 w-3" />,
     },
     new: {
       text: label || 'NEW',
-      className: 'bg-[var(--success)] text-white shadow-sm',
+      className:
+        'bg-[var(--success)] text-[var(--on-gold)] shadow-[0_2px_10px_rgba(25,211,154,0.45)]',
       icon: <Sparkles className="h-2.5 w-2.5" />,
     },
     featured: {
       text: label || 'FEATURED',
-      className: 'bg-[var(--accent)] text-[#0A0A0F] font-black',
+      className:
+        'bg-gradient-gold text-[var(--on-gold)] font-black shadow-[0_2px_12px_rgba(255,197,46,0.4)]',
       icon: null,
     },
     popular: {
       text: label || 'POPULAR',
-      className: 'bg-[var(--accent)] text-[#0A0A0F] font-black',
+      className:
+        'bg-gradient-gold text-[var(--on-gold)] font-black shadow-[0_2px_12px_rgba(255,197,46,0.4)]',
       icon: null,
     },
     'rng-verified': {
       text: label || 'RNG VERIFIED',
       className:
-        'bg-transparent border border-white/20 text-[var(--text-heading)] hover:border-white/40',
+        'bg-[var(--tint-green-bg)] border border-[var(--tint-green-border)] text-[var(--text-heading)] hover:border-[var(--success)]',
       icon: <ShieldCheck className="h-3 w-3 text-[var(--success)]" />,
     },
     'mega-jackpot': {
@@ -85,7 +89,7 @@ export const Badge: React.FC<BadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 font-['Outfit'] text-[9px] font-extrabold tracking-wider uppercase ${badgeConfig.className} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-[8px] px-2.5 py-1 font-['Outfit'] text-[12px] font-extrabold tracking-wider uppercase ${badgeConfig.className} ${className}`}
       {...props}
     >
       {badgeConfig.icon}

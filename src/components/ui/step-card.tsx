@@ -28,7 +28,7 @@ export const StepCard: React.FC<StepCardProps> = ({
       className={`flex flex-col p-8 transition-transform duration-200 ${className}`}
     >
       <span
-        className="font-['Outfit'] text-4xl font-black text-[var(--primary)] opacity-35 select-none sm:text-5xl"
+        className="text-gradient-brand font-['Outfit'] text-5xl font-black select-none sm:text-6xl"
         aria-hidden="true"
       >
         {stepNumber}
@@ -36,7 +36,7 @@ export const StepCard: React.FC<StepCardProps> = ({
       <h3 className="mt-4 font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
         {title}
       </h3>
-      <p className="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
+      <p className="mt-2.5 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
         {description}
       </p>
     </GlassCard>

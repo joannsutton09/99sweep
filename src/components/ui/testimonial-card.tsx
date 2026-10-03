@@ -31,22 +31,22 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       <div>
         <div className="flex items-center justify-between">
           <StarRating rating={rating} size={14} />
-          <Quote className="h-6 w-6 text-[var(--primary)] opacity-40" aria-hidden="true" />
+          <Quote className="h-7 w-7 text-[var(--primary-text)] opacity-80" aria-hidden="true" />
         </div>
-        <p className="mt-4 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-heading)] italic sm:text-[15px]">
+        <p className="mt-4 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-heading)] italic sm:text-[16px]">
           &ldquo;{quote}&rdquo;
         </p>
       </div>
 
       <div className="mt-6 flex items-center gap-3 border-t border-[var(--border)] pt-4">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-chip)] font-['Outfit'] text-xs font-bold text-[var(--text-heading)]">
+        <div className="bg-gradient-cta flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--tint-purple-border-badge)] font-['Outfit'] text-sm font-bold text-white">
           {author.charAt(0)}
         </div>
         <div className="flex flex-col">
           <span className="font-['Outfit'] text-[14px] font-bold text-[var(--text-strong)]">
             {author}
           </span>
-          <span className="font-['Inter'] text-[12px] text-[var(--text-muted)]">{role}</span>
+          <span className="font-['Inter'] text-[13px] text-[var(--text-muted)]">{role}</span>
         </div>
       </div>
     </GlassCard>

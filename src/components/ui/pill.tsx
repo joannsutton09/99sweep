@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type PillTint = 'purple' | 'amber' | 'green' | 'neutral';
+export type PillTint = 'purple' | 'amber' | 'green' | 'magenta' | 'neutral';
 
 export interface PillProps extends React.HTMLAttributes<HTMLDivElement> {
   tint?: PillTint;
@@ -27,7 +27,9 @@ export const Pill: React.FC<PillProps> = ({
       'bg-[var(--tint-amber-bg)] border-[var(--tint-amber-border)] text-[var(--tint-amber-text)]',
     green:
       'bg-[var(--tint-green-bg)] border-[var(--tint-green-border)] text-[var(--tint-green-text)]',
-    neutral: 'bg-white/[0.05] border-[var(--border)] text-[var(--text-heading)]',
+    magenta:
+      'bg-[var(--tint-magenta-bg)] border-[var(--tint-magenta-border)] text-[var(--tint-magenta-text)]',
+    neutral: 'bg-white/[0.07] border-[var(--border-strong)] text-[var(--text-heading)]',
   }[tint];
 
   const dotClasses = {
@@ -36,7 +38,7 @@ export const Pill: React.FC<PillProps> = ({
     orange: 'bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]',
   }[dotColor];
 
-  const sizeClasses = size === 'sm' ? 'px-2.5 py-0.5 text-[10px]' : 'px-3.5 py-1 text-[11px]';
+  const sizeClasses = size === 'sm' ? 'px-3 py-1 text-[12px]' : 'px-4 py-1.5 text-[12px]';
 
   return (
     <div

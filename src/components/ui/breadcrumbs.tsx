@@ -15,13 +15,13 @@ export interface BreadcrumbsProps {
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
   return (
     <nav aria-label="Breadcrumb" className={`flex items-center py-4 ${className}`}>
-      <ol className="flex items-center gap-2 font-['Inter'] text-[13px]">
+      <ol className="flex items-center gap-2 font-['Inter'] text-[14px]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <li key={idx} className="flex items-center gap-2">
               {idx > 0 && (
-                <ChevronRight className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                <ChevronRight className="h-3.5 w-3.5 text-[var(--text-body)]" aria-hidden="true" />
               )}
               {isLast || !item.href ? (
                 <span className="font-semibold text-white" aria-current="page">
