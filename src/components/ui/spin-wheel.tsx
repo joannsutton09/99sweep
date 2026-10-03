@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
+import { track } from '@/lib/analytics';
 
 export interface SpinWheelProps {
   onSpinComplete?: (prize: string) => void;
@@ -8,52 +10,83 @@ export interface SpinWheelProps {
   cooldownHours?: number;
 }
 
-const DEFAULT_SEGMENTS = [
-  { label: '500 GC', color: '#7C3AED' },
-  { label: '1 SC', color: '#F59E0B' },
-  { label: '1000 GC', color: '#10B981' },
-  { label: '5 SC', color: '#EF4444' },
-  { label: '2500 GC', color: '#3B82F6' },
-  { label: '10 SC', color: '#F59E0B' },
-  { label: 'JACKPOT', color: '#EC4899' },
-  { label: '2 SC', color: '#8B5CF6' },
-];
-
 export const SpinWheel: React.FC<SpinWheelProps> = ({
   onSpinComplete,
   className = '',
-  cooldownHours = 24,
 }) => {
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const [prize, setPrize] = useState<string | null>(null);
-  const [isCooldown, setIsCooldown] = useState(false);
+  const [prize, setPrize] = useState<SpinPrize | null>(null);
+  const [cooldownRemaining, setCooldownRemaining] = useState<number>(0);
+  const [streak, setStreak] = useState<number>(1);
+
+  // Sync with spin engine
+  useEffect(() => {
+    const update = () => {
+      const status = getSpinStatus();
+      setCooldownRemaining(status.cooldownSecondsRemaining);
+      setStreak(status.currentStreak);
+    };
+
+    update();
+    const interval = setInterval(update, 1000);
+    window.addEventListener('99s_spin_updated', update);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('99s_spin_updated', update);
+    };
+  }, []);
+
+  const isCooldown = cooldownRemaining > 0;
 
   const spin = () => {
     if (isSpinning || isCooldown) return;
 
     setIsSpinning(true);
     setPrize(null);
+    track('free_spin_interaction', { action: 'spin_start' });
 
-    // Randomize degrees: at least 5 full rotations (1800deg) + random segment
-    const randomSegment = Math.floor(Math.random() * DEFAULT_SEGMENTS.length);
-    const segmentAngle = 360 / DEFAULT_SEGMENTS.length;
-    const targetDegree = 1800 + randomSegment * segmentAngle + segmentAngle / 2;
+    const result = executeSpin();
+    if (!result.success || !result.prize) {
+      setIsSpinning(false);
+      return;
+    }
+
+    const wonPrize = result.prize;
+    const prizeIndex = SPIN_PRIZES.findIndex((p) => p.id === wonPrize.id);
+    const segmentAngle = 360 / SPIN_PRIZES.length;
+    // Calculate rotation to land pointer on selected segment
+    const targetDegree = 1800 + prizeIndex * segmentAngle + segmentAngle / 2;
     const totalRotation = rotation + targetDegree;
 
     setRotation(totalRotation);
 
     setTimeout(() => {
       setIsSpinning(false);
-      const wonPrize = DEFAULT_SEGMENTS[randomSegment].label;
       setPrize(wonPrize);
-      onSpinComplete?.(wonPrize);
-      setIsCooldown(true);
+      onSpinComplete?.(wonPrize.label);
+      track('free_spin_interaction', { action: 'spin_complete', prize: wonPrize.label });
+      const status = getSpinStatus();
+      setCooldownRemaining(status.cooldownSecondsRemaining);
+      setStreak(status.currentStreak);
     }, 4000);
+  };
+
+  const formatCooldown = (seconds: number) => {
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return `${hrs}h ${mins}m ${secs}s`;
   };
 
   return (
     <div className={`flex flex-col items-center justify-center ${className}`}>
+      {/* Streak Badge */}
+      <div className="mb-4 flex items-center gap-2 rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-4 py-1 text-xs font-bold text-[var(--accent)]">
+        <span>🔥 Day {streak} Streak</span>
+        <span className="text-[var(--text-muted)]">• 24h Daily Free Bonus</span>
+      </div>
+
       {/* Outer Glow Disc */}
       <div className="relative flex h-[340px] w-[340px] items-center justify-center rounded-full border-4 border-[var(--primary)] bg-[#0D0D18] shadow-[0_0_60px_rgba(124,58,237,0.35)] sm:h-[480px] sm:w-[480px]">
         {/* Wheel Pointer */}
@@ -65,12 +98,11 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({
           style={{ transform: `rotate(${rotation}deg)` }}
         >
           <svg viewBox="0 0 100 100" className="h-full w-full">
-            {DEFAULT_SEGMENTS.map((seg, i) => {
-              const angle = 360 / DEFAULT_SEGMENTS.length;
+            {SPIN_PRIZES.map((seg, i) => {
+              const angle = 360 / SPIN_PRIZES.length;
               const startAngle = i * angle;
               const endAngle = (i + 1) * angle;
 
-              // SVG arc math
               const startX = 50 + 50 * Math.cos((Math.PI * (startAngle - 90)) / 180);
               const startY = 50 + 50 * Math.sin((Math.PI * (startAngle - 90)) / 180);
               const endX = 50 + 50 * Math.cos((Math.PI * (endAngle - 90)) / 180);
@@ -79,7 +111,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({
               const pathData = `M 50 50 L ${startX} ${startY} A 50 50 0 0 1 ${endX} ${endY} Z`;
 
               return (
-                <g key={i}>
+                <g key={seg.id}>
                   <path
                     d={pathData}
                     fill={i % 2 === 0 ? '#161628' : '#1F1F38'}
@@ -92,7 +124,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({
                     transform={`rotate(${startAngle + angle / 2}, 50, 50)`}
                     textAnchor="middle"
                     fill={seg.color}
-                    fontSize="4"
+                    fontSize="3.8"
                     fontWeight="bold"
                     fontFamily="var(--font-outfit)"
                   >
@@ -112,23 +144,27 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({
             disabled={isSpinning || isCooldown}
             className="bg-gradient-brand shadow-cta-glow flex h-16 w-16 items-center justify-center rounded-full font-['Outfit'] text-xs font-black text-white transition-transform active:scale-95 disabled:opacity-50 sm:h-20 sm:w-20 sm:text-sm"
           >
-            {isSpinning ? '...' : isCooldown ? 'WAIT' : 'SPIN'}
+            {isSpinning ? '...' : isCooldown ? 'COOLDOWN' : 'SPIN'}
           </button>
         </div>
       </div>
 
-      {/* Result Display / Cooldown Status */}
+      {/* Result Display */}
       {prize && (
-        <div className="mt-8 animate-bounce rounded-full border border-[var(--tint-green-border)] bg-[var(--tint-green-bg-result)] px-6 py-2 text-center">
+        <div className="mt-8 animate-bounce rounded-full border border-[var(--tint-green-border)] bg-[var(--tint-green-bg-result)] px-6 py-2.5 text-center">
           <span className="font-['Outfit'] text-lg font-black text-[var(--success)]">
-            🎉 You Won: {prize}!
+            🎉 You Won: {prize.label}! Added to your wallet!
           </span>
         </div>
       )}
 
+      {/* Cooldown Counter */}
       {isCooldown && !prize && (
-        <div className="mt-6 text-center text-xs font-semibold text-[var(--text-muted)]">
-          Daily promotional spin used. Come back in {cooldownHours}h!
+        <div className="mt-6 flex flex-col items-center gap-1 text-center font-mono text-xs font-bold text-[var(--text-muted)]">
+          <span>NEXT FREE SPIN IN</span>
+          <span className="text-sm font-black text-[var(--accent)]">
+            {formatCooldown(cooldownRemaining)}
+          </span>
         </div>
       )}
     </div>

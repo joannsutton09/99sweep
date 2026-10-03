@@ -1,23 +1,38 @@
 'use client';
 
-import React, { useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import React, { useState, useSyncExternalStore, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Coins, Sparkles, Heart, LogOut, ArrowRight, ShieldCheck } from 'lucide-react';
+import {
+  Coins,
+  Sparkles,
+  Heart,
+  LogOut,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 import { Pill } from '@/components/ui/pill';
 import { GameCard } from '@/components/game/game-card';
 import { useAuth } from '@/lib/auth-client';
 import { gamesCatalogue } from '@/content/games-data';
+import {
+  purchasePackage,
+  requestRedemption,
+  COIN_PACKAGES,
+  WalletState,
+  LedgerEntry,
+} from '@/lib/wallet-ledger';
 
-const subscribeFavorites = (callback: () => void) => {
+const subscribeStore = (callback: () => void) => {
   if (typeof window === 'undefined') return () => {};
   window.addEventListener('storage', callback);
   window.addEventListener('favorites-changed', callback);
+  window.addEventListener('99s_wallet_updated', callback);
   return () => {
     window.removeEventListener('storage', callback);
     window.removeEventListener('favorites-changed', callback);
+    window.removeEventListener('99s_wallet_updated', callback);
   };
 };
 
@@ -30,15 +45,68 @@ const getFavoritesSnapshot = () => {
   }
 };
 
+const getWalletSnapshot = () => {
+  if (typeof window === 'undefined') {
+    return '{"goldCoins":500,"sweepsCoins":5,"sweepsCoinsUnplayed":5,"sweepsCoinsRedeemable":0}';
+  }
+  try {
+    return (
+      localStorage.getItem('99s_user_wallet') ||
+      '{"goldCoins":500,"sweepsCoins":5,"sweepsCoinsUnplayed":5,"sweepsCoinsRedeemable":0}'
+    );
+  } catch {
+    return '{"goldCoins":500,"sweepsCoins":5,"sweepsCoinsUnplayed":5,"sweepsCoinsRedeemable":0}';
+  }
+};
+
+const getLedgerSnapshot = () => {
+  if (typeof window === 'undefined') return '[]';
+  try {
+    return localStorage.getItem('99s_user_ledger') || '[]';
+  } catch {
+    return '[]';
+  }
+};
+
 const getServerSnapshot = () => '[]';
+const getServerWalletSnapshot = () =>
+  '{"goldCoins":500,"sweepsCoins":5,"sweepsCoinsUnplayed":5,"sweepsCoinsRedeemable":0}';
 
 export default function AccountPage() {
   const router = useRouter();
   const { user, isLoggedIn, logout } = useAuth();
 
-  // Read favorites reactively via useSyncExternalStore
-  const favoritesRaw = useSyncExternalStore(subscribeFavorites, getFavoritesSnapshot, getServerSnapshot);
+  const walletRaw = useSyncExternalStore(subscribeStore, getWalletSnapshot, getServerWalletSnapshot);
+  const wallet: WalletState = useMemo(() => {
+    try {
+      return JSON.parse(walletRaw);
+    } catch {
+      return { goldCoins: 500, sweepsCoins: 5, sweepsCoinsUnplayed: 5, sweepsCoinsRedeemable: 0 };
+    }
+  }, [walletRaw]);
 
+  const ledgerRaw = useSyncExternalStore(subscribeStore, getLedgerSnapshot, getServerSnapshot);
+  const ledger: LedgerEntry[] = useMemo(() => {
+    try {
+      return JSON.parse(ledgerRaw);
+    } catch {
+      return [];
+    }
+  }, [ledgerRaw]);
+
+  const [activeTab, setActiveTab] = useState<'favorites' | 'store' | 'redeem' | 'history'>('favorites');
+
+  // Store modal state
+  const [purchaseSuccess, setPurchaseSuccess] = useState<string | null>(null);
+
+  // Redemption form state
+  const [redeemAmount, setRedeemAmount] = useState('20');
+  const [redeemMethod, setRedeemMethod] = useState<'cash_app' | 'crypto_usdt' | 'crypto_btc' | 'bank_transfer'>('cash_app');
+  const [redeemDestination, setRedeemDestination] = useState('');
+  const [redeemStatus, setRedeemStatus] = useState<{ success?: boolean; message?: string }>({});
+
+  // Read favorites reactively
+  const favoritesRaw = useSyncExternalStore(subscribeStore, getFavoritesSnapshot, getServerSnapshot);
   let favoriteSlugs: string[] = [];
   try {
     const list = JSON.parse(favoritesRaw);
@@ -54,6 +122,32 @@ export default function AccountPage() {
     router.push('/');
   };
 
+  const handlePurchase = (pkgId: string) => {
+    const res = purchasePackage(pkgId);
+    if (res.success && res.pkg) {
+      setPurchaseSuccess(`Successfully acquired ${res.pkg.goldCoins.toLocaleString()} GC + ${res.pkg.freeSweepsCoins} Free Promotional SC!`);
+      setTimeout(() => setPurchaseSuccess(null), 5000);
+    }
+  };
+
+  const handleRedemptionSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setRedeemStatus({});
+    const res = requestRedemption(parseFloat(redeemAmount), redeemMethod, redeemDestination);
+    if (res.success) {
+      setRedeemStatus({
+        success: true,
+        message: `Redemption requested (ID: ${res.redemptionId}). Estimated processing: under 24 hours.`,
+      });
+      setRedeemDestination('');
+    } else {
+      setRedeemStatus({
+        success: false,
+        message: res.error || 'Failed to submit redemption.',
+      });
+    }
+  };
+
   return (
     <div className="pb-24">
       <div className="mx-auto max-w-[1140px] px-6">
@@ -63,14 +157,14 @@ export default function AccountPage() {
             <div className="flex items-center gap-2">
               <Pill tint="purple">PLAYER ACCOUNT</Pill>
               <Pill tint="green" hasDot dotColor="green">
-                Active
+                Phase 9 Active
               </Pill>
             </div>
             <h1 className="mt-2 font-['Outfit'] text-3xl sm:text-4xl font-black text-[var(--text-heading)]">
               {isLoggedIn ? `Welcome, ${user?.fullName}` : 'Guest Player'}
             </h1>
             <p className="mt-1 font-['Inter'] text-sm text-[var(--text-body)]">
-              {isLoggedIn ? user?.email : 'Sign in to sync your coin balances and favorites.'}
+              {isLoggedIn ? user?.email : 'Sign in to access your wallet, favorites, and redemptions.'}
             </p>
           </div>
 
@@ -98,44 +192,67 @@ export default function AccountPage() {
           </div>
         </div>
 
-        {/* Virtual Coin Balances (Promotional Demo) */}
+        {/* Live Wallet Balances */}
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {/* Gold Coins */}
-          <GlassCard radius={24} className="p-6 sm:p-7 border border-[var(--border)]">
-            <div className="flex items-center justify-between">
-              <span className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                Gold Coins (Free Play)
-              </span>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)]/15 border border-[var(--accent)]/30 text-[var(--accent)]">
-                <Coins className="h-5 w-5" />
+          <GlassCard radius={24} className="p-6 sm:p-7 border border-[var(--border)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  Gold Coins (Free Play)
+                </span>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)]/15 border border-[var(--accent)]/30 text-[var(--accent)]">
+                  <Coins className="h-5 w-5" />
+                </div>
               </div>
+              <div className="mt-4 font-['Outfit'] text-3xl sm:text-4xl font-black text-white">
+                {wallet.goldCoins.toLocaleString()}{' '}
+                <span className="text-sm font-semibold text-[var(--accent)]">GC</span>
+              </div>
+              <p className="mt-2 font-['Inter'] text-xs text-[var(--text-muted)]">
+                Recreational fun-play tokens with no cash value.
+              </p>
             </div>
-            <div className="mt-4 font-['Outfit'] text-3xl sm:text-4xl font-black text-white">
-              {isLoggedIn ? (user?.goldCoins || 500).toLocaleString() : '0'}{' '}
-              <span className="text-sm font-semibold text-[var(--accent)]">GC</span>
-            </div>
-            <p className="mt-2 font-['Inter'] text-xs text-[var(--text-muted)]">
-              Recreational fun play tokens. No monetary value.
-            </p>
+
+            <Button
+              onClick={() => setActiveTab('store')}
+              variant="primary-solid"
+              size="sm"
+              className="mt-4 w-full justify-center"
+            >
+              Get More GC
+            </Button>
           </GlassCard>
 
           {/* Sweeps Coins */}
-          <GlassCard radius={24} className="p-6 sm:p-7 border border-[var(--border)]">
-            <div className="flex items-center justify-between">
-              <span className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                Sweeps Coins (Promotional)
-              </span>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]">
-                <Sparkles className="h-5 w-5" />
+          <GlassCard radius={24} className="p-6 sm:p-7 border border-[var(--border)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  Sweeps Coins (Promotional)
+                </span>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+              </div>
+              <div className="mt-4 font-['Outfit'] text-3xl sm:text-4xl font-black text-[var(--success)]">
+                {wallet.sweepsCoins.toFixed(2)}{' '}
+                <span className="text-sm font-semibold text-white/80">SC</span>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>Redeemable: <strong className="text-white">{wallet.sweepsCoinsRedeemable.toFixed(2)} SC</strong></span>
+                <span>Unplayed: <strong className="text-white">{wallet.sweepsCoinsUnplayed.toFixed(2)} SC</strong></span>
               </div>
             </div>
-            <div className="mt-4 font-['Outfit'] text-3xl sm:text-4xl font-black text-[var(--success)]">
-              {isLoggedIn ? (user?.sweepsCoins || 5).toFixed(2) : '0.00'}{' '}
-              <span className="text-sm font-semibold text-white/80">SC</span>
-            </div>
-            <p className="mt-2 font-['Inter'] text-xs text-[var(--text-muted)]">
-              Redeemable for real cash prizes upon 1x play-through.
-            </p>
+
+            <Button
+              onClick={() => setActiveTab('redeem')}
+              variant="success-green"
+              size="sm"
+              className="mt-4 w-full justify-center"
+            >
+              Redeem Cash Prizes
+            </Button>
           </GlassCard>
 
           {/* Daily Spin Streak */}
@@ -143,76 +260,302 @@ export default function AccountPage() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                  Daily Spin Bonus
+                  Daily Free Spin
                 </span>
                 <Pill tint="amber" size="sm">
-                  READY
+                  ACTIVE
                 </Pill>
               </div>
               <div className="mt-3 font-['Outfit'] text-xl font-bold text-white">
-                Wheel Available
+                Spin Every 24h
               </div>
               <p className="mt-1 font-['Inter'] text-xs text-[var(--text-body)]">
-                Claim your free spins and bonus tokens today.
+                Claim complimentary GC &amp; SC daily bonuses with zero purchase required.
               </p>
             </div>
 
-            <div className="mt-4">
-              <Button href="/free-spin" variant="primary-solid" size="sm" className="w-full justify-center">
-                Spin Daily Wheel
-              </Button>
-            </div>
+            <Button href="/free-spin" variant="secondary-outline" size="sm" className="mt-4 w-full justify-center">
+              Spin Wheel Now
+            </Button>
           </GlassCard>
         </div>
 
-        {/* Compliance & Phase 9 Gating Banner */}
-        <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[#12121E] p-4 sm:p-5 flex items-center gap-3 text-xs font-['Inter'] text-[var(--text-body)]">
-          <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--primary)]" />
-          <span>
-            <strong>Phase 9 Notice:</strong> Full wallet coin purchasing, gameplay sessions, and cash redemptions are gated features pending operator licensing and legal review. Balances displayed above represent welcome bonus preview amounts.
-          </span>
+        {/* Navigation Tabs */}
+        <div className="mt-10 flex border-b border-[var(--border)] gap-6">
+          <button
+            onClick={() => setActiveTab('favorites')}
+            className={`pb-3 font-['Inter'] text-sm font-semibold transition-all ${
+              activeTab === 'favorites'
+                ? 'border-b-2 border-[var(--primary)] text-white'
+                : 'text-[var(--text-muted)] hover:text-white'
+            }`}
+          >
+            My Favorites ({favoriteGames.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('store')}
+            className={`pb-3 font-['Inter'] text-sm font-semibold transition-all ${
+              activeTab === 'store'
+                ? 'border-b-2 border-[var(--primary)] text-white'
+                : 'text-[var(--text-muted)] hover:text-white'
+            }`}
+          >
+            Coin Store
+          </button>
+          <button
+            onClick={() => setActiveTab('redeem')}
+            className={`pb-3 font-['Inter'] text-sm font-semibold transition-all ${
+              activeTab === 'redeem'
+                ? 'border-b-2 border-[var(--primary)] text-white'
+                : 'text-[var(--text-muted)] hover:text-white'
+            }`}
+          >
+            Redeem Prizes
+          </button>
+          <button
+            onClick={() => setActiveTab('history')}
+            className={`pb-3 font-['Inter'] text-sm font-semibold transition-all ${
+              activeTab === 'history'
+                ? 'border-b-2 border-[var(--primary)] text-white'
+                : 'text-[var(--text-muted)] hover:text-white'
+            }`}
+          >
+            Ledger Audit ({ledger.length})
+          </button>
         </div>
 
-        {/* Favorite Games Section */}
-        <section className="mt-14">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-2">
-              <Heart className="h-5 w-5 text-red-500 fill-current" />
-              <h2 className="font-['Outfit'] text-2xl font-black text-[var(--text-heading)]">
-                My Favorite Games
-              </h2>
-            </div>
-            <Link
-              href="/games"
-              className="flex items-center gap-1 font-['Inter'] text-sm font-bold text-[var(--primary)] hover:text-white transition-colors"
-            >
-              Browse All Games <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+        {/* Tab 1: Favorites */}
+        {activeTab === 'favorites' && (
+          <section className="mt-8">
+            {favoriteGames.length > 0 ? (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {favoriteGames.map((game) => (
+                  <GameCard key={game.slug} game={game} variant="home-grid" />
+                ))}
+              </div>
+            ) : (
+              <GlassCard radius={20} className="p-12 text-center border border-[var(--border)]">
+                <Heart className="mx-auto h-10 w-10 text-[var(--text-muted)]" />
+                <h4 className="mt-4 font-['Outfit'] text-lg font-bold text-white">No favorites bookmarked yet</h4>
+                <p className="mt-1 text-sm text-[var(--text-body)]">
+                  Explore our games catalogue and click the heart icon to save your top titles here.
+                </p>
+                <div className="mt-6">
+                  <Button href="/games" variant="primary-solid" size="md">
+                    Explore Games Catalogue
+                  </Button>
+                </div>
+              </GlassCard>
+            )}
+          </section>
+        )}
 
-          {favoriteGames.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {favoriteGames.map((game) => (
-                <GameCard key={game.slug} game={game} variant="catalogue" />
+        {/* Tab 2: Coin Store */}
+        {activeTab === 'store' && (
+          <section className="mt-8">
+            {purchaseSuccess && (
+              <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] p-4 text-sm font-bold text-[var(--success)]">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
+                <span>{purchaseSuccess}</span>
+              </div>
+            )}
+
+            <div className="mb-6">
+              <h3 className="font-['Outfit'] text-2xl font-black text-white">Promotional Coin Bundles</h3>
+              <p className="text-sm text-[var(--text-muted)]">
+                Gold Coins are purchased for entertainment. Sweeps Coins are complimentary promotional bonuses.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {COIN_PACKAGES.map((pkg) => (
+                <GlassCard
+                  key={pkg.id}
+                  radius={20}
+                  className={`p-6 border flex flex-col justify-between ${
+                    pkg.isPopular ? 'border-[var(--primary)] bg-[var(--primary)]/5' : 'border-[var(--border)]'
+                  }`}
+                >
+                  <div>
+                    {pkg.badge && (
+                      <span className="inline-block rounded-full bg-[var(--accent)] px-3 py-1 font-['Outfit'] text-xs font-black text-black uppercase mb-3">
+                        {pkg.badge}
+                      </span>
+                    )}
+                    <h4 className="font-['Outfit'] text-xl font-bold text-white">{pkg.name}</h4>
+                    <div className="mt-3 font-['Outfit'] text-3xl font-black text-white">
+                      ${pkg.priceUsd.toFixed(2)}
+                    </div>
+                    <div className="mt-4 space-y-2 text-sm">
+                      <div className="flex items-center justify-between text-white">
+                        <span>Gold Coins:</span>
+                        <strong className="font-mono text-[var(--accent)]">{pkg.goldCoins.toLocaleString()} GC</strong>
+                      </div>
+                      <div className="flex items-center justify-between text-white">
+                        <span>Free Sweeps Coins:</span>
+                        <strong className="font-mono text-[var(--success)]">+{pkg.freeSweepsCoins} Free SC</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={() => handlePurchase(pkg.id)}
+                    variant="primary-gradient"
+                    size="md"
+                    className="mt-6 w-full justify-center"
+                  >
+                    Buy Package
+                  </Button>
+                </GlassCard>
               ))}
             </div>
-          ) : (
-            <GlassCard radius={20} className="p-10 text-center border border-[var(--border)]">
-              <Heart className="mx-auto h-10 w-10 text-white/20" />
-              <h3 className="mt-3 font-['Outfit'] text-xl font-bold text-white">
-                No Favorites Added Yet
-              </h3>
-              <p className="mt-1 font-['Inter'] text-sm text-[var(--text-muted)]">
-                Explore our catalogue and click &ldquo;Add to Favorites&rdquo; on any game detail page.
+          </section>
+        )}
+
+        {/* Tab 3: Redeem Cash Prizes */}
+        {activeTab === 'redeem' && (
+          <section className="mt-8">
+            <div className="max-w-xl">
+              <h3 className="font-['Outfit'] text-2xl font-black text-white">Redeem Sweeps Coins</h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                1 SC = $1.00 USD. Minimum redemption is 20.00 SC. All redeemed coins require 1x playthrough.
               </p>
-              <div className="mt-6 flex justify-center">
-                <Button href="/games" variant="primary-solid" size="md">
-                  Explore 60+ Games
+
+              {redeemStatus.message && (
+                <div
+                  className={`mt-4 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
+                    redeemStatus.success
+                      ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                      : 'border border-red-500/20 bg-red-500/10 text-red-400'
+                  }`}
+                >
+                  {redeemStatus.success ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <AlertCircle className="h-5 w-5 shrink-0" />}
+                  <span>{redeemStatus.message}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleRedemptionSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-[var(--text-muted)] mb-1">
+                    Redemption Amount (SC)
+                  </label>
+                  <input
+                    type="number"
+                    min="20"
+                    step="1"
+                    value={redeemAmount}
+                    onChange={(e) => setRedeemAmount(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[#101020] px-4 py-3 font-mono text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                  />
+                  <span className="text-xs text-[var(--text-muted)] mt-1 block">
+                    Available redeemable balance: <strong>{wallet.sweepsCoinsRedeemable.toFixed(2)} SC</strong>
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase text-[var(--text-muted)] mb-1">
+                    Redemption Method
+                  </label>
+                  <select
+                    value={redeemMethod}
+                    onChange={(e) =>
+                      setRedeemMethod(
+                        e.target.value as 'cash_app' | 'crypto_usdt' | 'crypto_btc' | 'bank_transfer'
+                      )
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[#101020] px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                  >
+                    <option value="cash_app">Cash App ($Cashtag)</option>
+                    <option value="crypto_usdt">USDT (TRC-20 / ERC-20)</option>
+                    <option value="crypto_btc">Bitcoin (BTC)</option>
+                    <option value="bank_transfer">ACH Direct Bank Transfer</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase text-[var(--text-muted)] mb-1">
+                    Destination Account / Address
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder={
+                      redeemMethod === 'cash_app'
+                        ? '$YourCashtag'
+                        : redeemMethod.startsWith('crypto')
+                        ? 'Your Crypto Wallet Address'
+                        : 'Routing & Account Number'
+                    }
+                    value={redeemDestination}
+                    onChange={(e) => setRedeemDestination(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[#101020] px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                  />
+                </div>
+
+                <Button type="submit" variant="success-green" size="lg" className="w-full justify-center">
+                  Submit Redemption Request
                 </Button>
+              </form>
+            </div>
+          </section>
+        )}
+
+        {/* Tab 4: Ledger Audit */}
+        {activeTab === 'history' && (
+          <section className="mt-8">
+            <h3 className="font-['Outfit'] text-2xl font-black text-white mb-4">Immutable Ledger History</h3>
+            {ledger.length > 0 ? (
+              <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[#101020]">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">ID</th>
+                      <th className="px-4 py-3 font-semibold">Date</th>
+                      <th className="px-4 py-3 font-semibold">Reason</th>
+                      <th className="px-4 py-3 font-semibold">Currency</th>
+                      <th className="px-4 py-3 font-semibold">Amount</th>
+                      <th className="px-4 py-3 font-semibold">Balance After</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)] font-mono">
+                    {ledger.map((entry) => (
+                      <tr key={entry.id} className="hover:bg-white/[0.02]">
+                        <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
+                        <td className="px-4 py-3 text-[var(--text-body)]">
+                          {new Date(entry.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="px-4 py-3 text-white capitalize">{entry.reason.replace(/_/g, ' ')}</td>
+                        <td className="px-4 py-3">
+                          <span
+                            className={`rounded px-1.5 py-0.5 font-bold ${
+                              entry.currency === 'SC'
+                                ? 'bg-[var(--success)]/20 text-[var(--success)]'
+                                : 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                            }`}
+                          >
+                            {entry.currency}
+                          </span>
+                        </td>
+                        <td
+                          className={`px-4 py-3 font-bold ${
+                            entry.amount >= 0 ? 'text-[var(--success)]' : 'text-red-400'
+                          }`}
+                        >
+                          {entry.amount >= 0 ? `+${entry.amount}` : entry.amount}
+                        </td>
+                        <td className="px-4 py-3 text-white">{entry.balanceAfter}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            </GlassCard>
-          )}
-        </section>
+            ) : (
+              <GlassCard radius={20} className="p-8 text-center text-sm text-[var(--text-muted)]">
+                No ledger transactions recorded yet. Spin the wheel, purchase coins, or play games to generate activity.
+              </GlassCard>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );
