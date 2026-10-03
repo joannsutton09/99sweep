@@ -9,6 +9,8 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { FeatureBullet } from '@/components/ui/feature-bullet';
 import { SpecTable } from '@/components/ui/spec-table';
 import { GameCard } from '@/components/game/game-card';
+import { GameArt } from '@/components/game/game-art';
+import { gameInitials } from '@/lib/game-art';
 import { GameDetailActions } from '@/components/game/game-detail-actions';
 import { getGameBySlug, getSimilarGames, getAllGameSlugs } from '@/lib/games';
 
@@ -125,16 +127,16 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         >
           {/* Artwork 480x360 r24 */}
           <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[24px] border-2 border-[var(--border-strong)] shadow-[0_0_50px_rgba(124,61,255,0.35)] sm:h-[340px] lg:h-[360px] lg:w-[480px]">
-            <div className="cover-art flex h-full w-full items-center justify-center">
+            <GameArt title={game.title} tone="hero" className="h-full w-full">
               <div className="p-6 text-center">
-                <div className="bg-gradient-cta shadow-cta-glow mx-auto flex h-20 w-20 items-center justify-center rounded-2xl font-['Outfit'] text-3xl font-black text-white">
-                  {game.title.slice(0, 2).toUpperCase()}
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl border border-white/40 bg-white/15 font-['Outfit'] text-4xl font-black text-white shadow-[0_0_40px_rgba(255,197,46,0.45)] backdrop-blur-sm">
+                  <span className="game-art-text">{gameInitials(game.title)}</span>
                 </div>
-                <h3 className="mt-4 font-['Outfit'] text-2xl font-black text-white/70">
+                <h3 className="game-art-text mt-5 font-['Outfit'] text-4xl font-black tracking-tight sm:text-5xl">
                   {game.title}
                 </h3>
               </div>
-            </div>
+            </GameArt>
             {/* Optional corner badge */}
             {game.badge && (
               <div className="absolute top-4 left-4">
@@ -179,11 +181,11 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           {/* Left Column (740w approx 8 cols) */}
           <div className="flex flex-col gap-10 lg:col-span-8">
             {/* About This Game */}
-            <div className="glass-card rounded-[24px] border border-[var(--border)] p-8 sm:p-10">
-              <h2 className="font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-[28px]">
+            <div className="glass-card-strong rounded-[24px] p-8 sm:p-10">
+              <h2 className="font-['Outfit'] text-2xl font-black text-white sm:text-[30px]">
                 About This Game
               </h2>
-              <div className="mt-6 space-y-5 font-['Inter'] text-[15px] leading-[26px] text-[var(--text-body)]">
+              <div className="mt-6 space-y-5 font-['Inter'] text-[17px] leading-[28px] text-[var(--text-body)]">
                 {game.aboutParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -192,8 +194,8 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
 
             {/* Game Features */}
             {game.features && game.features.length > 0 && (
-              <div className="glass-card rounded-[24px] border border-[var(--border)] p-8 sm:p-10">
-                <h2 className="mb-6 font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-[24px]">
+              <div className="glass-card-strong rounded-[24px] p-8 sm:p-10">
+                <h2 className="mb-6 font-['Outfit'] text-2xl font-black text-white sm:text-[28px]">
                   Game Features
                 </h2>
                 <div className="space-y-6">
@@ -215,8 +217,8 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           {/* Right Column / Similar Games Sidebar (360w approx 4 cols) */}
           <div className="lg:col-span-4">
             <div className="sticky top-28">
-              <div className="glass-card rounded-[24px] border border-[var(--border)] p-6 sm:p-7">
-                <h3 className="mb-5 font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
+              <div className="glass-card-strong rounded-[24px] p-6 shadow-[0_12px_40px_rgba(4,5,14,0.5),0_0_36px_rgba(124,61,255,0.18)] sm:p-7">
+                <h3 className="mb-5 font-['Outfit'] text-[22px] font-extrabold text-white">
                   Similar Games
                 </h3>
                 <div className="flex flex-col gap-3.5">

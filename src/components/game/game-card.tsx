@@ -5,6 +5,8 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { Badge, BadgeType } from '@/components/ui/badge';
 import { StarRating } from '@/components/ui/star-rating';
 import { Button } from '@/components/ui/button';
+import { GameArt } from '@/components/game/game-art';
+import { gameInitials } from '@/lib/game-art';
 
 export interface GameItem {
   id?: string;
@@ -53,22 +55,38 @@ export const GameCard: React.FC<GameCardProps> = ({
       <Link href={`/games/${game.slug}`} className="group block">
         <GlassCard
           radius={24}
+          borderStrong
           hoverable
-          className={`flex items-center gap-4 p-3.5 transition-all ${className}`}
+          className={`flex items-center gap-4 p-3.5 ${className}`}
         >
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--border-strong)]">
-            {/* Fallback Artwork pattern */}
-            <div className="cover-art flex h-full w-full items-center justify-center font-['Outfit'] text-sm font-black text-white/80">
-              {game.title.slice(0, 2).toUpperCase()}
-            </div>
-          </div>
-          <div className="flex flex-col overflow-hidden">
-            <h4 className="truncate font-['Outfit'] text-[17px] font-extrabold text-[var(--text-heading)] transition-colors group-hover:text-[var(--accent)]">
+          {/* Per-game gradient thumbnail with bold initials */}
+          <GameArt
+            title={game.title}
+            className="h-[88px] w-[88px] shrink-0 rounded-2xl border border-white/25 shadow-[0_8px_20px_rgba(4,5,14,0.5)]"
+          >
+            <span className="game-art-text font-['Outfit'] text-[28px] font-black tracking-tight">
+              {gameInitials(game.title)}
+            </span>
+          </GameArt>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <h4 className="truncate font-['Outfit'] text-[19px] font-extrabold text-white transition-colors group-hover:text-[var(--accent)]">
               {game.title}
             </h4>
-            <p className="mt-1 line-clamp-2 font-['Inter'] text-[14px] leading-snug text-[var(--text-body)]">
+            <p className="mt-1 line-clamp-2 font-['Inter'] text-[14px] leading-snug text-[var(--text-body-strong)]">
               {game.description || 'Experience high volatility rewards and rapid spins.'}
             </p>
+            <div className="mt-2 flex items-center justify-between gap-2">
+              {game.rtp ? (
+                <span className="rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-2.5 py-0.5 font-['Inter'] text-[12px] font-bold text-[var(--accent)]">
+                  RTP {typeof game.rtp === 'number' ? `${game.rtp.toFixed(1)}%` : game.rtp}
+                </span>
+              ) : (
+                <span />
+              )}
+              <span className="flex items-center gap-1 font-['Inter'] text-[13px] font-extrabold text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
+                Play <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </div>
         </GlassCard>
       </Link>
@@ -80,23 +98,27 @@ export const GameCard: React.FC<GameCardProps> = ({
     return (
       <GlassCard
         radius={20}
+        borderStrong
         hoverable
         className={`flex items-center justify-between p-3.5 ${className}`}
       >
         <div className="flex items-center gap-3.5">
-          <div className="cover-art flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-strong)] font-['Outfit'] text-xs font-black text-white/80">
-            {game.title.slice(0, 2).toUpperCase()}
-          </div>
+          <GameArt
+            title={game.title}
+            className="h-16 w-16 shrink-0 rounded-xl border border-white/25 shadow-[0_6px_16px_rgba(4,5,14,0.5)]"
+          >
+            <span className="game-art-text font-['Outfit'] text-xl font-black">
+              {gameInitials(game.title)}
+            </span>
+          </GameArt>
           <div className="flex flex-col">
-            <h4 className="font-['Outfit'] text-[15px] font-bold text-[var(--text-heading)]">
-              {game.title}
-            </h4>
+            <h4 className="font-['Outfit'] text-[16px] font-bold text-white">{game.title}</h4>
             <StarRating rating={game.rating || 4} size={11} className="mt-1" />
           </div>
         </div>
         <Link
           href={`/games/${game.slug}`}
-          className="flex items-center gap-1 font-['Inter'] text-[14px] font-bold text-[var(--primary-text)] transition-colors hover:text-[var(--accent)]"
+          className="flex min-h-[40px] items-center gap-1 rounded-full bg-[var(--tint-amber-bg)] px-3.5 font-['Inter'] text-[14px] font-extrabold text-[var(--accent)] ring-1 ring-[var(--tint-amber-border)] transition-all hover:bg-[var(--accent)] hover:text-[var(--on-gold)]"
         >
           Play <ArrowRight className="h-3.5 w-3.5" />
         </Link>
@@ -110,28 +132,30 @@ export const GameCard: React.FC<GameCardProps> = ({
       <GlassCard
         radius={24}
         borderStrong
-        className={`relative flex flex-col overflow-hidden ${className}`}
+        className={`relative flex flex-col overflow-hidden shadow-[0_18px_50px_rgba(4,5,14,0.6),0_0_60px_rgba(124,61,255,0.32)] ${className}`}
       >
-        <div className="cover-art relative h-[280px] w-full overflow-hidden border-b border-[var(--border-strong)] sm:h-[340px]">
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-t from-[var(--bg-base)]/80 via-transparent to-transparent">
-            <span className="font-['Outfit'] text-4xl font-black text-white/25 select-none">
-              {game.title}
-            </span>
-          </div>
+        <GameArt
+          title={game.title}
+          tone="hero"
+          className="relative h-[280px] w-full border-b border-white/20 sm:h-[340px]"
+        >
+          <span className="game-art-text px-6 text-center font-['Outfit'] text-5xl leading-none font-black tracking-tight select-none sm:text-7xl">
+            {game.title}
+          </span>
           <div className="absolute top-4 left-4 flex items-center gap-2">
             <Badge type="hot-spotlight" />
             <Badge type="rng-verified" />
           </div>
-        </div>
+        </GameArt>
 
         <div className="flex flex-col p-6 sm:p-8">
           <div className="flex items-center justify-between">
-            <h3 className="font-['Outfit'] text-2xl font-black text-[var(--text-strong)] sm:text-3xl">
+            <h3 className="font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
               {game.title}
             </h3>
-            <StarRating rating={game.rating || 5} size={14} />
+            <StarRating rating={game.rating || 5} size={18} />
           </div>
-          <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
+          <p className="mt-3 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body-strong)] sm:text-[17px]">
             {game.description ||
               'The premier sweepstakes legend. Experience wallet transfers, rapid fire play, and automated password reset support directly in-game.'}
           </p>
@@ -139,12 +163,12 @@ export const GameCard: React.FC<GameCardProps> = ({
             <Button
               href={`/games/${game.slug}`}
               variant="primary-gradient"
-              size="md"
+              size="lg"
               onClick={onPlay ? () => onPlay(game) : undefined}
             >
               Play Now
             </Button>
-            <Button href={`/games/${game.slug}`} variant="secondary-outline" size="md">
+            <Button href={`/games/${game.slug}`} variant="secondary-outline" size="lg">
               Game Details
             </Button>
           </div>
@@ -169,12 +193,14 @@ export const GameCard: React.FC<GameCardProps> = ({
             isCenterHero ? 'z-10 w-[300px] sm:w-[340px]' : 'w-[200px] sm:w-[240px]'
           }`}
         >
-          <div
-            className={`relative flex w-full items-center justify-center overflow-hidden ${
-              isCenterHero ? 'cover-art' : 'cover-art-soft'
-            } ${isCenterHero ? 'h-[220px] sm:h-[260px]' : 'h-[160px] sm:h-[180px]'}`}
+          <GameArt
+            title={game.title}
+            tone={isCenterHero ? 'hero' : 'palette'}
+            className={`relative w-full ${
+              isCenterHero ? 'h-[220px] sm:h-[260px]' : 'h-[160px] sm:h-[180px]'
+            }`}
           >
-            <div className="font-['Outfit'] text-3xl font-black text-white/30 select-none">
+            <div className="game-art-text px-3 text-center font-['Outfit'] text-3xl font-black select-none">
               {game.title}
             </div>
             {isCenterHero && (
@@ -182,7 +208,7 @@ export const GameCard: React.FC<GameCardProps> = ({
                 <Badge type="mega-jackpot" label="MEGA JACKPOT" />
               </div>
             )}
-          </div>
+          </GameArt>
           <div className="p-4 sm:p-5">
             {isCenterHero ? (
               <>
@@ -195,7 +221,7 @@ export const GameCard: React.FC<GameCardProps> = ({
               </>
             ) : (
               <>
-                <div className="truncate font-['Outfit'] text-base font-bold text-[var(--text-strong)]">
+                <div className="truncate font-['Outfit'] text-lg font-bold text-white">
                   {game.title}
                 </div>
                 <StarRating rating={5} size={11} className="mt-1" />
@@ -217,10 +243,15 @@ export const GameCard: React.FC<GameCardProps> = ({
     >
       <div>
         {/* Cover Thumbnail */}
-        <div className="relative h-[160px] w-full overflow-hidden rounded-xl border border-[var(--border-strong)]">
-          <div className="cover-art flex h-full w-full items-center justify-center font-['Outfit'] text-xl font-black text-white/70 transition-transform duration-300 group-hover:scale-105">
-            {game.title}
-          </div>
+        <div className="relative h-[160px] w-full overflow-hidden rounded-xl border border-white/25">
+          <GameArt
+            title={game.title}
+            className="h-full w-full transition-transform duration-300 group-hover:scale-105"
+          >
+            <span className="game-art-text px-3 text-center font-['Outfit'] text-2xl leading-tight font-black">
+              {game.title}
+            </span>
+          </GameArt>
           {game.badge && (
             <div className="absolute top-2.5 left-2.5">
               <Badge
@@ -270,7 +301,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         {/* RTP and Stars row */}
         <div className="mt-2 flex items-center justify-between text-sm">
-          <span className="font-['Inter'] text-[var(--text-body)]">{formattedRtp}</span>
+          <span className="font-['Inter'] font-bold text-[var(--accent)]">{formattedRtp}</span>
           <StarRating rating={game.rating || 4} size={12} />
         </div>
       </div>

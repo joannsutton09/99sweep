@@ -26,7 +26,7 @@ export const FilterTabs: React.FC<FilterTabsProps> = ({
 
   const containerClasses =
     variant === 'segmented'
-      ? 'glass-nav rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto max-w-full'
+      ? 'glass-nav rounded-full p-2 flex items-center gap-1.5 overflow-x-auto max-w-full'
       : 'flex items-center gap-2 overflow-x-auto max-w-full py-1';
 
   return (
@@ -39,10 +39,10 @@ export const FilterTabs: React.FC<FilterTabsProps> = ({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`rounded-full px-4 py-2 font-['Inter'] text-[14px] font-bold whitespace-nowrap transition-all duration-150 ease-out focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-1 focus-visible:outline-none ${
+            className={`min-h-[40px] rounded-full border px-5 py-2 font-['Inter'] text-[14px] font-bold whitespace-nowrap transition-all duration-150 ease-out focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-1 focus-visible:outline-none ${
               isActive
-                ? 'shadow-cta-glow bg-gradient-cta text-white'
-                : 'bg-white/[0.05] text-[var(--text-body)] hover:bg-white/[0.12] hover:text-white'
+                ? 'shadow-cta-glow bg-gradient-cta border-white/20 text-white'
+                : 'border-[var(--tint-purple-border-badge)] bg-[var(--surface-raised)] text-[var(--text-heading)] hover:-translate-y-0.5 hover:border-[var(--primary-hover)] hover:bg-[var(--tint-purple-bg-badge)] hover:text-white hover:shadow-[0_0_18px_rgba(124,61,255,0.5)]'
             }`}
           >
             {tab.label}
