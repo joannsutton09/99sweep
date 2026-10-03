@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
+import { HighlightIcon } from '@/components/ui/highlight-icon';
 import { Accordion } from '@/components/ui/accordion';
 import { CtaBanner } from '@/components/ui/cta-banner';
 import { seoSectionContent } from '@/content/site';
@@ -43,26 +44,24 @@ export default function AboutPage() {
       <FaqPageJsonLd faqs={homeFaqs} />
 
       {/* SEO Header & Understanding Sweepstakes Section (Figma 85:194) */}
-      <section className="relative pt-8 pb-16 overflow-hidden">
+      <section className="relative overflow-hidden pt-8 pb-16">
         {/* Radial Glow */}
         <div
-          className="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 w-[700px] h-[350px] opacity-15 blur-[140px] rounded-full bg-[var(--primary)]"
+          className="pointer-events-none absolute top-10 left-1/2 h-[440px] w-[860px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-35 blur-[140px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="text-center">
-            <Pill tint="purple">
-              {seoSectionContent.eyebrow}
-            </Pill>
+            <Pill tint="purple">{seoSectionContent.eyebrow}</Pill>
 
-            <h1 className="mt-4 font-['Outfit'] text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[var(--text-heading)]">
+            <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
               {seoSectionContent.title}
             </h1>
           </div>
 
           {/* Clean SEO Narrative Text Block (8.6) */}
-          <div className="mx-auto mt-8 max-w-[840px] space-y-6 font-['Inter'] text-[15px] sm:text-[16px] leading-[1.8] text-[var(--text-body)] text-center">
+          <div className="mx-auto mt-8 max-w-[840px] space-y-6 text-center font-['Inter'] text-[17px] leading-[1.75] text-[var(--text-body)] sm:text-[18px]">
             {seoSectionContent.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -75,13 +74,15 @@ export default function AboutPage() {
                 key={card.id}
                 radius={16}
                 hoverable
-                className="bg-[#12121E] p-7 sm:p-8 flex flex-col justify-between"
+                isSolid
+                className="flex flex-col justify-between border-t-4 border-t-[var(--primary-hover)] p-7 sm:p-8"
               >
                 <div>
+                  <HighlightIcon id={card.id} />
                   <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
                     {card.title}
                   </h3>
-                  <p className="mt-3 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
+                  <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
                     {card.description}
                   </p>
                 </div>
@@ -93,14 +94,12 @@ export default function AboutPage() {
 
       {/* FAQ Section (Figma 85:209) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <Pill tint="purple">
-            Help Desk
-          </Pill>
-          <h2 className="mt-3 font-['Outfit'] text-3xl sm:text-4xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <Pill tint="purple">Help Desk</Pill>
+          <h2 className="mt-3 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             Frequently Asked Questions
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Got questions? We&apos;ve got answers.
           </p>
         </div>

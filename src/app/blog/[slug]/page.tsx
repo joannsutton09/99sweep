@@ -120,22 +120,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Article Header & Content */}
       <article className="mx-auto mt-6 max-w-[900px] px-6">
         <div className="flex items-center gap-2">
-          <Pill tint={post.categoryTint || 'purple'}>
-            {post.category}
-          </Pill>
+          <Pill tint={post.categoryTint || 'purple'}>{post.category}</Pill>
         </div>
 
-        <h1 className="mt-4 font-['Outfit'] text-3xl sm:text-4xl lg:text-[48px] font-black tracking-tight text-[var(--text-strong)] leading-tight">
+        <h1 className="mt-4 font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-[var(--text-strong)] sm:text-4xl lg:text-[48px]">
           {post.title}
         </h1>
 
-        <div className="mt-6 flex flex-wrap items-center gap-6 border-b border-[var(--border)] pb-6 font-['Inter'] text-sm text-[var(--text-body)]">
+        <div className="mt-6 flex flex-wrap items-center gap-6 border-b border-[var(--border)] pb-6 font-['Inter'] text-base text-[var(--text-body)]">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-[var(--primary)]" />
+            <User className="h-4 w-4 text-[var(--primary-text)]" />
             <span>{post.author}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[var(--primary)]" />
+            <Calendar className="h-4 w-4 text-[var(--primary-text)]" />
             <span>{post.date}</span>
           </div>
           <div className="flex items-center gap-2">
@@ -145,13 +143,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         {/* Hero Cover Graphic */}
-        <div className="mt-8 relative h-[260px] sm:h-[380px] w-full overflow-hidden rounded-[24px] border border-[var(--border)] bg-[#141424]">
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-[#161628] via-[#22223C] to-[#121220] p-6 text-center">
+        <div className="relative mt-8 h-[260px] w-full overflow-hidden rounded-[24px] border border-[var(--border-strong)] shadow-[0_0_44px_rgba(124,61,255,0.25)] sm:h-[380px]">
+          <div className="cover-art flex h-full w-full items-center justify-center p-6 text-center">
             <div className="max-w-md">
-              <span className="font-['Outfit'] text-4xl sm:text-5xl font-black text-white/10 uppercase select-none">
+              <span className="font-['Outfit'] text-4xl font-black text-white/40 uppercase select-none sm:text-5xl">
                 {post.category}
               </span>
-              <p className="mt-3 font-['Inter'] text-sm text-[var(--text-body)]">
+              <p className="mt-3 font-['Inter'] text-base text-[var(--text-heading)]">
                 {post.excerpt}
               </p>
             </div>
@@ -159,17 +157,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         {/* Body Content */}
-        <div className="mt-10 space-y-6 font-['Inter'] text-base sm:text-[17px] leading-[1.8] text-[var(--text-body)]">
+        <div className="mt-10 space-y-6 font-['Inter'] text-[17px] leading-[1.8] text-[var(--text-body)] sm:text-[18px]">
           {post.contentParagraphs.map((para, idx) => (
             <p key={idx}>{para}</p>
           ))}
         </div>
 
         {/* Navigation / Action Footer */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-[var(--border)] pt-8">
+        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-[var(--border)] pt-8 sm:flex-row">
           <Link
             href="/blog"
-            className="flex items-center gap-2 font-['Inter'] text-sm font-bold text-[var(--primary)] hover:text-white transition-colors"
+            className="flex items-center gap-2 font-['Inter'] text-sm font-bold text-[var(--primary-text)] transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to All Articles
@@ -184,16 +182,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Newsletter / Notice Box */}
         <div className="mt-12">
-          <GlassCard radius={20} className="p-8 text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-6 bg-[#12121E]">
+          <GlassCard
+            radius={20}
+            className="gap-6 p-8 text-center sm:flex sm:items-center sm:justify-between sm:text-left"
+            isSolid
+          >
             <div>
               <h4 className="font-['Outfit'] text-xl font-bold text-white">
                 Get the Latest Sweepstakes News
               </h4>
-              <p className="mt-1 font-['Inter'] text-xs sm:text-sm text-[var(--text-body)]">
+              <p className="mt-1 font-['Inter'] text-sm text-[var(--text-body)] sm:text-base">
                 Subscribe to weekly promotion alerts, new game drops, and bonus codes.
               </p>
             </div>
-            <div className="mt-4 sm:mt-0 shrink-0">
+            <div className="mt-4 shrink-0 sm:mt-0">
               <Button href="/signup" variant="secondary-outline" size="sm">
                 Join Free
               </Button>

@@ -37,25 +37,23 @@ export default function BlogPage() {
       />
 
       {/* Hero Section (Figma 34:2169, 240h) */}
-      <section className="relative pt-8 pb-12 text-center overflow-hidden">
+      <section className="relative overflow-hidden pt-8 pb-12 text-center">
         {/* Subtle Glow */}
         <div
-          className="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 w-[600px] h-[300px] opacity-15 blur-[130px] rounded-full bg-[var(--primary)]"
+          className="pointer-events-none absolute top-10 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[var(--accent-magenta)] opacity-35 blur-[130px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
-            <Pill tint="purple">
-              99SWEEPSTAKES BLOG
-            </Pill>
+            <Pill tint="purple">99SWEEPSTAKES BLOG</Pill>
           </div>
 
-          <h1 className="mt-4 font-['Outfit'] text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[var(--text-heading)]">
+          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
             Latest News &amp; Guides
           </h1>
 
-          <p className="mt-4 mx-auto max-w-[640px] font-['Inter'] text-base sm:text-lg text-[var(--text-body)]">
+          <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-lg text-[var(--text-body)] sm:text-xl">
             Tips, strategies, and platform updates from the 99sweepstakes team.
           </p>
         </div>
