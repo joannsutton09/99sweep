@@ -57,6 +57,8 @@ export function HomeView() {
     return true;
   });
 
+  const visibleMiniGames = filteredMiniGames.slice(0, 3);
+
   return (
     <div className="relative min-h-screen overflow-hidden text-[var(--text-body)]">
       {/* Background Soft Radial Glows */}
@@ -172,11 +174,30 @@ export function HomeView() {
             <GameCard game={trendingSpotlightGame} variant="spotlight" className="h-full" />
           </div>
 
-          {/* Right Column: 3 Mini Game Cards */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-            {filteredMiniGames.slice(0, 3).map((game) => (
-              <GameCard key={game.slug} game={game} variant="mini" />
+          {/* Right Column: mini cards share the full height of the spotlight card */}
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            {visibleMiniGames.map((game) => (
+              <div key={game.slug} className="flex flex-1 lg:min-h-0">
+                <GameCard game={game} variant="mini" className="h-full w-full" />
+              </div>
             ))}
+            {/* Fills any remaining height when a filter returns fewer than 3 games */}
+            {visibleMiniGames.length < 3 && (
+              <GlassCard
+                radius={24}
+                borderStrong
+                className="bg-gradient-banner flex min-h-[200px] flex-col items-start justify-center gap-4 border-white/20 p-8"
+                style={{ flex: 3 - visibleMiniGames.length }}
+              >
+                <h3 className="font-['Outfit'] text-3xl font-black text-white">
+                  {moreGamesHeader.title}
+                </h3>
+                <p className="font-['Inter'] text-base text-white">{moreGamesHeader.subtitle}</p>
+                <Button href="/games" variant="white" size="md">
+                  {moreGamesHeader.cta}
+                </Button>
+              </GlassCard>
+            )}
           </div>
         </div>
       </section>
@@ -343,7 +364,7 @@ export function HomeView() {
           9. REFERRAL / AFFILIATE TEASER (34:1068)
       ======================================================== */}
       <section className="relative z-10 mx-auto max-w-[1140px] px-6 py-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
           {/* Left Column: Teaser & Bullets */}
           <div className="flex flex-col items-start lg:col-span-6">
             <Pill tint="green" size="sm" className="mb-4">
@@ -385,9 +406,15 @@ export function HomeView() {
           </div>
 
           {/* Right Column: 2x2 Metric Cards */}
-          <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+          <div className="grid auto-rows-fr grid-cols-2 gap-4 lg:col-span-6">
             {referralSectionContent.metrics.map((m) => (
-              <MetricCard key={m.id} value={m.value} label={m.label} icon={m.icon} />
+              <MetricCard
+                key={m.id}
+                value={m.value}
+                label={m.label}
+                icon={m.icon}
+                className="h-full"
+              />
             ))}
           </div>
         </div>

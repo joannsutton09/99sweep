@@ -52,27 +52,27 @@ export const GameCard: React.FC<GameCardProps> = ({
   // 1. MINI VARIANT (Home Trending Games sidebar)
   if (variant === 'mini') {
     return (
-      <Link href={`/games/${game.slug}`} className="group block">
+      <Link href={`/games/${game.slug}`} className="group flex h-full w-full">
         <GlassCard
           radius={24}
           borderStrong
           hoverable
-          className={`flex items-center gap-4 p-3.5 ${className}`}
+          className={`flex w-full items-center gap-4 p-3.5 lg:gap-5 lg:p-5 ${className}`}
         >
           {/* Per-game gradient thumbnail with bold initials */}
           <GameArt
             title={game.title}
-            className="h-[88px] w-[88px] shrink-0 rounded-2xl border border-white/25 shadow-[0_8px_20px_rgba(4,5,14,0.5)]"
+            className="h-[88px] w-[88px] shrink-0 rounded-2xl border border-white/25 shadow-[0_8px_20px_rgba(4,5,14,0.5)] lg:h-[112px] lg:w-[112px]"
           >
-            <span className="game-art-text font-['Outfit'] text-[28px] font-black tracking-tight">
+            <span className="game-art-text font-['Outfit'] text-[28px] font-black tracking-tight lg:text-[38px]">
               {gameInitials(game.title)}
             </span>
           </GameArt>
           <div className="flex min-w-0 flex-1 flex-col">
-            <h4 className="truncate font-['Outfit'] text-[19px] font-extrabold text-white transition-colors group-hover:text-[var(--accent)]">
+            <h4 className="truncate font-['Outfit'] text-[19px] font-extrabold text-white transition-colors group-hover:text-[var(--accent)] lg:text-[22px]">
               {game.title}
             </h4>
-            <p className="mt-1 line-clamp-2 font-['Inter'] text-[14px] leading-snug text-[var(--text-body-strong)]">
+            <p className="mt-1 line-clamp-2 font-['Inter'] text-[14px] leading-snug text-[var(--text-body-strong)] lg:line-clamp-3 lg:text-[15px]">
               {game.description || 'Experience high volatility rewards and rapid spins.'}
             </p>
             <div className="mt-2 flex items-center justify-between gap-2">

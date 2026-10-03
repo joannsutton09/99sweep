@@ -34,7 +34,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     <GlassCard
       radius={24}
       hoverable
-      className={`flex h-[140px] flex-col justify-center p-6 ${className}`}
+      className={`flex min-h-[140px] flex-col justify-center p-6 ${className}`}
     >
       <div className="flex items-center justify-between">
         <span className="font-['Outfit'] text-[28px] font-black text-[var(--accent)] sm:text-[32px]">
