@@ -1,48 +1,75 @@
 :root {
-  /* 5.1 Colours */
-  --bg-base: #0a0a0f;
-  --bg-input: #10101a;
-  --bg-card-solid: #12121e;
-  --surface: rgba(20, 20, 32, 0.7);
-  --surface-input: rgba(20, 20, 32, 0.4);
-  --surface-chip: rgba(30, 30, 48, 0.8);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --primary: #7c3aed;
-  --accent: #f59e0b;
-  --success: #10b981;
+  /* 5.1 Colours — "midnight casino" vibrant refresh */
+  --bg-base: #0d0f18;
+  --bg-deep: #090b13;
+  --bg-input: #151827;
+  --bg-card-solid: #181b2b;
+  --surface: rgba(24, 27, 43, 0.92);
+  --surface-raised: #20243a;
+  --surface-input: #151827;
+  --surface-chip: #262b45;
+  --surface-overlay: rgba(15, 17, 30, 0.96);
+  --border: #2b3150;
+  --border-strong: #454e7c;
+  --border-input: #6f78a8; /* form-field boundary, >= 3:1 vs input bg (WCAG 1.4.11) */
+  --primary: #7c3dff;
+  --primary-hover: #8f57ff; /* light purple for borders / glows */
+  --primary-deep: #6a28ee; /* hover fill behind white text (>= 4.5:1) */
+  --primary-text: #b79cff; /* lighter purple for text/icons on dark (>= 4.5:1) */
+  --accent-magenta: #e629b8;
+  --magenta-btn: #d31fa6; /* magenta stop used behind white button text (>= 4.5:1) */
+  --gold: #ffc52e;
+  --gold-deep: #ff9f1c;
+  --accent: #ffc52e; /* gold: Sweeps Coins, prizes, ratings, jackpot */
+  --success: #19d39a;
   --danger: #ef4444;
+  --danger-text: #ff7a85; /* red for error text on dark surfaces (>= 4.5:1) */
+  --danger-strong: #d62839; /* solid red behind white text */
+  --on-gold: #0d0f18; /* dark text on gold / green / amber surfaces */
   --text-strong: #ffffff;
-  --text-heading: #f1f5f9;
-  --text-body: #94a3b8;
-  --text-muted: #64748b;
-  --text-hero-tag: #bfdbfe;
-  --gradient-brand: linear-gradient(90deg, #7c3aed 0%, #f59e0b 100%);
+  --text-heading: #f8f7ff;
+  --text-body: #c1c6db;
+  --text-muted: #98a0bf;
+  --text-hero-tag: #d6e2ff;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(90deg, #7c3dff 0%, #e629b8 55%, #ffc52e 100%);
+  --gradient-cta: linear-gradient(135deg, #7c3dff 0%, #d31fa6 100%);
+  --gradient-banner: linear-gradient(115deg, #6a28ee 0%, #c71a9c 58%, #e0481f 100%);
+  --gradient-gold: linear-gradient(135deg, #ffd45c 0%, #ff9f1c 100%);
+  --gradient-surface: linear-gradient(160deg, #20243b 0%, #171a2c 100%);
+  --wheel-a: #2a2f63;
+  --wheel-b: #1d2150;
+  --gradient-surface-raised: linear-gradient(160deg, #272c49 0%, #1b1f35 100%);
 
   /* Tint Recipes */
-  --tint-purple-bg: rgba(124, 58, 237, 0.08);
-  --tint-purple-bg-badge: rgba(124, 58, 237, 0.12);
-  --tint-purple-border: rgba(124, 58, 237, 0.2);
-  --tint-purple-border-badge: rgba(124, 58, 237, 0.3);
-  --tint-purple-text: #f1f5f9;
-  --tint-purple-badge-text: #7c3aed;
+  --tint-purple-bg: rgba(124, 61, 255, 0.16);
+  --tint-purple-bg-badge: rgba(124, 61, 255, 0.22);
+  --tint-purple-border: rgba(124, 61, 255, 0.4);
+  --tint-purple-border-badge: rgba(155, 112, 255, 0.55);
+  --tint-purple-text: #e9e1ff;
+  --tint-purple-badge-text: #c9b6ff;
 
-  --tint-amber-bg: rgba(245, 158, 11, 0.08);
-  --tint-amber-bg-jackpot: rgba(245, 158, 11, 0.1);
-  --tint-amber-bg-promo: rgba(245, 158, 11, 0.12);
-  --tint-amber-border: rgba(245, 158, 11, 0.2);
-  --tint-amber-border-promo: rgba(245, 158, 11, 0.3);
-  --tint-amber-text: #f59e0b;
+  --tint-amber-bg: rgba(255, 197, 46, 0.12);
+  --tint-amber-bg-jackpot: rgba(255, 197, 46, 0.16);
+  --tint-amber-bg-promo: rgba(255, 197, 46, 0.16);
+  --tint-amber-border: rgba(255, 197, 46, 0.38);
+  --tint-amber-border-promo: rgba(255, 197, 46, 0.5);
+  --tint-amber-text: #ffc52e;
 
-  --tint-green-bg: rgba(16, 185, 129, 0.08);
-  --tint-green-bg-promo: rgba(16, 185, 129, 0.12);
-  --tint-green-bg-result: rgba(16, 185, 129, 0.1);
-  --tint-green-border: rgba(16, 185, 129, 0.2);
-  --tint-green-border-ring: rgba(16, 185, 129, 0.25);
-  --tint-green-border-promo: rgba(16, 185, 129, 0.3);
-  --tint-green-text: #10b981;
+  --tint-green-bg: rgba(25, 211, 154, 0.12);
+  --tint-green-bg-promo: rgba(25, 211, 154, 0.16);
+  --tint-green-bg-result: rgba(25, 211, 154, 0.14);
+  --tint-green-border: rgba(25, 211, 154, 0.38);
+  --tint-green-border-ring: rgba(25, 211, 154, 0.45);
+  --tint-green-border-promo: rgba(25, 211, 154, 0.5);
+  --tint-green-text: #19d39a;
 
-  --tint-nav-active-bg: rgba(124, 58, 237, 0.13);
+  --tint-magenta-bg: rgba(230, 41, 184, 0.14);
+  --tint-magenta-border: rgba(230, 41, 184, 0.45);
+  --tint-magenta-text: #ff7ad9;
+
+  --tint-nav-active-bg: rgba(124, 61, 255, 0.32);
 
   /* 5.3 Radii */
   --radius-pill: 9999px;
@@ -58,16 +85,23 @@
   --radius-2: 2px;
 
   /* 5.4 Effects & Shadows */
-  --blur-glass-nav: 8px;
-  --blur-glass-auth: 12px;
-  --shadow-cta-glow: 0 8px 12px rgba(124, 58, 237, 0.25);
-  --shadow-green-glow: 0 8px 12px rgba(16, 185, 129, 0.2);
-  --shadow-green-glow-sm: 0 6px 8px rgba(16, 185, 129, 0.2);
-  --shadow-hero-card: 0 24px 48px rgba(0, 0, 0, 0.5);
-  --shadow-hero-left: -8px 16px 24px rgba(0, 0, 0, 0.37);
-  --shadow-hero-right: 8px 16px 24px rgba(0, 0, 0, 0.37);
-  --shadow-cta-banner: 0 16px 40px rgba(124, 58, 237, 0.15);
-  --opacity-step-num: 0.35;
+  --blur-glass-nav: 14px;
+  --blur-glass-auth: 16px;
+  --shadow-cta-glow: 0 8px 24px rgba(124, 61, 255, 0.5), 0 2px 6px rgba(211, 31, 166, 0.3);
+  --shadow-cta-glow-hover: 0 12px 32px rgba(158, 77, 255, 0.65), 0 4px 12px rgba(230, 41, 184, 0.4);
+  --shadow-gold-glow: 0 8px 26px rgba(255, 197, 46, 0.4);
+  --shadow-magenta-glow: 0 8px 26px rgba(230, 41, 184, 0.4);
+  --shadow-green-glow: 0 8px 22px rgba(25, 211, 154, 0.35);
+  --shadow-green-glow-sm: 0 6px 14px rgba(25, 211, 154, 0.3);
+  --shadow-card: 0 10px 30px rgba(4, 5, 14, 0.5);
+  --shadow-card-hover:
+    0 18px 44px rgba(4, 5, 14, 0.6), 0 0 0 1px rgba(124, 61, 255, 0.55),
+    0 0 32px rgba(124, 61, 255, 0.28);
+  --shadow-hero-card: 0 28px 60px rgba(4, 5, 14, 0.65), 0 0 60px rgba(124, 61, 255, 0.28);
+  --shadow-hero-left: -8px 16px 28px rgba(4, 5, 14, 0.5);
+  --shadow-hero-right: 8px 16px 28px rgba(4, 5, 14, 0.5);
+  --shadow-cta-banner: 0 20px 56px rgba(230, 41, 184, 0.35), 0 0 80px rgba(124, 61, 255, 0.25);
+  --opacity-step-num: 0.7;
 }
 
 @theme {
@@ -88,6 +122,13 @@
   --color-text-body: var(--text-body);
   --color-text-muted: var(--text-muted);
   --color-text-hero-tag: var(--text-hero-tag);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-magenta: var(--accent-magenta);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-surface-raised: var(--surface-raised);
+  --color-on-gold: var(--on-gold);
 
   --font-outfit: var(--font-outfit), sans-serif;
   --font-inter: var(--font-inter), sans-serif;

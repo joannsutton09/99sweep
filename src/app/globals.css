@@ -15,8 +15,18 @@
 
   body {
     background-color: var(--bg-base);
+    /* "Midnight casino" atmosphere: layered purple / magenta / gold glows over deep indigo */
+    background-image:
+      radial-gradient(1100px 720px at 12% -6%, rgba(124, 61, 255, 0.34), transparent 62%),
+      radial-gradient(900px 620px at 96% 4%, rgba(230, 41, 184, 0.2), transparent 62%),
+      radial-gradient(1000px 700px at 50% 108%, rgba(124, 61, 255, 0.2), transparent 60%),
+      radial-gradient(700px 500px at 88% 70%, rgba(255, 197, 46, 0.07), transparent 65%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text-body);
     font-family: var(--font-inter), sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -39,55 +49,161 @@
 
   .skip-to-content:focus {
     top: 16px;
-    outline: 2px solid var(--text-strong);
+    outline: 2px solid var(--gold);
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
   }
 }
 
-/* Brand Utilities */
-.bg-gradient-brand {
+/* Brand utilities (@utility so hover:/focus: variants and overrides work) */
+@utility bg-gradient-brand {
   background: var(--gradient-brand);
 }
 
-.text-gradient-brand {
+@utility bg-gradient-cta {
+  background: var(--gradient-cta);
+}
+
+@utility bg-gradient-banner {
+  background: var(--gradient-banner);
+}
+
+@utility bg-gradient-gold {
+  background: var(--gradient-gold);
+}
+
+@utility text-gradient-brand {
   background: var(--gradient-brand);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-.shadow-cta-glow {
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility shadow-cta-glow {
   box-shadow: var(--shadow-cta-glow);
 }
 
-.shadow-green-glow {
+@utility shadow-cta-glow-hover {
+  box-shadow: var(--shadow-cta-glow-hover);
+}
+
+@utility shadow-gold-glow {
+  box-shadow: var(--shadow-gold-glow);
+}
+
+@utility shadow-magenta-glow {
+  box-shadow: var(--shadow-magenta-glow);
+}
+
+@utility shadow-green-glow {
   box-shadow: var(--shadow-green-glow);
 }
 
-.shadow-hero-card {
+@utility shadow-hero-card {
   box-shadow: var(--shadow-hero-card);
 }
 
-.shadow-cta-banner {
+@utility shadow-cta-banner {
   box-shadow: var(--shadow-cta-banner);
 }
 
-.glass-nav {
-  background: var(--surface);
-  backdrop-filter: blur(var(--blur-glass-nav));
-  -webkit-backdrop-filter: blur(var(--blur-glass-nav));
-  border: 1px solid var(--border);
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
 }
 
-.glass-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+/* Placeholder cover art: rich indigo/purple with a gold spark, replaces flat navy fills */
+@utility cover-art {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 197, 46, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(230, 41, 184, 0.3), transparent 55%),
+    linear-gradient(145deg, #3a2a8f 0%, #231d55 55%, #171a33 100%);
 }
 
-.glass-card-strong {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+@utility cover-art-soft {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 197, 46, 0.14), transparent 45%),
+    linear-gradient(145deg, #2c2670 0%, #1c1d42 60%, #151830 100%);
+}
+
+/* Gold glow behind the hero prize / coin card */
+@utility hero-coin-glow {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -14% -22%;
+    z-index: 0;
+    background:
+      radial-gradient(closest-side, rgba(255, 197, 46, 0.42), transparent 72%),
+      radial-gradient(closest-side at 60% 60%, rgba(230, 41, 184, 0.3), transparent 80%);
+    filter: blur(24px);
+    pointer-events: none;
+  }
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Surface components (layered so utility classes can still override) */
+@layer components {
+  .glass-nav {
+    background: rgba(20, 23, 40, 0.82);
+    backdrop-filter: blur(var(--blur-glass-nav)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--blur-glass-nav)) saturate(140%);
+    border: 1px solid var(--border-strong);
+  }
+
+  .glass-card {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-strong {
+    background: var(--gradient-surface-raised);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-solid {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    transition:
+      transform 200ms ease-out,
+      border-color 200ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-hover);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-hover:hover {
+      transform: none;
+    }
+  }
 }
