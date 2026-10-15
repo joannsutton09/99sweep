@@ -8,30 +8,44 @@ export interface LogoProps {
   wordmarkClassName?: string;
 }
 
-/** 99SweepStakes brand logo: interlocking "99" infinity mark + wordmark. */
+// Exact approved brand art (raster crops of the approved logo sheet).
+const LOCKUP = { src: '/brand/99-logo-horizontal@2x.webp', w: 1594, h: 282 };
+const MARK = { src: '/brand/99-mark-small@2x.webp', w: 398, h: 282 };
+
+/** 99SweepStakes brand logo: approved horizontal lockup; mark-only below sm. */
 export const Logo: React.FC<LogoProps> = ({
   size = 40,
   showWordmark = true,
   className = '',
-  wordmarkClassName = '',
 }) => {
-  const wordmarkSize = size === 36 ? 'text-[15px]' : size === 48 ? 'text-[19px]' : 'text-[17px]';
-  const width = Math.round((size * 128) / 112);
+  const markW = Math.round((size * MARK.w) / MARK.h);
+  const lockW = Math.round((size * LOCKUP.w) / LOCKUP.h);
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 transition-opacity duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] focus-visible:outline-none ${className}`}
+      className={`inline-flex items-center transition-opacity duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] focus-visible:outline-none ${className}`}
       aria-label="99sweepstakes Home"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/99-mark.svg" alt="" width={width} height={size} style={{ width, height: size }} />
+      <img
+        src={MARK.src}
+        alt="99sweepstakes"
+        width={markW}
+        height={size}
+        style={{ width: markW, height: size }}
+        className={showWordmark ? 'sm:hidden' : ''}
+      />
       {showWordmark && (
-        <span
-          className={`hidden font-[family-name:var(--font-outfit)] font-semibold uppercase tracking-[0.18em] text-white sm:inline ${wordmarkSize} ${wordmarkClassName}`}
-        >
-          99SweepStakes
-        </span>
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={LOCKUP.src}
+          alt="99sweepstakes"
+          width={lockW}
+          height={size}
+          style={{ width: lockW, height: size }}
+          className="hidden sm:block"
+        />
       )}
     </Link>
   );
