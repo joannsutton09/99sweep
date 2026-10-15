@@ -9,7 +9,7 @@ export interface OrganizationJsonLdProps {
 export function OrganizationJsonLd({
   name = '99sweepstakes',
   url = 'https://99sweepstakes.com',
-  logo = 'https://99sweepstakes.com/images/brand/logo.svg',
+  logo = 'https://99sweepstakes.com/brand/99-icon-512.png',
 }: OrganizationJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
@@ -150,7 +150,7 @@ export function ArticleJsonLd({
       name: '99sweepstakes',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://99sweepstakes.com/images/brand/logo.svg',
+        url: 'https://99sweepstakes.com/brand/99-icon-512.png',
       },
     },
     mainEntityOfPage: {
