@@ -311,3 +311,26 @@
     }
   }
 }
+
+/* iOS-style touch indicator (see components/layout/touch-indicator.tsx) */
+.touch-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  scale: 0.6;
+  transition: opacity 200ms ease-out, scale 200ms ease-out;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-indicator { transition: opacity 120ms linear; }
+}

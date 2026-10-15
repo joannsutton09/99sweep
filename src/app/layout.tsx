@@ -4,6 +4,7 @@ import './globals.css';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
+import { TouchIndicator } from '@/components/layout/touch-indicator';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -42,6 +43,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieConsentBanner />
+        <TouchIndicator />
       </body>
     </html>
   );
