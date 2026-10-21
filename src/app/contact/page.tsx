@@ -6,6 +6,7 @@ import { legalDocuments } from '@/content/legal-documents';
 export const metadata: Metadata = {
   title: 'Contact Us & Corporate Info | 99sweepstakes',
   description: 'Customer support, corporate operator information, and partner inquiries.',
+  alternates: { canonical: 'https://99sweepstakes.com/contact' },
   robots: { index: false, follow: false },
 };
 

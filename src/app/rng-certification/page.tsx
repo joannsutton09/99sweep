@@ -6,6 +6,7 @@ import { legalDocuments } from '@/content/legal-documents';
 export const metadata: Metadata = {
   title: 'RNG Certification (Draft) | 99sweepstakes',
   description: 'Random Number Generator testing and certification details.',
+  alternates: { canonical: 'https://99sweepstakes.com/rng-certification' },
   robots: { index: false, follow: false },
 };
 

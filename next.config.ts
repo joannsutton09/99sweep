@@ -38,6 +38,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https: wss:",
+      "frame-src 'self' https://vercel.live",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -48,6 +49,26 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    const moved: Array<[string, string]> = [
+      // Old game slugs -> current slugs (13-game catalogue)
+      ['/games/juwa-2-0', '/games/juwa2'],
+      ['/games/juwa-2', '/games/juwa2'],
+      ['/games/milky-ways', '/games/milky-way'],
+      ['/games/vblink', '/games/v-blink'],
+      ['/games/egame', '/games/e-game'],
+      ['/games/gameroom', '/games/game-room'],
+      ['/games/firekirin', '/games/fire-kirin'],
+      // Games no longer offered
+      ['/games/panda-master', '/games'],
+      ['/games/lucky-star', '/games'],
+      // Renamed pages
+      ['/responsible-play', '/responsible-gaming'],
+      ['/game-rules', '/rules'],
+      ['/reviews', '/'],
+    ];
+    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       {

@@ -1,0 +1,12 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Sign In | 99sweepstakes',
+  description: 'Sign in to your 99sweepstakes account to play 13 sweepstakes games.',
+  alternates: { canonical: 'https://99sweepstakes.com/login' },
+  robots: { index: false, follow: true },
+};
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
+}

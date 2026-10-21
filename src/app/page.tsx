@@ -1,49 +1,41 @@
 import type { Metadata } from 'next';
 import { HomeView } from '@/components/home/home-view';
-import {
-  OrganizationJsonLd,
-  WebSiteJsonLd,
-  FaqPageJsonLd,
-} from '@/components/seo/json-ld';
+import { FaqPageJsonLd } from '@/components/seo/json-ld';
 import { homeFaqs } from '@/content/faqs';
 
 export const metadata: Metadata = {
-  title: '99sweepstakes – Play Premium Sweepstakes Games',
+  title: '99sweepstakes – Play 13 Top Sweepstakes Games Online',
   description:
-    'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
+    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
   alternates: {
     canonical: 'https://99sweepstakes.com',
   },
   openGraph: {
-    title: '99sweepstakes – Play Premium Sweepstakes Games',
+    title: '99sweepstakes – Play 13 Top Sweepstakes Games Online',
     description:
-      'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
+      'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
     url: 'https://99sweepstakes.com',
     siteName: '99sweepstakes',
     type: 'website',
     images: [
       {
-        url: 'https://99sweepstakes.com/images/hero/hero-card-1.png',
-        width: 1200,
-        height: 630,
+        url: 'https://99sweepstakes.com/brand/99-logo-horizontal@2x.png',
         alt: '99sweepstakes – Premium Sweepstakes Games',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '99sweepstakes – Play Premium Sweepstakes Games',
+    title: '99sweepstakes – Play 13 Top Sweepstakes Games Online',
     description:
-      'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
-    images: ['https://99sweepstakes.com/images/hero/hero-card-1.png'],
+      'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
+    images: ['https://99sweepstakes.com/brand/99-logo-horizontal@2x.png'],
   },
 };
 
 export default function HomePage() {
   return (
     <>
-      <OrganizationJsonLd />
-      <WebSiteJsonLd />
       <FaqPageJsonLd faqs={homeFaqs} />
       <HomeView />
     </>
