@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import { Zap, ShieldCheck, Gift, Check } from 'lucide-react';
 import { Pill } from '@/components/ui/pill';
 import { Button } from '@/components/ui/button';
 import { HighlightIcon } from '@/components/ui/highlight-icon';
 import { SectionHeader } from '@/components/ui/section-header';
 import { StatsTicker } from '@/components/ui/stat-pill';
-import { FilterTabs } from '@/components/ui/filter-tabs';
 import { GameCard } from '@/components/game/game-card';
 import { GlassCard } from '@/components/ui/glass-card';
 import { StepCard } from '@/components/ui/step-card';
@@ -32,33 +32,11 @@ import {
   ctaBannerContent,
 } from '@/content/site';
 import { homeFaqs } from '@/content/faqs';
-import {
-  gamesCatalogue,
-  trendingSpotlightGame,
-  trendingMiniGames,
-  moreExploreGames,
-} from '@/content/games-data';
+import { gamesCatalogue } from '@/content/games-data';
+import { GameLogo } from '@/components/game/game-art';
+import { RulesSummary } from '@/components/rules/rules-summary';
 
 export function HomeView() {
-  const [activeTrendingTab, setActiveTrendingTab] = useState('all');
-
-  const handleTabChange = (tab: string) => {
-    setActiveTrendingTab(tab);
-    track('filter_change', { filter: tab });
-  };
-
-  // Filter trending games if needed
-  const filteredMiniGames = trendingMiniGames.filter((g) => {
-    if (activeTrendingTab === 'all') return true;
-    if (activeTrendingTab === 'slots') return g.genre?.toLowerCase() === 'slots';
-    if (activeTrendingTab === 'table') return g.genre?.toLowerCase() === 'table';
-    if (activeTrendingTab === 'jackpot') return g.genre?.toLowerCase() === 'jackpot';
-    if (activeTrendingTab === 'new') return g.badge?.toLowerCase() === 'new';
-    return true;
-  });
-
-  const visibleMiniGames = filteredMiniGames.slice(0, 3);
-
   return (
     <div className="relative min-h-screen overflow-hidden text-[var(--text-body)]">
       {/* Background Soft Radial Glows */}
@@ -106,38 +84,24 @@ export function HomeView() {
             </div>
           </div>
 
-          {/* Right Column: Hero Center Card + Rotated Side Cards */}
-          <div className="relative flex justify-center lg:col-span-6">
-            <div className="relative flex items-center justify-center py-8">
-              {/* Left Card: Orion Stars (Rotated -8 deg) */}
-              <div className="absolute -left-8 z-0 hidden sm:-left-12 sm:block">
-                <GameCard
-                  game={gamesCatalogue[2]}
-                  variant="hero-stack"
-                  rotation={-8}
-                  className="shadow-hero-card"
-                />
-              </div>
-
-              {/* Center Card: Mega Jackpot Card (340x440) */}
-              <div className="relative z-10">
-                <GameCard
-                  game={trendingSpotlightGame}
-                  variant="hero-stack"
-                  isCenterHero
-                  jackpotAmount={heroContent.jackpotValue}
-                />
-              </div>
-
-              {/* Right Card: Vegas Sweeps (Rotated +6 deg) */}
-              <div className="absolute -right-8 z-0 hidden sm:-right-12 sm:block">
-                <GameCard
-                  game={gamesCatalogue[3]}
-                  variant="hero-stack"
-                  rotation={6}
-                  className="shadow-hero-card"
-                />
-              </div>
+          {/* Right Column: client game logos */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              {gamesCatalogue.slice(0, 9).map((game, i) => (
+                <Link
+                  key={game.slug}
+                  href={`/games/${game.slug}`}
+                  className="block rounded-2xl border border-white/15 shadow-[0_8px_24px_rgba(4,5,14,0.5)] transition-transform hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(124,61,255,0.45)]"
+                >
+                  <GameLogo
+                    src={game.logo}
+                    alt={game.logoAlt}
+                    priority={i < 3}
+                    sizes="(max-width: 1024px) 30vw, 180px"
+                    className="rounded-2xl"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -151,84 +115,47 @@ export function HomeView() {
       </section>
 
       {/* ========================================================
-          3. FEATURED / TRENDING GAMES (34:723)
+          3. ALL 13 GAMES
       ======================================================== */}
-      <section className="relative z-10 mx-auto max-w-[1140px] px-6 pt-24 pb-16">
+      <section
+        id="games"
+        className="relative z-10 mx-auto max-w-[1140px] scroll-mt-24 px-6 pt-24 pb-16"
+      >
         <SectionHeader
           eyebrow={trendingHeader.eyebrow}
           title={trendingHeader.title}
           subtitle={trendingHeader.subtitle}
-          align="between"
-          rightElement={
-            <FilterTabs
-              tabs={['All', 'Slots', 'Table', 'Jackpot', 'New']}
-              activeTab={activeTrendingTab}
-              onChange={handleTabChange}
-            />
-          }
-        />
-
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* Left Column: Spotlight Card */}
-          <div className="lg:col-span-7">
-            <GameCard game={trendingSpotlightGame} variant="spotlight" className="h-full" />
-          </div>
-
-          {/* Right Column: mini cards share the full height of the spotlight card */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            {visibleMiniGames.map((game) => (
-              <div key={game.slug} className="flex flex-1 lg:min-h-0">
-                <GameCard game={game} variant="mini" className="h-full w-full" />
-              </div>
-            ))}
-            {/* Fills any remaining height when a filter returns fewer than 3 games */}
-            {visibleMiniGames.length < 3 && (
-              <GlassCard
-                radius={24}
-                borderStrong
-                className="bg-gradient-banner flex min-h-[200px] flex-col items-start justify-center gap-4 border-white/20 p-8"
-                style={{ flex: 3 - visibleMiniGames.length }}
-              >
-                <h3 className="font-['Outfit'] text-3xl font-black text-white">
-                  {moreGamesHeader.title}
-                </h3>
-                <p className="font-['Inter'] text-base text-white">{moreGamesHeader.subtitle}</p>
-                <Button href="/games" variant="white" size="md">
-                  {moreGamesHeader.cta}
-                </Button>
-              </GlassCard>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================
-          4. MORE GAMES TO EXPLORE (34:788)
-      ======================================================== */}
-      <section className="relative z-10 mx-auto max-w-[1140px] px-6 py-16">
-        <SectionHeader
-          eyebrow={moreGamesHeader.eyebrow}
-          title={moreGamesHeader.title}
-          subtitle={moreGamesHeader.subtitle}
           align="center"
         />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {moreExploreGames.map((game) => (
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          {gamesCatalogue.map((game) => (
             <GameCard key={game.slug} game={game} variant="home-grid" />
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-12 flex flex-wrap justify-center gap-4">
           <Button
             href="/games"
             variant="primary-gradient"
             size="lg"
-            onClick={() => track('cta_click', { cta: 'More Games', location: 'Home Explore Grid' })}
+            onClick={() =>
+              track('cta_click', { cta: 'View All Games', location: 'Home Games Grid' })
+            }
           >
             {moreGamesHeader.cta}
           </Button>
+          <Button href="/rules" variant="secondary-outline" size="lg">
+            Read the Game Rules
+          </Button>
         </div>
+      </section>
+
+      {/* ========================================================
+          4. RULES SUMMARY
+      ======================================================== */}
+      <section className="relative z-10 mx-auto max-w-[1140px] px-6 py-8">
+        <RulesSummary heading="Game Rules at a Glance" />
       </section>
 
       {/* ========================================================

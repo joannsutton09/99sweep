@@ -13,14 +13,14 @@ import { FaqPageJsonLd } from '@/components/seo/json-ld';
 export const metadata: Metadata = {
   title: 'About Us & Understanding Sweepstakes | 99sweepstakes',
   description:
-    'Learn how 99sweepstakes operates under the promotional sweepstakes model across 45+ US states. Provably fair RNG, dual virtual currency, and secure real cash redemptions.',
+    'Learn how 99sweepstakes works: 13 sweepstakes games, one clear set of house rules, a 100% first deposit bonus and 24/7 support.',
   alternates: {
     canonical: 'https://99sweepstakes.com/about',
   },
   openGraph: {
     title: 'About 99sweepstakes | Legal Sweepstakes Casino',
     description:
-      'Discover how sweepstakes gaming works. 60+ games, no purchase necessary, and instant crypto and Cash App redemptions.',
+      'Discover how sweepstakes gaming works at 99sweepstakes: 13 games, no purchase necessary, and clear redemption rules.',
     url: 'https://99sweepstakes.com/about',
   },
 };
@@ -120,7 +120,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1140px] px-6 pt-12">
         <CtaBanner
           title="Ready to Play?"
-          subtitle="Join 50,000+ active players winning daily jackpots. No downloads required."
+          subtitle="Create your account, get a 100% first deposit bonus and pick from 13 games."
           buttonText="Create Free Account"
           buttonHref="/signup"
         />

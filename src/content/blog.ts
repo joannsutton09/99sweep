@@ -13,11 +13,11 @@ export interface BlogPost extends BlogPostItem {
 
 export const featuredBlogPost: BlogPost = {
   slug: 'complete-guide-to-sweepstakes-casinos-2025',
-  title: 'The Complete Guide to Sweepstakes Casinos in 2025',
+  title: 'The Complete Guide to Sweepstakes Casinos',
   category: 'FEATURED ARTICLE',
   categoryTint: 'amber',
   excerpt:
-    'The complete beginner-to-pro breakdown of the legal sweepstakes casino model. Discover how Gold Coins, Sweeps Coins, and real cash redemptions function seamlessly across 45+ states.',
+    'The complete beginner-to-pro breakdown of the legal sweepstakes casino model. Discover how Gold Coins, Sweeps Coins, and real cash redemptions work.',
   author: '99sweepstakes Team',
   date: 'Sep 5, 2025',
   readMinutes: 10,
@@ -71,13 +71,13 @@ export const blogPosts: BlogPost[] = [
     category: 'GUIDE',
     categoryTint: 'purple',
     excerpt:
-      'Our step-by-step guide to setting up and executing under 60-second cashouts directly to your Cash App account.',
+      'Our step-by-step guide to setting up Cash App redemptions, following the published game rules.',
     author: '99sweepstakes Team',
     date: 'Aug 29, 2025',
     readMinutes: 4,
     readTime: '4 Min Read',
     contentParagraphs: [
-      'Cashing out your verified prize redemptions should be seamless. With our integrated automated transfer technology, Cash App users can receive funds in under 60 seconds.',
+      'Cashing out your verified prize redemptions should be seamless. Redemptions are processed promptly by our 24/7 support team, following the published game rules.',
       'To get started, link your verified Cash App cashtag in your account settings. Ensure your legal identity verification is fully approved prior to requesting prize redemptions.',
       '// TODO(PM): content pending - Detailed walkthrough of minimum thresholds and transaction status tracking.',
     ],
@@ -95,7 +95,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '6 Min Read',
     contentParagraphs: [
       'Return to Player (RTP) is a statistical metric that measures the percentage of all wagered currency a game is mathematically programmed to return to players over millions of spins.',
-      'At 99sweepstakes, our titles feature competitive RTP ratings between 96% and 98.5%, all validated by independent third-party Random Number Generator (RNG) auditing firms.',
+      'RTP figures are set by each game provider; always check the information screen inside each game for details.',
       '// TODO(PM): content pending - Deep-dive into variance, hit frequencies, and provable fairness mathematics.',
     ],
   },

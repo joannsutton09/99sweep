@@ -121,7 +121,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '2. Return to Player (RTP) Verification',
         body: [
-          'Our games feature verified RTP percentages ranging between 96.0% and 98.5%. Theoretical RTP is calculated over millions of simulated rounds and mathematically verified.',
+          'Return to Player (RTP) values are determined by each game provider. Theoretical RTP is calculated over a very large number of simulated rounds.',
         ],
       },
       {
