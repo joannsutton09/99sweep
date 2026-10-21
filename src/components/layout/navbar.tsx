@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
 
         {/* Center: Desktop Navigation Links (Hidden on Auth pages) */}
         {!isAuthVariant && (
-          <nav className="hidden items-center gap-2 md:flex lg:gap-3" aria-label="Desktop Menu">
+          <nav className="hidden items-center gap-1 xl:flex" aria-label="Desktop Menu">
             {navLinks.map((item) => {
               const isActive =
                 item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-full px-4 py-2 font-['Inter'] text-[15px] transition-all duration-150 ${
+                  className={`flex min-h-[44px] items-center rounded-full px-3 py-2 font-['Inter'] text-[14px] transition-all duration-150 ${
                     isActive
                       ? 'border border-[var(--tint-purple-border-badge)] bg-[var(--tint-nav-active-bg)] font-bold text-white shadow-[0_0_18px_rgba(124,61,255,0.35)]'
                       : 'font-medium text-[var(--text-body)] hover:bg-white/[0.08] hover:text-white'
@@ -111,13 +111,13 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
       {!isAuthVariant && mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs md:hidden"
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs xl:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
           <div
             id="mobile-navigation-drawer"
-            className="animate-in fade-in zoom-in-95 fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-overlay)] p-6 shadow-2xl backdrop-blur-xl duration-200 md:hidden"
+            className="animate-in fade-in zoom-in-95 fixed top-[110px] right-4 left-4 z-40 rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-overlay)] p-6 shadow-2xl backdrop-blur-xl duration-200 xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation Menu"

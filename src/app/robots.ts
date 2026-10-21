@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           '/styleguide',
           '/privacy',
           '/terms',
-          '/responsible-play',
+          '/responsible-gaming',
           '/game-fairness',
           '/rng-certification',
           '/sweepstakes-rules',

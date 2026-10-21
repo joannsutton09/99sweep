@@ -85,7 +85,7 @@ export const LegalPageTemplate: React.FC<LegalPageTemplateProps> = ({ document }
           </Link>{' '}
           •{' '}
           <Link
-            href="/responsible-play"
+            href="/responsible-gaming"
             className="mx-1 text-[var(--primary-text)] underline hover:text-white"
           >
             Responsible Play

@@ -33,7 +33,7 @@ describe('Analytics tracking client with consent gating', () => {
         analytics: true,
         marketing: false,
         timestamp: new Date().toISOString(),
-      })
+      }),
     );
 
     expect(hasAnalyticsConsent()).toBe(true);
@@ -59,7 +59,7 @@ describe('Analytics tracking client with consent gating', () => {
         analytics: true,
         marketing: true,
         timestamp: new Date().toISOString(),
-      })
+      }),
     );
 
     track('calculator_interaction', {
@@ -127,6 +127,6 @@ describe('Robots configuration (src/app/robots.ts)', () => {
     expect(disallowed).toContain('/not-available');
     expect(disallowed).toContain('/privacy');
     expect(disallowed).toContain('/terms');
-    expect(disallowed).toContain('/responsible-play');
+    expect(disallowed).toContain('/responsible-gaming');
   });
 });

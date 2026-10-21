@@ -88,34 +88,22 @@ export const CookieConsentBanner: React.FC = () => {
         <aside
           role="region"
           aria-label="Cookie Consent"
-          className="animate-in slide-in-from-bottom fixed right-6 bottom-6 left-6 z-50 mx-auto max-w-4xl duration-300"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-strong)] bg-[var(--surface-overlay)]/95 shadow-[0_-8px_30px_rgba(4,5,14,0.5)] backdrop-blur-xl"
         >
-          <GlassCard
-            radius={24}
-            borderStrong
-            className="flex flex-col items-center justify-between gap-6 bg-[var(--surface-overlay)] p-6 shadow-2xl backdrop-blur-2xl sm:p-7 md:flex-row"
-          >
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/15 text-[var(--primary-text)]">
-                <Cookie className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="font-['Outfit'] text-[17px] font-bold text-white">
-                  Cookie &amp; Privacy Choices
-                </h4>
-                <p className="mt-1 font-['Inter'] text-xs leading-relaxed text-[var(--text-body)] sm:text-[13px]">
-                  We use cookies and similar technologies to ensure site security, remember your
-                  preferences, and optimize performance. Non-essential cookies load only with your
-                  consent.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-3 md:w-auto">
+          <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-2 px-4 py-2.5 sm:flex-row sm:gap-4">
+            <p className="flex items-center gap-2 font-['Inter'] text-[12px] leading-snug text-[var(--text-body)] sm:text-[13px]">
+              <Cookie
+                className="hidden h-4 w-4 shrink-0 text-[var(--primary-text)] sm:block"
+                aria-hidden="true"
+              />
+              We use cookies for security and preferences. Non-essential cookies load only with your
+              consent.
+            </p>
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowPreferences(true)}
-                className="px-2 py-2 font-['Inter'] text-xs font-semibold text-[var(--text-body)] underline hover:text-white"
+                className="min-h-[36px] px-2 font-['Inter'] text-xs font-semibold text-[var(--text-body)] underline hover:text-white"
               >
                 Preferences
               </button>
@@ -125,7 +113,7 @@ export const CookieConsentBanner: React.FC = () => {
                 onClick={handleRejectNonEssential}
                 className="text-xs"
               >
-                Reject Non-Essential
+                Reject
               </Button>
               <Button
                 variant="primary-solid"
@@ -133,10 +121,10 @@ export const CookieConsentBanner: React.FC = () => {
                 onClick={handleAcceptAll}
                 className="text-xs"
               >
-                Accept All
+                Accept
               </Button>
             </div>
-          </GlassCard>
+          </div>
         </aside>
       )}
 

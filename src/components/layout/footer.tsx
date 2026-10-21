@@ -67,8 +67,15 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        <p className="mt-12 flex items-center gap-2 rounded-xl border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg)] px-4 py-3 font-['Inter'] text-[13px] text-[var(--text-heading)]">
+          <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[12px] font-black text-[var(--on-gold)]">
+            18+
+          </span>
+          {footerContent.ageNotice}
+        </p>
+
         {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row">
           <p className="font-['Inter'] text-[13px] text-[var(--text-muted)]">
             {footerContent.bottomBar.copyright}
           </p>

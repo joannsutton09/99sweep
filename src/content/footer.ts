@@ -15,17 +15,20 @@ export interface FooterColumn {
 
 export const footerContent = {
   description:
-    'Your trusted premier community sweepstakes. Play premium titles, enjoy life-long tracking, and cash out instantly.',
+    'Play 13 popular sweepstakes games with one simple set of house rules, a 100% first deposit bonus and 24/7 support.',
+  ageNotice:
+    '18+ only. Play responsibly. No purchase necessary. Void where prohibited. Availability varies by state.',
   responsibleGamingBadge: 'RESPONSIBLE GAMING',
   columns: [
     {
       title: 'GAMES',
       links: [
-        { label: 'Juwa 2.0', href: '/games/juwa-2-0' },
-        { label: 'Milky Ways', href: '/games/milky-ways' },
+        { label: 'Fire Kirin', href: '/games/fire-kirin' },
+        { label: 'Juwa 2.0', href: '/games/juwa2' },
         { label: 'Orion Stars', href: '/games/orion-stars' },
-        { label: 'Vegas Sweeps', href: '/games/vegas-sweeps' },
-        { label: 'VBlink', href: '/games/vblink' },
+        { label: 'Milky Way', href: '/games/milky-way' },
+        { label: 'All 13 Games', href: '/games' },
+        { label: 'Game Rules', href: '/rules' },
       ],
     },
     {
@@ -34,7 +37,6 @@ export const footerContent = {
         { label: 'Free Spin', href: '/free-spin' },
         { label: 'Affiliate', href: '/affiliates' },
         { label: 'Blog', href: '/blog' },
-        { label: 'Player Reviews', href: '/reviews' },
         { label: 'Contact Support', href: '/contact' },
       ],
     },
@@ -43,7 +45,7 @@ export const footerContent = {
       links: [
         { label: 'Privacy Policy', href: '/privacy' },
         { label: 'Terms of Service', href: '/terms' },
-        { label: 'Responsible Play', href: '/responsible-play' },
+        { label: 'Responsible Gaming', href: '/responsible-gaming' },
         { label: 'Game Fairness', href: '/game-fairness' },
         { label: 'RNG Certification', href: '/rng-certification' },
       ],
@@ -52,8 +54,8 @@ export const footerContent = {
   bottomBar: {
     copyright: '© 2026 99sweepstakes. All rights reserved. Play responsibly.',
     links: [
-      { label: 'Free Spin', href: '/free-spin' },
-      { label: 'Affiliate', href: '/affiliates' },
+      { label: 'Game Rules', href: '/rules' },
+      { label: 'Responsible Gaming', href: '/responsible-gaming' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
     ],
