@@ -42,12 +42,19 @@ export const signupSchema = z
       }, `You must be at least ${MIN_AGE} years of age to register`),
     agreeTerms: z
       .boolean()
-      .refine((val: boolean) => val === true, 'You must agree to the Terms of Service and Privacy Policy'),
+      .refine(
+        (val: boolean) => val === true,
+        'You must agree to the Terms of Service and Privacy Policy',
+      ),
   })
-  .refine((data: { password?: string; confirmPassword?: string }) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
-  });
+  .refine(
+    (data: { password?: string; confirmPassword?: string }) =>
+      data.password === data.confirmPassword,
+    {
+      message: 'Passwords do not match',
+      path: ['confirmPassword'],
+    },
+  );
 
 export type SignupFormData = z.infer<typeof signupSchema>;
 

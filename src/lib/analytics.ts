@@ -9,7 +9,8 @@ export type AnalyticsEvent =
   | {
       name: 'cta_click';
       properties: {
-        cta: 'Join' | 'Start Playing Free' | 'Create Free Account' | 'Play Now' | 'Apply Now' | string;
+        cta:
+          'Join' | 'Start Playing Free' | 'Create Free Account' | 'Play Now' | 'Apply Now' | string;
         location: string;
         targetUrl?: string;
       };
@@ -76,7 +77,10 @@ export function hasAnalyticsConsent(): boolean {
 /**
  * Track an analytics event if user has consented.
  */
-export function track<E extends AnalyticsEvent>(name: E['name'], properties: E['properties']): void {
+export function track<E extends AnalyticsEvent>(
+  name: E['name'],
+  properties: E['properties'],
+): void {
   if (!hasAnalyticsConsent()) {
     return;
   }

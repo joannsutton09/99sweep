@@ -159,7 +159,7 @@ export function creditWallet(
   currency: 'GC' | 'SC',
   amount: number,
   reason: LedgerReason,
-  isRedeemable = false
+  isRedeemable = false,
 ): WalletState {
   const wallet = getLocalWallet();
 
@@ -240,7 +240,11 @@ export function creditGameWin(currency: 'GC' | 'SC', winAmount: number): WalletS
 /**
  * Purchase coin package: delivers Gold Coins + free promotional Sweeps Coins bonus
  */
-export function purchasePackage(packageId: string): { success: boolean; pkg?: CoinPackage; error?: string } {
+export function purchasePackage(packageId: string): {
+  success: boolean;
+  pkg?: CoinPackage;
+  error?: string;
+} {
   const pkg = COIN_PACKAGES.find((p) => p.id === packageId);
   if (!pkg) {
     return { success: false, error: 'Package not found' };
@@ -263,7 +267,7 @@ export function purchasePackage(packageId: string): { success: boolean; pkg?: Co
 export function requestRedemption(
   amountSC: number,
   method: 'cash_app' | 'crypto_usdt' | 'crypto_btc' | 'bank_transfer',
-  destinationAccount: string
+  destinationAccount: string,
 ): { success: boolean; error?: string; redemptionId?: string } {
   const MIN_REDEMPTION_SC = 20.0;
   const wallet = getLocalWallet();
@@ -279,7 +283,7 @@ export function requestRedemption(
     return {
       success: false,
       error: `Insufficient redeemable balance. You have ${wallet.sweepsCoinsRedeemable.toFixed(
-        2
+        2,
       )} SC eligible (requires 1x playthrough on bonus coins).`,
     };
   }

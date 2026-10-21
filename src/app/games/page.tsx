@@ -1,21 +1,23 @@
-import React, { Suspense } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Pill } from '@/components/ui/pill';
 import { GamesCatalogueView } from '@/components/game/games-catalogue-view';
 import { seoSectionContent } from '@/content/site';
-import { gamesCatalogue } from '@/content/games-data';
+import { gamesCatalogue, GAME_COUNT } from '@/content/games-data';
+import { RULES_PATH } from '@/content/rules';
 
 export const metadata: Metadata = {
-  title: 'Explore All Games | 60+ Premium Sweepstakes Titles | 99sweepstakes',
+  title: 'All 13 Sweepstakes Games | 99sweepstakes',
   description:
-    'Browse our extended roster of high-RNG community favorite sweepstakes games. 60+ titles including Juwa 2.0, Milky Ways, Orion Stars, and Game Vault.',
+    'Browse all 13 sweepstakes games on 99sweepstakes: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Ultra Panda, Vegas Sweeps, V-Blink and more.',
   alternates: {
     canonical: 'https://99sweepstakes.com/games',
   },
   openGraph: {
-    title: 'Explore All Games | 99sweepstakes',
+    title: 'All 13 Sweepstakes Games | 99sweepstakes',
     description:
-      '60+ premium sweepstakes titles — slots, table games, jackpots, and more. Play free with daily login bonuses.',
+      'Browse all 13 sweepstakes games on 99sweepstakes. The same simple house rules apply to every game.',
     url: 'https://99sweepstakes.com/games',
   },
 };
@@ -25,7 +27,7 @@ export default function GamesCataloguePage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: '99sweepstakes Game Catalogue',
-    description: '60+ premium sweepstakes games including slots, table games, and jackpots.',
+    description: `All ${GAME_COUNT} sweepstakes games available on 99sweepstakes.`,
     itemListElement: gamesCatalogue.map((game, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -51,7 +53,7 @@ export default function GamesCataloguePage() {
 
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
-            <Pill tint="purple">Premium Catalogue</Pill>
+            <Pill tint="purple">Game Catalogue</Pill>
           </div>
 
           <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
@@ -59,22 +61,18 @@ export default function GamesCataloguePage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
-            60+ premium sweepstakes titles — slots, table games, jackpots, and more.
+            {GAME_COUNT} sweepstakes games, one simple set of house rules.{' '}
+            <Link href={RULES_PATH} className="font-bold text-[var(--accent)] underline">
+              Read the game rules
+            </Link>
+            .
           </p>
         </div>
       </section>
 
       {/* Catalogue Controls & Grid Section (Figma 34:1245 & 34:1264) */}
       <section className="mx-auto max-w-[1140px] px-6">
-        <Suspense
-          fallback={
-            <div className="flex h-64 items-center justify-center font-['Inter'] text-sm text-[var(--text-muted)]">
-              Loading game catalogue...
-            </div>
-          }
-        >
-          <GamesCatalogueView />
-        </Suspense>
+        <GamesCatalogueView />
       </section>
 
       {/* SEO Text Block (Figma 85:1535 - Clean copy from 8.6) */}

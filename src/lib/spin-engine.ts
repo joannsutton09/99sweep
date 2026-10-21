@@ -20,12 +20,60 @@ export interface SpinPrize {
 }
 
 export const SPIN_PRIZES: SpinPrize[] = [
-  { id: 'p1', label: '500 Gold Coins', type: 'GC', gcAmount: 500, scAmount: 0, weight: 35, color: '#8B5CF6' },
-  { id: 'p2', label: '1,000 Gold Coins', type: 'GC', gcAmount: 1000, scAmount: 0, weight: 25, color: '#A855F7' },
-  { id: 'p3', label: '0.50 Sweeps Coins', type: 'SC', gcAmount: 0, scAmount: 0.5, weight: 15, color: '#10B981' },
-  { id: 'p4', label: '1.00 Sweeps Coins', type: 'SC', gcAmount: 0, scAmount: 1.0, weight: 12, color: '#059669' },
-  { id: 'p5', label: '2,500 GC + 1 SC', type: 'MIXED', gcAmount: 2500, scAmount: 1.0, weight: 8, color: '#F59E0B' },
-  { id: 'p6', label: '5.00 SC JACKPOT!', type: 'SC', gcAmount: 0, scAmount: 5.0, weight: 5, color: '#EF4444' },
+  {
+    id: 'p1',
+    label: '500 Gold Coins',
+    type: 'GC',
+    gcAmount: 500,
+    scAmount: 0,
+    weight: 35,
+    color: '#8B5CF6',
+  },
+  {
+    id: 'p2',
+    label: '1,000 Gold Coins',
+    type: 'GC',
+    gcAmount: 1000,
+    scAmount: 0,
+    weight: 25,
+    color: '#A855F7',
+  },
+  {
+    id: 'p3',
+    label: '0.50 Sweeps Coins',
+    type: 'SC',
+    gcAmount: 0,
+    scAmount: 0.5,
+    weight: 15,
+    color: '#10B981',
+  },
+  {
+    id: 'p4',
+    label: '1.00 Sweeps Coins',
+    type: 'SC',
+    gcAmount: 0,
+    scAmount: 1.0,
+    weight: 12,
+    color: '#059669',
+  },
+  {
+    id: 'p5',
+    label: '2,500 GC + 1 SC',
+    type: 'MIXED',
+    gcAmount: 2500,
+    scAmount: 1.0,
+    weight: 8,
+    color: '#F59E0B',
+  },
+  {
+    id: 'p6',
+    label: '5.00 SC JACKPOT!',
+    type: 'SC',
+    gcAmount: 0,
+    scAmount: 5.0,
+    weight: 5,
+    color: '#EF4444',
+  },
 ];
 
 export interface SpinStatus {
@@ -95,7 +143,12 @@ export function getSpinStatus(): SpinStatus {
 /**
  * Execute daily spin, pick prize based on cryptographic randomness, credit wallet, set 24h cooldown
  */
-export function executeSpin(): { success: boolean; prize?: SpinPrize; error?: string; streak?: number } {
+export function executeSpin(): {
+  success: boolean;
+  prize?: SpinPrize;
+  error?: string;
+  streak?: number;
+} {
   const status = getSpinStatus();
   if (!status.canSpin) {
     const hours = Math.floor(status.cooldownSecondsRemaining / 3600);

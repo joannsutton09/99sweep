@@ -1,26 +1,23 @@
 import React from 'react';
-import { gameArtClass } from '@/lib/game-art';
+import Image from 'next/image';
 
-export interface GameArtProps {
-  /** Game title; decides the hue so every game keeps its own colour. */
-  title: string;
-  /** `hero` = purple -> magenta -> gold featured art. */
-  tone?: 'palette' | 'hero';
+export interface GameLogoProps {
+  src: string;
+  alt: string;
   className?: string;
-  children?: React.ReactNode;
+  sizes?: string;
+  priority?: boolean;
 }
 
-/** Vivid placeholder cover with CSS-only light rays and sparkles (no images). */
-export const GameArt: React.FC<GameArtProps> = ({
-  title,
-  tone = 'palette',
+/** Client-supplied game logo on a square canvas (artwork is never altered). */
+export const GameLogo: React.FC<GameLogoProps> = ({
+  src,
+  alt,
   className = '',
-  children,
-}) => {
-  const hue = tone === 'hero' ? 'game-art-hero' : gameArtClass(title);
-  return (
-    <div className={`${hue} game-art-fx flex items-center justify-center ${className}`}>
-      {children}
-    </div>
-  );
-};
+  sizes = '(max-width: 640px) 100vw, 300px',
+  priority = false,
+}) => (
+  <div className={`relative aspect-square overflow-hidden bg-[var(--bg-deep)] ${className}`}>
+    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain" />
+  </div>
+);

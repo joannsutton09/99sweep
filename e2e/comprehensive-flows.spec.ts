@@ -1,34 +1,21 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('E2E Flow 1: Browse -> Filter -> Detail', () => {
-  test('allows browsing games, filtering by category, searching, and viewing detail', async ({
+test.describe('E2E Flow 1: Browse -> Search -> Detail', () => {
+  test('allows browsing the 13 games, searching, and viewing detail with rules', async ({
     page,
   }) => {
-    // Navigate to catalogue
     await page.goto('/games?bypass_geo=true');
-
-    // Check heading
     await expect(page.locator('h1')).toContainText('Explore All Games');
 
-    // Click "Slots" category filter
-    const slotsTab = page.locator('button:has-text("Slots")').first();
-    await slotsTab.click();
-    await expect(page).toHaveURL(/genre=slots/);
-
-    // Search for Juwa
     const searchInput = page.locator('input[placeholder*="Search games"]');
     await searchInput.fill('Juwa');
-    // Allow debounce 300ms
-    await page.waitForTimeout(400);
 
-    // Click Juwa 2.0 card link
-    const juwaLink = page.locator('a[href="/games/juwa-2-0"]').first();
+    const juwaLink = page.locator('a[href="/games/juwa2"]').first();
     await juwaLink.click();
 
-    // Verify detail page
-    await expect(page).toHaveURL(/\/games\/juwa-2-0/);
+    await expect(page).toHaveURL(/\/games\/juwa2/);
     await expect(page.locator('h1')).toContainText('Juwa 2.0');
-    await expect(page.locator('text=Technical Specifications')).toBeVisible();
+    await expect(page.locator('text=Read the full game rules')).toBeVisible();
   });
 });
 
@@ -149,7 +136,7 @@ test.describe('E2E Flow 6: Territorial Restriction (Geo Gate)', () => {
     // Middleware rewrites to /not-available
     await expect(page.locator('h1')).toContainText('Service Not Available in Your Area');
     await expect(
-      page.locator('text=99sweepstakes is not available in your state or jurisdiction')
+      page.locator('text=99sweepstakes is not available in your state or jurisdiction'),
     ).toBeVisible();
 
     // Test bypass parameter
