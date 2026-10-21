@@ -57,8 +57,10 @@ export const GameCard: React.FC<GameCardProps> = ({
               </p>
             )}
           </div>
-          <span className="flex items-center gap-1 font-['Inter'] text-[14px] font-extrabold text-[var(--accent)]">
-            View <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span
+            className={`hidden items-center gap-1 font-['Inter'] text-[14px] font-extrabold text-[var(--accent)] sm:flex`}
+          >
+            {!small && 'View'} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </GlassCard>
       </Link>
@@ -81,7 +83,7 @@ export const GameCard: React.FC<GameCardProps> = ({
           {game.title}
         </h3>
       </Link>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         <Button
           href={`/games/${game.slug}`}
           variant="card-play"
@@ -98,7 +100,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         </Button>
         <Link
           href={`/games/${game.slug}`}
-          className="flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] font-['Inter'] text-[14px] font-bold text-[var(--text-heading)] hover:text-white"
+          className="flex min-h-[40px] items-center justify-center rounded-xl font-['Inter'] text-[14px] font-bold text-[var(--text-body)] underline-offset-4 hover:text-white hover:underline"
           aria-label={`${game.title} details and rules`}
         >
           Details

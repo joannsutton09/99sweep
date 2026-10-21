@@ -67,7 +67,11 @@ const nextConfig: NextConfig = {
       ['/game-rules', '/rules'],
       ['/reviews', '/'],
     ];
-    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return moved.map(([source, destination]) => ({
+      source,
+      destination,
+      statusCode: 301 as const,
+    }));
   },
   async headers() {
     return [
