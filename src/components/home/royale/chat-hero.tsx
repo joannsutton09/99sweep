@@ -95,7 +95,7 @@ export function ChatHero() {
 
   function pick(g: HomeGame) {
     setSelected(g);
-    document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (window.innerWidth < 1024) document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     track('cta_click', { cta: `Chat pick ${g.name}`, location: 'Hero Chat' });
   }
 
@@ -105,7 +105,7 @@ export function ChatHero() {
       className="royale-panel flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl p-2.5 text-white sm:p-5"
       aria-label="Chat with our host"
     >
-      <div className="hidden items-start gap-2.5 sm:flex">
+      <div className={`hidden items-start gap-2.5 ${selected ? '' : 'sm:flex'}`}>
         <div className="ring-royale-gold relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#2a1060] ring-2">
           <Image
             src="/brand/99-mark-small@2x.webp"
@@ -121,39 +121,39 @@ export function ChatHero() {
       </div>
 
       {selected ? (
-        <div key={selected.id} className="royale-fade-in flex flex-col items-center gap-4 py-2 text-center">
+        <div key={selected.id} className="royale-fade-in flex flex-col items-center gap-4 py-2 text-center lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-x-6 lg:gap-y-3 lg:text-left">
           <button
             type="button"
             onClick={() => setSelected(null)}
-            className="self-start text-sm font-semibold text-white/80 hover:text-white"
+            className="self-start text-sm font-semibold text-white/80 hover:text-white lg:col-span-2 lg:justify-self-start"
           >
             <ArrowLeft className="mr-1 inline h-4 w-4" aria-hidden /> All games
           </button>
-          <span className="royale-pop rounded-full bg-[#4dffb8]/20 px-3 py-1 text-xs font-extrabold tracking-wide text-[#4dffb8] uppercase">
+          <span className="royale-pop rounded-full bg-[#4dffb8]/20 lg:col-span-2 lg:justify-self-start px-3 py-1 text-xs font-extrabold tracking-wide text-[#4dffb8] uppercase">
             🎉 Free play unlocked!
           </span>
-          <div className="relative">
+          <div className="relative lg:row-span-4">
             <span aria-hidden className="royale-sparkle absolute -top-3 -left-4 text-2xl">✨</span>
             <span aria-hidden className="royale-sparkle absolute -right-4 top-6 text-xl [animation-delay:.4s]">⭐</span>
             <span aria-hidden className="royale-sparkle absolute -bottom-2 -left-3 text-lg [animation-delay:.8s]">💰</span>
             <span aria-hidden className="royale-sparkle absolute -right-3 -bottom-3 text-2xl [animation-delay:1.2s]">✨</span>
-            <GameTile game={selected} sizes="200px" priority className="w-[170px] rounded-2xl shadow-[0_0_30px_rgba(255,210,63,.45)] sm:w-[200px]" />
+            <GameTile game={selected} sizes="200px" priority className="w-[170px] lg:w-[150px] rounded-2xl shadow-[0_0_30px_rgba(255,210,63,.45)] sm:w-[200px] lg:w-[150px]" />
           </div>
           <p className="font-['Outfit'] text-2xl font-black sm:text-3xl">{selected.name}</p>
           <p className="royale-text-gradient -mt-2 font-['Outfit'] text-lg font-extrabold">Big wins await!</p>
-          <ul className="flex flex-wrap justify-center gap-2 text-xs font-bold text-white">
+          <ul className="flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-bold text-white">
             <li className="rounded-full bg-white/12 px-2.5 py-1">🎁 Free credits ready</li>
             <li className="rounded-full bg-white/12 px-2.5 py-1">⚡ Instant setup</li>
             <li className="rounded-full bg-white/12 px-2.5 py-1">🔥 Hot jackpots</li>
           </ul>
           <Link
             href={gamePageHref(selected)}
-            className="royale-btn-gold w-full max-w-[340px] justify-center py-4 text-xl"
+            className="royale-btn-gold w-full max-w-[340px] justify-center py-4 text-xl lg:col-span-2 lg:max-w-none lg:py-3"
             onClick={() => track('cta_click', { cta: `Play ${selected.name}`, location: 'Hero Chat' })}
           >
             <Play className="h-6 w-6 fill-current" aria-hidden /> Play Now
           </Link>
-          <div className="w-full max-w-[340px]" aria-live="polite">
+          <div className="w-full max-w-[340px] lg:col-span-2 lg:max-w-none" aria-live="polite">
             <LeadRow game={selected} />
           </div>
         </div>
