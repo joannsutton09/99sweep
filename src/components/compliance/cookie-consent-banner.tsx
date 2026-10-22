@@ -44,6 +44,18 @@ export const CookieConsentBanner: React.FC = () => {
   const [customPreferences, setCustomPreferences] =
     useState<CookiePreferences>(DEFAULT_PREFERENCES);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 40) {
+        setScrolled(true);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     // Listen for footer "Cookie Settings" trigger
     const handleOpenSettings = () => {
@@ -77,7 +89,7 @@ export const CookieConsentBanner: React.FC = () => {
     saveConsent(customPreferences);
   };
 
-  const isBannerVisible = consentRaw === 'none';
+  const isBannerVisible = consentRaw === 'none' && scrolled;
 
   if (!isBannerVisible && !showPreferences) return null;
 

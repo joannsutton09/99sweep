@@ -9,12 +9,12 @@ import {
   Gift,
   Users,
   Play,
-  MessageCircle,
   ChevronDown,
 } from 'lucide-react';
 import { homeGames, gamePageHref } from '@/content/home-games';
 import { homeFaqs } from '@/content/faqs';
 import { ChatHero } from './chat-hero';
+import { MobileStickyBar } from './mobile-sticky-bar';
 import { GameTile, GameBadge } from './game-tile';
 
 const trust = [
@@ -57,7 +57,7 @@ const steps = [
   {
     icon: Gamepad2,
     title: 'Pick a game',
-    text: 'Choose any of our 13 games — Juwa, Orion Stars, Fire Kirin and more.',
+    text: 'Choose your game — Juwa, Orion Stars, Fire Kirin and more.',
   },
   {
     icon: UserPlus,
@@ -85,13 +85,13 @@ export function HomeRoyale() {
       {/* 1. HERO */}
       <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-10 lg:pb-20">
         <div className="flex flex-col items-start">
-          <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
-            <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent · 13 games
+          <span className="hidden sm:inline-flex border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
+            <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
           </span>
-          <h1 className="font-['Outfit'] text-[30px] leading-[1.05] font-black tracking-tight text-white sm:text-6xl lg:text-[64px]">
-            Play 13 top <span className="royale-text-gradient">sweepstakes games</span> in one place
+          <h1 className="font-['Outfit'] text-[26px] leading-[1.1] font-black tracking-tight text-white sm:text-6xl lg:text-[64px]">
+            <span className="sm:hidden">Tap any game to get <span className="royale-text-gradient">free credits</span> and start playing</span><span className="hidden sm:inline">Play top <span className="royale-text-gradient">sweepstakes games</span> in one place</span>
           </h1>
-          <p className="text-royale-muted mt-2 max-w-[520px] text-sm leading-relaxed sm:mt-4 sm:text-lg">
+          <p className="text-royale-muted mt-2 hidden max-w-[520px] sm:block text-sm leading-relaxed sm:mt-4 sm:text-lg">
             Juwa, Orion Stars, Fire Kirin, Milky Way, Game Vault and more. Get a 100% bonus on your
             first deposit, simple rules for every game and 24/7 support.
           </p>
@@ -129,7 +129,7 @@ export function HomeRoyale() {
         <div className="mb-8 text-center">
           <Eyebrow>Our games</Eyebrow>
           <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
-            All 13 games
+            All our games
           </h2>
           <p className="text-royale-muted mt-2">Every game follows the same simple house rules.</p>
         </div>
@@ -268,18 +268,7 @@ export function HomeRoyale() {
         </div>
       </section>
 
-      {/* 9. MOBILE STICKY BAR */}
-      <nav
-        aria-label="Quick actions"
-        className="border-royale-border fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-[#2a1060] p-3 lg:hidden"
-      >
-        <a href="#chat" className="royale-btn-gold flex-1 justify-center py-3">
-          <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
-        </a>
-        <Link href="/contact" className="royale-btn-ghost flex-1 justify-center py-3">
-          <MessageCircle className="h-4 w-4" aria-hidden /> Chat with us
-        </Link>
-      </nav>
+      <MobileStickyBar />
     </div>
   );
 }

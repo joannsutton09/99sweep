@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Gift, Play, CheckCircle2 } from 'lucide-react';
@@ -9,43 +9,6 @@ import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
 
 const GREETING = 'Tap Any Game to get free credits and start playing';
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia(RM_QUERY);
-      mq.addEventListener('change', cb);
-      return () => mq.removeEventListener('change', cb);
-    },
-    () => window.matchMedia(RM_QUERY).matches,
-    () => false,
-  );
-}
-
-/** Types the greeting in a few chunks (≈12 renders, then stops for good). */
-function TypedGreeting() {
-  const reduced = usePrefersReducedMotion();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (reduced || n >= GREETING.length) return;
-    const t = setTimeout(() => setN((v) => Math.min(GREETING.length, v + 4)), n === 0 ? 300 : 55);
-    return () => clearTimeout(t);
-  }, [n, reduced]);
-  const shown = reduced ? GREETING : GREETING.slice(0, n);
-  return (
-    <>
-      <span className="sr-only">{GREETING}</span>
-      <span aria-hidden>
-        {shown}
-        {!reduced && n < GREETING.length && <span className="royale-caret" />}
-        {/* reserve the final width so the bubble never resizes */}
-        <span className="invisible">{GREETING.slice(shown.length)}</span>
-      </span>
-    </>
-  );
-}
-
 function LeadRow({ game }: { game: HomeGame }) {
   const [whatsapp, setWhatsapp] = useState('');
   const [error, setError] = useState('');
@@ -138,10 +101,10 @@ export function ChatHero() {
   return (
     <div
       id="chat"
-      className="royale-panel flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl p-3.5 text-white sm:p-5 lg:max-h-[calc(100vh-150px)]"
+      className="royale-panel flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl p-2.5 text-white sm:p-5 lg:max-h-[calc(100vh-150px)]"
       aria-label="Chat with our host"
     >
-      <div className="flex items-start gap-2.5">
+      <div className="hidden items-start gap-2.5 sm:flex">
         <div className="ring-royale-gold relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#2a1060] ring-2">
           <Image
             src="/brand/99-mark-small@2x.webp"
@@ -152,15 +115,14 @@ export function ChatHero() {
           />
         </div>
         <div className="rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[15px] leading-snug font-semibold text-[#2a1060]">
-          <TypedGreeting />
+          {GREETING}
         </div>
       </div>
 
       <div
         role="listbox"
         aria-label="Choose a game"
-        aria-orientation="horizontal"
-        className="royale-chips -mx-3.5 flex snap-x gap-2 overflow-x-auto px-3.5 pt-1 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+                className="grid grid-cols-4 gap-x-1.5 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-2"
       >
         {homeGames.map((g, i) => {
           const isSel = selected?.id === g.id;
@@ -172,12 +134,12 @@ export function ChatHero() {
               aria-selected={isSel}
               aria-label={g.name}
               onClick={() => pick(g)}
-              className={`flex w-[80px] shrink-0 snap-start flex-col items-center gap-1 rounded-xl p-1 sm:w-[106px] ${
+              className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[106px] ${
                 isSel ? 'bg-royale-gold/25 ring-royale-gold ring-2' : ''
               }`}
             >
               <GameTile game={g} sizes="(min-width: 640px) 106px, 80px" priority={i < 5} className="w-full rounded-xl" />
-              <span className="min-h-[2.5em] w-full text-center text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:text-xs">
+              <span className="w-full text-center sm:min-h-[2.5em] text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:text-xs">
                 {g.name}
               </span>
             </button>
