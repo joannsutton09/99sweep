@@ -5,9 +5,9 @@
 
 export const affiliateHero = {
   eyebrow: 'VIP PARTNER PROGRAM',
-  title: 'Earn While You Play',
+  title: 'Sweepstakes Affiliate Program',
   description:
-    'Join the 99sweepstakes Affiliate Program. Invite your friends, community, or followers and earn an industry-leading 5% lifetime commission on all platform activity.',
+    'Earn while you play with our sweepstakes affiliate program. Invite your friends, community, or followers and earn an industry-leading 5% lifetime commission on all platform activity.',
   ctaText: 'Apply Now to Earn',
 };
 
@@ -28,7 +28,7 @@ export const affiliateSteps = [
     number: '03',
     title: 'Earn Commission',
     description:
-      'Claim 5% lifetime reward commission on all referred players\' promotional platform plays.',
+      "Claim 5% lifetime reward commission on all referred players' promotional platform plays.",
   },
 ];
 
@@ -84,7 +84,7 @@ export const AVG_MONTHLY_COMMISSION_PER_PLAYER = 12.5;
 
 export const affiliateTestimonial = {
   quote:
-    'Switching my stream overlays to promote 99sweepstakes was the best decision I made this year. The 5% commission tracks perfectly in real-time, and my community loves the instant crypto payouts. I\'m averaging over $4k in commissions every single month!',
+    "Switching my stream overlays to promote 99sweepstakes was the best decision I made this year. The 5% commission tracks perfectly in real-time, and my community loves the instant crypto payouts. I'm averaging over $4k in commissions every single month!",
   author: 'Dustin "VegasSpins" V.',
   role: 'Verified Top Partner (2,400+ Referrals)',
   rating: 5,

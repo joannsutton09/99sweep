@@ -22,7 +22,7 @@ export const homeFaqs: FaqItem[] = [
     id: 'available-games',
     question: 'What games are available?',
     answer:
-      'We offer 13 games: Ultra Panda, Vegas Sweeps, Orion Stars, Milky Way, Game Vault, Game Room, Juwa, Juwa 2.0, V-Blink, Golden Treasure, E-Game, Cash Machine and Fire Kirin.',
+      'You can play these sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). See the full list on our all games page.',
   },
   {
     id: 'first-deposit',

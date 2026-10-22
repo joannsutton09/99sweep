@@ -14,12 +14,14 @@ describe('Games catalogue', () => {
     for (const g of gamesCatalogue) {
       expect(fs.existsSync(path.join(process.cwd(), 'public', g.logo))).toBe(true);
       expect(g.logoAlt).toContain(g.title);
+      expect(g.seoTitle.length).toBeLessThanOrEqual(60);
+      expect(g.metaDescription.length).toBeLessThanOrEqual(155);
     }
   });
 
   it('includes Fire Kirin and the live slugs', () => {
     for (const slug of [
-      'ultra-panda',
+      'ultra-thunder',
       'vegas-sweeps',
       'orion-stars',
       'milky-way',
@@ -27,9 +29,9 @@ describe('Games catalogue', () => {
       'game-room',
       'juwa',
       'juwa2',
-      'v-blink',
-      'golden-treasure',
-      'e-game',
+      'dragon-fury',
+      'royal-treasure',
+      'estar',
       'cash-machine',
       'fire-kirin',
     ]) {
@@ -38,7 +40,7 @@ describe('Games catalogue', () => {
   });
 
   it('searches by title, ignoring punctuation', () => {
-    expect(searchGames('vblink').map((g) => g.slug)).toEqual(['v-blink']);
+    expect(searchGames('dragonfury').map((g) => g.slug)).toEqual(['dragon-fury']);
     expect(searchGames('juwa')).toHaveLength(2);
     expect(searchGames('')).toHaveLength(13);
   });

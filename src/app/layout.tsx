@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Outfit, Inter } from 'next/font/google';
 import './globals.css';
+import { pageSeo } from '@/content/seo';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
@@ -22,9 +23,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://99sweepstakes.com'),
-  title: '99sweepstakes – Play 13 Top Sweepstakes Games Online',
-  description:
-    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
+  title: { default: pageSeo.home.title, template: '%s | 99sweepstakes' },
+  description: pageSeo.home.description,
   applicationName: '99sweepstakes',
 };
 

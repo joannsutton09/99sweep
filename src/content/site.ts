@@ -6,24 +6,23 @@
 export const siteConfig = {
   name: '99sweepstakes',
   domain: '99sweepstakes.com',
-  metaTitle: '99sweepstakes – Play 13 Top Sweepstakes Games Online',
+  metaTitle: '99sweepstakes – Play Top Sweepstakes Games Online',
   metaDescription:
-    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
+    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
   copyrightYear: '2026',
 };
 
 export const heroContent = {
-  statusTag: '13 games · 24/7 support',
+  statusTag: 'Top games · 24/7 support',
   h1White: 'Your Next',
   h1Gradient: 'Big Win Starts Here',
   description:
-    'Play 13 popular sweepstakes games, including Fire Kirin, Juwa, Orion Stars and Milky Way. Get a 100% bonus on your first deposit, with simple rules for every game.',
+    'Play popular sweepstakes games online, including Fire Kirin, Juwa, Orion Stars and Milky Way. Get a 100% bonus on your first deposit, with simple rules for every game.',
   ctaPrimary: 'Start Playing Free',
   ctaSecondary: 'How It Works',
 };
 
 export const statsTickerData = [
-  { id: 'games', color: 'purple', value: '13', label: 'Games' },
   { id: 'bonus', color: 'green', value: '100%', label: 'First Deposit Bonus' },
   { id: 'min', color: 'orange', value: '$10', label: 'Minimum Deposit' },
   { id: 'support', color: 'white', value: '24/7', label: 'Support' },
@@ -31,14 +30,14 @@ export const statsTickerData = [
 
 export const trendingHeader = {
   eyebrow: 'Our Games',
-  title: 'All 13 Games',
+  title: 'All Our Games',
   subtitle: 'Every game follows the same simple house rules.',
 };
 
 export const moreGamesHeader = {
   eyebrow: 'Game Catalogue',
   title: 'Find Your Game',
-  subtitle: 'Search all 13 games and read each game page.',
+  subtitle: 'Search every game and read each game page.',
   cta: 'View All Games',
 };
 
@@ -46,15 +45,15 @@ export const seoSectionContent = {
   eyebrow: 'UNDERSTANDING SWEEPSTAKES',
   title: 'What Are Sweepstakes Casinos?',
   paragraphs: [
-    'Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games using virtual currencies such as Gold Coins and Sweeps Coins. Availability varies by state.',
-    'At 99sweepstakes, you can play 13 popular sweepstakes games: Ultra Panda, Vegas Sweeps, Orion Stars, Milky Way, Game Vault, Game Room, Juwa, Juwa 2.0, V-Blink, Golden Treasure, E-Game, Cash Machine and Fire Kirin. The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
+    'What are sweepstakes casinos? Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games using virtual currencies such as Gold Coins and Sweeps Coins. Availability varies by state.',
+    'At 99sweepstakes, you can play popular sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
   ],
   highlightCards: [
     {
       id: 'legal-states',
       title: 'Clear House Rules',
       description:
-        'One set of rules for all 13 games: 100% deposit bonus, transparent cash-out limits and simple redemption terms.',
+        'One set of rules for every game: 100% deposit bonus, transparent cash-out limits and simple redemption terms.',
     },
     {
       id: 'no-purchase',
@@ -75,12 +74,12 @@ export const howToPlayContent = {
   eyebrow: 'GETTING STARTED',
   title: 'How to Play & Win at 99sweepstakes',
   intro:
-    'Getting started is quick: create an account, make your first deposit to get a 100% bonus, pick one of our 13 games and play by the house rules.',
+    'Getting started is quick: create an account, make your first deposit to get a 100% bonus, pick one of our sweepstakes games and play by the house rules.',
   steps: [
     {
       step: '01',
       title: 'Create Your Account',
-      description: 'Sign up with your email and verify your account to access all 13 games.',
+      description: 'Sign up with your email and verify your account to access every game.',
     },
     {
       step: '02',
@@ -91,7 +90,7 @@ export const howToPlayContent = {
       step: '03',
       title: 'Choose a Game',
       description:
-        'Choose from 13 games including Fire Kirin, Juwa 2.0, Milky Way, Orion Stars and Game Vault.',
+        'Choose from games including Fire Kirin, Juwa 2.0, Milky Way, Orion Stars and Game Vault.',
     },
     {
       step: '04',
@@ -101,7 +100,7 @@ export const howToPlayContent = {
     },
   ],
   closing:
-    "Whether you're a seasoned player or new to sweepstakes gaming, 99sweepstakes keeps it simple: 13 games, one set of house rules, a Refer & Earn program and 24/7 customer support.",
+    "Whether you're a seasoned player or new to sweepstakes gaming, 99sweepstakes keeps it simple: popular sweepstakes games, one set of house rules, a Refer & Earn program and 24/7 customer support.",
 };
 
 export const trustContent = {
@@ -182,7 +181,7 @@ export const referralSectionContent = {
 
 export const ctaBannerContent = {
   title: 'Ready to Play?',
-  subtitle: 'Create your account, get a 100% first deposit bonus and pick from 13 games.',
+  subtitle: 'Create your account, get a 100% first deposit bonus and pick your game.',
   ctaText: 'Create Free Account',
   ctaHref: '/signup',
 };

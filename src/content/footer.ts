@@ -15,7 +15,7 @@ export interface FooterColumn {
 
 export const footerContent = {
   description:
-    'Play 13 popular sweepstakes games with one simple set of house rules, a 100% first deposit bonus and 24/7 support.',
+    'Play popular sweepstakes games online with one simple set of house rules, a 100% first deposit bonus and 24/7 support.',
   ageNotice:
     '18+ only. Play responsibly. No purchase necessary. Void where prohibited. Availability varies by state.',
   responsibleGamingBadge: 'RESPONSIBLE GAMING',
@@ -27,7 +27,7 @@ export const footerContent = {
         { label: 'Juwa 2.0', href: '/games/juwa2' },
         { label: 'Orion Stars', href: '/games/orion-stars' },
         { label: 'Milky Way', href: '/games/milky-way' },
-        { label: 'All 13 Games', href: '/games' },
+        { label: 'All Sweepstakes Games', href: '/games' },
         { label: 'Game Rules', href: '/rules' },
       ],
     },

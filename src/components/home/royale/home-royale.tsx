@@ -11,7 +11,7 @@ import {
   Play,
   ChevronDown,
 } from 'lucide-react';
-import { homeGames, gamePageHref } from '@/content/home-games';
+import { homeGames, gamePageHref, homeHeroIntro } from '@/content/home-games';
 import { homeFaqs } from '@/content/faqs';
 import { ChatHero } from './chat-hero';
 import { MobileStickyBar } from './mobile-sticky-bar';
@@ -85,15 +85,21 @@ export function HomeRoyale() {
       {/* 1. HERO */}
       <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-16">
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-          <span className="hidden sm:inline-flex border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
+          <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 hidden items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold sm:inline-flex">
             <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
           </span>
           <h1 className="font-['Outfit'] text-[26px] leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-[52px]">
-            <span className="sm:hidden">Tap any game to get <span className="royale-text-gradient">free credits</span> and start playing</span><span className="hidden sm:inline">Play top <span className="royale-text-gradient">sweepstakes games</span> in one place</span>
+            <span className="sm:hidden">
+              Tap any game to get <span className="royale-text-gradient">free credits</span> and
+              start playing
+            </span>
+            <span className="hidden sm:inline">
+              Play <span className="royale-text-gradient">sweepstakes games online</span> in one
+              place
+            </span>
           </h1>
-          <p className="text-royale-muted mt-2 hidden max-w-[520px] sm:block text-sm leading-relaxed sm:mt-4 sm:text-lg">
-            Juwa, Orion Stars, Fire Kirin, Milky Way, Game Vault and more. Get a 100% bonus on your
-            first deposit, simple rules for every game and 24/7 support.
+          <p className="text-royale-muted mt-2 hidden max-w-[520px] text-sm leading-relaxed sm:mt-4 sm:block sm:text-lg">
+            {homeHeroIntro}
           </p>
           <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
             <a href="#chat" className="royale-btn-gold px-7 py-3.5 text-lg">
@@ -129,9 +135,18 @@ export function HomeRoyale() {
         <div className="mb-8 text-center">
           <Eyebrow>Our games</Eyebrow>
           <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
-            All our games
+            All our sweepstakes games
           </h2>
-          <p className="text-royale-muted mt-2">Every game follows the same simple house rules.</p>
+          <p className="text-royale-muted mt-2">
+            Every game follows the same simple{' '}
+            <Link href="/rules" className="text-royale-gold underline-offset-4 hover:underline">
+              sweepstakes game rules
+            </Link>
+            .{' '}
+            <Link href="/games" className="text-royale-gold underline-offset-4 hover:underline">
+              Browse all sweepstakes games
+            </Link>
+          </p>
         </div>
         <ul className="flex flex-wrap justify-center gap-3 sm:gap-5">
           {homeGames.map((g) => (

@@ -1,41 +1,18 @@
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
 import { HomeRoyale } from '@/components/home/royale/home-royale';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
 import { FaqPageJsonLd } from '@/components/seo/json-ld';
 import { homeFaqs } from '@/content/faqs';
 
-export const metadata: Metadata = {
-  title: '99sweepstakes – Play Top Sweepstakes Games Online',
-  description:
-    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
-  alternates: {
-    canonical: 'https://99sweepstakes.com',
-  },
-  openGraph: {
-    title: '99sweepstakes – Play Top Sweepstakes Games Online',
-    description:
-      'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
-    url: 'https://99sweepstakes.com',
-    siteName: '99sweepstakes',
-    type: 'website',
-    images: [
-      {
-        url: 'https://99sweepstakes.com/brand/99-logo-horizontal@2x.png',
-        alt: '99sweepstakes – Premium Sweepstakes Games',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '99sweepstakes – Play Top Sweepstakes Games Online',
-    description:
-      'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and 8 more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
-    images: ['https://99sweepstakes.com/brand/99-logo-horizontal@2x.png'],
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.home });
 
 export default function HomePage() {
   return (
     <>
+      <BreadcrumbJsonLd items={breadcrumbItems([])} />
       <FaqPageJsonLd faqs={homeFaqs} />
       <HomeRoyale />
     </>

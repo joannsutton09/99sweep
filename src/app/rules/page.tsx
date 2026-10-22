@@ -1,25 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Pill } from '@/components/ui/pill';
 import { rulesSections } from '@/content/rules';
-import { gamesCatalogue, GAME_COUNT } from '@/content/games-data';
+import { gamesCatalogue } from '@/content/games-data';
 
 const SITE = 'https://99sweepstakes.com';
 
-export const metadata: Metadata = {
-  title: 'Game Rules: Bonuses, Cash-Outs & Redemptions | 99sweepstakes',
-  description:
-    'Official 99sweepstakes game rules for all 13 games: 100-50 Rule, No Bonus Rule (3x), system rules, free play redemptions, first deposit bonus and Refer & Earn.',
-  alternates: { canonical: `${SITE}/rules` },
-  openGraph: {
-    title: 'Game Rules | 99sweepstakes',
-    description:
-      'Bonuses, cash-out limits and redemption rules that apply to every 99sweepstakes game.',
-    url: `${SITE}/rules`,
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.rules });
 
 export default function RulesPage() {
   const breadcrumbs = {
@@ -45,10 +36,15 @@ export default function RulesPage() {
           <Pill tint="purple">House Rules</Pill>
         </div>
         <h1 className="mt-4 font-['Outfit'] text-4xl font-black tracking-tight text-[var(--text-strong)] sm:text-5xl">
-          Game Rules
+          Sweepstakes Game Rules
         </h1>
         <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
-          These rules apply equally to all {GAME_COUNT} games on 99sweepstakes.
+          These sweepstakes game rules apply equally to every game on 99sweepstakes, from bonuses
+          and cash-outs to redemptions. See{' '}
+          <Link href="/games" className="font-bold text-[var(--accent)] underline">
+            all sweepstakes games
+          </Link>{' '}
+          covered below.
         </p>
         <nav aria-label="Rules sections" className="mt-6 flex flex-wrap justify-center gap-2">
           {rulesSections.map((s) => (
@@ -87,7 +83,7 @@ export default function RulesPage() {
         ))}
         <div className="glass-card rounded-[24px] p-7 sm:p-9">
           <h2 className="font-['Outfit'] text-xl font-black text-white">
-            Games covered by these rules
+            Sweepstakes games covered by these rules
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {gamesCatalogue.map((g) => (

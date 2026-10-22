@@ -1,5 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
 import Link from 'next/link';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
@@ -12,20 +16,7 @@ import {
   sweepstakesTermsText,
 } from '@/content/promotions';
 
-export const metadata: Metadata = {
-  title: 'Daily Free Spins & Promotions | 99sweepstakes',
-  description:
-    'Spin the wheel every day for a guaranteed chance to win Gold Coins, Sweeps Coins, and exclusive multipliers. Free daily login bonuses with no purchase necessary.',
-  alternates: {
-    canonical: 'https://99sweepstakes.com/free-spin',
-  },
-  openGraph: {
-    title: 'Daily Free Spins | 99sweepstakes',
-    description:
-      'Spin the neon sweepstakes wheel every 24 hours. Unlock welcome bonuses and multiplier streaks.',
-    url: 'https://99sweepstakes.com/free-spin',
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.freeSpin });
 
 export default function FreeSpinPage() {
   const jsonLd = {
@@ -38,6 +29,7 @@ export default function FreeSpinPage() {
 
   return (
     <div className="pb-24">
+      <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.freeSpin])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

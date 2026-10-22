@@ -8,7 +8,9 @@ import { GameCard } from '@/components/game/game-card';
 import { GameLogo } from '@/components/game/game-art';
 import { GameDetailActions } from '@/components/game/game-detail-actions';
 import { RulesSummary } from '@/components/rules/rules-summary';
+import Link from 'next/link';
 import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
+import { buildMetadata } from '@/lib/seo';
 
 const SITE = 'https://99sweepstakes.com';
 
@@ -27,21 +29,13 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
   const game = getGameBySlug(slug);
   if (!game) return { title: 'Game Not Found | 99sweepstakes' };
 
-  const title = `${game.title} Online – Play ${game.title} Sweepstakes | 99sweepstakes`;
-  const description = `${game.description} 100% deposit bonus, simple house rules and 24/7 support.`;
-  const url = `${SITE}/games/${game.slug}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      url,
-      images: [{ url: `${SITE}${game.logo}`, width: 512, height: 512, alt: game.logoAlt }],
-    },
-  };
+  return buildMetadata({
+    path: `/games/${game.slug}`,
+    title: game.seoTitle,
+    description: game.metaDescription,
+    image: `${SITE}${game.logo}`,
+    imageAlt: game.logoAlt,
+  });
 }
 
 export default async function GameDetailPage({ params }: GameDetailPageProps) {
@@ -96,10 +90,10 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
               <Pill tint="purple">Sweepstakes Game</Pill>
             </div>
             <h1 className="mt-4 font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-[var(--text-strong)] sm:text-4xl lg:text-[48px]">
-              {game.title}
+              {game.h1}
             </h1>
             <p className="mt-4 font-['Inter'] text-[17px] leading-relaxed text-[var(--text-body)] sm:text-[18px]">
-              {game.description}
+              {game.intro}
             </p>
             <div className="mt-8">
               <GameDetailActions game={game} />
@@ -113,22 +107,33 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           <div className="flex flex-col gap-10 lg:col-span-8">
             <div className="glass-card-strong rounded-[24px] p-8 sm:p-10">
               <h2 className="font-['Outfit'] text-2xl font-black text-white sm:text-[30px]">
-                About {game.title}
+                {game.aboutHeading}
               </h2>
               <div className="mt-6 space-y-5 font-['Inter'] text-[17px] leading-[28px] text-[var(--text-body)]">
                 {game.aboutParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
+                <p>
+                  Compare it with{' '}
+                  <Link href="/games" className="font-bold text-[var(--accent)] underline">
+                    all sweepstakes games
+                  </Link>{' '}
+                  or read the{' '}
+                  <Link href="/rules" className="font-bold text-[var(--accent)] underline">
+                    sweepstakes game rules
+                  </Link>{' '}
+                  that apply to {game.title}.
+                </p>
               </div>
             </div>
-            <RulesSummary heading={`${game.title} Rules`} />
+            <RulesSummary heading={`${game.title} Bonus & Cash-Out Rules`} />
           </div>
 
           <div className="lg:col-span-4">
             <div className="sticky top-28">
               <div className="glass-card-strong rounded-[24px] p-6 sm:p-7">
                 <h2 className="mb-5 font-['Outfit'] text-[22px] font-extrabold text-white">
-                  More Games
+                  More Sweepstakes Games
                 </h2>
                 <div className="flex flex-col gap-3.5">
                   {otherGames.map((g) => (

@@ -51,14 +51,21 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     const moved: Array<[string, string]> = [
-      // Old game slugs -> current slugs (13-game catalogue)
+      // Renamed games: old slugs -> new-name slugs
+      ['/games/v-blink', '/games/dragon-fury'],
+      ['/games/ultra-panda', '/games/ultra-thunder'],
+      ['/games/golden-treasure', '/games/royal-treasure'],
+      ['/games/e-game', '/games/estar'],
+      // Old game slugs -> current slugs
       ['/games/juwa-2-0', '/games/juwa2'],
       ['/games/juwa-2', '/games/juwa2'],
       ['/games/milky-ways', '/games/milky-way'],
-      ['/games/vblink', '/games/v-blink'],
-      ['/games/egame', '/games/e-game'],
+      ['/games/vblink', '/games/dragon-fury'],
+      ['/games/egame', '/games/estar'],
       ['/games/gameroom', '/games/game-room'],
       ['/games/firekirin', '/games/fire-kirin'],
+      ['/games/ultrapanda', '/games/ultra-thunder'],
+      ['/games/goldentreasure', '/games/royal-treasure'],
       // Games no longer offered
       ['/games/panda-master', '/games'],
       ['/games/lucky-star', '/games'],

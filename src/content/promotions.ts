@@ -19,9 +19,9 @@ export interface PromoCardData {
 
 export const freeSpinHero = {
   eyebrow: 'DAILY WIN OPPORTUNITY',
-  title: 'Daily Free Spins',
+  title: 'Daily Free Spin',
   subtitle:
-    'Spin the wheel every day for a guaranteed chance to win Gold Coins, Sweeps Coins, and exclusive multipliers. Keep your streaks alive for mega prize tiers.',
+    'Your daily free spin is waiting. Spin the wheel every day for a guaranteed chance to win Gold Coins, Sweeps Coins, and exclusive multipliers. Keep your streaks alive for mega prize tiers.',
 };
 
 export const freeSpinSteps: FreeSpinStep[] = [

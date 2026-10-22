@@ -1,5 +1,5 @@
 /**
- * 99sweepstakes.com - Games query helpers (13-game catalogue, search only)
+ * 99sweepstakes.com - Games query helpers (search only)
  */
 
 import { gamesCatalogue, GameDetailItem } from '@/content/games-data';

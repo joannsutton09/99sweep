@@ -1,33 +1,25 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
 import { Pill } from '@/components/ui/pill';
 import { GamesCatalogueView } from '@/components/game/games-catalogue-view';
 import { seoSectionContent } from '@/content/site';
-import { gamesCatalogue, GAME_COUNT } from '@/content/games-data';
+import { gamesCatalogue } from '@/content/games-data';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
+
 import { RULES_PATH } from '@/content/rules';
 
-export const metadata: Metadata = {
-  title: 'All 13 Sweepstakes Games | 99sweepstakes',
-  description:
-    'Browse all 13 sweepstakes games on 99sweepstakes: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Ultra Panda, Vegas Sweeps, V-Blink and more.',
-  alternates: {
-    canonical: 'https://99sweepstakes.com/games',
-  },
-  openGraph: {
-    title: 'All 13 Sweepstakes Games | 99sweepstakes',
-    description:
-      'Browse all 13 sweepstakes games on 99sweepstakes. The same simple house rules apply to every game.',
-    url: 'https://99sweepstakes.com/games',
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.games });
 
 export default function GamesCataloguePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: '99sweepstakes Game Catalogue',
-    description: `All ${GAME_COUNT} sweepstakes games available on 99sweepstakes.`,
+    description: 'All sweepstakes games available on 99sweepstakes.',
     itemListElement: gamesCatalogue.map((game, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -42,6 +34,7 @@ export default function GamesCataloguePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.games])} />
 
       {/* Hero Section (Figma 34:1239 / 34:1240, 244h) */}
       <section className="relative overflow-hidden pt-8 pb-10 text-center sm:pt-12 sm:pb-12">
@@ -57,13 +50,15 @@ export default function GamesCataloguePage() {
           </div>
 
           <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
-            Explore All Games
+            All Sweepstakes Games
           </h1>
 
           <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
-            {GAME_COUNT} sweepstakes games, one simple set of house rules.{' '}
+            Browse all sweepstakes games on 99sweepstakes, from Fire Kirin play online and the Juwa
+            login to Milky Way casino, Orion Stars, Cash Machine 777 and the Game Vault login. Every
+            game shares one simple set of{' '}
             <Link href={RULES_PATH} className="font-bold text-[var(--accent)] underline">
-              Read the game rules
+              sweepstakes game rules
             </Link>
             .
           </p>

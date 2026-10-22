@@ -1,24 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
 import { Pill } from '@/components/ui/pill';
 import { FeaturedPostBanner } from '@/components/blog/featured-post-banner';
 import { BlogListingView } from '@/components/blog/blog-listing-view';
 import { featuredBlogPost, blogPosts } from '@/content/blog';
 
-export const metadata: Metadata = {
-  title: 'Blog, News & Strategy Guides | 99sweepstakes',
-  description:
-    'Read the latest sweepstakes casino guides, game announcements, payout tutorials, and affiliate marketing strategies from the 99sweepstakes team.',
-  alternates: {
-    canonical: 'https://99sweepstakes.com/blog',
-  },
-  openGraph: {
-    title: '99sweepstakes Blog – Latest News & Guides',
-    description:
-      'Tips, strategies, and platform updates. Learn how to maximize your Sweeps Coins and win daily jackpots.',
-    url: 'https://99sweepstakes.com/blog',
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.blog });
 
 export default function BlogPage() {
   const jsonLd = {
@@ -31,6 +23,7 @@ export default function BlogPage() {
 
   return (
     <div className="pb-24">
+      <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.blog])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -50,11 +43,16 @@ export default function BlogPage() {
           </div>
 
           <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
-            Latest News &amp; Guides
+            Sweepstakes Blog: News &amp; Guides
           </h1>
 
           <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-lg text-[var(--text-body)] sm:text-xl">
-            Tips, strategies, and platform updates from the 99sweepstakes team.
+            The 99sweepstakes sweepstakes blog: tips, strategies, and platform updates from our
+            team. Ready to play? Browse{' '}
+            <Link href="/games" className="font-bold text-[var(--accent)] underline">
+              all sweepstakes games
+            </Link>
+            .
           </p>
         </div>
       </section>

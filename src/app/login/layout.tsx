@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Sign In | 99sweepstakes',
-  description: 'Sign in to your 99sweepstakes account to play 13 sweepstakes games.',
+  description: 'Sign in to your 99sweepstakes account to play sweepstakes games online.',
   alternates: { canonical: 'https://99sweepstakes.com/login' },
   robots: { index: false, follow: true },
 };

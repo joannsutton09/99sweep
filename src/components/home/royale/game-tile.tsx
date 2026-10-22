@@ -20,7 +20,7 @@ export function GameTile({
     >
       <Image
         src={game.logo}
-        alt={`${game.name} logo`}
+        alt={`${game.name}${game.formerly ? ` (formerly ${game.formerly})` : ''} sweepstakes game logo`}
         fill
         sizes={sizes}
         priority={priority}

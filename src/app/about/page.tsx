@@ -1,5 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { pageSeo } from '@/content/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
 import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
 import { HighlightIcon } from '@/components/ui/highlight-icon';
@@ -10,20 +14,7 @@ import { homeFaqs } from '@/content/faqs';
 
 import { FaqPageJsonLd } from '@/components/seo/json-ld';
 
-export const metadata: Metadata = {
-  title: 'About Us & Understanding Sweepstakes | 99sweepstakes',
-  description:
-    'Learn how 99sweepstakes works: 13 sweepstakes games, one clear set of house rules, a 100% first deposit bonus and 24/7 support.',
-  alternates: {
-    canonical: 'https://99sweepstakes.com/about',
-  },
-  openGraph: {
-    title: 'About 99sweepstakes | Legal Sweepstakes Casino',
-    description:
-      'Discover how sweepstakes gaming works at 99sweepstakes: 13 games, no purchase necessary, and clear redemption rules.',
-    url: 'https://99sweepstakes.com/about',
-  },
-};
+export const metadata: Metadata = buildMetadata({ ...pageSeo.about });
 
 export default function AboutPage() {
   const jsonLd = {
@@ -37,6 +28,7 @@ export default function AboutPage() {
 
   return (
     <div className="pb-24">
+      <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.about])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -97,7 +89,7 @@ export default function AboutPage() {
         <div className="mb-10 text-center">
           <Pill tint="purple">Help Desk</Pill>
           <h2 className="mt-3 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
-            Frequently Asked Questions
+            Sweepstakes Casino FAQs
           </h2>
           <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Got questions? We&apos;ve got answers.
@@ -120,7 +112,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1140px] px-6 pt-12">
         <CtaBanner
           title="Ready to Play?"
-          subtitle="Create your account, get a 100% first deposit bonus and pick from 13 games."
+          subtitle="Create your account, get a 100% first deposit bonus and pick your game."
           buttonText="Create Free Account"
           buttonHref="/signup"
         />

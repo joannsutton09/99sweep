@@ -8,6 +8,7 @@ import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
+import { buildMetadata } from '@/lib/seo';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -27,21 +28,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     };
   }
 
-  return {
-    title: `${post.title} | 99sweepstakes Blog`,
-    description: post.excerpt,
-    alternates: {
-      canonical: `https://99sweepstakes.com/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.date,
-      authors: [post.author],
-      url: `https://99sweepstakes.com/blog/${post.slug}`,
-    },
-  };
+  return buildMetadata({
+    path: `/blog/${post.slug}`,
+    title: post.title.length <= 46 ? `${post.title} | 99sweepstakes` : post.title,
+    description:
+      post.excerpt.length <= 155 ? post.excerpt : `${post.excerpt.slice(0, 152).trimEnd()}...`,
+    type: 'article',
+    publishedTime: post.date,
+    authors: [post.author],
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -162,6 +157,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <p key={idx}>{para}</p>
           ))}
         </div>
+        <p className="mt-8 font-['Inter'] text-[16px] text-[var(--text-body)]">
+          Ready to play? Explore{' '}
+          <Link href="/games" className="font-bold text-[var(--accent)] underline">
+            all sweepstakes games
+          </Link>
+          {post.slug.includes('fire-kirin') && (
+            <>
+              , try{' '}
+              <Link href="/games/fire-kirin" className="font-bold text-[var(--accent)] underline">
+                Fire Kirin play online
+              </Link>
+            </>
+          )}{' '}
+          or read the{' '}
+          <Link href="/rules" className="font-bold text-[var(--accent)] underline">
+            sweepstakes game rules
+          </Link>
+          .
+        </p>
 
         {/* Navigation / Action Footer */}
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-[var(--border)] pt-8 sm:flex-row">

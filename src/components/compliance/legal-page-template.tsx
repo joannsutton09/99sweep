@@ -4,6 +4,8 @@ import { AlertTriangle, FileText } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { GlassCard } from '@/components/ui/glass-card';
 import { LegalDocument } from '@/content/legal-documents';
+import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { breadcrumbItems } from '@/lib/seo';
 
 export interface LegalPageTemplateProps {
   document: LegalDocument;
@@ -12,6 +14,15 @@ export interface LegalPageTemplateProps {
 export const LegalPageTemplate: React.FC<LegalPageTemplateProps> = ({ document }) => {
   return (
     <div className="pb-24">
+      <BreadcrumbJsonLd
+        items={breadcrumbItems([
+          {
+            name: document.title,
+            path:
+              document.slug === 'responsible-play' ? '/responsible-gaming' : `/${document.slug}`,
+          },
+        ])}
+      />
       <div className="mx-auto max-w-[900px] px-6 pt-4">
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: document.title }]} />
 

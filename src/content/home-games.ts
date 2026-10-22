@@ -6,7 +6,7 @@
  * TODO(logos): Dragon Fury, Ultra Thunder, Royal Treasure and Estar still use the
  * old-name artwork (vb / up / gt / egame). Swap the `logo` path below when the
  * new files arrive.
- * `pageSlug` points at the existing /games/[slug] page (slugs kept for SEO).
+ * `pageSlug` points at the /games/[slug] page (old slugs 301 in next.config.ts).
  */
 export interface HomeGame {
   id: string;
@@ -93,7 +93,7 @@ export const homeGames: HomeGame[] = [
     formerly: 'VBlink',
     logo: '/games/official/dragon-fury.webp',
     tileBg: '#f7f7f7',
-    pageSlug: 'v-blink',
+    pageSlug: 'dragon-fury',
     badge: 'new',
   },
   {
@@ -102,7 +102,7 @@ export const homeGames: HomeGame[] = [
     formerly: 'Ultra Panda',
     logo: '/games/official/ultra-thunder.webp',
     tileBg: '#f7f7f7',
-    pageSlug: 'ultra-panda',
+    pageSlug: 'ultra-thunder',
     badge: 'new',
   },
   {
@@ -111,7 +111,7 @@ export const homeGames: HomeGame[] = [
     formerly: 'Golden Treasure',
     logo: '/games/official/royal-treasure.webp',
     tileBg: '#f7f7f7',
-    pageSlug: 'golden-treasure',
+    pageSlug: 'royal-treasure',
     badge: 'new',
   },
   {
@@ -120,9 +120,13 @@ export const homeGames: HomeGame[] = [
     formerly: 'EGame',
     logo: '/games/official/estar.webp',
     tileBg: '#f7f7f7',
-    pageSlug: 'e-game',
+    pageSlug: 'estar',
     badge: 'new',
   },
 ];
+
+/** Desktop hero intro (keyword-led; first 100 words of the homepage). */
+export const homeHeroIntro =
+  'Play sweepstakes games online with Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more. Get a 100% bonus on your first deposit, simple rules for every game and 24/7 support.';
 
 export const gamePageHref = (g: HomeGame) => `/games/${g.pageSlug}`;

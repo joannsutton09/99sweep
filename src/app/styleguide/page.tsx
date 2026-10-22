@@ -261,7 +261,7 @@ export default function StyleguidePage() {
           <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <StepCard step="01" title="Create Account" description="Sign up in seconds." isSolid />
             <StepCard step="02" title="Claim Free Coins" description="Get welcome bonus." isSolid />
-            <StepCard step="03" title="Play Games" description="Choose from 13 games." isSolid />
+            <StepCard step="03" title="Play Games" description="Choose your game." isSolid />
             <StepCard step="04" title="Cash Out" description="Instant payouts." isSolid />
           </div>
 
