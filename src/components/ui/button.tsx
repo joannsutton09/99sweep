@@ -56,22 +56,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // dark text on gold and green.
     const variantClasses = {
       'primary-gradient':
-        'bg-gradient-cta text-white shadow-cta-glow hover:-translate-y-0.5 hover:shadow-cta-glow-hover',
+        'rounded-full bg-[image:var(--royale-gradient-gold)] text-[#1b0d00] font-black shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_4px_14px_rgba(255,180,20,0.45)] hover:brightness-105',
       'primary-solid':
-        'bg-[var(--primary)] text-white shadow-cta-glow hover:bg-[var(--primary-deep)] hover:-translate-y-0.5 hover:shadow-cta-glow-hover',
+        'rounded-full bg-[image:var(--royale-gradient-gold)] text-[#1b0d00] font-black shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_4px_14px_rgba(255,180,20,0.45)] hover:brightness-105',
       'secondary-outline':
-        'bg-white/[0.04] text-[var(--text-heading)] border-2 border-[var(--border-strong)] hover:border-[var(--primary-hover)] hover:bg-[var(--tint-purple-bg)] hover:-translate-y-0.5',
+        'rounded-full bg-white/10 text-white border border-white/55 hover:bg-white/20',
       ghost:
         'bg-transparent text-[var(--text-heading)] hover:text-white hover:bg-white/[0.08] border-transparent',
       'success-green':
         'bg-[var(--success)] text-[var(--on-gold)] shadow-green-glow hover:brightness-105 hover:-translate-y-0.5',
-      gold: 'bg-gradient-gold text-[var(--on-gold)] shadow-gold-glow hover:brightness-105 hover:-translate-y-0.5',
+      gold: 'rounded-full bg-[image:var(--royale-gradient-gold)] text-[#1b0d00] font-black shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_4px_14px_rgba(255,180,20,0.45)] hover:brightness-105',
       white:
         'bg-white text-[var(--bg-base)] font-extrabold hover:bg-slate-100 hover:shadow-lg hover:-translate-y-0.5',
       'card-play':
-        'w-full bg-gradient-cta text-white border border-white/10 shadow-[0_4px_14px_rgba(124,61,255,0.35)] hover:shadow-cta-glow-hover hover:-translate-y-0.5 justify-between px-4 py-2 min-h-[44px] text-[14px]',
+        'w-full rounded-full bg-[image:var(--royale-gradient-gold)] text-[#1b0d00] font-black shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_4px_14px_rgba(255,180,20,0.45)] hover:brightness-105 justify-between px-4 py-2 min-h-[44px] text-[14px]',
       'pill-link':
-        'bg-transparent text-[var(--primary-text)] hover:text-white p-0 gap-1 text-[14px] font-bold hover:translate-x-0.5 justify-start',
+        'bg-transparent text-[var(--royale-gold)] hover:text-white p-0 gap-1 text-[14px] font-bold hover:translate-x-0.5 justify-start',
     }[variant];
 
     const content = (

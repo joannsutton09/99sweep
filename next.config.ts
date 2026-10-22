@@ -69,6 +69,16 @@ const nextConfig: NextConfig = {
       // Games no longer offered
       ['/games/panda-master', '/games'],
       ['/games/lucky-star', '/games'],
+      // Old live-site (pre-Vercel) URLs
+      ['/affiliate', '/affiliates'],
+      ['/support', '/contact'],
+      ['/privacy-policy', '/privacy'],
+      ['/terms-of-service', '/terms'],
+      ['/register', '/signup'],
+      ['/logout', '/login'],
+      ['/profile', '/login'],
+      ['/cashout', '/login'],
+      ['/transactions', '/login'],
       // Renamed pages
       ['/responsible-play', '/responsible-gaming'],
       ['/game-rules', '/rules'],

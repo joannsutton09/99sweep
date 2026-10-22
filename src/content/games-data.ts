@@ -1,6 +1,6 @@
 /**
  * 99sweepstakes.com - Game catalogue
- * One entry per client-supplied logo. All games share the same house rules
+ * One entry per official logo (public/games/official, same files as home-games.ts). All games share the same house rules
  * (see src/content/rules.ts).
  *
  * SEO: each game carries its own primary/secondary keywords (sourced from the
@@ -8,11 +8,15 @@
  * their old slugs working via 301 redirects in next.config.ts.
  */
 
-import { GameItem } from '@/components/game/game-card';
+import type { GameItem } from '@/components/game/game-card';
+import { homeGames } from '@/content/home-games';
 
 export interface GameDetailItem extends GameItem {
   logo: string;
   logoAlt: string;
+  tileBg: string;
+  /** Lead-form game id (matches home-games.ts). */
+  leadId: string;
   /** Previous brand name, shown once on the game page for search continuity. */
   formerly?: string;
   /** Old URL slug that 301-redirects to the current slug. */
@@ -49,9 +53,12 @@ interface GameInput {
 
 function game(input: GameInput): GameDetailItem {
   const { logoFile, about, ...rest } = input;
+  const home = homeGames.find((h) => h.pageSlug === input.slug);
   return {
     ...rest,
-    logo: `/games/${logoFile}.webp`,
+    tileBg: home?.tileBg ?? '#f7f7f7',
+    leadId: home?.id ?? input.slug,
+    logo: `/games/official/${logoFile}.webp`,
     logoAlt: `${input.title} sweepstakes game logo`,
     aboutParagraphs: [
       about,
@@ -67,7 +74,7 @@ export const gamesCatalogue: GameDetailItem[] = [
     legacySlug: 'ultra-panda',
     title: 'Ultra Thunder',
     formerly: 'Ultra Panda',
-    logoFile: 'ultra-panda',
+    logoFile: 'ultra-thunder',
     primaryKeyword: 'ultra thunder casino',
     secondaryKeywords: ['ultra panda 777', 'ultra panda club', 'ultra panda login'],
     seoTitle: 'Ultra Thunder Casino (formerly Ultra Panda) | 99sweepstakes',
@@ -191,7 +198,7 @@ export const gamesCatalogue: GameDetailItem[] = [
     slug: 'juwa2',
     h1: 'Juwa 2.0: Juwa APK & Online Play',
     title: 'Juwa 2.0',
-    logoFile: 'juwa2',
+    logoFile: 'juwa-2',
     primaryKeyword: 'juwa apk',
     secondaryKeywords: [],
     seoTitle: 'Juwa APK – Play Juwa 2.0 Online | 99sweepstakes',
@@ -211,7 +218,7 @@ export const gamesCatalogue: GameDetailItem[] = [
     legacySlug: 'v-blink',
     title: 'Dragon Fury',
     formerly: 'VBlink',
-    logoFile: 'v-blink',
+    logoFile: 'dragon-fury',
     primaryKeyword: 'dragon fury online',
     secondaryKeywords: ['dragon fury online casino', 'vblink 777 online', 'vblink777 login'],
     seoTitle: 'Dragon Fury Online (formerly VBlink) | 99sweepstakes',
@@ -231,7 +238,7 @@ export const gamesCatalogue: GameDetailItem[] = [
     legacySlug: 'golden-treasure',
     title: 'Royal Treasure',
     formerly: 'Golden Treasure',
-    logoFile: 'golden-treasure',
+    logoFile: 'royal-treasure',
     primaryKeyword: 'royal treasure 777',
     secondaryKeywords: ['royal treasure 777 download', 'golden treasure 777'],
     seoTitle: 'Royal Treasure 777 (formerly Golden Treasure) – Play Now',
@@ -251,7 +258,7 @@ export const gamesCatalogue: GameDetailItem[] = [
     legacySlug: 'e-game',
     title: 'Estar',
     formerly: 'EGame',
-    logoFile: 'e-game',
+    logoFile: 'estar',
     primaryKeyword: 'estar 777',
     secondaryKeywords: [],
     seoTitle: 'Estar 777 (formerly EGame) – Play Online | 99sweepstakes',

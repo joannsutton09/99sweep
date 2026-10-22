@@ -37,12 +37,6 @@ export default function FreeSpinPage() {
 
       {/* Hero Section (Figma 34:1886) */}
       <section className="relative overflow-hidden pt-8 pb-12 text-center">
-        {/* Background Glow */}
-        <div
-          className="pointer-events-none absolute top-10 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-30 blur-[130px]"
-          aria-hidden="true"
-        />
-
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
             <Pill tint="amber" className="shadow-[0_0_24px_rgba(255,197,46,0.3)]">

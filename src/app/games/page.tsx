@@ -38,12 +38,6 @@ export default function GamesCataloguePage() {
 
       {/* Hero Section (Figma 34:1239 / 34:1240, 244h) */}
       <section className="relative overflow-hidden pt-8 pb-10 text-center sm:pt-12 sm:pb-12">
-        {/* Subtle Glow */}
-        <div
-          className="pointer-events-none absolute top-0 left-1/2 h-[400px] w-[860px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-35 blur-[120px]"
-          aria-hidden="true"
-        />
-
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
             <Pill tint="purple">Game Catalogue</Pill>

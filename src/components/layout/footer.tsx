@@ -27,8 +27,8 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="mt-24 w-full border-t border-[var(--border)] border-t-[var(--border-strong)] bg-[var(--bg-deep)]/80 shadow-[0_-20px_60px_rgba(124,61,255,0.12)] backdrop-blur-md">
-      <div className="mx-auto max-w-[1140px] px-6 py-16 sm:py-20">
+    <footer className="royale-band mt-24 w-full border-b-0">
+      <div className="mx-auto max-w-[1140px] px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Column 1: Brand & Responsible Gaming */}
           <div className="flex flex-col items-start gap-4 lg:col-span-5">

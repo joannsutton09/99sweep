@@ -1,54 +1,54 @@
 :root {
-  /* 5.1 Colours — "midnight casino" vibrant refresh */
-  --bg-base: #0d0f18;
-  --bg-deep: #090b13;
-  --bg-input: #151827;
-  --bg-card-solid: #181b2b;
-  --surface: rgba(24, 27, 43, 0.92);
-  --surface-raised: #20243a;
-  --surface-input: #151827;
-  --surface-chip: #262b45;
-  --surface-overlay: rgba(15, 17, 30, 0.96);
-  --border: #2b3150;
-  --border-strong: #454e7c;
-  --border-input: #6f78a8; /* form-field boundary, >= 3:1 vs input bg (WCAG 1.4.11) */
-  --primary: #7c3dff;
-  --primary-hover: #8f57ff; /* light purple for borders / glows */
-  --primary-deep: #6a28ee; /* hover fill behind white text (>= 4.5:1) */
-  --primary-text: #b79cff; /* lighter purple for text/icons on dark (>= 4.5:1) */
-  --accent-magenta: #e629b8;
-  --magenta-btn: #d31fa6; /* magenta stop used behind white button text (>= 4.5:1) */
-  --gold: #ffc52e;
-  --gold-deep: #ff9f1c;
-  --accent: #ffc52e; /* gold: Sweeps Coins, prizes, ratings, jackpot */
-  --success: #19d39a;
+  /* 5.1 Colours — "Arcade Royale" site-wide (bright royal purple, magenta + gold accents) */
+  --bg-base: #3a1478;
+  --bg-deep: #2a1060;
+  --bg-input: #2a1060;
+  --bg-card-solid: #4a1c96;
+  --surface: rgba(74, 28, 150, 0.96);
+  --surface-raised: #5626a8;
+  --surface-input: #2a1060;
+  --surface-chip: #5a2bb0;
+  --surface-overlay: #3d1680;
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: #8a5fe0;
+  --border-input: #b9a0f0; /* form-field boundary, >= 3:1 vs input bg (WCAG 1.4.11) */
+  --primary: #7b2ff7;
+  --primary-hover: #a173ff;
+  --primary-deep: #6a22e0;
+  --primary-text: #e0d0ff;
+  --accent-magenta: #ff3db8;
+  --magenta-btn: #d31fa6;
+  --gold: #ffd23f;
+  --gold-deep: #e39a12;
+  --accent: #ffd23f;
+  --success: #3ef0a8;
   --danger: #ef4444;
-  --danger-text: #ff7a85; /* red for error text on dark surfaces (>= 4.5:1) */
-  --danger-strong: #d62839; /* solid red behind white text */
-  --on-gold: #0d0f18; /* dark text on gold / green / amber surfaces */
+  --danger-text: #ffc2c8;
+  --danger-strong: #d62839;
+  --on-gold: #1b0d00;
   --text-strong: #ffffff;
-  --text-heading: #f8f7ff;
-  --text-body: #c1c6db;
-  --text-body-strong: #dfe3f2; /* descriptions on cards */
-  --text-muted: #98a0bf;
-  --text-hero-tag: #d6e2ff;
+  --text-heading: #ffffff;
+  --text-body: #ede6ff;
+  --text-body-strong: #f4efff;
+  --text-muted: #d9ccff;
+  --text-hero-tag: #f4efff;
 
   /* Gradients */
   --gradient-brand: linear-gradient(90deg, #7c3dff 0%, #e629b8 55%, #ffc52e 100%);
-  --gradient-cta: linear-gradient(135deg, #7c3dff 0%, #d31fa6 100%);
+  --gradient-cta: linear-gradient(135deg, #7b2ff7 0%, #d31fa6 100%);
   --gradient-banner: linear-gradient(115deg, #6a28ee 0%, #c71a9c 58%, #e0481f 100%);
   --gradient-gold: linear-gradient(135deg, #ffd45c 0%, #ff9f1c 100%);
-  --gradient-surface: linear-gradient(160deg, #20243b 0%, #171a2c 100%);
-  --wheel-a: #2a2f63;
-  --wheel-b: #1d2150;
-  --gradient-surface-raised: linear-gradient(160deg, #272c49 0%, #1b1f35 100%);
+  --gradient-surface: linear-gradient(170deg, #5626a8 0%, #45198f 100%);
+  --wheel-a: #5a22a8;
+  --wheel-b: #3a1478;
+  --gradient-surface-raised: linear-gradient(180deg, #5424a6 0%, #431a8e 100%);
 
   /* Tint Recipes */
-  --tint-purple-bg: rgba(124, 61, 255, 0.16);
+  --tint-purple-bg: rgba(255, 255, 255, 0.12);
   --tint-purple-bg-badge: rgba(124, 61, 255, 0.22);
-  --tint-purple-border: rgba(124, 61, 255, 0.4);
+  --tint-purple-border: rgba(255, 210, 63, 0.5);
   --tint-purple-border-badge: rgba(155, 112, 255, 0.55);
-  --tint-purple-text: #e9e1ff;
+  --tint-purple-text: #fff1a8;
   --tint-purple-badge-text: #c9b6ff;
 
   --tint-amber-bg: rgba(255, 197, 46, 0.12);
@@ -70,7 +70,7 @@
   --tint-magenta-border: rgba(230, 41, 184, 0.45);
   --tint-magenta-text: #ff7ad9;
 
-  --tint-nav-active-bg: rgba(124, 61, 255, 0.32);
+  --tint-nav-active-bg: rgba(255, 210, 63, 0.18);
 
   /* 5.3 Radii */
   --radius-pill: 9999px;
@@ -94,7 +94,7 @@
   --shadow-magenta-glow: 0 8px 26px rgba(230, 41, 184, 0.4);
   --shadow-green-glow: 0 8px 22px rgba(25, 211, 154, 0.35);
   --shadow-green-glow-sm: 0 6px 14px rgba(25, 211, 154, 0.3);
-  --shadow-card: 0 10px 30px rgba(4, 5, 14, 0.5);
+  --shadow-card: 0 8px 20px rgba(20, 4, 50, 0.3);
   --shadow-card-hover:
     0 18px 44px rgba(4, 5, 14, 0.6), 0 0 0 1px rgba(124, 61, 255, 0.55),
     0 0 32px rgba(124, 61, 255, 0.28);

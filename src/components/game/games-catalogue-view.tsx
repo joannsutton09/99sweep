@@ -5,7 +5,6 @@ import { SearchInput } from '@/components/ui/search-input';
 import { GameCard, GameItem } from '@/components/game/game-card';
 import { PlayModal } from '@/components/game/play-modal';
 import { searchGames } from '@/lib/games';
-import { GAME_COUNT } from '@/content/games-data';
 
 export const GamesCatalogueView: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -18,7 +17,7 @@ export const GamesCatalogueView: React.FC = () => {
     <>
       <div className="glass-card mb-10 flex flex-col items-center justify-between gap-4 rounded-[24px] p-6 sm:flex-row">
         <p className="font-['Inter'] text-[15px] text-[var(--text-body)]" aria-live="polite">
-          Showing {games.length} of {GAME_COUNT} games
+          {query ? `${games.length} matching games` : 'Pick a game to see its details and rules'}
         </p>
         <div className="w-full sm:w-72">
           <SearchInput
@@ -52,7 +51,7 @@ export const GamesCatalogueView: React.FC = () => {
           </p>
           <button
             onClick={() => setQuery('')}
-            className="bg-gradient-cta shadow-cta-glow mt-6 min-h-[48px] rounded-xl px-7 font-['Inter'] text-[15px] font-extrabold text-white transition-all hover:brightness-105"
+            className="royale-btn-gold mt-6 min-h-[48px] px-7 text-[15px]"
           >
             Show all games
           </button>

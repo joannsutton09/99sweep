@@ -37,12 +37,6 @@ export default function AboutPage() {
 
       {/* SEO Header & Understanding Sweepstakes Section (Figma 85:194) */}
       <section className="relative overflow-hidden pt-8 pb-16">
-        {/* Radial Glow */}
-        <div
-          className="pointer-events-none absolute top-10 left-1/2 h-[440px] w-[860px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-35 blur-[140px]"
-          aria-hidden="true"
-        />
-
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="text-center">
             <Pill tint="purple">{seoSectionContent.eyebrow}</Pill>

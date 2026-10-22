@@ -31,12 +31,6 @@ export default function BlogPage() {
 
       {/* Hero Section (Figma 34:2169, 240h) */}
       <section className="relative overflow-hidden pt-8 pb-12 text-center">
-        {/* Subtle Glow */}
-        <div
-          className="pointer-events-none absolute top-10 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[var(--accent-magenta)] opacity-35 blur-[130px]"
-          aria-hidden="true"
-        />
-
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
             <Pill tint="purple">99SWEEPSTAKES BLOG</Pill>

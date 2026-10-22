@@ -15,12 +15,11 @@
 
   body {
     background-color: var(--bg-base);
-    /* "Midnight casino" atmosphere: layered purple / magenta / gold glows over deep indigo */
+    /* Royale atmosphere: bright royal purple with magenta + gold glows (scrolls with page) */
     background-image:
-      radial-gradient(1100px 720px at 12% -6%, rgba(124, 61, 255, 0.34), transparent 62%),
-      radial-gradient(900px 620px at 96% 4%, rgba(230, 41, 184, 0.2), transparent 62%),
-      radial-gradient(1000px 700px at 50% 108%, rgba(124, 61, 255, 0.2), transparent 60%),
-      radial-gradient(700px 500px at 88% 70%, rgba(255, 197, 46, 0.07), transparent 65%);
+      radial-gradient(70% 40% at 90% 0%, rgba(255, 61, 184, 0.3), transparent 70%),
+      radial-gradient(60% 35% at 0% 8%, rgba(255, 210, 63, 0.14), transparent 70%),
+      linear-gradient(180deg, #4b1c8c 0%, #3a1478 35%, #3a1478 70%, #451a8a 100%);
     background-repeat: no-repeat;
     color: var(--text-body);
     font-family: var(--font-inter), sans-serif;
@@ -268,8 +267,8 @@
 
   .glass-nav {
     /* solid fill instead of backdrop-filter: blurring a fixed bar on every scroll frame was the main jank source */
-    background: rgba(32, 14, 74, 0.97);
-    border: 1px solid var(--border-strong);
+    background: #4a1c96;
+    border: 1px solid rgba(255, 210, 63, 0.45);
   }
 
   .glass-card {
@@ -405,6 +404,11 @@
   .royale-input::placeholder {
     color: #c9b8f0;
   }
+  .royale-section-title {
+    font-family: var(--font-outfit), sans-serif;
+    font-weight: 900;
+    color: #fff;
+  }
   .royale-home :focus-visible {
     outline: 3px solid #ffe066;
     outline-offset: 2px;
@@ -445,8 +449,39 @@
   }
 }
 
-@keyframes royale-twinkle { 0%,100% { opacity:.25; transform:scale(.8) rotate(0) } 50% { opacity:1; transform:scale(1.15) rotate(15deg) } }
-@keyframes royale-pop-in { 0% { transform:scale(.6); opacity:0 } 70% { transform:scale(1.08) } 100% { transform:scale(1); opacity:1 } }
-.royale-sparkle { animation: royale-twinkle 1.6s ease-in-out infinite; }
-.royale-pop { animation: royale-pop-in .4s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .royale-sparkle, .royale-pop { animation: none; } }
+@keyframes royale-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(15deg);
+  }
+}
+@keyframes royale-pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.royale-sparkle {
+  animation: royale-twinkle 1.6s ease-in-out infinite;
+}
+.royale-pop {
+  animation: royale-pop-in 0.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .royale-sparkle,
+  .royale-pop {
+    animation: none;
+  }
+}

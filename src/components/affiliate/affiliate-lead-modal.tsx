@@ -60,7 +60,7 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
       role="dialog"
       aria-modal="true"
       aria-labelledby="affiliate-modal-title"
-      className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md duration-200"
+      className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 duration-200"
     >
       <GlassCard
         radius={24}

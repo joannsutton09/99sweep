@@ -46,12 +46,15 @@ export default function RulesPage() {
           </Link>{' '}
           covered below.
         </p>
-        <nav aria-label="Rules sections" className="mt-6 flex flex-wrap justify-center gap-2">
+        <nav
+          aria-label="Rules sections"
+          className="royale-chips -mx-6 mt-6 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+        >
           {rulesSections.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="rounded-full border border-[var(--border-strong)] px-4 py-2 font-['Inter'] text-[14px] font-bold text-[var(--text-heading)] hover:text-white"
+              className="shrink-0 rounded-full border border-[var(--border-strong)] px-4 py-2 font-['Inter'] text-[14px] font-bold whitespace-nowrap text-[var(--text-heading)] hover:text-white"
             >
               {s.title}
             </a>

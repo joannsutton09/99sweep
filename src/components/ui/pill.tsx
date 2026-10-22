@@ -49,7 +49,7 @@ export const Pill: React.FC<PillProps> = ({
       {hasDot && (
         <span className="relative flex h-2 w-2">
           <span
-            className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${dotClasses}`}
+            className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${dotClasses}`}
           />
           <span className={`relative inline-flex h-2 w-2 rounded-full ${dotClasses}`} />
         </span>

@@ -1,16 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { Breadcrumbs } from '@/components/ui/breadcrumbs';
-import { Pill } from '@/components/ui/pill';
-import { GlassCard } from '@/components/ui/glass-card';
-import { GameCard } from '@/components/game/game-card';
-import { GameLogo } from '@/components/game/game-art';
-import { GameDetailActions } from '@/components/game/game-detail-actions';
-import { RulesSummary } from '@/components/rules/rules-summary';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ChevronDown, Play } from 'lucide-react';
+import { Breadcrumbs } from '@/components/ui/breadcrumbs';
+import { GameLogo } from '@/components/game/game-art';
+import { LeadRow } from '@/components/home/royale/chat-hero';
+import { RulesSummary } from '@/components/rules/rules-summary';
+import { BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
 import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, breadcrumbItems } from '@/lib/seo';
+import { gameFaqs, gameHowToSteps } from '@/content/game-page';
 
 const SITE = 'https://99sweepstakes.com';
 
@@ -28,7 +28,6 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
   const { slug } = await params;
   const game = getGameBySlug(slug);
   if (!game) return { title: 'Game Not Found | 99sweepstakes' };
-
   return buildMetadata({
     path: `/games/${game.slug}`,
     title: game.seoTitle,
@@ -44,25 +43,20 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   if (!game) notFound();
 
   const otherGames = getOtherGames(game, 4);
-
-  const breadcrumbsSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-      { '@type': 'ListItem', position: 2, name: 'All Games', item: `${SITE}/games` },
-      { '@type': 'ListItem', position: 3, name: game.title, item: `${SITE}/games/${game.slug}` },
-    ],
-  };
+  const faqs = gameFaqs(game.title);
+  const steps = gameHowToSteps(game.title);
 
   return (
     <div className="pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
+      <BreadcrumbJsonLd
+        items={breadcrumbItems([
+          { name: 'All Games', path: '/games' },
+          { name: game.title, path: `/games/${game.slug}` },
+        ])}
       />
+      <FaqPageJsonLd faqs={faqs} />
 
-      <div className="mx-auto max-w-[1140px] px-6 pt-4">
+      <div className="mx-auto max-w-[1140px] px-4 pt-4 sm:px-6">
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
@@ -72,78 +66,134 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         />
       </div>
 
-      <section className="mx-auto max-w-[1140px] px-6 pt-4">
-        <GlassCard
-          radius={32}
-          borderStrong
-          className="flex flex-col items-center gap-8 p-6 sm:p-12 lg:flex-row lg:gap-12 lg:p-14"
-        >
+      {/* Hero: big official logo, H1, intro, Play Now + WhatsApp lead */}
+      <section className="mx-auto max-w-[1140px] px-4 pt-4 sm:px-6">
+        <div className="royale-panel flex flex-col items-center gap-6 rounded-3xl p-5 text-center sm:p-10 lg:flex-row lg:gap-12 lg:text-left">
           <GameLogo
             src={game.logo}
             alt={game.logoAlt}
+            bg={game.tileBg}
             priority
-            sizes="(max-width: 1024px) 80vw, 360px"
-            className="w-full max-w-[360px] shrink-0 rounded-[24px] border-2 border-[var(--border-strong)] shadow-[0_0_50px_rgba(124,61,255,0.35)]"
+            sizes="(max-width: 1024px) 70vw, 360px"
+            className="royale-tile w-full max-w-[200px] shrink-0 rounded-3xl sm:max-w-[340px]"
           />
-          <div className="flex w-full flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Pill tint="purple">Sweepstakes Game</Pill>
-            </div>
-            <h1 className="mt-4 font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-[var(--text-strong)] sm:text-4xl lg:text-[48px]">
+          <div className="flex w-full min-w-0 flex-col items-center lg:items-start">
+            <h1 className="font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-white sm:text-5xl">
               {game.h1}
             </h1>
-            <p className="mt-4 font-['Inter'] text-[17px] leading-relaxed text-[var(--text-body)] sm:text-[18px]">
+            <p className="text-royale-muted mt-3 text-[16px] leading-relaxed sm:text-lg">
               {game.intro}
             </p>
-            <div className="mt-8">
-              <GameDetailActions game={game} />
-            </div>
-          </div>
-        </GlassCard>
-      </section>
-
-      <section className="mx-auto mt-12 max-w-[1140px] px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-10 lg:col-span-8">
-            <div className="glass-card-strong rounded-[24px] p-8 sm:p-10">
-              <h2 className="font-['Outfit'] text-2xl font-black text-white sm:text-[30px]">
-                {game.aboutHeading}
-              </h2>
-              <div className="mt-6 space-y-5 font-['Inter'] text-[17px] leading-[28px] text-[var(--text-body)]">
-                {game.aboutParagraphs.map((para) => (
-                  <p key={para}>{para}</p>
-                ))}
-                <p>
-                  Compare it with{' '}
-                  <Link href="/games" className="font-bold text-[var(--accent)] underline">
-                    all sweepstakes games
-                  </Link>{' '}
-                  or read the{' '}
-                  <Link href="/rules" className="font-bold text-[var(--accent)] underline">
-                    sweepstakes game rules
-                  </Link>{' '}
-                  that apply to {game.title}.
-                </p>
-              </div>
-            </div>
-            <RulesSummary heading={`${game.title} Bonus & Cash-Out Rules`} />
-          </div>
-
-          <div className="lg:col-span-4">
-            <div className="sticky top-28">
-              <div className="glass-card-strong rounded-[24px] p-6 sm:p-7">
-                <h2 className="mb-5 font-['Outfit'] text-[22px] font-extrabold text-white">
-                  More Sweepstakes Games
-                </h2>
-                <div className="flex flex-col gap-3.5">
-                  {otherGames.map((g) => (
-                    <GameCard key={g.slug} game={g} variant="similar" />
-                  ))}
-                </div>
-              </div>
+            <a
+              href="#get-started"
+              className="royale-btn-gold mt-6 w-full max-w-[340px] justify-center py-3.5 text-lg"
+            >
+              <Play className="h-5 w-5 fill-current" aria-hidden /> Play Now
+            </a>
+            <div id="get-started" className="mt-4 w-full max-w-[340px] scroll-mt-32">
+              <p className="mb-2 text-sm font-semibold text-white">
+                Leave your WhatsApp number and we&apos;ll set up {game.title} for you.
+              </p>
+              <LeadRow game={{ id: game.leadId, name: game.title }} location="Game Page" />
             </div>
           </div>
         </div>
+      </section>
+
+      {/* How to play */}
+      <section className="mx-auto mt-12 max-w-[1140px] px-4 sm:px-6">
+        <h2 className="royale-section-title text-center text-2xl sm:text-3xl">
+          How to play {game.title}
+        </h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="royale-card rounded-2xl p-5">
+              <span className="royale-text-gradient font-['Outfit'] text-4xl font-black">
+                {i + 1}
+              </span>
+              <h3 className="mt-1 font-['Outfit'] text-lg font-extrabold text-white">{s.title}</h3>
+              <p className="text-royale-muted mt-1 text-sm">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* About + rules */}
+      <section className="mx-auto mt-12 grid max-w-[1140px] gap-6 px-4 sm:px-6 lg:grid-cols-2">
+        <div className="royale-card rounded-3xl p-6 sm:p-8">
+          <h2 className="royale-section-title text-2xl">{game.aboutHeading}</h2>
+          <div className="text-royale-muted mt-4 space-y-4 text-[16px] leading-relaxed">
+            {game.aboutParagraphs.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+            <p>
+              Compare it with{' '}
+              <Link href="/games" className="text-royale-gold font-bold underline">
+                all sweepstakes games
+              </Link>{' '}
+              or read the{' '}
+              <Link href="/rules" className="text-royale-gold font-bold underline">
+                sweepstakes game rules
+              </Link>{' '}
+              that apply to {game.title}.
+            </p>
+          </div>
+        </div>
+        <RulesSummary heading={`${game.title} Bonus & Cash-Out Rules`} />
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto mt-12 max-w-[860px] px-4 sm:px-6">
+        <h2 className="royale-section-title text-center text-2xl sm:text-3xl">{game.title} FAQ</h2>
+        <div className="royale-faq mt-6 flex flex-col gap-3">
+          {faqs.map((f) => (
+            <details
+              key={f.id}
+              className="group border-royale-border bg-royale-surface rounded-2xl border px-5"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-['Outfit'] font-bold text-white">
+                {f.question}
+                <ChevronDown
+                  className="text-royale-gold h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <p className="text-royale-muted pb-4 text-[15px] leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Related games */}
+      <section className="mx-auto mt-12 max-w-[1140px] px-4 sm:px-6">
+        <h2 className="royale-section-title text-center text-2xl sm:text-3xl">
+          More sweepstakes games
+        </h2>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+          {otherGames.map((g) => (
+            <li key={g.slug} className="royale-card flex flex-col rounded-2xl p-3">
+              <Link href={`/games/${g.slug}`} className="block">
+                <GameLogo
+                  src={g.logo}
+                  alt={g.logoAlt}
+                  bg={g.tileBg}
+                  sizes="(max-width:768px) 45vw, 240px"
+                  className="royale-tile w-full rounded-xl"
+                />
+                <h3 className="mt-3 font-['Outfit'] text-base font-extrabold text-white">
+                  {g.title}
+                </h3>
+              </Link>
+              <Link
+                href={`/games/${g.slug}`}
+                className="royale-btn-gold mt-3 justify-center py-2 text-sm"
+                aria-label={`Play ${g.title}`}
+              >
+                <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

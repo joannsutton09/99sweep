@@ -166,7 +166,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
 
       {/* Result Display */}
       {prize && (
-        <div className="shadow-green-glow mt-8 animate-bounce rounded-full border-2 border-[var(--success)] bg-[var(--tint-green-bg-result)] px-6 py-3 text-center">
+        <div className="shadow-green-glow mt-8 rounded-full border-2 border-[var(--success)] bg-[var(--tint-green-bg-result)] px-6 py-3 text-center">
           <span className="font-['Outfit'] text-lg font-black text-[var(--success)]">
             🎉 You Won: {prize.label}! Added to your wallet!
           </span>

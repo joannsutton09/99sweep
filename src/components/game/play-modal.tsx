@@ -133,7 +133,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="play-modal-title"
-      className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md duration-200"
+      className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 duration-200"
     >
       <GlassCard
         radius={24}
@@ -212,7 +212,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           <div
             className={`mb-4 rounded-xl p-2.5 text-sm font-bold ${
               winMessage.includes('WINNER')
-                ? 'animate-bounce border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
                 : 'border border-red-500/20 bg-red-500/10 text-red-400'
             }`}
           >

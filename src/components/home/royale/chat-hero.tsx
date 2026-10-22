@@ -9,7 +9,13 @@ import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
 
 const GREETING = 'Tap Any Game to get free credits and start playing';
-function LeadRow({ game }: { game: HomeGame }) {
+export function LeadRow({
+  game,
+  location = 'Hero Chat',
+}: {
+  game: Pick<HomeGame, 'id' | 'name'>;
+  location?: string;
+}) {
   const [whatsapp, setWhatsapp] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -27,7 +33,7 @@ function LeadRow({ game }: { game: HomeGame }) {
       });
       const data = (await res.json()) as { ok: boolean; error?: string };
       if (!data.ok) throw new Error(data.error || 'Something went wrong');
-      track('cta_click', { cta: 'Lead Submit', location: 'Hero Chat' });
+      track('cta_click', { cta: 'Lead Submit', location });
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
@@ -95,7 +101,8 @@ export function ChatHero() {
 
   function pick(g: HomeGame) {
     setSelected(g);
-    if (window.innerWidth < 1024) document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (window.innerWidth < 1024)
+      document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     track('cta_click', { cta: `Chat pick ${g.name}`, location: 'Hero Chat' });
   }
 
@@ -121,7 +128,10 @@ export function ChatHero() {
       </div>
 
       {selected ? (
-        <div key={selected.id} className="royale-fade-in flex flex-col items-center gap-4 py-2 text-center lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-x-6 lg:gap-y-3 lg:text-left">
+        <div
+          key={selected.id}
+          className="royale-fade-in flex flex-col items-center gap-4 py-2 text-center lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-x-6 lg:gap-y-3 lg:text-left"
+        >
           <button
             type="button"
             onClick={() => setSelected(null)}
@@ -129,19 +139,43 @@ export function ChatHero() {
           >
             <ArrowLeft className="mr-1 inline h-4 w-4" aria-hidden /> All games
           </button>
-          <span className="royale-pop rounded-full bg-[#4dffb8]/20 lg:col-span-2 lg:justify-self-start px-3 py-1 text-xs font-extrabold tracking-wide text-[#4dffb8] uppercase">
+          <span className="royale-pop rounded-full bg-[#4dffb8]/20 px-3 py-1 text-xs font-extrabold tracking-wide text-[#4dffb8] uppercase lg:col-span-2 lg:justify-self-start">
             🎉 Free play unlocked!
           </span>
           <div className="relative lg:row-span-4">
-            <span aria-hidden className="royale-sparkle absolute -top-3 -left-4 text-2xl">✨</span>
-            <span aria-hidden className="royale-sparkle absolute -right-4 top-6 text-xl [animation-delay:.4s]">⭐</span>
-            <span aria-hidden className="royale-sparkle absolute -bottom-2 -left-3 text-lg [animation-delay:.8s]">💰</span>
-            <span aria-hidden className="royale-sparkle absolute -right-3 -bottom-3 text-2xl [animation-delay:1.2s]">✨</span>
-            <GameTile game={selected} sizes="200px" priority className="w-[170px] lg:w-[150px] rounded-2xl shadow-[0_0_30px_rgba(255,210,63,.45)] sm:w-[200px] lg:w-[150px]" />
+            <span aria-hidden className="royale-sparkle absolute -top-3 -left-4 text-2xl">
+              ✨
+            </span>
+            <span
+              aria-hidden
+              className="royale-sparkle absolute top-6 -right-4 text-xl [animation-delay:.4s]"
+            >
+              ⭐
+            </span>
+            <span
+              aria-hidden
+              className="royale-sparkle absolute -bottom-2 -left-3 text-lg [animation-delay:.8s]"
+            >
+              💰
+            </span>
+            <span
+              aria-hidden
+              className="royale-sparkle absolute -right-3 -bottom-3 text-2xl [animation-delay:1.2s]"
+            >
+              ✨
+            </span>
+            <GameTile
+              game={selected}
+              sizes="200px"
+              priority
+              className="w-[170px] rounded-2xl shadow-[0_0_30px_rgba(255,210,63,.45)] sm:w-[200px] lg:w-[150px]"
+            />
           </div>
           <p className="font-['Outfit'] text-2xl font-black sm:text-3xl">{selected.name}</p>
-          <p className="royale-text-gradient -mt-2 font-['Outfit'] text-lg font-extrabold">Big wins await!</p>
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-bold text-white">
+          <p className="royale-text-gradient -mt-2 font-['Outfit'] text-lg font-extrabold">
+            Big wins await!
+          </p>
+          <ul className="flex flex-wrap justify-center gap-2 text-xs font-bold text-white lg:justify-start">
             <li className="rounded-full bg-white/12 px-2.5 py-1">🎁 Free credits ready</li>
             <li className="rounded-full bg-white/12 px-2.5 py-1">⚡ Instant setup</li>
             <li className="rounded-full bg-white/12 px-2.5 py-1">🔥 Hot jackpots</li>
@@ -149,7 +183,9 @@ export function ChatHero() {
           <Link
             href={gamePageHref(selected)}
             className="royale-btn-gold w-full max-w-[340px] justify-center py-4 text-xl lg:col-span-2 lg:max-w-none lg:py-3"
-            onClick={() => track('cta_click', { cta: `Play ${selected.name}`, location: 'Hero Chat' })}
+            onClick={() =>
+              track('cta_click', { cta: `Play ${selected.name}`, location: 'Hero Chat' })
+            }
           >
             <Play className="h-6 w-6 fill-current" aria-hidden /> Play Now
           </Link>
@@ -173,7 +209,12 @@ export function ChatHero() {
               onClick={() => pick(g)}
               className="flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px]"
             >
-              <GameTile game={g} sizes="(min-width: 640px) 92px, 80px" priority={i < 5} className="w-full rounded-xl" />
+              <GameTile
+                game={g}
+                sizes="(min-width: 640px) 92px, 80px"
+                priority={i < 5}
+                className="w-full rounded-xl"
+              />
               <span className="w-full text-center text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:min-h-[2.5em] sm:text-xs">
                 {g.name}
               </span>

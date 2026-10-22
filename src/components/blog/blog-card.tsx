@@ -47,7 +47,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ post, className = '' }) => {
             <Pill
               tint={post.categoryTint ?? categoryTint(post.category)}
               size="sm"
-              className="bg-[var(--bg-base)]/80 backdrop-blur-sm"
+              className="bg-[var(--bg-base)]/80"
             >
               {post.category}
             </Pill>

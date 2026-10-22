@@ -11,6 +11,8 @@ export interface GameItem {
   description?: string;
   logo?: string;
   logoAlt?: string;
+  /** Background colour of the official logo artwork. */
+  tileBg?: string;
 }
 
 export type GameCardVariant = 'catalogue' | 'home-grid' | 'mini' | 'similar';
@@ -42,6 +44,7 @@ export const GameCard: React.FC<GameCardProps> = ({
           className={`flex w-full items-center gap-4 p-3 ${className}`}
         >
           <GameLogo
+            bg={game.tileBg}
             src={logoOf(game)}
             alt={altOf(game)}
             sizes="96px"
@@ -75,6 +78,7 @@ export const GameCard: React.FC<GameCardProps> = ({
     >
       <Link href={`/games/${game.slug}`} className="block">
         <GameLogo
+          bg={game.tileBg}
           src={logoOf(game)}
           alt={altOf(game)}
           className="w-full rounded-xl border border-white/20 transition-transform duration-300 group-hover:scale-[1.02]"
