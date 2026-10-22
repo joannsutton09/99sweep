@@ -47,7 +47,7 @@ export const CookieConsentBanner: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => {
-      if (window.scrollY > 40) {
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 600) {
         setScrolled(true);
         window.removeEventListener('scroll', onScroll);
       }
