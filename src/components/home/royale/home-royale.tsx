@@ -83,7 +83,7 @@ export function HomeRoyale() {
   return (
     <div className="royale-home text-royale-text relative -mt-[110px] overflow-hidden pt-[110px] pb-24 lg:pb-0">
       {/* 1. HERO */}
-      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:pt-10 lg:pb-20">
+      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-10 lg:pb-20">
         <div className="flex flex-col items-start">
           <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
             <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent · 13 games

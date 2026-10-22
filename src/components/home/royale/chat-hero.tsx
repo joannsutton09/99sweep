@@ -8,7 +8,7 @@ import { homeGames, gamePageHref, type HomeGame } from '@/content/home-games';
 import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
 
-const GREETING = 'Hey! Which game do you want to play today?';
+const GREETING = 'Tap Any Game to get free credits and start playing';
 const RM_QUERY = '(prefers-reduced-motion: reduce)';
 
 function usePrefersReducedMotion() {
@@ -90,10 +90,11 @@ function LeadRow({ game }: { game: HomeGame }) {
       aria-label="Claim your free play bonus"
       className="flex flex-col gap-1.5"
     >
-      <label htmlFor="lead-wa" className="flex items-center gap-1.5 text-sm font-bold">
-        <Gift className="text-royale-gold h-4 w-4" aria-hidden /> Claim your free play bonus
+      <label htmlFor="lead-wa" className="sr-only">
+        WhatsApp number to claim your free play bonus
       </label>
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
+        <Gift className="text-royale-gold h-5 w-5 shrink-0" aria-hidden />
         <input type="hidden" name="game" value={game.id} />
         <input
           id="lead-wa"
@@ -159,7 +160,7 @@ export function ChatHero() {
         role="listbox"
         aria-label="Choose a game"
         aria-orientation="horizontal"
-        className="royale-chips -mx-3.5 flex snap-x gap-2 overflow-x-auto px-3.5 pt-1 pb-1 sm:mx-0 sm:grid sm:grid-cols-7 sm:overflow-visible sm:px-0"
+        className="royale-chips -mx-3.5 flex snap-x gap-2 overflow-x-auto px-3.5 pt-1 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
       >
         {homeGames.map((g, i) => {
           const isSel = selected?.id === g.id;
@@ -171,12 +172,12 @@ export function ChatHero() {
               aria-selected={isSel}
               aria-label={g.name}
               onClick={() => pick(g)}
-              className={`flex w-[64px] shrink-0 snap-start flex-col items-center gap-1 rounded-xl p-1 sm:w-auto ${
+              className={`flex w-[80px] shrink-0 snap-start flex-col items-center gap-1 rounded-xl p-1 sm:w-[106px] ${
                 isSel ? 'bg-royale-gold/25 ring-royale-gold ring-2' : ''
               }`}
             >
-              <GameTile game={g} sizes="64px" priority={i < 5} className="w-full rounded-xl" />
-              <span className="w-full truncate text-center text-[10px] leading-tight font-semibold">
+              <GameTile game={g} sizes="(min-width: 640px) 106px, 80px" priority={i < 5} className="w-full rounded-xl" />
+              <span className="min-h-[2.5em] w-full text-center text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:text-xs">
                 {g.name}
               </span>
             </button>
@@ -184,23 +185,17 @@ export function ChatHero() {
         })}
       </div>
 
-      {/* Fixed-height reply area: selecting a game never pushes the page around */}
-      <div
-        aria-live="polite"
-        className="flex min-h-[156px] flex-col justify-center gap-2.5 rounded-2xl bg-[#2a1060]/70 p-3"
-      >
-        {selected ? (
-          <>
+      <div aria-live="polite">
+        {selected && (
+          <div
+            key={selected.id}
+            className="royale-fade-in flex flex-col gap-2.5 rounded-2xl bg-[#2a1060]/70 p-3"
+          >
             <div className="flex items-center gap-3">
               <GameTile game={selected} sizes="48px" className="w-12 shrink-0 rounded-lg" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-['Outfit'] text-base leading-tight sm:text-lg font-black">
+                <p className="font-['Outfit'] text-base leading-tight font-black sm:text-lg">
                   {selected.name}
-                </p>
-                <p className="text-royale-muted truncate text-xs">
-                  {selected.formerly
-                    ? `formerly ${selected.formerly}`
-                    : 'Great pick, ready when you are'}
                 </p>
               </div>
               <Link
@@ -213,12 +208,8 @@ export function ChatHero() {
                 <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
               </Link>
             </div>
-            <LeadRow key={selected.id} game={selected} />
-          </>
-        ) : (
-          <p className="text-royale-muted text-center text-sm font-semibold">
-            Tap a game above to get your Play Now link and free play bonus.
-          </p>
+            <LeadRow game={selected} />
+          </div>
         )}
       </div>
     </div>
