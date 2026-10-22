@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Gift, Play, CheckCircle2 } from 'lucide-react';
+import { Gift, Play, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { homeGames, gamePageHref, type HomeGame } from '@/content/home-games';
 import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
@@ -95,6 +95,7 @@ export function ChatHero() {
 
   function pick(g: HomeGame) {
     setSelected(g);
+    document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     track('cta_click', { cta: `Chat pick ${g.name}`, location: 'Hero Chat' });
   }
 
@@ -119,61 +120,67 @@ export function ChatHero() {
         </div>
       </div>
 
-      <div
-        role="listbox"
-        aria-label="Choose a game"
-                className="grid grid-cols-4 gap-x-1.5 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-2"
-      >
-        {homeGames.map((g, i) => {
-          const isSel = selected?.id === g.id;
-          return (
+      {selected ? (
+        <div key={selected.id} className="royale-fade-in flex flex-col items-center gap-4 py-2 text-center">
+          <button
+            type="button"
+            onClick={() => setSelected(null)}
+            className="self-start text-sm font-semibold text-white/80 hover:text-white"
+          >
+            <ArrowLeft className="mr-1 inline h-4 w-4" aria-hidden /> All games
+          </button>
+          <span className="royale-pop rounded-full bg-[#4dffb8]/20 px-3 py-1 text-xs font-extrabold tracking-wide text-[#4dffb8] uppercase">
+            🎉 Free play unlocked!
+          </span>
+          <div className="relative">
+            <span aria-hidden className="royale-sparkle absolute -top-3 -left-4 text-2xl">✨</span>
+            <span aria-hidden className="royale-sparkle absolute -right-4 top-6 text-xl [animation-delay:.4s]">⭐</span>
+            <span aria-hidden className="royale-sparkle absolute -bottom-2 -left-3 text-lg [animation-delay:.8s]">💰</span>
+            <span aria-hidden className="royale-sparkle absolute -right-3 -bottom-3 text-2xl [animation-delay:1.2s]">✨</span>
+            <GameTile game={selected} sizes="200px" priority className="w-[170px] rounded-2xl shadow-[0_0_30px_rgba(255,210,63,.45)] sm:w-[200px]" />
+          </div>
+          <p className="font-['Outfit'] text-2xl font-black sm:text-3xl">{selected.name}</p>
+          <p className="royale-text-gradient -mt-2 font-['Outfit'] text-lg font-extrabold">Big wins await!</p>
+          <ul className="flex flex-wrap justify-center gap-2 text-xs font-bold text-white">
+            <li className="rounded-full bg-white/12 px-2.5 py-1">🎁 Free credits ready</li>
+            <li className="rounded-full bg-white/12 px-2.5 py-1">⚡ Instant setup</li>
+            <li className="rounded-full bg-white/12 px-2.5 py-1">🔥 Hot jackpots</li>
+          </ul>
+          <Link
+            href={gamePageHref(selected)}
+            className="royale-btn-gold w-full max-w-[340px] justify-center py-4 text-xl"
+            onClick={() => track('cta_click', { cta: `Play ${selected.name}`, location: 'Hero Chat' })}
+          >
+            <Play className="h-6 w-6 fill-current" aria-hidden /> Play Now
+          </Link>
+          <div className="w-full max-w-[340px]" aria-live="polite">
+            <LeadRow game={selected} />
+          </div>
+        </div>
+      ) : (
+        <div
+          role="listbox"
+          aria-label="Choose a game"
+          className="grid grid-cols-4 gap-x-1.5 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-2"
+        >
+          {homeGames.map((g, i) => (
             <button
               key={g.id}
               type="button"
               role="option"
-              aria-selected={isSel}
+              aria-selected={false}
               aria-label={g.name}
               onClick={() => pick(g)}
-              className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px] ${
-                isSel ? 'bg-royale-gold/25 ring-royale-gold ring-2' : ''
-              }`}
+              className="flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px]"
             >
               <GameTile game={g} sizes="(min-width: 640px) 92px, 80px" priority={i < 5} className="w-full rounded-xl" />
-              <span className="w-full text-center sm:min-h-[2.5em] text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:text-xs">
+              <span className="w-full text-center text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:min-h-[2.5em] sm:text-xs">
                 {g.name}
               </span>
             </button>
-          );
-        })}
-      </div>
-
-      <div aria-live="polite">
-        {selected && (
-          <div
-            key={selected.id}
-            className="royale-fade-in flex flex-col gap-2.5 rounded-2xl bg-[#2a1060]/70 p-3"
-          >
-            <div className="flex items-center gap-3">
-              <GameTile game={selected} sizes="48px" className="w-12 shrink-0 rounded-lg" />
-              <div className="min-w-0 flex-1">
-                <p className="font-['Outfit'] text-base leading-tight font-black sm:text-lg">
-                  {selected.name}
-                </p>
-              </div>
-              <Link
-                href={gamePageHref(selected)}
-                className="royale-btn-gold shrink-0 px-3.5 py-2.5 text-sm sm:px-4 sm:text-base"
-                onClick={() =>
-                  track('cta_click', { cta: `Play ${selected.name}`, location: 'Hero Chat' })
-                }
-              >
-                <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
-              </Link>
-            </div>
-            <LeadRow game={selected} />
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -444,3 +444,9 @@
     opacity: 1;
   }
 }
+
+@keyframes royale-twinkle { 0%,100% { opacity:.25; transform:scale(.8) rotate(0) } 50% { opacity:1; transform:scale(1.15) rotate(15deg) } }
+@keyframes royale-pop-in { 0% { transform:scale(.6); opacity:0 } 70% { transform:scale(1.08) } 100% { transform:scale(1); opacity:1 } }
+.royale-sparkle { animation: royale-twinkle 1.6s ease-in-out infinite; }
+.royale-pop { animation: royale-pop-in .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .royale-sparkle, .royale-pop { animation: none; } }
