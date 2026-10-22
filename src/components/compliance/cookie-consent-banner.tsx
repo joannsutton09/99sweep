@@ -88,7 +88,7 @@ export const CookieConsentBanner: React.FC = () => {
         <aside
           role="region"
           aria-label="Cookie Consent"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-strong)] bg-[var(--surface-overlay)]/95 shadow-[0_-8px_30px_rgba(4,5,14,0.5)] backdrop-blur-xl"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-strong)] bg-[var(--surface-overlay)] shadow-[0_-8px_30px_rgba(4,5,14,0.5)]"
         >
           <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-2 px-4 py-2.5 sm:flex-row sm:gap-4">
             <p className="flex items-center gap-2 font-['Inter'] text-[12px] leading-snug text-[var(--text-body)] sm:text-[13px]">

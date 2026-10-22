@@ -152,20 +152,20 @@
    Used by the homepage redesign; other pages can adopt gradually.
    ============================================================ */
 :root {
-  --royale-midnight: #0b0618;
-  --royale-surface: #140a2e;
-  --royale-surface-2: #1d1040;
-  --royale-border: #33205f;
+  --royale-midnight: #2a1060;
+  --royale-surface: #45198f;
+  --royale-surface-2: #5626a8;
+  --royale-border: #7a4fd0;
   --royale-purple: #7b2ff7;
   --royale-purple-text: #c4a8ff;
-  --royale-magenta: #ff2fa8;
-  --royale-gold: #ffc93c;
+  --royale-magenta: #ff3db8;
+  --royale-gold: #ffd23f;
   --royale-gold-light: #fff1a8;
   --royale-gold-deep: #e39a12;
   --royale-cyan: #22e3ff;
   --royale-orange: #ff6a1f;
   --royale-text: #f4efff;
-  --royale-text-muted: #b9add6;
+  --royale-text-muted: #e6dcff;
   --royale-gradient-gold: linear-gradient(180deg, #fff1a8 0%, #ffc93c 45%, #e39a12 100%);
   --royale-gradient-brand: linear-gradient(90deg, #7b2ff7 0%, #ff2fa8 55%, #ffc93c 100%);
   --royale-glow-purple: 0 0 32px rgba(123, 47, 247, 0.45);
@@ -173,17 +173,17 @@
 }
 
 @theme {
-  --color-royale-midnight: #0b0618;
-  --color-royale-surface: #140a2e;
-  --color-royale-surface-2: #1d1040;
-  --color-royale-border: #33205f;
+  --color-royale-midnight: #2a1060;
+  --color-royale-surface: #45198f;
+  --color-royale-surface-2: #5626a8;
+  --color-royale-border: #7a4fd0;
   --color-royale-purple: #7b2ff7;
   --color-royale-purple-text: #c4a8ff;
-  --color-royale-magenta: #ff2fa8;
-  --color-royale-gold: #ffc93c;
+  --color-royale-magenta: #ff3db8;
+  --color-royale-gold: #ffd23f;
   --color-royale-gold-deep: #e39a12;
   --color-royale-cyan: #22e3ff;
   --color-royale-orange: #ff6a1f;
   --color-royale-text: #f4efff;
-  --color-royale-muted: #b9add6;
+  --color-royale-muted: #e6dcff;
 }

@@ -81,17 +81,17 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function HomeRoyale() {
   return (
-    <div className="royale-home text-royale-text relative overflow-hidden pb-24 lg:pb-0">
+    <div className="royale-home text-royale-text relative -mt-[110px] overflow-hidden pt-[110px] pb-24 lg:pb-0">
       {/* 1. HERO */}
-      <section className="relative mx-auto grid max-w-[1180px] gap-8 px-4 pt-4 pb-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-12 lg:pt-10 lg:pb-20">
-        <div className="flex flex-col items-start lg:sticky lg:top-36 lg:pt-10">
-          <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
+      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:pt-10 lg:pb-20">
+        <div className="flex flex-col items-start">
+          <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
             <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent · 13 games
           </span>
-          <h1 className="font-['Outfit'] text-[40px] leading-[1.05] font-black tracking-tight text-white sm:text-6xl lg:text-[64px]">
+          <h1 className="font-['Outfit'] text-[30px] leading-[1.05] font-black tracking-tight text-white sm:text-6xl lg:text-[64px]">
             Play 13 top <span className="royale-text-gradient">sweepstakes games</span> in one place
           </h1>
-          <p className="text-royale-muted mt-4 max-w-[520px] text-base leading-relaxed sm:text-lg">
+          <p className="text-royale-muted mt-2 max-w-[520px] text-sm leading-relaxed sm:mt-4 sm:text-lg">
             Juwa, Orion Stars, Fire Kirin, Milky Way, Game Vault and more. Get a 100% bonus on your
             first deposit, simple rules for every game and 24/7 support.
           </p>
@@ -108,10 +108,7 @@ export function HomeRoyale() {
       </section>
 
       {/* 2. TRUST BAR */}
-      <section
-        aria-label="Why play with us"
-        className="border-royale-border bg-royale-surface/70 border-y"
-      >
+      <section aria-label="Why play with us" className="royale-band">
         <ul className="mx-auto grid max-w-[1180px] grid-cols-1 gap-3 px-4 py-5 sm:grid-cols-3 sm:px-6">
           {trust.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex items-center gap-3">
@@ -211,35 +208,39 @@ export function HomeRoyale() {
       </section>
 
       {/* 5. HOW IT WORKS */}
-      <section id="how-it-works" className="mx-auto max-w-[1180px] scroll-mt-28 px-4 pb-16 sm:px-6">
-        <div className="mb-8 text-center">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
-            Start in three steps
-          </h2>
-        </div>
-        <ol className="grid gap-4 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="royale-card relative rounded-2xl p-6">
-              <span className="royale-text-gradient font-['Outfit'] text-5xl font-black">
-                {i + 1}
-              </span>
-              <Icon
-                className="text-royale-purple-text absolute top-6 right-6 h-7 w-7"
-                aria-hidden
-              />
-              <h3 className="mt-2 font-['Outfit'] text-xl font-extrabold text-white">{title}</h3>
-              <p className="text-royale-muted mt-1 text-sm">{text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8 flex justify-center">
-          <a href="#chat" className="royale-btn-gold px-8 py-3.5 text-lg">
-            <Play className="h-5 w-5 fill-current" aria-hidden /> Pick your game
-          </a>
-        </div>
-      </section>
-
+      <div className="royale-band-alt pt-16">
+        <section
+          id="how-it-works"
+          className="mx-auto max-w-[1180px] scroll-mt-28 px-4 pb-16 sm:px-6"
+        >
+          <div className="mb-8 text-center">
+            <Eyebrow>How it works</Eyebrow>
+            <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
+              Start in three steps
+            </h2>
+          </div>
+          <ol className="grid gap-4 md:grid-cols-3">
+            {steps.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="royale-card relative rounded-2xl p-6">
+                <span className="royale-text-gradient font-['Outfit'] text-5xl font-black">
+                  {i + 1}
+                </span>
+                <Icon
+                  className="text-royale-purple-text absolute top-6 right-6 h-7 w-7"
+                  aria-hidden
+                />
+                <h3 className="mt-2 font-['Outfit'] text-xl font-extrabold text-white">{title}</h3>
+                <p className="text-royale-muted mt-1 text-sm">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex justify-center">
+            <a href="#chat" className="royale-btn-gold px-8 py-3.5 text-lg">
+              <Play className="h-5 w-5 fill-current" aria-hidden /> Pick your game
+            </a>
+          </div>
+        </section>
+      </div>
       {/* 7. FAQ */}
       <section id="faq" className="mx-auto max-w-[860px] px-4 pb-20 sm:px-6">
         <div className="mb-8 text-center">
@@ -270,7 +271,7 @@ export function HomeRoyale() {
       {/* 9. MOBILE STICKY BAR */}
       <nav
         aria-label="Quick actions"
-        className="border-royale-border bg-royale-midnight/95 fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t p-3 backdrop-blur lg:hidden"
+        className="border-royale-border fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-[#2a1060] p-3 lg:hidden"
       >
         <a href="#chat" className="royale-btn-gold flex-1 justify-center py-3">
           <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
