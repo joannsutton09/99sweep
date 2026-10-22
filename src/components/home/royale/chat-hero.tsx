@@ -101,7 +101,7 @@ export function ChatHero() {
   return (
     <div
       id="chat"
-      className="royale-panel flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl p-2.5 text-white sm:p-5 lg:max-h-[calc(100vh-150px)]"
+      className="royale-panel flex min-w-0 scroll-mt-28 flex-col gap-3 rounded-3xl p-2.5 text-white sm:p-5"
       aria-label="Chat with our host"
     >
       <div className="hidden items-start gap-2.5 sm:flex">
@@ -134,11 +134,11 @@ export function ChatHero() {
               aria-selected={isSel}
               aria-label={g.name}
               onClick={() => pick(g)}
-              className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[106px] ${
+              className={`flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px] ${
                 isSel ? 'bg-royale-gold/25 ring-royale-gold ring-2' : ''
               }`}
             >
-              <GameTile game={g} sizes="(min-width: 640px) 106px, 80px" priority={i < 5} className="w-full rounded-xl" />
+              <GameTile game={g} sizes="(min-width: 640px) 92px, 80px" priority={i < 5} className="w-full rounded-xl" />
               <span className="w-full text-center sm:min-h-[2.5em] text-[11px] leading-[1.25] font-semibold break-words whitespace-normal sm:text-xs">
                 {g.name}
               </span>

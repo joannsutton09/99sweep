@@ -83,12 +83,12 @@ export function HomeRoyale() {
   return (
     <div className="royale-home text-royale-text relative -mt-[110px] overflow-hidden pt-[110px] pb-24 lg:pb-0">
       {/* 1. HERO */}
-      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-10 lg:pb-20">
+      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-16">
         <div className="flex flex-col items-start">
           <span className="hidden sm:inline-flex border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
             <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
           </span>
-          <h1 className="font-['Outfit'] text-[26px] leading-[1.1] font-black tracking-tight text-white sm:text-6xl lg:text-[64px]">
+          <h1 className="font-['Outfit'] text-[26px] leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-[52px]">
             <span className="sm:hidden">Tap any game to get <span className="royale-text-gradient">free credits</span> and start playing</span><span className="hidden sm:inline">Play top <span className="royale-text-gradient">sweepstakes games</span> in one place</span>
           </h1>
           <p className="text-royale-muted mt-2 hidden max-w-[520px] sm:block text-sm leading-relaxed sm:mt-4 sm:text-lg">
