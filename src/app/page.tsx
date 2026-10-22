@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { HomeView } from '@/components/home/home-view';
+import { HomeRoyale } from '@/components/home/royale/home-royale';
 import { FaqPageJsonLd } from '@/components/seo/json-ld';
 import { homeFaqs } from '@/content/faqs';
 
@@ -37,7 +37,7 @@ export default function HomePage() {
   return (
     <>
       <FaqPageJsonLd faqs={homeFaqs} />
-      <HomeView />
+      <HomeRoyale />
     </>
   );
 }

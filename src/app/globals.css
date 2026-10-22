@@ -311,3 +311,100 @@
     }
   }
 }
+
+/* ============ Homepage "Arcade Royale" redesign ============ */
+@layer components {
+  .royale-home {
+    background:
+      radial-gradient(900px 600px at 85% -5%, rgba(255, 47, 168, 0.22), transparent 60%),
+      radial-gradient(900px 700px at 5% 0%, rgba(123, 47, 247, 0.35), transparent 60%),
+      radial-gradient(800px 600px at 50% 60%, rgba(123, 47, 247, 0.12), transparent 65%),
+      var(--royale-midnight);
+  }
+  .royale-text-gradient {
+    background: var(--royale-gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .royale-panel {
+    background: linear-gradient(180deg, rgba(29, 16, 64, 0.92), rgba(20, 10, 46, 0.95));
+    border: 1px solid rgba(196, 168, 255, 0.22);
+    box-shadow: 0 0 0 1px rgba(255, 201, 60, 0.08), 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(123, 47, 247, 0.3);
+  }
+  .royale-card {
+    background: linear-gradient(170deg, var(--royale-surface-2), var(--royale-surface));
+    border: 1px solid var(--royale-border);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .royale-card:hover {
+    border-color: rgba(255, 201, 60, 0.45);
+    box-shadow: 0 0 30px rgba(123, 47, 247, 0.35);
+  }
+  .royale-tile {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 0 0 4px rgba(123, 47, 247, 0.35), 0 0 18px rgba(255, 47, 168, 0.3);
+  }
+  .royale-bonus-strip {
+    background:
+      radial-gradient(500px 240px at 0% 0%, rgba(255, 201, 60, 0.18), transparent 70%),
+      linear-gradient(120deg, #2a0f5c 0%, #4a0f5e 55%, #5c1240 100%);
+    border: 1px solid rgba(255, 201, 60, 0.35);
+    box-shadow: 0 0 50px rgba(255, 47, 168, 0.2);
+  }
+  .royale-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--royale-gradient-gold);
+    color: #1b0d00;
+    font-family: var(--font-outfit), sans-serif;
+    font-weight: 900;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 20px rgba(227, 154, 18, 0.35), var(--royale-glow-gold);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .royale-btn-gold:hover { filter: brightness(1.08); }
+  .royale-btn-gold:disabled { opacity: 0.6; }
+  .royale-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(196, 168, 255, 0.45);
+    color: var(--royale-text);
+    font-weight: 700;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    background: rgba(123, 47, 247, 0.12);
+  }
+  .royale-btn-ghost:hover { background: rgba(123, 47, 247, 0.28); }
+  .royale-input {
+    border-radius: 0.75rem;
+    border: 1px solid #6a58a0;
+    background: var(--royale-midnight);
+    color: #fff;
+    padding: 0.65rem 0.85rem;
+    font-weight: 500;
+  }
+  .royale-input::placeholder { color: #8d82ad; }
+  .royale-home :focus-visible { outline: 3px solid var(--royale-gold); outline-offset: 3px; }
+  .royale-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--royale-gold);
+    animation: royale-blink 0.9s steps(1) infinite;
+  }
+  .royale-fade-in { animation: royale-fade 0.4s ease both; }
+  .royale-faq summary::-webkit-details-marker { display: none; }
+}
+@keyframes royale-blink { 50% { opacity: 0; } }
+@keyframes royale-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .royale-caret, .royale-fade-in { animation: none; }
+  .royale-card, .royale-btn-gold { transition: none; }
+}
