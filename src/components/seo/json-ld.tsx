@@ -9,7 +9,7 @@ export interface OrganizationJsonLdProps {
 export function OrganizationJsonLd({
   name = '99sweepstakes',
   url = 'https://99sweepstakes.com',
-  logo = 'https://99sweepstakes.com/images/brand/logo.svg',
+  logo = 'https://99sweepstakes.com/brand/99-icon-512.png',
 }: OrganizationJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
@@ -17,7 +17,6 @@ export function OrganizationJsonLd({
     name,
     url,
     logo,
-    sameAs: ['https://twitter.com/99sweepstakes', 'https://facebook.com/99sweepstakes'],
   };
 
   return (
@@ -31,27 +30,17 @@ export function OrganizationJsonLd({
 export interface WebSiteJsonLdProps {
   name?: string;
   url?: string;
-  searchUrlTemplate?: string;
 }
 
 export function WebSiteJsonLd({
   name = '99sweepstakes',
   url = 'https://99sweepstakes.com',
-  searchUrlTemplate = 'https://99sweepstakes.com/games?q={search_term_string}',
 }: WebSiteJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name,
     url,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: searchUrlTemplate,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   return (
@@ -150,7 +139,7 @@ export function ArticleJsonLd({
       name: '99sweepstakes',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://99sweepstakes.com/images/brand/logo.svg',
+        url: 'https://99sweepstakes.com/brand/99-icon-512.png',
       },
     },
     mainEntityOfPage: {

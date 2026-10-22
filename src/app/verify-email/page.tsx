@@ -17,17 +17,17 @@ export default function VerifyEmailPage() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
+    <div className="relative flex min-h-[calc(100vh-110px)] flex-col justify-between overflow-hidden pb-12 text-white selection:bg-[var(--primary)] selection:text-white">
       <GlowBackground variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
+      <main className="z-10 flex flex-1 items-center justify-center px-4 py-8">
         <AuthCard
           title="Verify Your Email"
           subtitle="Check your inbox to activate your account"
           width="login"
         >
           <div className="py-2 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 text-[var(--primary)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--primary)]/30 bg-[var(--primary)]/15 text-[var(--primary-text)]">
               <Mail className="h-8 w-8" />
             </div>
 
@@ -35,12 +35,14 @@ export default function VerifyEmailPage() {
               We sent a verification link to{' '}
               <strong className="text-white">{user?.email || 'your email address'}</strong>. Click
               the link in your message to unlock your{' '}
-              <span className="font-bold text-[var(--accent)]">500 Gold Coins + 5 Sweeps Coins</span>{' '}
+              <span className="font-bold text-[var(--accent)]">
+                500 Gold Coins + 5 Sweeps Coins
+              </span>{' '}
               welcome bonus.
             </p>
 
             {isResent && (
-              <div className="mt-4 flex items-center justify-center gap-1.5 rounded-lg bg-[var(--success)]/10 border border-[var(--success)]/20 p-2 text-xs font-semibold text-[var(--success)]">
+              <div className="mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-[var(--success)]/20 bg-[var(--success)]/10 p-2 text-sm font-semibold text-[var(--success)]">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>Verification email resent!</span>
               </div>
@@ -64,7 +66,7 @@ export default function VerifyEmailPage() {
         </AuthCard>
       </main>
 
-      <footer className="py-6 text-center font-['Inter'] text-xs text-[var(--text-muted)] z-10">
+      <footer className="z-10 py-6 text-center font-['Inter'] text-sm text-[var(--text-muted)]">
         © 2026 99sweepstakes.com. All rights reserved.
       </footer>
     </div>

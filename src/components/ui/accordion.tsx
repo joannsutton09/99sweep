@@ -37,19 +37,19 @@ export const Accordion: React.FC<AccordionProps> = ({
         return (
           <div
             key={item.id}
-            className={`overflow-hidden rounded-[24px] border bg-[var(--surface)] transition-all duration-200 ${
+            className={`shadow-card overflow-hidden rounded-[20px] border transition-all duration-200 ${
               isOpen
-                ? 'border-[var(--border-strong)] bg-[#141424]'
-                : 'border-[var(--border)] hover:border-white/15'
+                ? 'glass-card-strong border-[var(--primary-hover)] shadow-[0_0_28px_rgba(124,61,255,0.25)]'
+                : 'glass-card hover:border-[var(--border-strong)]'
             }`}
           >
             <button
               type="button"
               onClick={() => toggle(item.id)}
               aria-expanded={isOpen}
-              className="flex min-h-[88px] w-full items-center justify-between p-6 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:outline-none focus-visible:ring-inset"
+              className="flex min-h-[88px] w-full items-center justify-between p-6 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:outline-none focus-visible:ring-inset"
             >
-              <span className="pr-4 font-['Inter'] text-[15px] font-semibold text-[var(--text-heading)] sm:text-[16px]">
+              <span className="pr-4 font-['Inter'] text-[16px] font-semibold text-[var(--text-heading)] sm:text-[17px]">
                 {item.question}
               </span>
               <div
@@ -63,12 +63,12 @@ export const Accordion: React.FC<AccordionProps> = ({
             </button>
             {isOpen && (
               <div
-                className="px-6 pt-1 pb-6 text-[14px] leading-relaxed text-[var(--text-body)]"
+                className="px-6 pt-1 pb-6 text-[15px] leading-relaxed text-[var(--text-body)]"
                 role="region"
               >
                 <p>{item.answer}</p>
                 {item.isDraft && (
-                  <span className="mt-2 inline-block rounded bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+                  <span className="mt-2 inline-block rounded bg-[var(--tint-amber-bg)] px-2 py-0.5 text-[12px] font-bold text-[var(--accent)]">
                     Answer pending owner review
                   </span>
                 )}

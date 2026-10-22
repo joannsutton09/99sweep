@@ -56,7 +56,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           return (
             <span
               key={`ellipsis-${idx}`}
-              className="flex h-10 w-8 items-center justify-center font-['Outfit'] text-sm text-[var(--text-muted)]"
+              className="flex h-10 w-8 items-center justify-center font-['Outfit'] text-sm text-[var(--text-body)]"
             >
               …
             </span>
@@ -71,7 +71,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             aria-current={isActive ? 'page' : undefined}
             className={`flex h-10 min-w-[40px] items-center justify-center rounded-full px-3 font-['Outfit'] text-[14px] font-bold transition-all ${
               isActive
-                ? 'shadow-cta-glow bg-[var(--primary)] text-white'
+                ? 'shadow-cta-glow bg-gradient-cta text-white'
                 : 'glass-card text-[var(--text-body)] hover:border-[var(--border-strong)] hover:text-white'
             }`}
           >
@@ -84,7 +84,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage >= totalPages}
         className={`glass-card flex h-10 items-center justify-center rounded-full text-[var(--text-body)] transition-all hover:border-[var(--border-strong)] hover:text-white disabled:pointer-events-none disabled:opacity-40 ${
-          variant === 'with-next-label' ? 'gap-1 px-4 text-[13px] font-bold' : 'w-10'
+          variant === 'with-next-label' ? 'gap-1 px-4 text-[14px] font-bold' : 'w-10'
         }`}
         aria-label="Next Page"
       >

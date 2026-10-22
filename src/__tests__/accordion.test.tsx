@@ -12,7 +12,7 @@ const mockFaqs = [
   {
     id: 'q2',
     question: 'How long do withdrawals take?',
-    answer: 'Under 60 seconds via Cash App or crypto.',
+    answer: 'Redemptions are processed by our 24/7 support team.',
   },
 ];
 

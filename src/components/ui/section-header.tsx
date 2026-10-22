@@ -29,11 +29,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     >
       <div className={`flex flex-col gap-3 ${isCenter ? 'items-center' : 'items-start'}`}>
         {eyebrow && <Pill tint={eyebrowTint}>{eyebrow}</Pill>}
-        <h2 className="font-['Outfit'] text-3xl font-black tracking-tight text-[var(--text-heading)] sm:text-4xl">
+        <h2 className="font-['Outfit'] text-3xl font-black tracking-tight text-[var(--text-heading)] sm:text-[42px]">
           {title}
         </h2>
         {subtitle && (
-          <p className="max-w-2xl font-['Inter'] text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
+          <p className="max-w-2xl font-['Inter'] text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]">
             {subtitle}
           </p>
         )}

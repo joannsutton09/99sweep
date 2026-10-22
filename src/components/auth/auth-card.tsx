@@ -23,14 +23,14 @@ export const AuthCard: React.FC<AuthCardProps> = ({
     <GlassCard
       radius={32}
       borderStrong
-      className={`mx-auto w-full ${widthClasses} bg-[#0E0E1C]/85 p-8 shadow-2xl backdrop-blur-xl sm:p-12 ${className}`}
+      className={`mx-auto w-full ${widthClasses} p-8 shadow-[0_28px_70px_rgba(4,5,14,0.65),0_0_70px_rgba(124,61,255,0.3)] sm:p-12 ${className}`}
     >
       <div className="flex flex-col items-center text-center">
         <Logo size={48} showWordmark={false} />
-        <h1 className="mt-5 font-['Outfit'] text-[28px] font-black tracking-tight text-[var(--text-heading)]">
+        <h1 className="mt-5 font-['Outfit'] text-[32px] font-black tracking-tight text-[var(--text-strong)]">
           {title}
         </h1>
-        <p className="mt-1.5 font-['Inter'] text-[14px] text-[var(--text-body)]">{subtitle}</p>
+        <p className="mt-2 font-['Inter'] text-[16px] text-[var(--text-body)]">{subtitle}</p>
       </div>
       <div className="mt-8">{children}</div>
     </GlassCard>

@@ -41,25 +41,17 @@ export const AffiliatesView: React.FC = () => {
   return (
     <>
       {/* Hero Section (Figma 34:1999, 420h) */}
-      <section className="relative pt-8 pb-16 text-center overflow-hidden">
-        {/* Subtle Green Glow */}
-        <div
-          className="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 w-[700px] h-[350px] opacity-15 blur-[140px] rounded-full bg-[var(--success)]"
-          aria-hidden="true"
-        />
-
+      <section className="relative overflow-hidden pt-8 pb-16 text-center">
         <div className="relative mx-auto max-w-[1140px] px-6">
           <div className="flex justify-center">
-            <Pill tint="green">
-              {affiliateHero.eyebrow}
-            </Pill>
+            <Pill tint="green">{affiliateHero.eyebrow}</Pill>
           </div>
 
-          <h1 className="mt-4 font-['Outfit'] text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-[var(--text-heading)]">
+          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
             {affiliateHero.title}
           </h1>
 
-          <p className="mt-4 mx-auto max-w-[680px] font-['Inter'] text-base sm:text-lg leading-relaxed text-[var(--text-body)]">
+          <p className="mx-auto mt-4 max-w-[680px] font-['Inter'] text-lg leading-relaxed text-[var(--text-body)] sm:text-xl">
             {affiliateHero.description}
           </p>
 
@@ -68,7 +60,7 @@ export const AffiliatesView: React.FC = () => {
               variant="success-green"
               size="lg"
               onClick={() => setIsModalOpen(true)}
-              className="shadow-[0_0_30px_rgba(16,185,129,0.35)] px-9 py-4 font-extrabold"
+              className="shadow-[0_0_36px_rgba(25,211,154,0.45)]"
             >
               {affiliateHero.ctaText}
             </Button>
@@ -78,11 +70,11 @@ export const AffiliatesView: React.FC = () => {
 
       {/* How It Works (Figma 34:2008) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             How It Works
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Start earning passive income in three streamlined steps.
           </p>
         </div>
@@ -101,11 +93,11 @@ export const AffiliatesView: React.FC = () => {
 
       {/* Program Benefits (Figma 34:2024, 3x2 grid) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             Program Benefits
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Industry-leading affiliate tools and zero-cap lifetime earning mechanics.
           </p>
         </div>
@@ -116,15 +108,15 @@ export const AffiliatesView: React.FC = () => {
               key={benefit.id}
               radius={24}
               hoverable
-              className="p-8 flex flex-col items-start"
+              className="flex flex-col items-start p-8"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--success)]/10 border border-[var(--success)]/30 text-[var(--success)]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--tint-green-border-promo)] bg-[var(--tint-green-bg-promo)] text-[var(--success)] shadow-[0_0_20px_rgba(25,211,154,0.3)]">
                 {ICONS_MAP[benefit.iconName] || <Zap className="h-6 w-6" />}
               </div>
               <h3 className="mt-6 font-['Outfit'] text-xl font-bold text-[var(--text-heading)]">
                 {benefit.title}
               </h3>
-              <p className="mt-2 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
+              <p className="mt-2 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
                 {benefit.description}
               </p>
             </GlassCard>
@@ -134,33 +126,30 @@ export const AffiliatesView: React.FC = () => {
 
       {/* Calculator + Testimonial Split (Figma 34:2064, two 550px cards, gap 40) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 items-stretch">
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
           {/* Calculator Card */}
           <Calculator className="h-full" />
 
           {/* Testimonial Card */}
-          <GlassCard
-            radius={24}
-            className="flex flex-col justify-between p-8 sm:p-10 border border-[var(--border)]"
-          >
+          <GlassCard radius={24} className="flex flex-col justify-between p-8 sm:p-10">
             <div>
               <div className="flex items-center justify-between">
                 <StarRating rating={affiliateTestimonial.rating} size={15} />
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.05] text-[var(--accent)]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--tint-amber-border)] bg-[var(--tint-amber-bg-promo)] text-[var(--accent)]">
                   <Quote className="h-5 w-5" />
                 </div>
               </div>
 
-              <blockquote className="mt-6 font-['Inter'] text-base sm:text-lg leading-relaxed text-[var(--text-heading)] italic">
+              <blockquote className="mt-6 font-['Inter'] text-lg leading-relaxed text-[var(--text-heading)] italic sm:text-xl">
                 &ldquo;{affiliateTestimonial.quote}&rdquo;
               </blockquote>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[var(--border)]">
+            <div className="mt-8 border-t border-[var(--border)] pt-6">
               <h4 className="font-['Outfit'] text-lg font-bold text-white">
                 {affiliateTestimonial.author}
               </h4>
-              <p className="mt-1 font-['Inter'] text-xs font-semibold text-[var(--success)]">
+              <p className="mt-1 font-['Inter'] text-sm font-semibold text-[var(--success)]">
                 {affiliateTestimonial.role}
               </p>
             </div>
@@ -170,11 +159,11 @@ export const AffiliatesView: React.FC = () => {
 
       {/* Affiliate Program FAQ (Figma 34:2090, 2-column grid of 4 expandable rows) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
-        <div className="text-center mb-10">
-          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+        <div className="mb-10 text-center">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
             Affiliate Program FAQ
           </h2>
-          <p className="mt-2 font-['Inter'] text-sm sm:text-base text-[var(--text-body)]">
+          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
             Everything you need to know about tracking, commissions, and payouts.
           </p>
         </div>
@@ -197,10 +186,7 @@ export const AffiliatesView: React.FC = () => {
       </section>
 
       {/* Affiliate Lead Modal */}
-      <AffiliateLeadModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      <AffiliateLeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );
 };

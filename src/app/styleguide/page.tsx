@@ -26,6 +26,7 @@ import { FeatureBullet } from '@/components/ui/feature-bullet';
 import { Calculator } from '@/components/ui/calculator';
 import { SpinWheel } from '@/components/ui/spin-wheel';
 import { GameCard } from '@/components/game/game-card';
+import { gamesCatalogue } from '@/content/games-data';
 import { BlogCard } from '@/components/blog/blog-card';
 import { FeaturedPostBanner } from '@/components/blog/featured-post-banner';
 import { TextField } from '@/components/auth/text-field';
@@ -48,20 +49,9 @@ export default function StyleguidePage() {
   const [dateInput, setDateInput] = useState('10 / 24 / 1995');
   const [checkedBox, setCheckedBox] = useState(true);
 
-  const sampleGame = {
-    slug: 'juwa-2-0',
-    title: 'Juwa 2.0',
-    genre: 'Slots',
-    badge: 'HOT',
-    rtp: '96.5%',
-    rating: 4.8,
-    description:
-      'The premier sweepstakes legend. Take your spins underwater to explore rapid-fire gameplay.',
-  };
-
   const samplePost = {
     slug: 'guide-to-sweepstakes-2025',
-    title: 'The Complete Guide to Sweepstakes Casinos in 2025',
+    title: 'The Complete Guide to Sweepstakes Casinos',
     excerpt:
       'Learn how professional players manage their balances, utilize promotions, and maximize coin potential.',
     category: 'STRATEGY',
@@ -106,7 +96,7 @@ export default function StyleguidePage() {
             subtitle="Vector shield and typography across 36px, 40px, and 48px sizes"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-8 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Logo size={48} showWordmark={true} />
             <Logo size={40} showWordmark={true} />
             <Logo size={36} showWordmark={true} />
@@ -144,7 +134,7 @@ export default function StyleguidePage() {
             subtitle="All 8 variants with hover, loading, and disabled interaction states"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Button variant="primary-gradient" size="lg">
               Start Playing Free
             </Button>
@@ -179,7 +169,7 @@ export default function StyleguidePage() {
             subtitle="Color-coded status indicators, category tags, and promotional labels"
             align="left"
           />
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Pill tint="purple">Hot Releases</Pill>
             <Pill tint="amber">Daily Win Opportunity</Pill>
             <Pill tint="green" hasDot>
@@ -215,7 +205,7 @@ export default function StyleguidePage() {
             subtitle="Segmented filter pills and debounced search input"
             align="left"
           />
-          <div className="flex flex-col gap-6 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-col gap-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <FilterTabs
                 tabs={['All', 'Slots', 'Table', 'Jackpot', 'New']}
@@ -234,7 +224,7 @@ export default function StyleguidePage() {
             subtitle="Accessible rating component with amber fills"
             align="left"
           />
-          <div className="flex items-center gap-6 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex items-center gap-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <StarRating rating={5} showNumeric />
             <StarRating rating={4} showNumeric />
             <StarRating rating={3.5} showNumeric />
@@ -246,37 +236,18 @@ export default function StyleguidePage() {
         <section className="mb-16">
           <SectionHeader
             title="8. Game Cards"
-            subtitle="Catalogue, spotlight, and mini sidebar card variants"
+            subtitle="Catalogue and mini card variants"
             align="left"
           />
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <GameCard game={sampleGame} variant="catalogue" />
-            <GameCard
-              game={{ ...sampleGame, title: 'Milky Ways', badge: 'NEW' }}
-              variant="catalogue"
-            />
-            <GameCard
-              game={{ ...sampleGame, title: 'Orion Stars', badge: 'FEATURED' }}
-              variant="catalogue"
-            />
-            <GameCard
-              game={{ ...sampleGame, title: 'Vegas Sweeps', badge: 'POPULAR' }}
-              variant="catalogue"
-            />
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {gamesCatalogue.slice(0, 4).map((g) => (
+              <GameCard key={g.slug} game={g} variant="catalogue" />
+            ))}
           </div>
-          <div className="mt-8">
-            <h3 className="mb-4 font-['Outfit'] text-xl font-bold text-white">Spotlight Variant</h3>
-            <GameCard game={sampleGame} variant="spotlight" className="max-w-2xl" />
-          </div>
-          <div className="mt-8">
-            <h3 className="mb-4 font-['Outfit'] text-xl font-bold text-white">
-              Mini Sidebar Cards
-            </h3>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <GameCard game={sampleGame} variant="mini" />
-              <GameCard game={{ ...sampleGame, title: 'Orion Stars' }} variant="mini" />
-              <GameCard game={{ ...sampleGame, title: 'Milky Ways' }} variant="mini" />
-            </div>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {gamesCatalogue.slice(4, 7).map((g) => (
+              <GameCard key={g.slug} game={g} variant="mini" />
+            ))}
           </div>
         </section>
 
@@ -290,7 +261,7 @@ export default function StyleguidePage() {
           <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <StepCard step="01" title="Create Account" description="Sign up in seconds." isSolid />
             <StepCard step="02" title="Claim Free Coins" description="Get welcome bonus." isSolid />
-            <StepCard step="03" title="Play Games" description="Spin 60+ top titles." isSolid />
+            <StepCard step="03" title="Play Games" description="Choose your game." isSolid />
             <StepCard step="04" title="Cash Out" description="Instant payouts." isSolid />
           </div>
 
@@ -298,7 +269,7 @@ export default function StyleguidePage() {
             <FeatureCard
               icon={<Zap className="h-6 w-6" />}
               title="Instant Payouts"
-              description="Cash out in under 60 seconds directly via crypto or your favorite Cash App."
+              description="Redemptions processed by our 24/7 support team."
               iconVariant="purple"
             />
             <FeatureCard
@@ -314,7 +285,7 @@ export default function StyleguidePage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6 sm:grid-cols-2">
             <FeatureBullet
               title="Free Spins Bonus"
               description="Unlock up to 25 free spins by landing 3 or more Scatter shells."
@@ -476,7 +447,7 @@ export default function StyleguidePage() {
             subtitle="Numbered pagination and blog next variants"
             align="left"
           />
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[#12121E] p-6">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card-solid)] p-6">
             <Pagination currentPage={currentPage} totalPages={8} onPageChange={setCurrentPage} />
             <Pagination
               currentPage={currentPage}

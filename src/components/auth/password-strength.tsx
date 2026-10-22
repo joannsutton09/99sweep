@@ -58,7 +58,7 @@ export const PasswordStrength: React.FC<PasswordStrengthProps> = ({
         ))}
       </div>
       {label && (
-        <span className="font-['Inter'] text-[11px] font-semibold text-[var(--success)]">
+        <span className="font-['Inter'] text-[12px] font-semibold text-[var(--success)]">
           {label}
         </span>
       )}

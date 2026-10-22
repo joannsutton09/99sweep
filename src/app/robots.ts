@@ -8,6 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        // Legal/contact drafts are crawlable so their noindex meta tag is seen.
         disallow: [
           '/login',
           '/signup',
@@ -16,13 +17,6 @@ export default function robots(): MetadataRoute.Robots {
           '/account',
           '/not-available',
           '/styleguide',
-          '/privacy',
-          '/terms',
-          '/responsible-play',
-          '/game-fairness',
-          '/rng-certification',
-          '/sweepstakes-rules',
-          '/contact',
           '/api/',
         ],
       },

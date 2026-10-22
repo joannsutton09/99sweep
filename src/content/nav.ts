@@ -11,7 +11,9 @@ export interface NavItem {
 export const navLinks: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'All Games', href: '/games' },
+  { label: 'Game Rules', href: '/rules' },
   { label: 'Free Spin', href: '/free-spin' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About us', href: '/about' },
   { label: 'Affiliates', href: '/affiliates' },
 ];

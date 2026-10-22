@@ -1,490 +1,317 @@
 /**
- * 99sweepstakes.com - Initial 12 Games Seed Data
- * Verbatim from Appendix B & Section 8.3 of docs/BUILD_GUIDE.md
+ * 99sweepstakes.com - Game catalogue
+ * One entry per official logo (public/games/official, same files as home-games.ts). All games share the same house rules
+ * (see src/content/rules.ts).
+ *
+ * SEO: each game carries its own primary/secondary keywords (sourced from the
+ * client keyword sheet, see /workspace/seo/keyword-map.csv). Renamed games keep
+ * their old slugs working via 301 redirects in next.config.ts.
  */
 
-import { GameItem } from '@/components/game/game-card';
-
-export interface GameFeature {
-  title: string;
-  body: string;
-}
-
-export interface GameSpec {
-  label: string;
-  value: string;
-}
+import type { GameItem } from '@/components/game/game-card';
+import { homeGames } from '@/content/home-games';
 
 export interface GameDetailItem extends GameItem {
-  provider: string;
-  volatility: string;
-  maxWinRatio: string;
-  minBetSc: number;
-  maxBetSc: number;
-  detailRtp?: string; // Flagged: 96.5% in detail vs 98.4% in catalogue
+  logo: string;
+  logoAlt: string;
+  tileBg: string;
+  /** Lead-form game id (matches home-games.ts). */
+  leadId: string;
+  /** Previous brand name, shown once on the game page for search continuity. */
+  formerly?: string;
+  /** Old URL slug that 301-redirects to the current slug. */
+  legacySlug?: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  seoTitle: string;
+  metaDescription: string;
+  /** Page H1 (contains the primary keyword). */
+  h1: string;
+  /** Keyword-led intro shown directly under the H1. */
+  intro: string;
+  /** H2 for the about section. */
+  aboutHeading: string;
   aboutParagraphs: string[];
-  features: GameFeature[];
-  specs: GameSpec[];
-  similarSlugs: string[];
+}
+
+interface GameInput {
+  slug: string;
+  title: string;
+  logoFile: string;
+  formerly?: string;
+  legacySlug?: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  description: string;
+  intro: string;
+  aboutHeading: string;
+  about: string;
+}
+
+function game(input: GameInput): GameDetailItem {
+  const { logoFile, about, ...rest } = input;
+  const home = homeGames.find((h) => h.pageSlug === input.slug);
+  return {
+    ...rest,
+    tileBg: home?.tileBg ?? '#f7f7f7',
+    leadId: home?.id ?? input.slug,
+    logo: `/games/official/${logoFile}.webp`,
+    logoAlt: `${input.title} sweepstakes game logo`,
+    aboutParagraphs: [
+      about,
+      `${input.title} follows the same house rules as every game on 99sweepstakes: a 100% bonus on every deposit under the 100-50 Rule, or the No Bonus Rule with up to 3x cash-outs. Review the full rules before you play.`,
+    ],
+  };
 }
 
 export const gamesCatalogue: GameDetailItem[] = [
-  {
-    slug: 'juwa-2-0',
-    title: 'Juwa 2.0',
-    genre: 'Slots',
-    badge: 'HOT',
-    rtp: '98.4%', // Note: Detail page states 96.5%, flagged for PM confirmation
-    detailRtp: '96.5%', // // TODO(PM): RTP mismatch between catalogue (98.4%) and detail (96.5%)
-    rating: 4.8,
-    provider: 'Juwa Play Games',
-    volatility: 'Medium-High',
-    maxWinRatio: '15,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 100.0,
-    description:
-      'The premier sweepstakes legend. Take your spins underwater to explore rapid-fire gameplay, wallet transfer support, and automatic secure resets.',
-    aboutParagraphs: [
-      'Juwa 2.0 brings back the ultimate arcade-style sweepstakes game with completely overhauled mechanics and crisp modern graphics. Featuring optimized under-the-sea aesthetics, players will spin alongside animated marine life looking for hidden oyster multipliers and massive treasure chests. The game introduces a revamped bonus system that rewards consistent play with escalating multiplier tiers, making every session more rewarding than the last. Whether you\'re a casual player or a high-stakes enthusiast, Juwa 2.0 adapts to your style with adjustable bet levels ranging from 0.10 to 100.00 Sweeps Coins per spin.',
-      'With integrated wallet transfers, Juwa 2.0 makes game currency flow instantly between players and platform balances, leaving absolutely zero lag time during high jackpot volatility hours. The game engine runs on provably fair RNG technology certified by independent auditors, ensuring every spin outcome is completely transparent and verifiable. Players can track their complete spin history, review payout percentages in real time, and access detailed session analytics directly from the game interface.',
-      'Juwa 2.0 supports multiple platforms including desktop browsers, Android, and iOS, with seamless cross-device synchronization so you never lose your progress. The underwater-themed soundtrack and ambient ocean effects create an immersive gaming atmosphere that sets Juwa apart from standard sweepstakes titles. New players receive a welcome bonus of 5 free Sweeps Coins and 500 Gold Coins upon their first deposit, giving everyone a head start on exploring the deep-sea treasure experience.',
-    ],
-    features: [
-      {
-        title: 'Free Spins Bonus',
-        body: 'Unlock up to 25 free spins by landing 3 or more Scatter shells anywhere on the screen. During free spins, all wild multipliers are doubled, and re-triggers can extend your bonus round up to a maximum of 100 free spins. The free spin feature activates at any bet level, giving all players equal access to bonus rounds.',
-      },
-      {
-        title: 'Multiplier Wilds',
-        body: 'Wild starfish symbols can multiply your active payline rewards up to 10x. Stacked wilds appear on reels 2, 3, and 4 during both base game and bonus rounds. When multiple wilds land on the same payline, their multipliers combine for potentially massive payouts that can reach up to 500x your original stake.',
-      },
-      {
-        title: 'Progressive Jackpot',
-        body: 'A community pool jackpot that has historically paid up to $18,500.00 instantly. The progressive jackpot grows with every spin placed across all Juwa 2.0 players on the platform. Jackpot seeds reset at $1,000.00 after each hit, and the current jackpot amount is displayed in real time at the top of the game screen.',
-      },
-      {
-        title: 'Auto-Play Mode',
-        body: 'Sit back and let the oceanic rhythm spin for you automatically with custom caps. Set your preferred bet amount, number of auto-spins (up to 500), and optional stop conditions like loss limits or single win thresholds. Auto-play pauses automatically when a bonus round triggers so you never miss the action.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Juwa Play Games' },
-      { label: 'RTP', value: '96.5%' },
-      { label: 'Volatility', value: 'Medium-High' },
-      { label: 'Max Win Ratio', value: '15,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['milky-ways', 'orion-stars', 'vegas-sweeps', 'golden-treasure'],
-  },
-  {
-    slug: 'milky-ways',
-    title: 'Milky Ways',
-    genre: 'Slots',
-    badge: 'NEW',
-    rtp: '97.8%',
-    detailRtp: '97.8%',
-    rating: 4.7,
-    provider: 'Cosmic Studios',
-    volatility: 'High',
-    maxWinRatio: '10,000x stake',
-    minBetSc: 0.2,
-    maxBetSc: 50.0,
-    description:
-      'Journey into absolute outer space with cosmic multipliers and galactic free spins.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Milky Ways detailed description paragraph 1.',
-      '// TODO(PM): content pending - Milky Ways detailed description paragraph 2.',
-      '// TODO(PM): content pending - Milky Ways detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Cosmic Free Spins',
-        body: '// TODO(PM): content pending - Milky Ways free spin bonus description.',
-      },
-      {
-        title: 'Galactic Multipliers',
-        body: '// TODO(PM): content pending - Milky Ways multiplier wilds description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Cosmic Studios' },
-      { label: 'RTP', value: '97.8%' },
-      { label: 'Volatility', value: 'High' },
-      { label: 'Max Win Ratio', value: '10,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.20 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '50.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['juwa-2-0', 'orion-stars', 'vegas-sweeps', 'golden-treasure'],
-  },
-  {
-    slug: 'orion-stars',
-    title: 'Orion Stars',
-    genre: 'Slots',
-    badge: undefined,
-    rtp: '98.1%',
-    detailRtp: '98.1%',
-    rating: 4.9,
-    provider: 'Orion Play',
-    volatility: 'Medium',
-    maxWinRatio: '12,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 100.0,
-    description:
-      'Become a glowing celestial star in instant crypto rewards and progressive payouts.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Orion Stars detailed description paragraph 1.',
-      '// TODO(PM): content pending - Orion Stars detailed description paragraph 2.',
-      '// TODO(PM): content pending - Orion Stars detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Starlight Wilds',
-        body: '// TODO(PM): content pending - Orion Stars wild symbol description.',
-      },
-      {
-        title: 'Constellation Jackpot',
-        body: '// TODO(PM): content pending - Orion Stars progressive jackpot description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Orion Play' },
-      { label: 'RTP', value: '98.1%' },
-      { label: 'Volatility', value: 'Medium' },
-      { label: 'Max Win Ratio', value: '12,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['juwa-2-0', 'milky-ways', 'vegas-sweeps', 'lucky-star'],
-  },
-  {
+  game({
+    slug: 'ultra-thunder',
+    h1: 'Ultra Thunder Casino',
+    legacySlug: 'ultra-panda',
+    title: 'Ultra Thunder',
+    formerly: 'Ultra Panda',
+    logoFile: 'ultra-thunder',
+    primaryKeyword: 'ultra thunder casino',
+    secondaryKeywords: ['ultra panda 777', 'ultra panda club', 'ultra panda login'],
+    seoTitle: 'Ultra Thunder Casino (formerly Ultra Panda) | 99sweepstakes',
+    metaDescription:
+      'Ultra Thunder casino, formerly Ultra Panda 777, with fish games and slots. Get your login on 99sweepstakes and claim a 100% first deposit bonus.',
+    description: 'Play Ultra Thunder on 99sweepstakes: fish games and slots in one bright lobby.',
+    intro:
+      'Ultra Thunder casino is the new name of the game formerly called Ultra Panda, known to many players as Ultra Panda 777 or the Ultra Panda club. The game library you know is still here: fish shooting games and slot titles in one lobby. Request your login through 99sweepstakes, top up from $10 and play under one simple set of house rules.',
+    aboutHeading: 'Ultra Panda 777 is now Ultra Thunder',
+    about:
+      'Ultra Thunder is a popular sweepstakes platform packed with fish shooting games and slot titles. If you previously searched for an Ultra Panda login, the same 99sweepstakes support team can set up your Ultra Thunder account.',
+  }),
+  game({
     slug: 'vegas-sweeps',
+    h1: 'Vegas Sweeps',
     title: 'Vegas Sweeps',
-    genre: 'Slots',
-    badge: 'HOT',
-    rtp: '96.9%',
-    detailRtp: '96.9%',
-    rating: 4.6,
-    provider: 'Vegas Engine',
-    volatility: 'High',
-    maxWinRatio: '20,000x stake',
-    minBetSc: 0.25,
-    maxBetSc: 100.0,
-    description: 'Vibrant high-stakes Las Vegas vibe straight to your digital wallet.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Vegas Sweeps detailed description paragraph 1.',
-      '// TODO(PM): content pending - Vegas Sweeps detailed description paragraph 2.',
-      '// TODO(PM): content pending - Vegas Sweeps detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Neon Bonus Wheel',
-        body: '// TODO(PM): content pending - Vegas Sweeps bonus wheel description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Vegas Engine' },
-      { label: 'RTP', value: '96.9%' },
-      { label: 'Volatility', value: 'High' },
-      { label: 'Max Win Ratio', value: '20,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.25 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['juwa-2-0', 'milky-ways', 'golden-treasure', 'vblink'],
-  },
-  {
+    logoFile: 'vegas-sweeps',
+    primaryKeyword: 'vegas sweeps',
+    secondaryKeywords: [],
+    seoTitle: 'Vegas Sweeps Online – Slots & Fish Games | 99sweepstakes',
+    metaDescription:
+      'Vegas Sweeps brings classic Las Vegas-style slots and fish games online. Play on 99sweepstakes with a 100% first deposit bonus. Start now.',
+    description:
+      'Play Vegas Sweeps on 99sweepstakes: classic Las Vegas-style slots and fish games.',
+    intro:
+      'Vegas Sweeps brings a classic Las Vegas feel to sweepstakes gaming, with a broad mix of slots and fish games you can play online. Pick it from the 99sweepstakes lobby, get your login from our team and play under the same clear house rules as every other game.',
+    aboutHeading: 'Play Vegas Sweeps online',
+    about:
+      'Vegas Sweeps is built around Vegas-style sweepstakes slots and fish tables, with a lobby that is easy to find your way around on both phone and desktop.',
+  }),
+  game({
+    slug: 'orion-stars',
+    h1: 'Orion Stars: Play Online',
+    title: 'Orion Stars',
+    logoFile: 'orion-stars',
+    primaryKeyword: 'orion stars play online',
+    secondaryKeywords: [],
+    seoTitle: 'Orion Stars Play Online – Fish Games & Slots | 99sweepstakes',
+    metaDescription:
+      'Orion Stars play online on 99sweepstakes: space-themed fish games, slots and arcade titles. Claim a 100% first deposit bonus and start playing.',
+    description:
+      'Play Orion Stars on 99sweepstakes: space-themed fish games, slots and arcade titles.',
+    intro:
+      'Want Orion Stars play online without the hassle? 99sweepstakes sets up your Orion Stars account so you can jump straight into its space-themed fish games, slots and arcade titles. Deposit from $10 and every deposit follows the same simple house rules.',
+    aboutHeading: 'Orion Stars online: fish games and slots',
+    about:
+      'Orion Stars is a space-themed sweepstakes platform known for its fish games, slots and arcade-style titles.',
+  }),
+  game({
+    slug: 'milky-way',
+    h1: 'Milky Way Casino',
+    title: 'Milky Way',
+    logoFile: 'milky-way',
+    primaryKeyword: 'milky way casino',
+    secondaryKeywords: ['milkyway 777', 'milkyway online'],
+    seoTitle: 'Milky Way Casino – Play Milkyway 777 Online | 99sweepstakes',
+    metaDescription:
+      'Milky Way casino on 99sweepstakes: play Milkyway 777 slots and fish games online with a 100% first deposit bonus. Get your login today.',
+    description: 'Play Milky Way on 99sweepstakes: galaxy-themed sweepstakes slots and fish games.',
+    intro:
+      'Milky Way casino is a galaxy-themed sweepstakes platform with colourful slots and fish games. On 99sweepstakes you can get a Milkyway 777 login from our team, deposit from $10 and play Milkyway online under one simple set of house rules.',
+    aboutHeading: 'Milkyway 777 slots and fish games',
+    about:
+      'Milky Way offers galaxy-themed sweepstakes slots and fish games with a colourful cosmic look.',
+  }),
+  game({
     slug: 'game-vault',
+    h1: 'Game Vault Login & Online Play',
     title: 'Game Vault',
-    genre: 'Jackpot',
-    badge: 'NEW',
-    rtp: '98.5%',
-    detailRtp: '98.5%',
-    rating: 4.8,
-    provider: 'Vault Systems',
-    volatility: 'High',
-    maxWinRatio: '25,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 150.0,
-    description: 'Unlock massive community jackpots with high volatility multipliers.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Game Vault detailed description paragraph 1.',
-      '// TODO(PM): content pending - Game Vault detailed description paragraph 2.',
-      '// TODO(PM): content pending - Game Vault detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Vault Multipliers',
-        body: '// TODO(PM): content pending - Game Vault multiplier description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Vault Systems' },
-      { label: 'RTP', value: '98.5%' },
-      { label: 'Volatility', value: 'High' },
-      { label: 'Max Win Ratio', value: '25,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '150.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['golden-treasure', 'juwa-2-0', 'ultra-panda', 'vblink'],
-  },
-  {
-    slug: 'ultra-panda',
-    title: 'Ultra Panda',
-    genre: 'Table',
-    badge: 'FEATURED',
-    rtp: '97.5%',
-    detailRtp: '97.5%',
-    rating: 4.7,
-    provider: 'Panda Games',
-    volatility: 'Medium',
-    maxWinRatio: '8,000x stake',
-    minBetSc: 0.5,
-    maxBetSc: 50.0,
-    description: 'Classic arcade-style table adventure with rapid multipliers and bonuses.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Ultra Panda detailed description paragraph 1.',
-      '// TODO(PM): content pending - Ultra Panda detailed description paragraph 2.',
-      '// TODO(PM): content pending - Ultra Panda detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Panda Multipliers',
-        body: '// TODO(PM): content pending - Ultra Panda multiplier description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Panda Games' },
-      { label: 'RTP', value: '97.5%' },
-      { label: 'Volatility', value: 'Medium' },
-      { label: 'Max Win Ratio', value: '8,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.50 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '50.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['fire-kirin', 'panda-master', 'juwa-2-0', 'game-vault'],
-  },
-  {
-    slug: 'vblink',
-    title: 'VBlink',
-    genre: 'Slots',
-    badge: 'HOT',
-    rtp: '96.4%',
-    detailRtp: '96.4%',
-    rating: 4.5,
-    provider: 'Blink Gaming',
-    volatility: 'Medium-High',
-    maxWinRatio: '10,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 100.0,
-    description: 'Flash-speed reels with dynamic wild triggers and instant coin drops.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - VBlink detailed description paragraph 1.',
-      '// TODO(PM): content pending - VBlink detailed description paragraph 2.',
-      '// TODO(PM): content pending - VBlink detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Rapid Wilds',
-        body: '// TODO(PM): content pending - VBlink feature description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Blink Gaming' },
-      { label: 'RTP', value: '96.4%' },
-      { label: 'Volatility', value: 'Medium-High' },
-      { label: 'Max Win Ratio', value: '10,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['vegas-sweeps', 'juwa-2-0', 'game-vault', 'lucky-star'],
-  },
-  {
-    slug: 'golden-treasure',
-    title: 'Golden Treasure',
-    genre: 'Jackpot',
-    badge: 'POPULAR',
-    rtp: '98.2%',
-    detailRtp: '98.2%',
-    rating: 4.9,
-    provider: 'Treasure Hunt Studios',
-    volatility: 'High',
-    maxWinRatio: '18,500x stake',
-    minBetSc: 0.2,
-    maxBetSc: 100.0,
-    description: 'Hunt for golden chests holding progressive jackpots up to $18,500.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Golden Treasure detailed description paragraph 1.',
-      '// TODO(PM): content pending - Golden Treasure detailed description paragraph 2.',
-      '// TODO(PM): content pending - Golden Treasure detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Chest Pick Bonus',
-        body: '// TODO(PM): content pending - Golden Treasure bonus description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Treasure Hunt Studios' },
-      { label: 'RTP', value: '98.2%' },
-      { label: 'Volatility', value: 'High' },
-      { label: 'Max Win Ratio', value: '18,500x stake' },
-      { label: 'Min Bet Equivalent', value: '0.20 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['game-vault', 'juwa-2-0', 'vegas-sweeps', 'milky-ways'],
-  },
-  {
-    slug: 'fire-kirin',
-    title: 'Fire Kirin',
-    genre: 'Table',
-    badge: undefined,
-    rtp: '97.1%',
-    detailRtp: '97.1%',
-    rating: 4.8,
-    provider: 'Kirin Interactive',
-    volatility: 'High',
-    maxWinRatio: '12,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 100.0,
-    description: 'Deep-sea and mythical creature battles delivering fast-paced multiplayer action.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Fire Kirin detailed description paragraph 1.',
-      '// TODO(PM): content pending - Fire Kirin detailed description paragraph 2.',
-      '// TODO(PM): content pending - Fire Kirin detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Dragon Cannon Laser',
-        body: '// TODO(PM): content pending - Fire Kirin laser feature description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Kirin Interactive' },
-      { label: 'RTP', value: '97.1%' },
-      { label: 'Volatility', value: 'High' },
-      { label: 'Max Win Ratio', value: '12,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['ultra-panda', 'juwa-2-0', 'panda-master', 'game-vault'],
-  },
-  {
-    slug: 'panda-master',
-    title: 'Panda Master',
-    genre: 'Slots',
-    badge: undefined,
-    rtp: '96.8%',
-    detailRtp: '96.8%',
-    rating: 4.6,
-    provider: 'Panda Games',
-    volatility: 'Medium',
-    maxWinRatio: '10,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 80.0,
-    description: 'Bamboo forest multiplier slots with cascading bonus reels.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Panda Master detailed description paragraph 1.',
-      '// TODO(PM): content pending - Panda Master detailed description paragraph 2.',
-      '// TODO(PM): content pending - Panda Master detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Cascading Bamboo',
-        body: '// TODO(PM): content pending - Panda Master feature description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Panda Games' },
-      { label: 'RTP', value: '96.8%' },
-      { label: 'Volatility', value: 'Medium' },
-      { label: 'Max Win Ratio', value: '10,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '80.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['ultra-panda', 'fire-kirin', 'juwa-2-0', 'lucky-star'],
-  },
-  {
+    logoFile: 'game-vault',
+    primaryKeyword: 'game vault login',
+    secondaryKeywords: [],
+    seoTitle: 'Game Vault Login – Play Game Vault Online | 99sweepstakes',
+    metaDescription:
+      'Need a Game Vault login? Get one on 99sweepstakes and play Game Vault slots, fish games and keno online. 100% first deposit bonus. Join now.',
+    description:
+      'Play Game Vault on 99sweepstakes: a large library of sweepstakes slots and fish games.',
+    intro:
+      'Looking for a Game Vault login? 99sweepstakes can set up your account so you can play Game Vault online, with its large library of slots, fish games and keno-style titles. Deposit from $10 and every game follows the same clear house rules.',
+    aboutHeading: 'Play Game Vault online',
+    about:
+      'Game Vault is a well-known sweepstakes platform with a large library of slots, fish games and keno-style titles.',
+  }),
+  game({
+    slug: 'game-room',
+    h1: 'Game Room Online',
+    title: 'Game Room',
+    logoFile: 'game-room',
+    primaryKeyword: 'game room online',
+    secondaryKeywords: [],
+    seoTitle: 'Game Room Online – Sweepstakes Slots | 99sweepstakes',
+    metaDescription:
+      'Game Room Online delivers casino-style sweepstakes slots and fish games. Play on 99sweepstakes with a 100% first deposit bonus. Get started.',
+    description:
+      'Play Game Room Online on 99sweepstakes: casino-style sweepstakes slots and fish games.',
+    intro:
+      'Game Room online delivers casino-style sweepstakes slots and fish games in a gold, Vegas-inspired lobby. Choose Game Room on 99sweepstakes, get your login from our team and play under the same simple house rules as every game we offer.',
+    aboutHeading: 'Game Room sweepstakes slots',
+    about:
+      'Game Room Online delivers casino-style sweepstakes slots and fish games in a gold, Vegas-inspired lobby.',
+  }),
+  game({
+    slug: 'juwa',
+    h1: 'Juwa Login & Online Play',
+    title: 'Juwa',
+    logoFile: 'juwa',
+    primaryKeyword: 'juwa login',
+    secondaryKeywords: ['juwa 777 download'],
+    seoTitle: 'Juwa Login – Play Juwa 777 Online | 99sweepstakes',
+    metaDescription:
+      'Get your Juwa login on 99sweepstakes and play the classic Juwa 777 slots and fish games online. 100% first deposit bonus. Sign up now.',
+    description:
+      'Play Juwa on 99sweepstakes: the classic "Fabulous Juwa City" sweepstakes slots and fish games.',
+    intro:
+      'Need a Juwa login? 99sweepstakes sets up your account for Juwa, the original "Fabulous Juwa City" platform and a long-time favourite for sweepstakes slots and fish games. Players searching for a Juwa 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
+    aboutHeading: 'Juwa 777: slots and fish games',
+    about:
+      'Juwa, the original "Fabulous Juwa City" platform, is a long-time favourite for sweepstakes slots and fish games.',
+  }),
+  game({
+    slug: 'juwa2',
+    h1: 'Juwa 2.0: Juwa APK & Online Play',
+    title: 'Juwa 2.0',
+    logoFile: 'juwa-2',
+    primaryKeyword: 'juwa apk',
+    secondaryKeywords: [],
+    seoTitle: 'Juwa APK – Play Juwa 2.0 Online | 99sweepstakes',
+    metaDescription:
+      'Looking for the Juwa APK? Play Juwa 2.0 on 99sweepstakes with refreshed slots and fish games and a 100% first deposit bonus. Get started.',
+    description:
+      'Play Juwa 2.0 on 99sweepstakes: the refreshed Juwa platform with updated slots and fish games.',
+    intro:
+      'Searching for the Juwa APK? Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games. Our team can set up your Juwa 2.0 login and tell you how to access the app, so you can deposit from $10 and start playing.',
+    aboutHeading: 'Juwa 2.0 online',
+    about:
+      'Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games.',
+  }),
+  game({
+    slug: 'dragon-fury',
+    h1: 'Dragon Fury Online',
+    legacySlug: 'v-blink',
+    title: 'Dragon Fury',
+    formerly: 'VBlink',
+    logoFile: 'dragon-fury',
+    primaryKeyword: 'dragon fury online',
+    secondaryKeywords: ['dragon fury online casino', 'vblink 777 online', 'vblink777 login'],
+    seoTitle: 'Dragon Fury Online (formerly VBlink) | 99sweepstakes',
+    metaDescription:
+      'Dragon Fury online, formerly VBlink 777: fast, colourful slots and fish games. Get your login on 99sweepstakes with a 100% first deposit bonus.',
+    description:
+      'Play Dragon Fury on 99sweepstakes: fast, colourful sweepstakes slots and fish games.',
+    intro:
+      'Dragon Fury online is the new name of the game formerly called VBlink, the fast, colourful sweepstakes platform many players knew as VBlink 777 online. The slots and fish games are still here. Get your Dragon Fury login from 99sweepstakes, deposit from $10 and play under our simple house rules.',
+    aboutHeading: 'Dragon Fury online casino games',
+    about:
+      'Dragon Fury is a fast, colourful sweepstakes platform featuring slots and fish games. If you used to search for a VBlink777 login, our support team can set up your Dragon Fury account instead.',
+  }),
+  game({
+    slug: 'royal-treasure',
+    h1: 'Royal Treasure 777',
+    legacySlug: 'golden-treasure',
+    title: 'Royal Treasure',
+    formerly: 'Golden Treasure',
+    logoFile: 'royal-treasure',
+    primaryKeyword: 'royal treasure 777',
+    secondaryKeywords: ['royal treasure 777 download', 'golden treasure 777'],
+    seoTitle: 'Royal Treasure 777 (formerly Golden Treasure) – Play Now',
+    metaDescription:
+      'Royal Treasure 777, formerly Golden Treasure 777: treasure-themed slots and fish games. Play on 99sweepstakes with a 100% first deposit bonus.',
+    description:
+      'Play Royal Treasure on 99sweepstakes: treasure-themed sweepstakes slots and fish games.',
+    intro:
+      'Royal Treasure 777 is the new name of the game formerly called Golden Treasure, the treasure-themed sweepstakes platform with a mix of slots and fish games. Players looking for a Royal Treasure 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
+    aboutHeading: 'Golden Treasure 777 is now Royal Treasure',
+    about:
+      'Royal Treasure is a treasure-themed sweepstakes platform with a mix of slots and fish games.',
+  }),
+  game({
+    slug: 'estar',
+    h1: 'Estar 777',
+    legacySlug: 'e-game',
+    title: 'Estar',
+    formerly: 'EGame',
+    logoFile: 'estar',
+    primaryKeyword: 'estar 777',
+    secondaryKeywords: [],
+    seoTitle: 'Estar 777 (formerly EGame) – Play Online | 99sweepstakes',
+    metaDescription:
+      'Estar 777, formerly EGame: sweepstakes slots and fish games with a sleek gold-and-black style. Play on 99sweepstakes. 100% first deposit bonus.',
+    description: 'Play Estar on 99sweepstakes: a sweepstakes lineup of slots and fish games.',
+    intro:
+      'Estar 777 is the new name of the game formerly called EGame, a sweepstakes lineup of slots and fish games with a sleek gold-and-black style. Play Estar online through 99sweepstakes: get your login from our team, deposit from $10 and follow one simple set of house rules.',
+    aboutHeading: 'Estar sweepstakes slots and fish games',
+    about:
+      'Estar offers a sweepstakes lineup of slots and fish games with a sleek gold-and-black style.',
+  }),
+  game({
     slug: 'cash-machine',
+    h1: 'Cash Machine 777',
     title: 'Cash Machine',
-    genre: 'Slots',
-    badge: 'NEW',
-    rtp: '95.9%',
-    detailRtp: '95.9%',
-    rating: 4.5,
-    provider: 'Retro Spin Works',
-    volatility: 'Medium-Low',
-    maxWinRatio: '5,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 50.0,
-    description: 'Old-school classic 3-reel mechanical machine with instant win multipliers.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Cash Machine detailed description paragraph 1.',
-      '// TODO(PM): content pending - Cash Machine detailed description paragraph 2.',
-      '// TODO(PM): content pending - Cash Machine detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Direct Multiplier Reel',
-        body: '// TODO(PM): content pending - Cash Machine feature description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Retro Spin Works' },
-      { label: 'RTP', value: '95.9%' },
-      { label: 'Volatility', value: 'Medium-Low' },
-      { label: 'Max Win Ratio', value: '5,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '50.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['vegas-sweeps', 'golden-treasure', 'lucky-star', 'juwa-2-0'],
-  },
-  {
-    slug: 'lucky-star',
-    title: 'Lucky Star',
-    genre: 'Slots',
-    badge: undefined,
-    rtp: '96.5%',
-    detailRtp: '96.5%',
-    rating: 4.7,
-    provider: 'Star Gaming',
-    volatility: 'Medium',
-    maxWinRatio: '10,000x stake',
-    minBetSc: 0.1,
-    maxBetSc: 100.0,
-    description: 'Starlight arcade games with glittering bonus rounds and high multipliers.',
-    aboutParagraphs: [
-      '// TODO(PM): content pending - Lucky Star detailed description paragraph 1.',
-      '// TODO(PM): content pending - Lucky Star detailed description paragraph 2.',
-      '// TODO(PM): content pending - Lucky Star detailed description paragraph 3.',
-    ],
-    features: [
-      {
-        title: 'Star Burst Respin',
-        body: '// TODO(PM): content pending - Lucky Star feature description.',
-      },
-    ],
-    specs: [
-      { label: 'Provider', value: 'Star Gaming' },
-      { label: 'RTP', value: '96.5%' },
-      { label: 'Volatility', value: 'Medium' },
-      { label: 'Max Win Ratio', value: '10,000x stake' },
-      { label: 'Min Bet Equivalent', value: '0.10 Sweeps Coins' },
-      { label: 'Max Bet Equivalent', value: '100.00 Sweeps Coins' },
-    ],
-    similarSlugs: ['orion-stars', 'milky-ways', 'juwa-2-0', 'vblink'],
-  },
+    logoFile: 'cash-machine',
+    primaryKeyword: 'cash machine 777',
+    secondaryKeywords: [],
+    seoTitle: 'Cash Machine 777 – Play Cash Machine Online | 99sweepstakes',
+    metaDescription:
+      'Cash Machine 777 on 99sweepstakes: neon-lit sweepstakes slots and arcade games online. Claim a 100% first deposit bonus and play now.',
+    description:
+      'Play Cash Machine on 99sweepstakes: neon-lit sweepstakes slots with a cash-themed twist.',
+    intro:
+      'Cash Machine 777 is a neon-lit sweepstakes platform with cash-themed slots and arcade games. Play Cash Machine online through 99sweepstakes: our team sets up your login, you deposit from $10, and the same clear house rules apply as on every other game.',
+    aboutHeading: 'Cash Machine slots online',
+    about:
+      'Cash Machine is a neon-lit sweepstakes platform with cash-themed slots and arcade games.',
+  }),
+  game({
+    slug: 'fire-kirin',
+    h1: 'Fire Kirin: Play Online',
+    title: 'Fire Kirin',
+    logoFile: 'fire-kirin',
+    primaryKeyword: 'fire kirin play online',
+    secondaryKeywords: ['fire kirin online', 'play fire kirin online', 'fire kirin casino'],
+    seoTitle: 'Fire Kirin Play Online – Fish Table Games | 99sweepstakes',
+    metaDescription:
+      'Fire Kirin play online on 99sweepstakes: the well-known fish table games plus slots. 100% first deposit bonus and simple rules. Play now.',
+    description:
+      'Play Fire Kirin on 99sweepstakes: the well-known fish table game platform, plus slots.',
+    intro:
+      'Fire Kirin play online is easy on 99sweepstakes. Fire Kirin is one of the best-known fish table game platforms, with shooting-style fish games alongside slots. Our team sets up your Fire Kirin online account, you deposit from $10, and you play under one simple set of house rules.',
+    aboutHeading: 'Play Fire Kirin online',
+    about:
+      'Fire Kirin is one of the best-known fish table game platforms, offering shooting-style fish games alongside slots. Fans of the Fire Kirin casino experience get the same games with clear bonus and cash-out rules.',
+  }),
 ];
 
-export const trendingSpotlightGame = gamesCatalogue[0]; // Juwa 2.0
+export const GAME_COUNT = gamesCatalogue.length;
 
-export const trendingMiniGames = [
-  gamesCatalogue[1], // Milky Ways
-  gamesCatalogue[2], // Orion Stars
-  gamesCatalogue[3], // Vegas Sweeps
-];
-
-export const moreExploreGames = [
-  gamesCatalogue[4], // Game Vault
-  gamesCatalogue[5], // Ultra Panda
-  gamesCatalogue[6], // VBlink
-  gamesCatalogue[7], // Golden Treasure
-];
+/** Old slug -> current slug for renamed games (used by next.config redirects). */
+export const legacyGameSlugs: Array<[string, string]> = gamesCatalogue
+  .filter((g) => g.legacySlug)
+  .map((g) => [g.legacySlug as string, g.slug]);

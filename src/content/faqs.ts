@@ -16,43 +16,37 @@ export const homeFaqs: FaqItem[] = [
     id: 'create-account',
     question: 'How do I create an account?',
     answer:
-      '// TODO(PM): Pending owner answer. Click "Join" or "Create Free Account", enter your email and details, and verify your email to get started.',
-    isDraft: true,
-  },
-  {
-    id: 'payment-methods',
-    question: 'What payment methods do you accept?',
-    answer:
-      '// TODO(PM): Pending owner answer. We accept Cash App, major cryptocurrencies, and bank transfers.',
-    isDraft: true,
-  },
-  {
-    id: 'withdrawal-time',
-    question: 'How long do withdrawals take?',
-    answer:
-      '// TODO(PM): Pending owner answer. Withdrawals are processed rapidly, often under 60 seconds for verified crypto and Cash App redemptions.',
-    isDraft: true,
+      'Click "Join" or "Create Free Account", enter your email and details, and verify your email to get started.',
   },
   {
     id: 'available-games',
     question: 'What games are available?',
     answer:
-      '// TODO(PM): Pending owner answer. Over 60 titles including slots, fish games, and table games such as Juwa 2.0, Milky Ways, Orion Stars, and Vegas Sweeps.',
-    isDraft: true,
+      'You can play these sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). See the full list on our all games page.',
   },
   {
-    id: 'security',
-    question: 'Is my money safe?',
+    id: 'first-deposit',
+    question: 'What bonus do I get on my first deposit?',
     answer:
-      '// TODO(PM): Pending owner answer. We use bank-grade encryption, secure wallet infrastructure, and provably fair RNG algorithms.',
-    isDraft: true,
+      'You get a 100% bonus on your first deposit. The minimum deposit is $10. After depositing, you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours.',
+  },
+  {
+    id: 'redemption-rules',
+    question: 'What do I need before I can redeem?',
+    answer:
+      'Each redemption request requires a minimum $10 deposit and at least 20–25 minutes of gameplay. Back-to-back redemptions are not allowed. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
+  },
+  {
+    id: 'free-play',
+    question: 'How are free plays, jackpots and free spins redeemed?',
+    answer:
+      'Winnings from free plays, jackpots and free spins inside a game are redeemable at a 10% rate. For example, if you win $100 using free play, you can cash out $10. There is no minimum withdrawal.',
   },
   {
     id: 'referral-system',
-    question: 'How does the referral program work?',
+    question: 'How does Refer & Earn work?',
     answer:
-      '// TODO(PM): Pending owner answer. Earn 5% lifetime commission on activity from players who join using your unique affiliate link or code.',
-    isDraft: true,
+      'When a friend you invite deposits $10, you earn $10, and your friend gets a 100% bonus on their first deposit. The referral bonus is 10% redeemable.',
   },
 ];
 

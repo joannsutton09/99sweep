@@ -58,7 +58,7 @@ export const SocialAuthButton: React.FC<SocialAuthButtonProps> = ({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-input)] text-white transition-all duration-150 hover:border-[var(--border-strong)] hover:bg-white/10 active:scale-95 disabled:pointer-events-none disabled:opacity-50 ${className}`}
+      className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[var(--border-input)] bg-[var(--bg-input)] text-white transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary-hover)] hover:bg-[var(--tint-purple-bg)] hover:shadow-[0_0_20px_rgba(124,61,255,0.35)] active:scale-95 disabled:pointer-events-none disabled:opacity-50 ${className}`}
       aria-label={`Sign in with ${provider}`}
     >
       {getIcon()}

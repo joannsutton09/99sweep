@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { Outfit, Inter } from 'next/font/google';
 import './globals.css';
+import { pageSeo } from '@/content/seo';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
+import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -20,9 +22,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: '99sweepstakes – Play Premium Sweepstakes Games',
-  description:
-    'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
+  metadataBase: new URL('https://99sweepstakes.com'),
+  title: { default: pageSeo.home.title, template: '%s | 99sweepstakes' },
+  description: pageSeo.home.description,
+  applicationName: '99sweepstakes',
 };
 
 export default function RootLayout({
@@ -33,6 +36,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-[var(--bg-base)] text-[var(--text-body)] antialiased selection:bg-[var(--primary)] selection:text-white">
+        <OrganizationJsonLd />
+        <WebSiteJsonLd />
         <a href="#main" className="skip-to-content">
           Skip to main content
         </a>

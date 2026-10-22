@@ -32,10 +32,10 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
+    <div className="relative flex min-h-[calc(100vh-110px)] flex-col justify-between overflow-hidden pb-12 text-white selection:bg-[var(--primary)] selection:text-white">
       <GlowBackground variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
+      <main className="z-10 flex flex-1 items-center justify-center px-4 py-8">
         <AuthCard
           title="Reset Password"
           subtitle="Enter your email to receive recovery instructions"
@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
         >
           {isSent ? (
             <div className="py-4 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)] font-black text-xl">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--success)]/30 bg-[var(--success)]/15 text-xl font-black text-[var(--success)]">
                 ✓
               </div>
               <h3 className="mt-4 font-['Outfit'] text-xl font-bold text-white">
@@ -73,16 +73,19 @@ export default function ForgotPasswordPage() {
               <Button
                 type="submit"
                 variant="primary-gradient"
-                size="md"
+                size="lg"
                 disabled={isLoading}
-                className="w-full justify-center py-3.5 font-extrabold shadow-cta-glow rounded-[14px]"
+                className="w-full justify-center"
               >
                 {isLoading ? 'Sending Instructions...' : 'Send Reset Link'}
               </Button>
 
-              <div className="text-center font-['Inter'] text-[13px] text-[var(--text-body)] pt-2">
+              <div className="pt-2 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
                 Remember your password?{' '}
-                <Link href="/login" className="font-bold text-[var(--primary)] hover:underline ml-1">
+                <Link
+                  href="/login"
+                  className="ml-1 font-bold text-[var(--primary-text)] hover:underline"
+                >
                   Sign In
                 </Link>
               </div>
@@ -91,7 +94,7 @@ export default function ForgotPasswordPage() {
         </AuthCard>
       </main>
 
-      <footer className="py-6 text-center font-['Inter'] text-xs text-[var(--text-muted)] z-10">
+      <footer className="z-10 py-6 text-center font-['Inter'] text-sm text-[var(--text-muted)]">
         © 2026 99sweepstakes.com. All rights reserved.
       </footer>
     </div>

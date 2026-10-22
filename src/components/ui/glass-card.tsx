@@ -27,17 +27,18 @@ export const GlassCard: React.FC<GlassCardProps> = ({
     32: 'rounded-[32px]',
   }[radius];
 
-  const borderClass = borderStrong ? 'border-[var(--border-strong)]' : 'border-[var(--border)]';
+  // Surfaces come from globals.css: visible 1px border, gradient fill and depth shadow.
+  const surfaceClass = isSolid
+    ? 'glass-card-solid'
+    : borderStrong
+      ? 'glass-card-strong'
+      : 'glass-card';
 
-  const bgClass = isSolid ? 'bg-[#12121E]' : 'bg-[var(--surface)] backdrop-blur-md';
-
-  const hoverClasses = hoverable
-    ? 'transition-all duration-200 ease-out hover:border-[var(--border-strong)] hover:-translate-y-1 hover:shadow-xl'
-    : '';
+  const hoverClasses = hoverable ? 'card-hover' : '';
 
   return (
     <Component
-      className={`border ${radiusClasses} ${bgClass} ${borderClass} ${hoverClasses} ${className}`}
+      className={`${radiusClasses} ${surfaceClass} ${hoverClasses} ${className}`}
       {...props}
     >
       {children}

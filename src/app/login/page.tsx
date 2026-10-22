@@ -47,19 +47,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-110px)] text-white flex flex-col justify-between selection:bg-[var(--primary)] selection:text-white overflow-hidden pb-12">
+    <div className="relative flex min-h-[calc(100vh-110px)] flex-col justify-between overflow-hidden pb-12 text-white selection:bg-[var(--primary)] selection:text-white">
       {/* Glow Spotlight behind Auth Card (Figma 34:2345) */}
       <GlowBackground variant="auth" />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-8 z-10">
-        <AuthCard
-          title="Welcome Back"
-          subtitle="Sign in to continue playing"
-          width="login"
-        >
+      <main className="z-10 flex flex-1 items-center justify-center px-4 py-8">
+        <AuthCard title="Welcome Back" subtitle="Sign in to continue playing" width="login">
           <form onSubmit={handleSubmit} className="space-y-5">
             {errors.form && (
-              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-xs font-semibold text-[var(--danger)]">
+              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-sm font-semibold text-[var(--danger-text)]">
                 {errors.form}
               </div>
             )}
@@ -89,9 +85,9 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 variant="primary-gradient"
-                size="md"
+                size="lg"
                 disabled={isLoading}
-                className="w-full justify-center py-3.5 font-extrabold shadow-cta-glow rounded-[14px]"
+                className="w-full justify-center"
               >
                 {isLoading ? 'Signing In...' : 'Sign In'}
               </Button>
@@ -126,11 +122,11 @@ export default function LoginPage() {
           </div>
 
           {/* Footer Navigation */}
-          <div className="mt-8 text-center font-['Inter'] text-[13px] text-[var(--text-body)]">
+          <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
             Don&apos;t have an account?{' '}
             <Link
               href="/signup"
-              className="font-bold text-[var(--primary)] hover:underline ml-1"
+              className="ml-1 font-bold text-[var(--primary-text)] hover:underline"
             >
               Sign Up
             </Link>
@@ -138,7 +134,7 @@ export default function LoginPage() {
         </AuthCard>
       </main>
 
-      <footer className="py-6 text-center font-['Inter'] text-xs text-[var(--text-muted)] z-10">
+      <footer className="z-10 py-6 text-center font-['Inter'] text-sm text-[var(--text-muted)]">
         © 2026 99sweepstakes.com. All rights reserved.
       </footer>
     </div>

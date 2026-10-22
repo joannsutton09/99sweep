@@ -22,15 +22,15 @@ export const SearchInput: React.FC<SearchInputProps> = ({
 }) => {
   return (
     <div
-      className={`relative flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-input)] px-4 py-2 transition-all duration-150 focus-within:border-[var(--primary)] focus-within:ring-2 focus-within:ring-[var(--primary)]/30 ${className}`}
+      className={`relative flex items-center rounded-full border-2 border-[var(--border-input)] bg-[var(--bg-input)] px-4 py-2 transition-all duration-150 focus-within:border-[var(--primary)] focus-within:ring-2 focus-within:ring-[var(--primary)]/30 ${className}`}
     >
-      <Search className="mr-2.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
+      <Search className="mr-2.5 h-4 w-4 shrink-0 text-[var(--text-body)]" aria-hidden="true" />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-transparent font-['Inter'] text-[13px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
+        className="w-full bg-transparent font-['Inter'] text-[15px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
         {...props}
       />
       {value && (

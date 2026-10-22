@@ -30,8 +30,8 @@ export const StarRating: React.FC<StarRatingProps> = ({
               style={{ width: size, height: size }}
               className={
                 isFilled
-                  ? 'fill-[var(--accent)] text-[var(--accent)]'
-                  : 'fill-transparent text-white/20'
+                  ? 'fill-[var(--accent)] text-[var(--accent)] drop-shadow-[0_0_4px_rgba(255,197,46,0.55)]'
+                  : 'fill-transparent text-white/30'
               }
               aria-hidden="true"
             />
@@ -39,7 +39,7 @@ export const StarRating: React.FC<StarRatingProps> = ({
         })}
       </div>
       {showNumeric && (
-        <span className="ml-1 text-xs font-semibold text-[var(--text-body)]">
+        <span className="ml-1 text-sm font-semibold text-[var(--text-heading)]">
           {rating.toFixed(1)}
         </span>
       )}

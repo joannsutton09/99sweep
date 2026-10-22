@@ -38,6 +38,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https: wss:",
+      "frame-src 'self' https://vercel.live",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -48,6 +49,47 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    const moved: Array<[string, string]> = [
+      // Renamed games: old slugs -> new-name slugs
+      ['/games/v-blink', '/games/dragon-fury'],
+      ['/games/ultra-panda', '/games/ultra-thunder'],
+      ['/games/golden-treasure', '/games/royal-treasure'],
+      ['/games/e-game', '/games/estar'],
+      // Old game slugs -> current slugs
+      ['/games/juwa-2-0', '/games/juwa2'],
+      ['/games/juwa-2', '/games/juwa2'],
+      ['/games/milky-ways', '/games/milky-way'],
+      ['/games/vblink', '/games/dragon-fury'],
+      ['/games/egame', '/games/estar'],
+      ['/games/gameroom', '/games/game-room'],
+      ['/games/firekirin', '/games/fire-kirin'],
+      ['/games/ultrapanda', '/games/ultra-thunder'],
+      ['/games/goldentreasure', '/games/royal-treasure'],
+      // Games no longer offered
+      ['/games/panda-master', '/games'],
+      ['/games/lucky-star', '/games'],
+      // Old live-site (pre-Vercel) URLs
+      ['/affiliate', '/affiliates'],
+      ['/support', '/contact'],
+      ['/privacy-policy', '/privacy'],
+      ['/terms-of-service', '/terms'],
+      ['/register', '/signup'],
+      ['/logout', '/login'],
+      ['/profile', '/login'],
+      ['/cashout', '/login'],
+      ['/transactions', '/login'],
+      // Renamed pages
+      ['/responsible-play', '/responsible-gaming'],
+      ['/game-rules', '/rules'],
+      ['/reviews', '/'],
+    ];
+    return moved.map(([source, destination]) => ({
+      source,
+      destination,
+      statusCode: 301 as const,
+    }));
+  },
   async headers() {
     return [
       {

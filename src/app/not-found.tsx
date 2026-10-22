@@ -47,7 +47,7 @@ export default function NotFound() {
 
         <div className="mt-12 text-xs text-[var(--text-muted)]">
           Need assistance? Visit our{' '}
-          <Link href="/contact" className="text-[var(--primary)] underline hover:text-white">
+          <Link href="/contact" className="text-[var(--primary-text)] underline hover:text-white">
             Support Desk
           </Link>
           .

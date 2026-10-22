@@ -6,59 +6,54 @@
 export const siteConfig = {
   name: '99sweepstakes',
   domain: '99sweepstakes.com',
-  metaTitle: '99sweepstakes – Play Premium Sweepstakes Games',
+  metaTitle: '99sweepstakes – Play Top Sweepstakes Games Online',
   metaDescription:
-    'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
+    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
   copyrightYear: '2026',
 };
 
 export const heroContent = {
-  statusTag: '50,000+ players online worldwide',
+  statusTag: 'Top games · 24/7 support',
   h1White: 'Your Next',
   h1Gradient: 'Big Win Starts Here',
   description:
-    'The fastest-paying sweepstakes platform. 60+ premium games, instant crypto payouts, and daily jackpots up to $18,500.',
+    'Play popular sweepstakes games online, including Fire Kirin, Juwa, Orion Stars and Milky Way. Get a 100% bonus on your first deposit, with simple rules for every game.',
   ctaPrimary: 'Start Playing Free',
   ctaSecondary: 'How It Works',
-  jackpotBadge: 'MEGA JACKPOT',
-  jackpotValue: '$18,500.00',
-  jackpotCaption: 'Ready to drop instantly on any game play.',
 };
 
 export const statsTickerData = [
-  { id: 'payouts', color: 'purple', value: '$2M+', label: 'Total Paid Out' },
-  { id: 'players', color: 'green', value: '50K+', label: 'Active Players' },
-  { id: 'jackpot', color: 'orange', value: '$18,500', label: 'Daily Jackpot' },
-  { id: 'games', color: 'white', value: '60+', label: 'Casino Games' },
+  { id: 'bonus', color: 'green', value: '100%', label: 'First Deposit Bonus' },
+  { id: 'min', color: 'orange', value: '$10', label: 'Minimum Deposit' },
+  { id: 'support', color: 'white', value: '24/7', label: 'Support' },
 ];
 
 export const trendingHeader = {
-  eyebrow: 'Hot Releases',
-  title: 'Trending Games',
-  subtitle: 'Spotlight games currently delivering the highest payout multipliers.',
-  categories: ['All', 'Slots', 'Table', 'Jackpot', 'New'] as const,
+  eyebrow: 'Our Games',
+  title: 'All Our Games',
+  subtitle: 'Every game follows the same simple house rules.',
 };
 
 export const moreGamesHeader = {
-  eyebrow: 'Infinite Thrills',
-  title: 'More Games to Explore',
-  subtitle: 'Browse our extended roster of high-RNG community favorite sweepstakes.',
-  cta: 'More Games',
+  eyebrow: 'Game Catalogue',
+  title: 'Find Your Game',
+  subtitle: 'Search every game and read each game page.',
+  cta: 'View All Games',
 };
 
 export const seoSectionContent = {
   eyebrow: 'UNDERSTANDING SWEEPSTAKES',
   title: 'What Are Sweepstakes Casinos?',
   paragraphs: [
-    'Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Unlike traditional online casinos, sweepstakes platforms operate under a promotional sweepstakes model — meaning you can play slots, table games, and jackpot titles using virtual currencies like Gold Coins and Sweeps Coins.',
-    'At 99sweepstakes, we provide over 60 premium sweepstakes games from top-tier providers. Our platform is built on provably fair RNG technology, ensuring every spin, every hand, and every outcome is completely transparent and verifiable. Players can redeem Sweeps Coins for real cash prizes through secure payment methods including Cash App, crypto wallets, and direct bank transfers.',
+    'What are sweepstakes casinos? Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games using virtual currencies such as Gold Coins and Sweeps Coins. Availability varies by state.',
+    'At 99sweepstakes, you can play popular sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
   ],
   highlightCards: [
     {
       id: 'legal-states',
-      title: 'Legal in 45+ States',
+      title: 'Clear House Rules',
       description:
-        'Our sweepstakes model operates legally across the majority of US states with no gambling license required for players.',
+        'One set of rules for every game: 100% deposit bonus, transparent cash-out limits and simple redemption terms.',
     },
     {
       id: 'no-purchase',
@@ -70,7 +65,7 @@ export const seoSectionContent = {
       id: 'cash-redemption',
       title: 'Real Cash Redemption',
       description:
-        'Convert your Sweeps Coins winnings into real cash prizes. Withdrawals processed within 24 hours via your preferred payment method.',
+        'Redeem eligible winnings from a minimum of $30 up to a maximum of $300 within 24 hours, under the game rules.',
     },
   ],
 };
@@ -79,35 +74,33 @@ export const howToPlayContent = {
   eyebrow: 'GETTING STARTED',
   title: 'How to Play & Win at 99sweepstakes',
   intro:
-    'Getting started takes less than 60 seconds. Our streamlined onboarding process means you can go from sign-up to your first spin in under a minute — with free coins waiting in your account.',
+    'Getting started is quick: create an account, make your first deposit to get a 100% bonus, pick one of our sweepstakes games and play by the house rules.',
   steps: [
     {
       step: '01',
       title: 'Create Your Account',
-      description:
-        'Sign up with your email in seconds. Verify your identity for instant access to all games and withdrawals.',
+      description: 'Sign up with your email and verify your account to access every game.',
     },
     {
       step: '02',
-      title: 'Claim Free Coins',
-      description:
-        'Receive your welcome bonus of Gold Coins and Sweeps Coins immediately. Daily login bonuses keep your balance topped up.',
+      title: 'Get Your 100% Bonus',
+      description: 'Top up and get a 100% bonus on your first deposit. The minimum deposit is $10.',
     },
     {
       step: '03',
-      title: 'Play Premium Games',
+      title: 'Choose a Game',
       description:
-        'Choose from 60+ sweepstakes titles including Juwa 2.0, Milky Ways, Orion Stars, Game Vault, and more.',
+        'Choose from games including Fire Kirin, Juwa 2.0, Milky Way, Orion Stars and Game Vault.',
     },
     {
       step: '04',
-      title: 'Cash Out Instantly',
+      title: 'Redeem Your Winnings',
       description:
-        'Redeem Sweeps Coins for real cash. Withdrawals in under 60 seconds via Cash App, crypto, or bank transfer.',
+        'After at least 20–25 minutes of gameplay, redeem from $30 up to $300 within 24 hours, following the game rules.',
     },
   ],
   closing:
-    "Whether you're a seasoned player or completely new to sweepstakes gaming, 99sweepstakes offers the most rewarding experience available. Our platform features daily jackpots up to $18,500, a generous 5% lifetime referral commission program, and 24/7 customer support. Join over 50,000 active players who trust 99sweepstakes as their go-to sweepstakes casino in 2025.",
+    "Whether you're a seasoned player or new to sweepstakes gaming, 99sweepstakes keeps it simple: popular sweepstakes games, one set of house rules, a Refer & Earn program and 24/7 customer support.",
 };
 
 export const trustContent = {
@@ -117,21 +110,19 @@ export const trustContent = {
   features: [
     {
       id: 'instant-payouts',
-      title: 'Instant Payouts',
-      description:
-        'Cash out in under 60 seconds directly via crypto or your favorite Cash App. Zero waiting.',
+      title: 'Fast Redemptions',
+      description: 'Redemptions are processed promptly by our support team, available 24/7.',
     },
     {
       id: 'provably-fair',
-      title: 'Provably Fair',
+      title: 'Transparent Rules',
       description:
-        'Our transparent RNG algorithms are independently audited. Absolute trust, guaranteed.',
+        'The same published rules apply to every game, with clear bonus and cash-out limits.',
     },
     {
       id: 'vip-rewards',
-      title: 'VIP Rewards',
-      description:
-        'Earn massive loyalty points on every game play, unlocking high tier multipliers and free spins.',
+      title: 'Level Up',
+      description: 'As you keep playing, your level increases, and so does your redemption limit.',
     },
   ],
 };
@@ -190,7 +181,7 @@ export const referralSectionContent = {
 
 export const ctaBannerContent = {
   title: 'Ready to Play?',
-  subtitle: 'Join 50,000+ active players winning daily jackpots. No downloads required.',
+  subtitle: 'Create your account, get a 100% first deposit bonus and pick your game.',
   ctaText: 'Create Free Account',
   ctaHref: '/signup',
 };

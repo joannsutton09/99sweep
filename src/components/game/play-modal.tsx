@@ -48,7 +48,11 @@ export const PlayModal: React.FC<PlayModalProps> = ({
   onClose,
   gameTitle = 'Sweepstakes Game',
 }) => {
-  const walletRaw = useSyncExternalStore(subscribeWallet, getWalletSnapshot, getServerWalletSnapshot);
+  const walletRaw = useSyncExternalStore(
+    subscribeWallet,
+    getWalletSnapshot,
+    getServerWalletSnapshot,
+  );
   const wallet: WalletState = useMemo(() => {
     try {
       return JSON.parse(walletRaw);
@@ -113,7 +117,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
 
       creditGameWin(currency, winAmount);
       setWinMessage(
-        `WINNER! 3x ${winSymbol} Pays ${winAmount.toFixed(currency === 'SC' ? 2 : 0)} ${currency}!`
+        `WINNER! 3x ${winSymbol} Pays ${winAmount.toFixed(currency === 'SC' ? 2 : 0)} ${currency}!`,
       );
     } else {
       finalReels = [REEL_SYMBOLS[0], REEL_SYMBOLS[2], REEL_SYMBOLS[4]];
@@ -129,12 +133,12 @@ export const PlayModal: React.FC<PlayModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="play-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/75 animate-in fade-in duration-200"
+      className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 duration-200"
     >
       <GlassCard
         radius={24}
         borderStrong
-        className="relative w-full max-w-lg p-6 sm:p-8 text-center shadow-2xl bg-[#12121E]/95"
+        className="relative w-full max-w-lg bg-[var(--surface-overlay)] p-6 text-center shadow-2xl sm:p-8"
       >
         <button
           onClick={onClose}
@@ -144,16 +148,16 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center justify-between border-b border-[var(--border)] pb-4 mb-4">
+        <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-4">
           <div className="flex items-center gap-2">
-            <Gamepad2 className="h-5 w-5 text-[var(--primary)]" />
+            <Gamepad2 className="h-5 w-5 text-[var(--primary-text)]" />
             <h3 id="play-modal-title" className="font-['Outfit'] text-lg font-bold text-white">
               {gameTitle}
             </h3>
           </div>
 
           {/* Mode Switcher */}
-          <div className="flex items-center rounded-full bg-white/5 p-1 border border-white/10">
+          <div className="flex items-center rounded-full border border-white/10 bg-white/5 p-1">
             <button
               onClick={() => handleCurrencyChange('SC')}
               className={`rounded-full px-3 py-1 text-xs font-bold transition-all ${
@@ -183,7 +187,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           <span className="font-mono font-bold text-white">
             {currency === 'SC'
               ? `${wallet.sweepsCoins.toFixed(2)} SC (${wallet.sweepsCoinsRedeemable.toFixed(
-                  2
+                  2,
                 )} Redeemable)`
               : `${wallet.goldCoins.toLocaleString()} GC`}
           </span>
@@ -194,7 +198,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           {reels.map((symbol, i) => (
             <div
               key={i}
-              className={`flex h-20 w-20 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A2E] text-4xl shadow-md transition-transform ${
+              className={`flex h-20 w-20 items-center justify-center rounded-xl border border-white/10 bg-[var(--surface-raised)] text-4xl shadow-md transition-transform ${
                 isSpinning ? 'scale-95 blur-xs' : 'scale-100'
               }`}
             >
@@ -208,8 +212,8 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           <div
             className={`mb-4 rounded-xl p-2.5 text-sm font-bold ${
               winMessage.includes('WINNER')
-                ? 'bg-[var(--tint-green-bg)] text-[var(--success)] border border-[var(--tint-green-border)] animate-bounce'
-                : 'bg-red-500/10 text-red-400 border border-red-500/20'
+                ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                : 'border border-red-500/20 bg-red-500/10 text-red-400'
             }`}
           >
             {winMessage}
@@ -230,7 +234,7 @@ export const PlayModal: React.FC<PlayModalProps> = ({
             disabled={isSpinning}
             variant="primary-gradient"
             size="lg"
-            className="flex-1 max-w-[200px]"
+            className="max-w-[200px] flex-1"
           >
             {isSpinning ? (
               'SPINNING...'
@@ -242,10 +246,10 @@ export const PlayModal: React.FC<PlayModalProps> = ({
           </Button>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-4 text-xs text-[var(--text-muted)] border-t border-[var(--border)] pt-4">
+        <div className="mt-6 flex items-center justify-center gap-4 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)]">
           <span>Provably Fair RNG Engine</span>
           <span>•</span>
-          <Link href="/account" className="text-[var(--primary)] hover:underline">
+          <Link href="/account" className="text-[var(--primary-text)] hover:underline">
             Manage Wallet / Store
           </Link>
         </div>
