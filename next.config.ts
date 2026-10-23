@@ -47,6 +47,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: { qualities: [75, 90], formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
