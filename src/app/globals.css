@@ -19,7 +19,7 @@
     background-image:
       radial-gradient(70% 40% at 90% 0%, rgba(255, 61, 184, 0.3), transparent 70%),
       radial-gradient(60% 35% at 0% 8%, rgba(255, 210, 63, 0.14), transparent 70%),
-      linear-gradient(180deg, #4b1c8c 0%, #3a1478 35%, #3a1478 70%, #451a8a 100%);
+      linear-gradient(180deg, #5a26a0 0%, #481c8f 35%, #481c8f 70%, #5422a0 100%);
     background-repeat: no-repeat;
     color: var(--text-body);
     font-family: var(--font-inter), sans-serif;
@@ -267,7 +267,7 @@
 
   .glass-nav {
     /* solid fill instead of backdrop-filter: blurring a fixed bar on every scroll frame was the main jank source */
-    background: #4a1c96;
+    background: #5826a8;
     border: 1px solid rgba(255, 210, 63, 0.45);
   }
 
@@ -315,10 +315,10 @@
     background:
       radial-gradient(70% 40% at 90% 0%, rgba(255, 61, 184, 0.35), transparent 70%),
       radial-gradient(60% 35% at 0% 8%, rgba(255, 210, 63, 0.18), transparent 70%),
-      linear-gradient(180deg, #4b1c8c 0%, #3a1478 30%, #2a1060 60%, #3d1680 100%);
+      linear-gradient(180deg, #5a26a0 0%, #481c8f 30%, #36167a 60%, #4b1e94 100%);
   }
   .royale-band {
-    background: linear-gradient(90deg, #5a22a8 0%, #7a1f9c 50%, #5a22a8 100%);
+    background: linear-gradient(90deg, #672eb8 0%, #8628aa 50%, #672eb8 100%);
     border-top: 1px solid rgba(255, 210, 63, 0.45);
     border-bottom: 1px solid rgba(255, 210, 63, 0.45);
   }
@@ -333,12 +333,12 @@
     color: transparent;
   }
   .royale-panel {
-    background: linear-gradient(180deg, #5424a6 0%, #431a8e 100%);
+    background: linear-gradient(180deg, #6230b8 0%, #5122a2 100%);
     border: 1px solid rgba(255, 210, 63, 0.5);
     box-shadow: 0 16px 40px rgba(20, 4, 50, 0.45);
   }
   .royale-card {
-    background: linear-gradient(170deg, #5626a8, #45198f);
+    background: linear-gradient(170deg, #6432ba, #5322a4);
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 8px 20px rgba(20, 4, 50, 0.3);
   }
@@ -395,7 +395,7 @@
   .royale-input {
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.6);
-    background: #2a1060;
+    background: #36167a;
     color: #fff;
     padding: 0.6rem 1rem;
     font-weight: 600;

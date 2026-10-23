@@ -113,7 +113,7 @@ export function ChatHero() {
       aria-label="Chat with our host"
     >
       <div className={`hidden items-start gap-2.5 ${selected ? '' : 'sm:flex'}`}>
-        <div className="ring-royale-gold relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#2a1060] ring-2">
+        <div className="ring-royale-gold relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#36167a] ring-2">
           <Image
             src="/brand/99-mark-small@2x.webp"
             alt=""
@@ -122,7 +122,7 @@ export function ChatHero() {
             className="object-contain p-1"
           />
         </div>
-        <div className="rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[15px] leading-snug font-semibold text-[#2a1060]">
+        <div className="rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-[15px] leading-snug font-semibold text-[#36167a]">
           {GREETING}
         </div>
       </div>
