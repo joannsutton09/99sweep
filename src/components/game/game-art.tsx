@@ -11,19 +11,18 @@ export interface GameLogoProps {
   bg?: string;
 }
 
-/** Client-supplied game logo on a square canvas (artwork is never altered). */
+/** Game tile art (official logo composed onto its colour-gradient tile). Fills the tile, rounded, no frame. */
 export const GameLogo: React.FC<GameLogoProps> = ({
   src,
   alt,
   className = '',
   sizes = '(max-width: 640px) 100vw, 300px',
   priority = false,
-  bg = '#f7f7f7',
 }) => (
   <div
-    className={`relative aspect-square overflow-hidden ${className}`}
-    style={{ backgroundColor: bg }}
+    className={`game-tile-art relative aspect-square overflow-hidden ${className}`}
+    style={{ borderRadius: '12.5%' }}
   >
-    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain" />
+    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
   </div>
 );

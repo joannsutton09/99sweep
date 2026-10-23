@@ -58,7 +58,7 @@ function game(input: GameInput): GameDetailItem {
     ...rest,
     tileBg: home?.tileBg ?? '#f7f7f7',
     leadId: home?.id ?? input.slug,
-    logo: `/games/official/${logoFile}.webp`,
+    logo: `/games/tiles/${logoFile}.webp`,
     logoAlt: `${input.title} sweepstakes game logo`,
     aboutParagraphs: [
       about,

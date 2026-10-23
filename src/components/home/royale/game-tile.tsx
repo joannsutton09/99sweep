@@ -7,35 +7,18 @@ export function GameTile({
   sizes = '160px',
   priority = false,
   className = '',
-  hero = false,
 }: {
   game: HomeGame;
   sizes?: string;
   priority?: boolean;
   className?: string;
-  /** Hero picker: pre-composed tile art (official logo cut out onto a colour gradient). */
+  /** kept for call-site compatibility; every tile now uses the gradient tile art */
   hero?: boolean;
 }) {
-  if (hero)
-    return (
-      <div
-        className={`hero-tile relative aspect-square overflow-hidden ${className}`}
-        style={{ borderRadius: '12.5%' }}
-      >
-        <Image
-          src={`/games/tiles/${game.id}.webp`}
-          alt={`${game.name}${game.formerly ? ` (formerly ${game.formerly})` : ''} sweepstakes game logo`}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover"
-        />
-      </div>
-    );
   return (
     <div
-      className={`royale-tile relative aspect-square overflow-hidden rounded-2xl ${className}`}
-      style={{ backgroundColor: game.tileBg }}
+      className={`game-tile-art hero-tile relative aspect-square overflow-hidden ${className}`}
+      style={{ borderRadius: '12.5%' }}
     >
       <Image
         src={game.logo}
@@ -43,7 +26,7 @@ export function GameTile({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-contain"
+        className="object-cover"
       />
     </div>
   );

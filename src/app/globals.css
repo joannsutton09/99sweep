@@ -485,3 +485,6 @@
     animation: none;
   }
 }
+
+/* Game tile art (gradient tiles): no extra frame, white box or border anywhere */
+.game-tile-art { box-shadow: none !important; border: 0 !important; background: none !important; }
