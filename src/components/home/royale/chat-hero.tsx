@@ -165,6 +165,7 @@ export function ChatHero() {
               ✨
             </span>
             <GameTile
+              hero
               game={selected}
               sizes="200px"
               priority
@@ -210,6 +211,7 @@ export function ChatHero() {
               className="flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px]"
             >
               <GameTile
+              hero
                 game={g}
                 sizes="(min-width: 640px) 92px, 80px"
                 priority={i < 5}
