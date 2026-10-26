@@ -1,14 +1,14 @@
 :root {
   /* 5.1 Colours — "Arcade Royale" site-wide (bright royal purple, magenta + gold accents) */
-  --bg-base: #3a1478;
-  --bg-deep: #2a1060;
-  --bg-input: #2a1060;
-  --bg-card-solid: #4a1c96;
-  --surface: rgba(74, 28, 150, 0.96);
-  --surface-raised: #5626a8;
-  --surface-input: #2a1060;
-  --surface-chip: #5a2bb0;
-  --surface-overlay: #3d1680;
+  --bg-base: #481c8f;
+  --bg-deep: #36167a;
+  --bg-input: #36167a;
+  --bg-card-solid: #5826a8;
+  --surface: rgba(88, 38, 168, 0.96);
+  --surface-raised: #6432ba;
+  --surface-input: #36167a;
+  --surface-chip: #6836c0;
+  --surface-overlay: #4b1e94;
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: #8a5fe0;
   --border-input: #b9a0f0; /* form-field boundary, >= 3:1 vs input bg (WCAG 1.4.11) */
@@ -38,10 +38,10 @@
   --gradient-cta: linear-gradient(135deg, #7b2ff7 0%, #d31fa6 100%);
   --gradient-banner: linear-gradient(115deg, #6a28ee 0%, #c71a9c 58%, #e0481f 100%);
   --gradient-gold: linear-gradient(135deg, #ffd45c 0%, #ff9f1c 100%);
-  --gradient-surface: linear-gradient(170deg, #5626a8 0%, #45198f 100%);
-  --wheel-a: #5a22a8;
-  --wheel-b: #3a1478;
-  --gradient-surface-raised: linear-gradient(180deg, #5424a6 0%, #431a8e 100%);
+  --gradient-surface: linear-gradient(170deg, #6432ba 0%, #5322a4 100%);
+  --wheel-a: #672eb8;
+  --wheel-b: #481c8f;
+  --gradient-surface-raised: linear-gradient(180deg, #6230b8 0%, #5122a2 100%);
 
   /* Tint Recipes */
   --tint-purple-bg: rgba(255, 255, 255, 0.12);
@@ -152,9 +152,9 @@
    Used by the homepage redesign; other pages can adopt gradually.
    ============================================================ */
 :root {
-  --royale-midnight: #2a1060;
-  --royale-surface: #45198f;
-  --royale-surface-2: #5626a8;
+  --royale-midnight: #36167a;
+  --royale-surface: #5322a4;
+  --royale-surface-2: #6432ba;
   --royale-border: #7a4fd0;
   --royale-purple: #7b2ff7;
   --royale-purple-text: #c4a8ff;
@@ -173,9 +173,9 @@
 }
 
 @theme {
-  --color-royale-midnight: #2a1060;
-  --color-royale-surface: #45198f;
-  --color-royale-surface-2: #5626a8;
+  --color-royale-midnight: #36167a;
+  --color-royale-surface: #5322a4;
+  --color-royale-surface-2: #6432ba;
   --color-royale-border: #7a4fd0;
   --color-royale-purple: #7b2ff7;
   --color-royale-purple-text: #c4a8ff;

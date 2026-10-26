@@ -17,9 +17,9 @@ export function MobileStickyBar() {
   return (
     <nav
       aria-label="Quick actions"
-      className="border-royale-border fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-[#2a1060] p-3 lg:hidden"
+      className="border-royale-border fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-[#36167a] p-3 lg:hidden"
     >
-      <a href="#chat" className="royale-btn-gold flex-1 justify-center py-3">
+      <a href="#games" className="royale-btn-gold flex-1 justify-center py-3">
         <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
       </a>
       <Link href="/contact" className="royale-btn-ghost flex-1 justify-center py-3">

@@ -11,11 +11,18 @@ import {
   Play,
   ChevronDown,
 } from 'lucide-react';
-import { homeGames, gamePageHref, homeHeroIntro } from '@/content/home-games';
+import { homeGames, gamePageHref } from '@/content/home-games';
 import { homeFaqs } from '@/content/faqs';
-import { ChatHero } from './chat-hero';
 import { MobileStickyBar } from './mobile-sticky-bar';
 import { GameTile, GameBadge } from './game-tile';
+
+// Hero points: only claims the site already makes (see trust/bonuses below and src/content/rules.ts).
+const heroPoints = [
+  { icon: Gift, label: '100% first deposit bonus' },
+  { icon: Zap, label: 'Fast cash-outs' },
+  { icon: Headphones, label: '24/7 support' },
+  { icon: BadgeCheck, label: 'Official agent' },
+];
 
 const trust = [
   {
@@ -82,35 +89,45 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export function HomeRoyale() {
   return (
     <div className="royale-home text-royale-text relative -mt-[110px] overflow-hidden pt-[110px] pb-24 lg:pb-0">
-      {/* 1. HERO */}
-      <section className="relative mx-auto grid max-w-[1180px] gap-4 px-4 pt-2 pb-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:pt-16 lg:pb-16">
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-          <span className="border-royale-gold/40 bg-royale-gold/10 text-royale-gold mb-2 hidden items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold sm:inline-flex">
-            <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
-          </span>
-          <h1 className="font-['Outfit'] text-[26px] leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-[52px]">
-            <span className="sm:hidden">
-              Tap any game to get <span className="royale-text-gradient">free credits</span> and
-              start playing
-            </span>
-            <span className="hidden sm:inline">
-              Play <span className="royale-text-gradient">sweepstakes games online</span> in one
-              place
-            </span>
-          </h1>
-          <p className="text-royale-muted mt-2 hidden max-w-[520px] text-sm leading-relaxed sm:mt-4 sm:block sm:text-lg">
-            {homeHeroIntro}
-          </p>
-          <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
-            <a href="#chat" className="royale-btn-gold px-7 py-3.5 text-lg">
-              <Play className="h-5 w-5 fill-current" aria-hidden /> Play Now
-            </a>
-            <a href="#games" className="royale-btn-ghost px-6 py-3.5">
-              Browse all games
-            </a>
-          </div>
-        </div>
-        <ChatHero />
+      {/* 1. HERO — simple text + icons + one CTA */}
+      <section className="simple-hero relative mx-auto flex max-w-[880px] flex-col items-center px-5 pt-6 pb-10 text-center sm:px-6 sm:pt-12 lg:pt-20 lg:pb-16">
+        <span className="simple-hero-badge mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold">
+          <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
+        </span>
+        <h1 className="font-['Outfit'] text-[34px] leading-[1.08] font-black tracking-tight text-white sm:text-5xl lg:text-[60px]">
+          Play <span className="royale-text-gradient">sweepstakes games</span> online
+        </h1>
+        <p className="text-royale-muted mt-3 max-w-[600px] text-[16px] leading-relaxed sm:mt-4 sm:text-lg">
+          Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place, with a 100% bonus on
+          your first deposit.
+        </p>
+        <ul className="mt-6 grid w-full max-w-[720px] grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-4 sm:gap-3">
+          {heroPoints.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="simple-hero-point flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left sm:flex-col sm:gap-2 sm:py-4 sm:text-center"
+            >
+              <span className="simple-hero-ic grid h-9 w-9 shrink-0 place-items-center rounded-xl">
+                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+              </span>
+              <span className="font-['Outfit'] text-[14px] leading-tight font-bold text-white sm:text-[15px]">
+                {label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="#games"
+          className="royale-btn-gold mt-7 w-full max-w-[360px] justify-center py-4 text-xl sm:mt-9 sm:w-auto sm:px-12"
+        >
+          <Play className="h-5 w-5 fill-current" aria-hidden /> Start Playing
+        </a>
+        <Link
+          href="/games"
+          className="simple-hero-link mt-4 text-[15px] font-bold underline-offset-4 hover:underline"
+        >
+          Browse games →
+        </Link>
       </section>
 
       {/* 2. TRUST BAR */}
@@ -250,7 +267,7 @@ export function HomeRoyale() {
             ))}
           </ol>
           <div className="mt-8 flex justify-center">
-            <a href="#chat" className="royale-btn-gold px-8 py-3.5 text-lg">
+            <a href="#games" className="royale-btn-gold px-8 py-3.5 text-lg">
               <Play className="h-5 w-5 fill-current" aria-hidden /> Pick your game
             </a>
           </div>

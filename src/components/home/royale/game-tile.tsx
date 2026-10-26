@@ -12,11 +12,13 @@ export function GameTile({
   sizes?: string;
   priority?: boolean;
   className?: string;
+  /** kept for call-site compatibility; every tile now uses the gradient tile art */
+  hero?: boolean;
 }) {
   return (
     <div
-      className={`royale-tile relative aspect-square overflow-hidden rounded-2xl ${className}`}
-      style={{ backgroundColor: game.tileBg }}
+      className={`game-tile-art hero-tile relative aspect-square overflow-hidden ${className}`}
+      style={{ borderRadius: '12.5%' }}
     >
       <Image
         src={game.logo}
@@ -24,7 +26,8 @@ export function GameTile({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-contain"
+        quality={90}
+        className="object-cover"
       />
     </div>
   );
