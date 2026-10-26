@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
       {!isAuthVariant && mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 z-30 bg-[#1a0840]/70 xl:hidden"
+            className="fixed inset-0 z-30 bg-[#07050f]/70 xl:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />

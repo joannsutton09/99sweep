@@ -267,8 +267,8 @@
 
   .glass-nav {
     /* solid fill instead of backdrop-filter: blurring a fixed bar on every scroll frame was the main jank source */
-    background: #5826a8;
-    border: 1px solid rgba(255, 210, 63, 0.45);
+    background: #0e0a1c;
+    border: 1px solid rgba(255, 210, 63, 0.55);
   }
 
   .glass-card {
