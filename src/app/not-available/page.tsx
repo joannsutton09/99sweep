@@ -6,7 +6,7 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: 'Service Not Available | 99sweepstakes',
+  title: { absolute: 'Service Not Available | 99sweepstakes' },
   description: '99sweepstakes promotional sweepstakes are unavailable in your jurisdiction.',
   alternates: { canonical: 'https://99sweepstakes.com/not-available' },
   robots: {

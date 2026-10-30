@@ -50,6 +50,9 @@ export const homeFaqs: FaqItem[] = [
   },
 ];
 
+/** Only answers the owner has confirmed are rendered or put in FAQ schema. */
+export const publishedAffiliateFaqs = (): FaqItem[] => affiliateFaqs.filter((f) => !f.isDraft);
+
 export const affiliateFaqs: FaqItem[] = [
   {
     id: 'tracking',

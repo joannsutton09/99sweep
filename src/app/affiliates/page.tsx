@@ -7,7 +7,7 @@ import { breadcrumbItems } from '@/lib/seo';
 import { AffiliatesView } from '@/components/affiliate/affiliates-view';
 import { FaqPageJsonLd } from '@/components/seo/json-ld';
 import { affiliateHero } from '@/content/affiliate';
-import { affiliateFaqs } from '@/content/faqs';
+import { publishedAffiliateFaqs } from '@/content/faqs';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.affiliates });
 
@@ -27,7 +27,7 @@ export default function AffiliatesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <FaqPageJsonLd faqs={affiliateFaqs} />
+      <FaqPageJsonLd faqs={publishedAffiliateFaqs()} />
       <AffiliatesView />
     </div>
   );

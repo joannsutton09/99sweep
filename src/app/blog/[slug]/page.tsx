@@ -36,6 +36,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     type: 'article',
     publishedTime: post.date,
     authors: [post.author],
+    // Draft posts (placeholder copy pending owner review) stay out of the index.
+    noindex: true,
   });
 }
 
@@ -81,7 +83,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       '@type': 'Person',
       name: post.author,
     },
-    datePublished: post.date,
+    datePublished: new Date(post.date).toISOString().slice(0, 10),
     publisher: {
       '@type': 'Organization',
       name: '99sweepstakes',
