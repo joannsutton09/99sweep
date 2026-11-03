@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: { default: pageSeo.home.title, template: '%s | 99sweepstakes' },
   description: pageSeo.home.description,
   applicationName: '99sweepstakes',
+  verification: { google: '-36q68PYio1gsdFAdHQebeEeT8UQHpSUkP1AC8iKRIo' },
 };
 
 export default function RootLayout({
