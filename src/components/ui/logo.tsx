@@ -25,12 +25,12 @@ export const Logo: React.FC<LogoProps> = ({
     <Link
       href="/"
       className={`inline-flex items-center transition-opacity duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] focus-visible:outline-none ${className}`}
-      aria-label="99sweepstakes Home"
+      aria-label="99Sweepstakes home"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={MARK.src}
-        alt="99sweepstakes"
+        alt="99Sweepstakes"
         width={markW}
         height={size}
         style={{ width: markW, height: size }}
@@ -40,7 +40,7 @@ export const Logo: React.FC<LogoProps> = ({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={LOCKUP.src}
-          alt="99sweepstakes"
+          alt="99Sweepstakes"
           width={lockW}
           height={size}
           style={{ width: lockW, height: size }}

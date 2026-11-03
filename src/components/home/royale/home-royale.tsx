@@ -95,11 +95,12 @@ export function HomeRoyale() {
           <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
         </span>
         <h1 className="font-['Outfit'] text-[34px] leading-[1.08] font-black tracking-tight text-white sm:text-5xl lg:text-[60px]">
-          Play <span className="royale-text-gradient">sweepstakes games</span> online
+          99Sweepstakes: play <span className="royale-text-gradient">sweepstakes games</span>{' '}
+          online
         </h1>
         <p className="text-royale-muted mt-3 max-w-[600px] text-[16px] leading-relaxed sm:mt-4 sm:text-lg">
-          Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place, with a 100% bonus on
-          your first deposit.
+          At 99Sweepstakes you get Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place,
+          with a 100% bonus on your first deposit.
         </p>
         <ul className="mt-6 grid w-full max-w-[720px] grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-4 sm:gap-3">
           {heroPoints.map(({ icon: Icon, label }) => (
@@ -152,7 +153,7 @@ export function HomeRoyale() {
         <div className="mb-8 text-center">
           <Eyebrow>Our games</Eyebrow>
           <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
-            All our sweepstakes games
+            All 99Sweepstakes games
           </h2>
           <p className="text-royale-muted mt-2">
             Every game follows the same simple{' '}
@@ -248,7 +249,7 @@ export function HomeRoyale() {
           <div className="mb-8 text-center">
             <Eyebrow>How it works</Eyebrow>
             <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
-              Start in three steps
+              Start on 99Sweepstakes in three steps
             </h2>
           </div>
           <ol className="grid gap-4 md:grid-cols-3">

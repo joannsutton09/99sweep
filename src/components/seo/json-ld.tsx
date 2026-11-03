@@ -1,5 +1,8 @@
 import React from 'react';
 
+/** Brand-name variants people search for. */
+export const BRAND_ALTERNATE_NAMES = ['99 Sweepstakes', '99sweepstakes', '99sweepstakes.com', '99 Sweeps'];
+
 export interface OrganizationJsonLdProps {
   name?: string;
   url?: string;
@@ -7,14 +10,15 @@ export interface OrganizationJsonLdProps {
 }
 
 export function OrganizationJsonLd({
-  name = '99sweepstakes',
+  name = '99Sweepstakes',
   url = 'https://99sweepstakes.com',
-  logo = 'https://99sweepstakes.com/brand/99-icon-512.png',
+  logo = 'https://99sweepstakes.com/brand/99-logo-horizontal@2x.webp',
 }: OrganizationJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url,
     logo,
   };
@@ -33,13 +37,14 @@ export interface WebSiteJsonLdProps {
 }
 
 export function WebSiteJsonLd({
-  name = '99sweepstakes',
+  name = '99Sweepstakes',
   url = 'https://99sweepstakes.com',
 }: WebSiteJsonLdProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url,
   };
 

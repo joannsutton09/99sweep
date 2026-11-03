@@ -24,9 +24,9 @@ export const pageSeo = {
     name: 'Home',
     primaryKeyword: 'sweepstakes games online',
     secondaryKeywords: ['fire kirin online', 'juwa login', 'milky way casino'],
-    title: 'Sweepstakes Games Online – Fire Kirin, Juwa & More',
+    title: '99Sweepstakes – Sweepstakes Games Online: Fire Kirin, Juwa & More',
     description:
-      'Play sweepstakes games online: Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more. 100% first deposit bonus and 24/7 support. Play now.',
+      '99Sweepstakes (99 Sweeps) is your home for sweepstakes games online: Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more, with a 100% first deposit bonus.',
   },
   games: {
     path: '/games',
