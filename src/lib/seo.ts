@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/content/seo';
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/brand/99-logo-horizontal@2x.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/brand/99-logo-horizontal@2x.webp`;
 
 export const absoluteUrl = (path: string) => (path === '/' ? SITE_URL : `${SITE_URL}${path}`);
 
@@ -23,7 +23,7 @@ export function buildMetadata({
   title,
   description,
   image = DEFAULT_OG_IMAGE,
-  imageAlt = '99sweepstakes – sweepstakes games online',
+  imageAlt = '99Sweepstakes',
   type = 'website',
   publishedTime,
   authors,
@@ -38,7 +38,7 @@ export function buildMetadata({
       title,
       description,
       url,
-      siteName: '99sweepstakes',
+      siteName: '99Sweepstakes',
       type,
       locale: 'en_US',
       images: [{ url: image, alt: imageAlt }],

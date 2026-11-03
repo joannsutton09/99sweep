@@ -52,7 +52,7 @@ export const footerContent = {
     },
   ] as FooterColumn[],
   bottomBar: {
-    copyright: '© 2026 99sweepstakes. All rights reserved. Play responsibly.',
+    copyright: '© 2026 99Sweepstakes. All rights reserved. Play responsibly.',
     links: [
       { label: 'Game Rules', href: '/rules' },
       { label: 'Responsible Gaming', href: '/responsible-gaming' },

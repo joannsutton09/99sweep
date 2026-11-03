@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://99sweepstakes.com'),
   title: { default: pageSeo.home.title, template: '%s | 99sweepstakes' },
   description: pageSeo.home.description,
-  applicationName: '99sweepstakes',
+  applicationName: '99Sweepstakes',
   verification: { google: '-36q68PYio1gsdFAdHQebeEeT8UQHpSUkP1AC8iKRIo' },
 };
 
