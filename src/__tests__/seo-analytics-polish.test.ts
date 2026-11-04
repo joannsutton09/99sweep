@@ -91,7 +91,8 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
     expect(urls).toContain('https://99sweepstakes.com/free-spin');
     expect(urls).toContain('https://99sweepstakes.com/affiliates');
     expect(urls).toContain('https://99sweepstakes.com/about');
-    expect(urls).toContain('https://99sweepstakes.com/blog');
+    // Blog is noindexed while drafts are in review, so it is excluded from the sitemap.
+    expect(urls).not.toContain('https://99sweepstakes.com/blog');
 
     // All 12 games
     for (const game of gamesCatalogue) {
@@ -100,7 +101,7 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
 
     // All 7 blog posts
     for (const post of allBlogPosts) {
-      expect(urls).toContain(`https://99sweepstakes.com/blog/${post.slug}`);
+      expect(urls).not.toContain(`https://99sweepstakes.com/blog/${post.slug}`);
     }
 
     // Excludes draft/auth routes
@@ -125,8 +126,9 @@ describe('Robots configuration (src/app/robots.ts)', () => {
     expect(disallowed).toContain('/signup');
     expect(disallowed).toContain('/account');
     expect(disallowed).toContain('/not-available');
-    expect(disallowed).toContain('/privacy');
-    expect(disallowed).toContain('/terms');
-    expect(disallowed).toContain('/responsible-gaming');
+    // Legal drafts stay crawlable so Google can see their noindex meta tag.
+    expect(disallowed).not.toContain('/privacy');
+    expect(disallowed).not.toContain('/terms');
+    expect(disallowed).not.toContain('/responsible-gaming');
   });
 });
