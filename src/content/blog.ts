@@ -135,6 +135,11 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+// Never render internal TODO placeholders on the live site.
+for (const post of [featuredBlogPost, ...blogPosts]) {
+  post.contentParagraphs = post.contentParagraphs.filter((p) => !p.includes('TODO('));
+}
+
 export const allBlogPosts = [featuredBlogPost, ...blogPosts];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

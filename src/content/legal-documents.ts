@@ -204,3 +204,10 @@ export const legalDocuments: Record<string, LegalDocument> = {
     ],
   },
 };
+
+// Never render internal TODO placeholders on the live site.
+for (const doc of Object.values(legalDocuments)) {
+  for (const section of doc.sections) {
+    section.body = section.body.filter((line) => !line.includes('TODO('));
+  }
+}

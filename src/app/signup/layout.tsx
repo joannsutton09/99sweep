@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Create Your Account | 99sweepstakes',
+  title: { absolute: 'Create Your Account | 99sweepstakes' },
   description: 'Create a free 99sweepstakes account and get a 100% bonus on your first deposit.',
   alternates: { canonical: 'https://99sweepstakes.com/signup' },
   robots: { index: false, follow: true },

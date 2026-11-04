@@ -85,11 +85,20 @@ const nextConfig: NextConfig = {
       ['/game-rules', '/rules'],
       ['/reviews', '/'],
     ];
-    return moved.map(([source, destination]) => ({
-      source,
-      destination,
-      statusCode: 301 as const,
-    }));
+    return [
+      // Force HTTPS on every edge IP (one Vercel IP served plain http with 200).
+      {
+        source: '/:path*',
+        has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
+        destination: 'https://99sweepstakes.com/:path*',
+        permanent: true,
+      },
+      ...moved.map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301 as const,
+      })),
+    ];
   },
   async headers() {
     return [

@@ -24,7 +24,7 @@ import {
   affiliateBenefits,
   affiliateTestimonial,
 } from '@/content/affiliate';
-import { affiliateFaqs } from '@/content/faqs';
+import { publishedAffiliateFaqs } from '@/content/faqs';
 
 const ICONS_MAP: Record<string, React.ReactNode> = {
   infinity: <InfinityIcon className="h-6 w-6" />,
@@ -169,7 +169,7 @@ export const AffiliatesView: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {affiliateFaqs.map((faq) => (
+          {publishedAffiliateFaqs().map((faq) => (
             <Accordion
               key={faq.id}
               items={[

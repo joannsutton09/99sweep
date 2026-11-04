@@ -7,6 +7,7 @@ import { Gift, Play, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { homeGames, gamePageHref, type HomeGame } from '@/content/home-games';
 import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
+import { playWinChime } from '@/lib/win-chime';
 
 const GREETING = 'Tap Any Game to get free credits and start playing';
 export function LeadRow({
@@ -101,6 +102,7 @@ export function ChatHero() {
 
   function pick(g: HomeGame) {
     setSelected(g);
+    playWinChime();
     if (window.innerWidth < 1024)
       document.getElementById('chat')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     track('cta_click', { cta: `Chat pick ${g.name}`, location: 'Hero Chat' });
