@@ -10,7 +10,7 @@ import { FeaturedPostBanner } from '@/components/blog/featured-post-banner';
 import { BlogListingView } from '@/components/blog/blog-listing-view';
 import { featuredBlogPost, blogPosts } from '@/content/blog';
 
-export const metadata: Metadata = buildMetadata({ ...pageSeo.blog, noindex: true });
+export const metadata: Metadata = buildMetadata(pageSeo.blog);
 
 export default function BlogPage() {
   const jsonLd = {

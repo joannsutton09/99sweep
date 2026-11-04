@@ -91,8 +91,7 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
     expect(urls).toContain('https://99sweepstakes.com/free-spin');
     expect(urls).toContain('https://99sweepstakes.com/affiliates');
     expect(urls).toContain('https://99sweepstakes.com/about');
-    // Blog is noindexed while drafts are in review, so it is excluded from the sitemap.
-    expect(urls).not.toContain('https://99sweepstakes.com/blog');
+    expect(urls).toContain('https://99sweepstakes.com/blog');
 
     // All 12 games
     for (const game of gamesCatalogue) {
@@ -101,7 +100,7 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
 
     // All 7 blog posts
     for (const post of allBlogPosts) {
-      expect(urls).not.toContain(`https://99sweepstakes.com/blog/${post.slug}`);
+      expect(urls).toContain(`https://99sweepstakes.com/blog/${post.slug}`);
     }
 
     // Excludes draft/auth routes

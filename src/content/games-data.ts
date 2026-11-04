@@ -59,7 +59,7 @@ function game(input: GameInput): GameDetailItem {
     tileBg: home?.tileBg ?? '#f7f7f7',
     leadId: home?.id ?? input.slug,
     logo: `/games/tiles/${logoFile}.webp`,
-    logoAlt: `${input.title} sweepstakes game logo`,
+    logoAlt: `${input.title}${input.formerly ? ` (${input.formerly})` : ''} sweepstakes game logo`,
     aboutParagraphs: [
       about,
       `${input.title} follows the same house rules as every game on 99sweepstakes: a 100% bonus on every deposit under the 100-50 Rule, or the No Bonus Rule with up to 3x cash-outs. Review the full rules before you play.`,
@@ -70,19 +70,19 @@ function game(input: GameInput): GameDetailItem {
 export const gamesCatalogue: GameDetailItem[] = [
   game({
     slug: 'ultra-thunder',
-    h1: 'Ultra Thunder Casino',
+    h1: 'Ultra Panda (Ultra Thunder) Casino',
     legacySlug: 'ultra-panda',
     title: 'Ultra Thunder',
     formerly: 'Ultra Panda',
     logoFile: 'ultra-thunder',
     primaryKeyword: 'ultra thunder casino',
     secondaryKeywords: ['ultra panda 777', 'ultra panda club', 'ultra panda login'],
-    seoTitle: 'Ultra Thunder Casino (formerly Ultra Panda) | 99sweepstakes',
+    seoTitle: 'Ultra Panda (Ultra Thunder) – Play Online | 99sweepstakes',
     metaDescription:
       'Ultra Thunder casino, formerly Ultra Panda 777, with fish games and slots. Get your login on 99sweepstakes and claim a 100% first deposit bonus.',
     description: 'Play Ultra Thunder on 99sweepstakes: fish games and slots in one bright lobby.',
     intro:
-      'Ultra Thunder casino is the new name of the game formerly called Ultra Panda, known to many players as Ultra Panda 777 or the Ultra Panda club. The game library you know is still here: fish shooting games and slot titles in one lobby. Request your login through 99sweepstakes, top up from $10 and play under one simple set of house rules.',
+      'Ultra Thunder casino, also called Ultra Panda, is the new name of the game formerly known as Ultra Panda, known to many players as Ultra Panda 777 or the Ultra Panda club. The game library you know is still here: fish shooting games and slot titles in one lobby. Request your login through 99sweepstakes, top up from $10 and play under one simple set of house rules.',
     aboutHeading: 'Ultra Panda 777 is now Ultra Thunder',
     about:
       'Ultra Thunder is a popular sweepstakes platform packed with fish shooting games and slot titles. If you previously searched for an Ultra Panda login, the same 99sweepstakes support team can set up your Ultra Thunder account.',
@@ -214,59 +214,59 @@ export const gamesCatalogue: GameDetailItem[] = [
   }),
   game({
     slug: 'dragon-fury',
-    h1: 'Dragon Fury Online',
+    h1: 'V-Blink (Dragon Fury) Online',
     legacySlug: 'v-blink',
     title: 'Dragon Fury',
-    formerly: 'VBlink',
+    formerly: 'V-Blink',
     logoFile: 'dragon-fury',
     primaryKeyword: 'dragon fury online',
     secondaryKeywords: ['dragon fury online casino', 'vblink 777 online', 'vblink777 login'],
-    seoTitle: 'Dragon Fury Online (formerly VBlink) | 99sweepstakes',
+    seoTitle: 'V-Blink (Dragon Fury) – Play Online | 99sweepstakes',
     metaDescription:
       'Dragon Fury online, formerly VBlink 777: fast, colourful slots and fish games. Get your login on 99sweepstakes with a 100% first deposit bonus.',
     description:
       'Play Dragon Fury on 99sweepstakes: fast, colourful sweepstakes slots and fish games.',
     intro:
-      'Dragon Fury online is the new name of the game formerly called VBlink, the fast, colourful sweepstakes platform many players knew as VBlink 777 online. The slots and fish games are still here. Get your Dragon Fury login from 99sweepstakes, deposit from $10 and play under our simple house rules.',
+      'Dragon Fury online is the new name of the game formerly called V-Blink (also called VBlink), the fast, colourful sweepstakes platform many players knew as VBlink 777 online. The slots and fish games are still here. Get your Dragon Fury login from 99sweepstakes, deposit from $10 and play under our simple house rules.',
     aboutHeading: 'Dragon Fury online casino games',
     about:
       'Dragon Fury is a fast, colourful sweepstakes platform featuring slots and fish games. If you used to search for a VBlink777 login, our support team can set up your Dragon Fury account instead.',
   }),
   game({
     slug: 'royal-treasure',
-    h1: 'Royal Treasure 777',
+    h1: 'Golden Treasure (Royal Treasure 777)',
     legacySlug: 'golden-treasure',
     title: 'Royal Treasure',
     formerly: 'Golden Treasure',
     logoFile: 'royal-treasure',
     primaryKeyword: 'royal treasure 777',
     secondaryKeywords: ['royal treasure 777 download', 'golden treasure 777'],
-    seoTitle: 'Royal Treasure 777 (formerly Golden Treasure) – Play Now',
+    seoTitle: 'Golden Treasure (Royal Treasure) – Play Now | 99sweepstakes',
     metaDescription:
       'Royal Treasure 777, formerly Golden Treasure 777: treasure-themed slots and fish games. Play on 99sweepstakes with a 100% first deposit bonus.',
     description:
       'Play Royal Treasure on 99sweepstakes: treasure-themed sweepstakes slots and fish games.',
     intro:
-      'Royal Treasure 777 is the new name of the game formerly called Golden Treasure, the treasure-themed sweepstakes platform with a mix of slots and fish games. Players looking for a Royal Treasure 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
+      'Royal Treasure 777, also called Golden Treasure, is the new name of the game formerly known as Golden Treasure 777, the treasure-themed sweepstakes platform with a mix of slots and fish games. Players looking for a Royal Treasure 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
     aboutHeading: 'Golden Treasure 777 is now Royal Treasure',
     about:
       'Royal Treasure is a treasure-themed sweepstakes platform with a mix of slots and fish games.',
   }),
   game({
     slug: 'estar',
-    h1: 'Estar 777',
+    h1: 'E-Game (Estar 777)',
     legacySlug: 'e-game',
     title: 'Estar',
-    formerly: 'EGame',
+    formerly: 'E-Game',
     logoFile: 'estar',
     primaryKeyword: 'estar 777',
     secondaryKeywords: [],
-    seoTitle: 'Estar 777 (formerly EGame) – Play Online | 99sweepstakes',
+    seoTitle: 'E-Game (Estar 777) – Play Online | 99sweepstakes',
     metaDescription:
       'Estar 777, formerly EGame: sweepstakes slots and fish games with a sleek gold-and-black style. Play on 99sweepstakes. 100% first deposit bonus.',
     description: 'Play Estar on 99sweepstakes: a sweepstakes lineup of slots and fish games.',
     intro:
-      'Estar 777 is the new name of the game formerly called EGame, a sweepstakes lineup of slots and fish games with a sleek gold-and-black style. Play Estar online through 99sweepstakes: get your login from our team, deposit from $10 and follow one simple set of house rules.',
+      'Estar 777 is the new name of the game formerly called E-Game (also called EGame), a sweepstakes lineup of slots and fish games with a sleek gold-and-black style. Play Estar online through 99sweepstakes: get your login from our team, deposit from $10 and follow one simple set of house rules.',
     aboutHeading: 'Estar sweepstakes slots and fish games',
     about:
       'Estar offers a sweepstakes lineup of slots and fish games with a sleek gold-and-black style.',

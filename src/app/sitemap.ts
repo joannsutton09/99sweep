@@ -63,7 +63,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Blog posts are noindexed until real copy replaces the drafts.
-  void blogRoutes;
-  return [...staticRoutes, ...gameRoutes];
+  const blogIndex: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.7 },
+  ];
+  return [...staticRoutes, ...gameRoutes, ...blogIndex, ...blogRoutes];
 }

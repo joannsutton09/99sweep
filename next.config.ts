@@ -52,6 +52,15 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     const moved: Array<[string, string]> = [
+      // Blog slugs cleaned up (dated/unverifiable wording)
+      [
+        '/blog/complete-guide-to-sweepstakes-casinos-2025',
+        '/blog/complete-guide-to-sweepstakes-casinos',
+      ],
+      [
+        '/blog/referral-program-tips-how-top-affiliates-earn-5k-month',
+        '/blog/referral-program-tips-for-affiliates',
+      ],
       // Renamed games: old slugs -> new-name slugs
       ['/games/v-blink', '/games/dragon-fury'],
       ['/games/ultra-panda', '/games/ultra-thunder'],

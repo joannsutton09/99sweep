@@ -55,6 +55,20 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         ])}
       />
       <FaqPageJsonLd faqs={faqs} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'VideoGame',
+            name: game.title,
+            ...(game.formerly ? { alternateName: [game.formerly] } : {}),
+            url: `${SITE}/games/${game.slug}`,
+            image: `${SITE}${game.logo}`,
+            description: game.metaDescription,
+          }),
+        }}
+      />
 
       <div className="mx-auto max-w-[1140px] px-4 pt-4 sm:px-6">
         <Breadcrumbs

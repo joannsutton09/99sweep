@@ -30,14 +30,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   return buildMetadata({
     path: `/blog/${post.slug}`,
-    title: post.title.length <= 46 ? `${post.title} | 99sweepstakes` : post.title,
+    title: `${post.seoTitle ?? post.title} | 99sweepstakes`,
     description:
       post.excerpt.length <= 155 ? post.excerpt : `${post.excerpt.slice(0, 152).trimEnd()}...`,
     type: 'article',
     publishedTime: post.date,
     authors: [post.author],
-    // Draft posts (placeholder copy pending owner review) stay out of the index.
-    noindex: true,
   });
 }
 

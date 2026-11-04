@@ -9,7 +9,7 @@ describe('Content Pages Models & Utilities', () => {
   });
 
   it('retrieves a blog post by slug', () => {
-    const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos-2025');
+    const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos');
     expect(post).toBeDefined();
     expect(post?.title).toBe('The Complete Guide to Sweepstakes Casinos');
     expect(post?.author).toBe('99sweepstakes Team');
@@ -33,5 +33,17 @@ describe('Content Pages Models & Utilities', () => {
     promotionsList.forEach((promo) => {
       expect(['purple', 'amber', 'green']).toContain(promo.badgeTint);
     });
+  });
+});
+
+describe('Blog SEO titles', () => {
+  it('every post title fits with the "| 99sweepstakes" suffix', () => {
+    for (const post of allBlogPosts) {
+      const t = `${post.seoTitle ?? post.title} | 99sweepstakes`;
+      expect(t.length).toBeLessThanOrEqual(60);
+    }
+  });
+  it('old dated slugs are gone', () => {
+    expect(allBlogPosts.some((p) => /2025|5k/.test(p.slug))).toBe(false);
   });
 });
