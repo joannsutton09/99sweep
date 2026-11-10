@@ -44,6 +44,8 @@ export interface Guide {
   relatedGuides: string[];
   /** Game slugs to link at the bottom (those game pages link back to the guide). */
   relatedGames: string[];
+  /** If set, only this game's page links to the guide (the guide is about that one platform). */
+  onlyGame?: string;
   /** Blog post slugs to link at the bottom. */
   relatedPosts: string[];
   /** Responsive WebP hero (public path), 1200x630 Open Graph image and alt text. */
@@ -438,6 +440,7 @@ export const guides: Guide[] = [
       },
     ],
     relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    onlyGame: 'fire-kirin',
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
     relatedPosts: [
       'new-game-alert-fire-kirin-now-live',
@@ -452,7 +455,9 @@ export const guides: Guide[] = [
 
 /** Guides to link from a game page: every guide that lists the game as related. */
 export const guidesForGame = (gameSlug: string): Guide[] =>
-  guides.filter((g) => g.relatedGames.includes(gameSlug));
+  guides.filter(
+    (g) => g.relatedGames.includes(gameSlug) && (!g.onlyGame || g.onlyGame === gameSlug),
+  );
 
 export const getGuideBySlug = (slug: string): Guide | undefined =>
   guides.find((g) => g.slug === slug);

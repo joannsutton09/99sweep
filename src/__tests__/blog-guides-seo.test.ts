@@ -123,6 +123,7 @@ describe('Internal linking', () => {
   it('game pages link to every guide and post that lists them', () => {
     for (const g of guides) {
       for (const slug of g.relatedGames) {
+        if (g.onlyGame && g.onlyGame !== slug) continue;
         expect(guidesForGame(slug).map((x) => x.slug)).toContain(g.slug);
       }
     }
@@ -132,6 +133,7 @@ describe('Internal linking', () => {
       }
     }
     expect(guidesForGame('fire-kirin').length).toBe(3);
+    expect(guidesForGame('juwa2').map((x) => x.slug)).not.toContain('fire-kirin-how-to-add-money');
     expect(blogPostsForGame('fire-kirin').length).toBeGreaterThanOrEqual(2);
   });
 });
