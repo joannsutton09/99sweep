@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { allBlogPosts, getBlogPostBySlug, blogPostsForGame } from '@/content/blog';
+import {
+  allBlogPosts,
+  indexableBlogPosts,
+  getBlogPostBySlug,
+  blogPostsForGame,
+} from '@/content/blog';
+import sitemap from '@/app/sitemap';
 import { guides, getGuideBySlug, guidesForGame } from '@/content/guides';
 import { gamesCatalogue } from '@/content/games-data';
 
@@ -100,7 +106,7 @@ describe('Internal linking', () => {
       if (!inbound.has(to)) inbound.set(to, new Set());
       inbound.get(to)!.add(from);
     };
-    for (const p of allBlogPosts) {
+    for (const p of indexableBlogPosts) {
       [...linksIn(blogText(p))].forEach((l) => add(l, `/blog/${p.slug}`));
       p.relatedGuides.forEach((s) => add(`/guides/${s}`, `/blog/${p.slug}`));
       p.relatedPosts.forEach((s) => add(`/blog/${s}`, `/blog/${p.slug}`));
@@ -111,7 +117,7 @@ describe('Internal linking', () => {
       g.relatedPosts.forEach((s) => add(`/blog/${s}`, `/guides/${g.slug}`));
     }
     const targets = [
-      ...allBlogPosts.map((p) => `/blog/${p.slug}`),
+      ...indexableBlogPosts.map((p) => `/blog/${p.slug}`),
       ...guides.map((g) => `/guides/${g.slug}`),
     ];
     for (const t of targets) {
@@ -135,5 +141,32 @@ describe('Internal linking', () => {
     expect(guidesForGame('fire-kirin').length).toBe(3);
     expect(guidesForGame('juwa2').map((x) => x.slug)).not.toContain('fire-kirin-how-to-add-money');
     expect(blogPostsForGame('fire-kirin').length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('Accuracy: nothing contradicts the site rules', () => {
+  it('uses one author, 99sweepstakes Team', () => {
+    for (const p of allBlogPosts) expect(p.author).toBe('99sweepstakes Team');
+  });
+
+  it('makes no claims about coin currencies, Cash App, weekend multiplier events or launch dates', () => {
+    for (const p of allBlogPosts) {
+      const text = JSON.stringify([p.title, p.excerpt, p.metaDescription, p.sections]);
+      expect(text, p.slug).not.toMatch(
+        /gold coin|sweeps coin|cash ?app|cashtag|double|2x|multiplier|now live|thrilled|officially landed/i,
+      );
+    }
+  });
+
+  it('keeps the noindex bonuses post out of the sitemap, blog index data and related blocks', () => {
+    const noindex = allBlogPosts.filter((p) => p.noindex).map((p) => p.slug);
+    expect(noindex).toEqual(['weekend-promotions-double-sweeps-coins-event']);
+    const urls = sitemap().map((m) => m.url);
+    for (const slug of noindex) {
+      expect(urls).not.toContain(`https://99sweepstakes.com/blog/${slug}`);
+      for (const p of indexableBlogPosts) expect(p.relatedPosts).not.toContain(slug);
+      for (const g of guides) expect(g.relatedPosts).not.toContain(slug);
+      expect(JSON.stringify(indexableBlogPosts.map((p) => p.sections))).not.toContain(slug);
+    }
   });
 });

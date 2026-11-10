@@ -3,7 +3,7 @@ import { track, hasAnalyticsConsent } from '@/lib/analytics';
 import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
 import { gamesCatalogue } from '@/content/games-data';
-import { allBlogPosts } from '@/content/blog';
+import { indexableBlogPosts } from '@/content/blog';
 
 describe('Analytics tracking client with consent gating', () => {
   beforeEach(() => {
@@ -98,8 +98,8 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
       expect(urls).toContain(`https://99sweepstakes.com/games/${game.slug}`);
     }
 
-    // All 7 blog posts
-    for (const post of allBlogPosts) {
+    // All indexable blog posts (the noindex bonuses post is excluded)
+    for (const post of indexableBlogPosts) {
       expect(urls).toContain(`https://99sweepstakes.com/blog/${post.slug}`);
     }
 

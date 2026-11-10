@@ -8,7 +8,6 @@ import Link from 'next/link';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
 import { PromoCard } from '@/components/ui/promo-card';
-import { SpinWheel } from '@/components/ui/spin-wheel';
 import {
   freeSpinHero,
   freeSpinSteps,
@@ -22,7 +21,7 @@ export default function FreeSpinPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Daily Free Spins | 99sweepstakes',
+    name: 'Free Spins & Bonuses | 99sweepstakes',
     description: freeSpinHero.subtitle,
     url: 'https://99sweepstakes.com/free-spin',
   };
@@ -54,13 +53,6 @@ export default function FreeSpinPage() {
         </div>
       </section>
 
-      {/* 500px Interactive Wheel (Figma 34:1891) */}
-      <section className="mx-auto max-w-[1140px] px-6 pb-16">
-        <div className="flex justify-center">
-          <SpinWheel />
-        </div>
-      </section>
-
       {/* How It Works (Figma 34:1895, H2 32) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
         <div className="mb-10 text-center">
@@ -68,7 +60,7 @@ export default function FreeSpinPage() {
             How It Works
           </h2>
           <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
-            Three simple steps to unlock and claim your daily promotional rewards.
+            Three steps from your first login to your first redemption.
           </p>
         </div>
 
@@ -91,7 +83,7 @@ export default function FreeSpinPage() {
             Current Promotions
           </h2>
           <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
-            Maximize your coin rewards with recurring community events and welcome offers.
+            The bonuses described in the published game rules.
           </p>
         </div>
 
@@ -118,6 +110,13 @@ export default function FreeSpinPage() {
             {sweepstakesTermsText}
           </p>
           <div className="mt-4">
+            <Link
+              href="/rules"
+              className="font-['Inter'] text-sm font-bold text-[var(--primary-text)] underline hover:text-white"
+            >
+              Read the full game rules
+            </Link>
+            {' · '}
             <Link
               href="/sweepstakes-rules"
               className="font-['Inter'] text-sm font-bold text-[var(--primary-text)] underline hover:text-white"

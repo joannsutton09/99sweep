@@ -159,7 +159,7 @@ export const guides: Guide[] = [
           ],
         },
         after: [
-          'If you avoid those five, you are already ahead of most beginners. When you are ready, browse [all sweepstakes games](/games) and pick a platform that looks fun to you. For the order of steps from choosing a game to redeeming, follow our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos), and see the [Fire Kirin launch post](/blog/new-game-alert-fire-kirin-now-live) for a quick look at that platform.',
+          'If you avoid those five, you are already ahead of most beginners. When you are ready, browse [all sweepstakes games](/games) and pick a platform that looks fun to you. For the order of steps from choosing a game to redeeming, follow our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos), and see the [Fire Kirin overview](/blog/new-game-alert-fire-kirin-now-live) for a quick look at that platform.',
         ],
       },
     ],
@@ -230,7 +230,7 @@ export const guides: Guide[] = [
         id: 'how-the-model-works',
         heading: 'How the sweepstakes model works',
         paragraphs: [
-          'Sweepstakes platforms commonly use virtual currencies, often called Gold Coins and Sweeps Coins. Gold Coins are generally for play only. Sweeps Coins are the entries tied to the prize side of the promotion. The exact names, and how each currency is obtained, are set by each platform.',
+          'Sweepstakes platforms commonly use virtual currencies, often called Gold Coins and Sweeps Coins. Gold Coins are generally for play only. Sweeps Coins are the entries tied to the prize side of the promotion. The exact names, and how each currency is obtained, are set by each platform. On 99sweepstakes, play works through deposits and the published house rules described below rather than through those coin names.',
           'The legal idea behind the model is "no purchase necessary". A genuine sweepstakes must offer a free way to take part, often called an alternative method of entry. Typical examples across the industry are free daily bonuses, promotional giveaways and mail-in requests. Buying extra playing credit is optional on a compliant platform and should not increase your chances of winning.',
           "In practice a session usually looks like this: you create an account, you get some playing credit, you play the games, and if you have eligible winnings you ask for a redemption. Redemptions normally involve checks, such as confirming who you are and meeting the platform's play requirements.",
         ],
@@ -394,9 +394,9 @@ export const guides: Guide[] = [
         id: 'after-deposit',
         heading: 'After your deposit: playing and redeeming',
         paragraphs: [
-          'Once your balance is in, you can play. If you are new to fish tables, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses credits from your balance. Our [Fire Kirin launch post](/blog/new-game-alert-fire-kirin-now-live) gives a quick overview of the platform.',
+          'Once your balance is in, you can play. If you are new to fish tables, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses credits from your balance. Our [overview of Fire Kirin on 99sweepstakes](/blog/new-game-alert-fire-kirin-now-live) gives a quick summary of the platform.',
           'When you want to redeem, the system rules apply to every game on the site. A minimum $10 deposit is required for each redemption request, you need at least 20–25 minutes of gameplay first, and back-to-back redemptions are not allowed. After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours, and if you reach the maximum redemption limit your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
-          'These limits are summarised from the [game rules](/rules), which are the source to trust if anything here ever differs. If you are new to the model itself, our guide on [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background. Redeeming through an app has its own walkthrough in [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work).',
+          'These limits are summarised from the [game rules](/rules), which are the source to trust if anything here ever differs. If you are new to the model itself, our guide on [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background. The redemption conditions are also summarised in [how redemptions work at 99sweepstakes](/blog/how-cash-app-withdrawals-work).',
         ],
       },
       {

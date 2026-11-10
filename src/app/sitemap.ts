@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { gamesCatalogue } from '@/content/games-data';
-import { featuredBlogPost, blogPosts } from '@/content/blog';
+import { indexableBlogPosts } from '@/content/blog';
 import { guides } from '@/content/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -56,8 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic blog post routes
-  const allPosts = [featuredBlogPost, ...blogPosts];
-  const blogRoutes: MetadataRoute.Sitemap = allPosts.map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = indexableBlogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: currentDate,
     changeFrequency: 'monthly',

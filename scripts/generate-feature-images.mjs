@@ -29,16 +29,21 @@ export const IMAGES = [
   [
     'top-5-strategies-for-maximizing-sweeps-coins',
     'BLOG · TIPS',
-    'Top 5 Strategies for Maximizing Your Sweeps Coins',
+    'Top 5 Tips for Managing Your Game Balance',
     'coins',
   ],
   [
     'new-game-alert-fire-kirin-now-live',
-    'BLOG · NEW GAME',
-    'New Game Alert: Fire Kirin Now Live',
+    'BLOG · GAME SPOTLIGHT',
+    'Fire Kirin on 99sweepstakes: What to Know',
     'fish',
   ],
-  ['how-cash-app-withdrawals-work', 'BLOG · GUIDE', 'How Cash App Withdrawals Work', 'coins'],
+  [
+    'how-cash-app-withdrawals-work',
+    'BLOG · GUIDE',
+    'How Redemptions Work at 99sweepstakes',
+    'coins',
+  ],
   [
     'understanding-rtp-what-every-player-should-know',
     'BLOG · EDUCATION',
@@ -53,8 +58,8 @@ export const IMAGES = [
   ],
   [
     'weekend-promotions-double-sweeps-coins-event',
-    'BLOG · EVENTS',
-    'Weekend Promotions: Double Sweeps Coins Event',
+    'BLOG · BONUSES',
+    'Bonuses at 99sweepstakes: What the Rules Offer',
     'coins',
   ],
   ['how-fish-table-games-work', 'GUIDE', 'How Fish Table Games Work', 'fish'],

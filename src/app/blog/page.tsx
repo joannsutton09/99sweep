@@ -8,7 +8,7 @@ import { breadcrumbItems } from '@/lib/seo';
 import { Pill } from '@/components/ui/pill';
 import { FeaturedPostBanner } from '@/components/blog/featured-post-banner';
 import { BlogListingView } from '@/components/blog/blog-listing-view';
-import { featuredBlogPost, blogPosts } from '@/content/blog';
+import { featuredBlogPost, indexableBlogPosts } from '@/content/blog';
 
 export const metadata: Metadata = buildMetadata(pageSeo.blog);
 
@@ -58,7 +58,7 @@ export default function BlogPage() {
 
       {/* 3x2 Article Grid with Client Pagination (Figma 34:2189) */}
       <section className="mx-auto max-w-[1140px] px-6">
-        <BlogListingView posts={blogPosts} />
+        <BlogListingView posts={indexableBlogPosts.filter((p) => !p.isFeatured)} />
       </section>
     </div>
   );

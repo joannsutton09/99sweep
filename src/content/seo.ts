@@ -49,11 +49,11 @@ export const pageSeo = {
   freeSpin: {
     path: '/free-spin',
     name: 'Free Spin',
-    primaryKeyword: 'daily free spin',
+    primaryKeyword: 'free spins',
     secondaryKeywords: [],
-    title: 'Daily Free Spin & Promotions | 99sweepstakes',
+    title: 'Free Spins & Bonuses: How They Work | 99sweepstakes',
     description:
-      'Claim your daily free spin on 99sweepstakes and check current promotions for our sweepstakes games. Spin today and see what you win.',
+      'How free spins, free plays and bonuses work on 99sweepstakes: first-deposit bonus, 100-50 Rule, No Bonus Rule, 10% free-play redemption and Refer & Earn.',
   },
   blog: {
     path: '/blog',

@@ -18,59 +18,60 @@ export interface PromoCardData {
 }
 
 export const freeSpinHero = {
-  eyebrow: 'DAILY WIN OPPORTUNITY',
-  title: 'Daily Free Spin',
+  eyebrow: 'BONUSES & FREE PLAYS',
+  title: 'Free Spins & Bonuses',
   subtitle:
-    'Your daily free spin is waiting. Spin the wheel every day for a guaranteed chance to win Gold Coins, Sweeps Coins, and exclusive multipliers. Keep your streaks alive for mega prize tiers.',
+    'How free spins, free plays and bonuses work on 99sweepstakes. Every game follows the same published house rules, so you know your bonus and redemption terms before you play.',
 };
 
 export const freeSpinSteps: FreeSpinStep[] = [
   {
     number: '01',
-    title: 'Log In Daily',
+    title: 'Get Your Login',
     description:
-      'Access your dashboard every 24 hours to automatically unlock your daily free promotional spin.',
+      'Tap Play Now on a game page or leave your WhatsApp number, and our team sets up your login.',
   },
   {
     number: '02',
-    title: 'Spin the Wheel',
-    description:
-      'Tap play and watch the neon sweepstakes segment wheel align to lock in your reward.',
+    title: 'Make Your First Deposit',
+    description: 'The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
   },
   {
     number: '03',
-    title: 'Claim Your Prize',
+    title: 'Play and Redeem',
     description:
-      'Instant token credits of Sweeps Coins or premium bonus play automatically top up your balance.',
+      'Free plays, jackpots and free spins won inside a game redeem at 10%. Other redemptions follow the game rules.',
   },
 ];
 
 export const promotionsList: PromoCardData[] = [
   {
-    id: 'welcome-bonus',
-    badgeLabel: 'NEW PLAYERS',
+    id: 'first-deposit',
+    badgeLabel: 'FIRST DEPOSIT',
     badgeTint: 'purple',
-    title: 'Welcome Bonus',
-    description: '500 Free Gold Coins + 5 Sweeps Coins on complete account registration.',
+    title: 'First Deposit Bonus',
+    description: 'Top up and get a 100% bonus on your first deposit. The minimum deposit is $10.',
   },
   {
-    id: 'daily-reward',
-    badgeLabel: 'DAILY RECURRING',
+    id: 'free-plays',
+    badgeLabel: 'FREE PLAYS',
     badgeTint: 'amber',
-    title: 'Daily Login Reward',
-    description: 'Claim free spins and bonus coins every 24 hours just by showing up.',
+    title: 'Free Plays & Free Spins',
+    description:
+      'Free plays, jackpots and free spins won inside a game redeem at 10%. If you win $100 using free play, you can cash out $10.',
   },
   {
-    id: 'weekend-special',
-    badgeLabel: 'LIMITED EVENT',
+    id: 'refer-and-earn',
+    badgeLabel: 'REFER & EARN',
     badgeTint: 'green',
-    title: 'Weekend Special',
-    description: 'Unlock 2x Sweeps Coins multipliers on all slots played between Friday & Sunday.',
+    title: 'Refer & Earn',
+    description:
+      'Your friend deposits $10 and you earn $10, and your friend gets a 100% bonus on their first deposit. The referral bonus is 10% redeemable.',
   },
 ];
 
 export const sweepstakesTermsText =
-  '* NO PURCHASE NECESSARY TO ENTER OR WIN. A PURCHASE WILL NOT INCREASE YOUR CHANCES OF WINNING. Daily free spins are available to verified account holders aged 18 or older. Void where prohibited by local jurisdictions. Sweeps Coins won through promotion mechanisms are subject to 1x play-through prior to eligible real prize redemption. Prize redemptions are subject to minimum point requirements and standard verification checks. Please read the comprehensive Sweepstakes Rules for details on alternate free routes of entry.';
+  '* NO PURCHASE NECESSARY TO ENTER OR WIN. A PURCHASE WILL NOT INCREASE YOUR CHANCES OF WINNING. 18+ only. Void where prohibited by local jurisdictions, and availability varies by state. Redemptions are subject to the published game rules. Please read the Sweepstakes Rules for details on the free route of entry.';
 
 // Placeholder wheel prizes list - marked TODO(PM): pending owner supply
 export const WHEEL_PRIZES = [

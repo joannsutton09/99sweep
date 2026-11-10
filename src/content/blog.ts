@@ -26,6 +26,8 @@ export interface BlogPost extends BlogPostItem {
   metaDescription?: string;
   categoryTint?: 'purple' | 'amber' | 'green';
   readTime: string;
+  /** Keep the page out of search results, the sitemap, the blog index and related blocks. */
+  noindex?: boolean;
   /** ISO date the post went live. */
   datePublished: string;
   /** ISO date of the last real edit. */
@@ -49,13 +51,14 @@ const LAST_EDIT = '2026-11-10';
 
 type PostInput = Omit<
   BlogPost,
-  'date' | 'readTime' | 'image' | 'ogImage' | 'datePublished' | 'dateModified'
+  'date' | 'readTime' | 'image' | 'ogImage' | 'datePublished' | 'dateModified' | 'author'
 > & { imageAlt: string };
 
 function post(input: PostInput): BlogPost {
   const img = featureImage(input.slug);
   return {
     ...input,
+    author: '99sweepstakes Team',
     datePublished: WENT_LIVE,
     dateModified: LAST_EDIT,
     date: formatDate(WENT_LIVE),
@@ -75,7 +78,6 @@ export const featuredBlogPost: BlogPost = post({
   categoryTint: 'amber',
   excerpt:
     'A practical walkthrough for first-time players: pick a game, get your login, make a $10 first deposit, learn the house rules and redeem.',
-  author: '99sweepstakes Team',
   readMinutes: 6,
   isFeatured: true,
   imageAlt:
@@ -122,14 +124,14 @@ export const featuredBlogPost: BlogPost = post({
       heading: 'Step 5: Play, then redeem',
       paragraphs: [
         'After your first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
-        'If you plan to cash out through an app, our post on [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work) walks through the details.',
+        'The redemption conditions are summarised in [how redemptions work at 99sweepstakes](/blog/how-cash-app-withdrawals-work).',
       ],
     },
     {
       heading: 'Keep it fun and in budget',
       paragraphs: [
         'Treat sweepstakes games as entertainment, not income, and decide on a spending limit before you start. There is no guarantee of winning. Our [responsible gaming](/responsible-gaming) page lists tools and contacts if you want to set limits or take a break.',
-        'For ideas on stretching your balance, read [five ways to manage your coins](/blog/top-5-strategies-for-maximizing-sweeps-coins), and for what return-to-player figures do and do not tell you, see [understanding RTP](/blog/understanding-rtp-what-every-player-should-know).',
+        'For ideas on making your balance last, read [five tips for managing your balance](/blog/top-5-strategies-for-maximizing-sweeps-coins), and for what return-to-player figures do and do not tell you, see [understanding RTP](/blog/understanding-rtp-what-every-player-should-know).',
       ],
     },
   ],
@@ -149,60 +151,89 @@ export const featuredBlogPost: BlogPost = post({
 export const blogPosts: BlogPost[] = [
   post({
     slug: 'top-5-strategies-for-maximizing-sweeps-coins',
-    title: 'Top 5 Strategies for Maximizing Your Sweeps Coins',
-    seoTitle: 'Top 5 Sweeps Coins Strategies',
-    category: 'STRATEGY',
+    title: 'Top 5 Tips for Managing Your Game Balance',
+    seoTitle: 'Top 5 Tips for Managing Your Balance',
+    metaDescription:
+      'Five practical habits for making your balance last on 99sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
+    category: 'TIPS',
     categoryTint: 'purple',
     excerpt:
-      'Practical tips for managing your balance, using promotions, and getting more play out of your coins.',
-    author: 'Marcus T.',
-    readMinutes: 5,
+      'Five practical habits for making your balance last on 99sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
+    readMinutes: 4,
     imageAlt:
-      'Stack of shiny gold coins with stars on a purple background, with the title Top 5 Strategies for Maximizing Your Sweeps Coins',
+      'Stack of shiny gold coins with stars on a purple background, with the title Top 5 Tips for Managing Your Game Balance',
     sections: [
       {
         paragraphs: [
-          'Managing your virtual coin balance is the single most critical discipline in sweepstakes entertainment. Experienced players avoid wagering their entire balance on high-volatility slots in a single session.',
-          'Always leverage the daily login rewards and free spins. Logging in regularly helps keep your coin balance topped up, subject to the current promotion terms.',
+          'No trick guarantees a win, and nobody outside the game publisher controls the results. What you can control is how you manage your balance. These five habits apply to every game on 99sweepstakes, and they come straight from how the games and the [house rules](/rules) work.',
         ],
       },
       {
-        heading: 'Know how your game spends your balance',
+        heading: '1. Set a limit before you deposit',
         paragraphs: [
-          'Balance management starts with understanding what each action costs. In a fish game, [every shot uses credits](/guides/how-fish-table-games-work) whether it hits or misses, so smaller shots at the start stretch a session further than raising your bullet power straight away.',
-          'Before you rely on any tip, check the [house rules](/rules) that apply to deposits and redemptions, and set a limit you are comfortable with using our [responsible gaming](/responsible-gaming) page. New to the site? Our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos) shows the order of things.',
+          'Decide how much you are comfortable spending and treat it as a hard stop. The minimum deposit is $10, and the rules state there is no deposit limit under the 100-50 Rule, which is exactly why a limit of your own matters. Our [responsible gaming](/responsible-gaming) page lists tools and contacts if you want help setting one.',
+        ],
+      },
+      {
+        heading: '2. Know what every action costs',
+        paragraphs: [
+          'In a fish game, [every shot uses credits](/guides/how-fish-table-games-work) whether it hits or misses, and stronger shots usually cost more. Start with smaller shots to learn how the game feels before you raise your bullet power, and do not chase losses by firing faster.',
+        ],
+      },
+      {
+        heading: '3. Know which rule applies to your deposit',
+        paragraphs: [
+          'Under the 100-50 Rule every deposit receives a 100% bonus and winnings are shared 50/50. Under the No Bonus Rule you can cash out up to 3x your deposit, with no bonuses or promotions. Ask support which rule applies before you pay, as explained in [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money).',
+        ],
+      },
+      {
+        heading: '4. Take breaks',
+        paragraphs: [
+          'Rounds are quick and it is easy to lose track of time, so step away between sessions. If playing stops being fun, stop.',
+        ],
+      },
+      {
+        heading: '5. Plan around the redemption limits',
+        paragraphs: [
+          'The rules require at least 20–25 minutes of gameplay before a redemption and do not allow back-to-back redemptions. After a first deposit you can redeem from a minimum of $30 up to a maximum of $300 within 24 hours. [How redemptions work](/blog/how-cash-app-withdrawals-work) covers the details.',
+          'New to the site? Our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos) shows the order of things.',
         ],
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
-    relatedPosts: [
-      'complete-guide-to-sweepstakes-casinos',
-      'weekend-promotions-double-sweeps-coins-event',
-    ],
+    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money'],
+    relatedPosts: ['complete-guide-to-sweepstakes-casinos', 'how-cash-app-withdrawals-work'],
     relatedGames: [],
   }),
   post({
     slug: 'new-game-alert-fire-kirin-now-live',
-    title: 'New Game Alert: Fire Kirin Now Live',
-    category: 'NEW RELEASE',
+    title: 'Fire Kirin on 99sweepstakes: What to Know',
+    seoTitle: 'Fire Kirin: What to Know Before You Play',
+    metaDescription:
+      'Fire Kirin is available on 99sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
+    category: 'GAME SPOTLIGHT',
     categoryTint: 'green',
-    excerpt: 'Fire Kirin, the popular fish shooting game, is now available on 99sweepstakes.',
-    author: 'Jessica L.',
+    excerpt:
+      'Fire Kirin is available on 99sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
     readMinutes: 3,
     imageAlt:
-      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title New Game Alert: Fire Kirin Now Live',
+      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title Fire Kirin on 99sweepstakes: What to Know',
     sections: [
       {
         paragraphs: [
-          'We are thrilled to announce that Fire Kirin has officially landed on 99sweepstakes! Grab your cannon for an underwater adventure with mythical sea creatures and multiplier targets.',
-          'With customizable cannon power and intense arcade physics, Fire Kirin offers multiplayer arcade-style action that feels different from a standard slot game.',
+          'Fire Kirin is available on 99sweepstakes. It is a fish table game platform: you aim, fire and catch fish on screen, and its lobby also includes slots, so you can switch between a hands-on game and a spin-and-watch one.',
         ],
       },
       {
         heading: 'Where to start with Fire Kirin',
         paragraphs: [
           'Everything about the platform is on the [Fire Kirin game page](/games/fire-kirin), where you can tap Play Now to get your login. If fish games are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
-          'When you are ready for your first deposit, [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) covers the $10 minimum, the first-deposit bonus and what to confirm with support. The [game rules](/rules) apply to Fire Kirin exactly as they do to every other game.',
+          'When you are ready for your first deposit, [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) covers the $10 minimum, the first-deposit bonus and what to confirm with support.',
+        ],
+      },
+      {
+        heading: 'Before you play',
+        paragraphs: [
+          'Fire Kirin is for players aged 18 and over, and availability varies by state. It follows the same published [game rules](/rules) as every other game on the site, so you can compare platforms on look and feel rather than on terms.',
         ],
       },
     ],
@@ -212,32 +243,55 @@ export const blogPosts: BlogPost[] = [
   }),
   post({
     slug: 'how-cash-app-withdrawals-work',
-    title: 'How Cash App Withdrawals Work',
+    title: 'How Redemptions Work at 99sweepstakes',
+    seoTitle: 'How Redemptions Work: Limits and Rules',
+    metaDescription:
+      'What the published rules say about redeeming: the $10 deposit requirement, $30–$300 limits, timing rules, the 3x No Bonus cap and free plays at 10%.',
     category: 'GUIDE',
     categoryTint: 'purple',
     excerpt:
-      'Our step-by-step guide to setting up Cash App redemptions, following the published game rules.',
-    author: '99sweepstakes Team',
+      'What the published rules say about redeeming winnings: the $10 deposit requirement, the $30–$300 limits, timing rules and free plays at 10%.',
     readMinutes: 4,
     imageAlt:
-      'Large gold coin with a star surrounded by smaller dollar coins on a purple background, with the title How Cash App Withdrawals Work',
+      'Large gold coin with a star surrounded by smaller dollar coins on a purple background, with the title How Redemptions Work at 99sweepstakes',
     sections: [
       {
         paragraphs: [
-          'Here is how prize redemptions to Cash App work. Redemption requests are reviewed by our support team and handled according to the published game rules.',
-          'To get started, link your verified Cash App cashtag in your account settings. Ensure your legal identity verification is fully approved prior to requesting prize redemptions.',
+          'Redeeming winnings follows the same published [game rules](/rules) on every game. This post summarises the parts that matter most so you know the conditions before you play. If the rules page and this post ever differ, the rules page is the one to trust.',
         ],
       },
       {
-        heading: 'What the rules say about redeeming',
+        heading: 'Before you can redeem',
+        paragraphs: ['The system rules apply to every redemption request:'],
+        list: {
+          items: [
+            'A minimum $10 deposit is required for each redemption request.',
+            'At least 20–25 minutes of gameplay is required before redemption.',
+            'Back-to-back redemptions are not allowed.',
+            'If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
+          ],
+        },
+      },
+      {
+        heading: 'How much you can redeem',
         paragraphs: [
-          'The [game rules](/rules) set the conditions for every redemption: a minimum $10 deposit for each request, at least 20–25 minutes of gameplay first and no back-to-back redemptions. After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours.',
-          'You need a deposit before you can redeem, so if you have not made one yet, see [how deposits work on Fire Kirin](/guides/fire-kirin-how-to-add-money). New players can also follow our [start-to-finish walkthrough](/blog/complete-guide-to-sweepstakes-casinos).',
+          'After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. Under the 100-50 Rule the rules list the cash-out limit as $300/$150 within 24 hours, and points over the maximum limit are paid at 10%. Under the No Bonus Rule you can cash out up to 3x your deposit, for example up to $30 on a $10 deposit.',
+          'Free plays, jackpots and free spins won inside a game redeem at 10%. For example, if you win $100 using free play, you can cash out $10.',
+        ],
+      },
+      {
+        heading: 'Which payout method?',
+        paragraphs: [
+          'The rules do not list payout methods, so ask support which options are available to you. Use the Play Now form on a game page or email support@99sweepstakes.com, and support is available 24/7. Only follow payment instructions you can trace back to 99sweepstakes.',
+          'A deposit comes first: [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) shows how deposits work on one platform, and our [start-to-finish walkthrough](/blog/complete-guide-to-sweepstakes-casinos) covers the whole path for new players.',
         ],
       },
     ],
     relatedGuides: ['fire-kirin-how-to-add-money', 'what-is-a-sweepstakes-casino'],
-    relatedPosts: ['complete-guide-to-sweepstakes-casinos'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'top-5-strategies-for-maximizing-sweeps-coins',
+    ],
     relatedGames: [],
   }),
   post({
@@ -248,7 +302,6 @@ export const blogPosts: BlogPost[] = [
     categoryTint: 'purple',
     excerpt:
       'What Return to Player (RTP) percentages mean, and why no RTP figure guarantees a win in any single session.',
-    author: 'David P.',
     readMinutes: 6,
     imageAlt:
       'Slot reels showing a 7, a star and a diamond with gold coins on a purple background, with the title Understanding RTP: What Every Player Should Know',
@@ -256,7 +309,7 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           'Return to Player (RTP) is a statistical metric that measures the percentage of all wagered currency a game is mathematically programmed to return to players over a very large number of plays. It is a long-term average, not a promise of what you will win in any session.',
-          'RTP figures are set by each game provider; always check the information screen inside each game for details.',
+          'No RTP figure can tell you what will happen in a single session, because outcomes in any one session vary widely around the long-term average.',
         ],
       },
       {
@@ -280,70 +333,74 @@ export const blogPosts: BlogPost[] = [
     category: 'AFFILIATE',
     categoryTint: 'green',
     excerpt: 'Practical promotion, social media, and disclosure tips for 99sweepstakes affiliates.',
-    author: '99sweepstakes Team',
-    readMinutes: 8,
+    readMinutes: 5,
     imageAlt:
       'Pink gift box with a gold ribbon and gold coins on a purple background, with the title Referral Program Tips for Affiliates',
     sections: [
       {
         paragraphs: [
-          'Our affiliate program pays a 5% recurring commission on referred player activity, as described on the affiliates page. Earnings depend entirely on your audience and are not guaranteed.',
-          'The key to successful affiliate marketing lies in transparent disclosure, authentic stream overlays, and engaging your audience with daily bonus codes.',
+          'The affiliates page describes the program as a 5% lifetime commission on referred player activity. Read that page and the program terms for the details, and remember that what you earn depends on your audience and is not guaranteed.',
+          'Good affiliate marketing is honest: say clearly that you are an affiliate, describe what 99sweepstakes actually offers, and never promise wins or income.',
         ],
       },
       {
         heading: 'Send your audience to the right pages',
         paragraphs: [
           'Full program details live on the [affiliates page](/affiliates). Players who simply invite a friend can also use Refer & Earn, which the [game rules](/rules) describe: when your friend deposits $10 you earn $10, your friend gets a 100% bonus on their first deposit and the referral bonus is 10% redeemable.',
-          'Audiences often ask the same first question, so point them to [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) and to our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos). Be clear that there is no guarantee of winning, and link to [responsible gaming](/responsible-gaming) when you talk about play.',
+          'Audiences often ask the same first question, so point them to [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) and to our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos). Be clear that there is no guarantee of winning, that the games are for players aged 18 and over, and that availability varies by state, and link to [responsible gaming](/responsible-gaming) when you talk about play.',
         ],
       },
     ],
     relatedGuides: ['what-is-a-sweepstakes-casino', 'how-fish-table-games-work'],
-    relatedPosts: [
-      'complete-guide-to-sweepstakes-casinos',
-      'weekend-promotions-double-sweeps-coins-event',
-    ],
+    relatedPosts: ['complete-guide-to-sweepstakes-casinos', 'how-cash-app-withdrawals-work'],
     relatedGames: [],
   }),
   post({
     slug: 'weekend-promotions-double-sweeps-coins-event',
-    title: 'Weekend Promotions: Double Sweeps Coins Event',
-    seoTitle: 'Double Sweeps Coins Weekend Events',
-    category: 'EVENT',
+    title: 'Bonuses at 99sweepstakes: What the Rules Offer',
+    seoTitle: 'Bonuses: What the Rules Offer',
+    metaDescription:
+      'The bonuses in the published game rules: the first-deposit bonus, the 100-50 Rule, the No Bonus Rule, free plays at 10% and Refer & Earn.',
+    noindex: true,
+    category: 'BONUSES',
     categoryTint: 'amber',
     excerpt:
-      'How our Double Sweeps Coins weekend events work. Check the promotions page for current dates and terms.',
-    author: 'Marcus T.',
-    readMinutes: 2,
+      'The bonuses in the published game rules: the first-deposit bonus, the 100-50 Rule, the No Bonus Rule, free plays at 10% and Refer & Earn.',
+    readMinutes: 3,
     imageAlt:
-      'Gold coins with stars and dollar signs around a large coin on a purple background, with the title Weekend Promotions: Double Sweeps Coins Event',
+      'Gold coins with stars and dollar signs around a large coin on a purple background, with the title Bonuses at 99sweepstakes: What the Rules Offer',
     sections: [
       {
         paragraphs: [
-          "From time to time, 99sweepstakes runs a Double Sweeps Coins weekend. During an active event, eligible daily login rewards are doubled, as set out in that event's terms.",
-          'Event dates, eligible games, and limits are announced on our promotions page, so check there before you play.',
+          'The bonuses that apply to every game on 99sweepstakes are set out on the [game rules](/rules) page. This is a short summary.',
         ],
+        list: {
+          items: [
+            'First deposit: a 100% bonus on your first deposit, with a $10 minimum deposit.',
+            '100-50 Rule: every deposit receives a 100% bonus, and winnings are shared 50/50 between the player and the game.',
+            'No Bonus Rule: deposit and cash out up to 3x your deposit, with no bonuses or promotions.',
+            'Free plays, jackpots and free spins won inside a game redeem at 10%.',
+            'Refer & Earn: your friend deposits $10 and you earn $10, and the referral bonus is 10% redeemable.',
+          ],
+        },
       },
       {
-        heading: 'Before you join an event',
+        heading: 'Where to go next',
         paragraphs: [
-          'Open the [promotions page](/free-spin) for the current dates and terms, and read the [game rules](/rules) so you know how deposits and redemptions work. Free plays, jackpots and free spins won inside a game redeem at 10%, as the rules explain.',
-          'New here? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains how promotions fit in, our [step-by-step guide to starting at 99sweepstakes](/blog/complete-guide-to-sweepstakes-casinos) shows how to pick a game and get your login, and [five ways to manage your coins](/blog/top-5-strategies-for-maximizing-sweeps-coins) helps your balance last through the weekend.',
+          'New here? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide to starting at 99sweepstakes](/blog/complete-guide-to-sweepstakes-casinos) shows how to pick a game and get your login. If you want to invite friends, see the [referral tips](/blog/referral-program-tips-for-affiliates).',
         ],
       },
     ],
-    relatedGuides: ['what-is-a-sweepstakes-casino', 'how-fish-table-games-work'],
-    relatedPosts: [
-      'complete-guide-to-sweepstakes-casinos',
-      'top-5-strategies-for-maximizing-sweeps-coins',
-      'referral-program-tips-for-affiliates',
-    ],
+    relatedGuides: ['what-is-a-sweepstakes-casino', 'fire-kirin-how-to-add-money'],
+    relatedPosts: ['complete-guide-to-sweepstakes-casinos', 'referral-program-tips-for-affiliates'],
     relatedGames: [],
   }),
 ];
 
 export const allBlogPosts = [featuredBlogPost, ...blogPosts];
+
+/** Posts that are indexable, listed on /blog, in the sitemap and in related blocks. */
+export const indexableBlogPosts = allBlogPosts.filter((p) => !p.noindex);
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return allBlogPosts.find((post) => post.slug === slug);
@@ -351,4 +408,4 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
 
 /** Blog posts that link to a given game page. */
 export const blogPostsForGame = (gameSlug: string): BlogPost[] =>
-  allBlogPosts.filter((p) => p.relatedGames.includes(gameSlug));
+  indexableBlogPosts.filter((p) => p.relatedGames.includes(gameSlug));

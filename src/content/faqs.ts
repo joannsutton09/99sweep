@@ -63,10 +63,10 @@ export const affiliateFaqs: FaqItem[] = [
   },
   {
     id: 'minimum-payout',
-    question: 'Is there a minimum payout threshold?',
+    question: 'How are commissions paid?',
     // This one was present in Figma 34:2090
     answer:
-      'Commissions are ready to withdraw once you accumulate an equivalent of 20 Sweeps Coins. Processing takes under 24 hours to direct cash transfer apps or crypto wallets.',
+      'Payout terms, including any minimum and the payment methods available, are confirmed by the affiliate team when you apply.',
     isDraft: false,
   },
   {

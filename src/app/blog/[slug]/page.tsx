@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified,
     authors: [post.author],
+    noindex: post.noindex,
   });
 }
 
@@ -89,7 +90,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.metaDescription ?? post.excerpt,
     image: [post.ogImage],
     author: {
-      '@type': post.author.includes('Team') ? 'Organization' : 'Person',
+      '@type': 'Organization',
       name: post.author,
     },
     datePublished: post.datePublished,

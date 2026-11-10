@@ -45,7 +45,7 @@ export const seoSectionContent = {
   eyebrow: 'UNDERSTANDING SWEEPSTAKES',
   title: 'What Are Sweepstakes Casinos?',
   paragraphs: [
-    'What are sweepstakes casinos? Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games using virtual currencies such as Gold Coins and Sweeps Coins. Availability varies by state.',
+    'What are sweepstakes casinos? Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games under published house rules. Availability varies by state.',
     'At 99sweepstakes, you can play popular sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
   ],
   highlightCards: [
@@ -59,7 +59,7 @@ export const seoSectionContent = {
       id: 'no-purchase',
       title: 'No Purchase Necessary',
       description:
-        'Access free Sweeps Coins daily through mail-in entries, social media giveaways, and login bonuses — play without spending a dime.',
+        'No purchase is necessary to take part. Read the sweepstakes rules for the free method of entry.',
     },
     {
       id: 'cash-redemption',

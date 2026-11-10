@@ -281,7 +281,7 @@ export default function StyleguidePage() {
             <PromoCard
               badgeType="promo-green"
               title="Weekend Special"
-              description="Unlock 2x Sweeps Coins multipliers on all slots played between Friday & Sunday."
+              description="Redeem free plays, jackpots and free spins at a 10% rate."
             />
           </div>
 

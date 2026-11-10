@@ -34,11 +34,7 @@ export default function VerifyEmailPage() {
             <p className="mt-5 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
               We sent a verification link to{' '}
               <strong className="text-white">{user?.email || 'your email address'}</strong>. Click
-              the link in your message to unlock your{' '}
-              <span className="font-bold text-[var(--accent)]">
-                500 Gold Coins + 5 Sweeps Coins
-              </span>{' '}
-              welcome bonus.
+              the link in your message to verify your email address.
             </p>
 
             {isResent && (
