@@ -11,6 +11,9 @@ import { BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
 import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
 import { buildMetadata, breadcrumbItems } from '@/lib/seo';
 import { gameFaqs, gameHowToSteps } from '@/content/game-page';
+import { gameExtras } from '@/content/game-extras';
+import { getGuideBySlug } from '@/content/guides';
+import { GuideText } from '@/components/guides/guide-text';
 
 const SITE = 'https://99sweepstakes.com';
 
@@ -43,8 +46,12 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   if (!game) notFound();
 
   const otherGames = getOtherGames(game, 4);
-  const faqs = gameFaqs(game.title);
-  const steps = gameHowToSteps(game.title);
+  const extras = gameExtras[game.slug];
+  const faqs = extras?.faqs ?? gameFaqs(game.title);
+  const steps = extras?.steps ?? gameHowToSteps(game.title);
+  const gameGuides = (extras?.guides ?? [])
+    .map((s) => getGuideBySlug(s))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g));
 
   return (
     <div className="pb-24">
@@ -96,7 +103,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
               {game.h1}
             </h1>
             <p className="text-royale-muted mt-3 text-[16px] leading-relaxed sm:text-lg">
-              {game.intro}
+              {extras?.intro ?? game.intro}
             </p>
             <a
               href="#get-started"
@@ -137,20 +144,39 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         <div className="royale-card rounded-3xl p-6 sm:p-8">
           <h2 className="royale-section-title text-2xl">{game.aboutHeading}</h2>
           <div className="text-royale-muted mt-4 space-y-4 text-[16px] leading-relaxed">
-            {game.aboutParagraphs.map((para) => (
-              <p key={para}>{para}</p>
-            ))}
-            <p>
-              Compare it with{' '}
-              <Link href="/games" className="text-royale-gold font-bold underline">
-                all sweepstakes games
-              </Link>{' '}
-              or read the{' '}
-              <Link href="/rules" className="text-royale-gold font-bold underline">
-                sweepstakes game rules
-              </Link>{' '}
-              that apply to {game.title}.
-            </p>
+            {extras?.sections ? (
+              <>
+                {extras.sections.map((sec) => (
+                  <div key={sec.heading} className="space-y-3">
+                    <h3 className="font-['Outfit'] text-lg font-extrabold text-white">
+                      {sec.heading}
+                    </h3>
+                    {sec.paragraphs.map((para) => (
+                      <p key={para}>
+                        <GuideText text={para} />
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </>
+            ) : (
+              <>
+                {game.aboutParagraphs.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+                <p>
+                  Compare it with{' '}
+                  <Link href="/games" className="text-royale-gold font-bold underline">
+                    all sweepstakes games
+                  </Link>{' '}
+                  or read the{' '}
+                  <Link href="/rules" className="text-royale-gold font-bold underline">
+                    sweepstakes game rules
+                  </Link>{' '}
+                  that apply to {game.title}.
+                </p>
+              </>
+            )}
           </div>
         </div>
         <RulesSummary heading={`${game.title} Bonus & Cash-Out Rules`} />
@@ -177,6 +203,26 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           ))}
         </div>
       </section>
+
+      {gameGuides.length > 0 && (
+        <section className="mx-auto mt-12 max-w-[860px] px-4 sm:px-6">
+          <h2 className="royale-section-title text-center text-2xl sm:text-3xl">
+            Guides for {game.title} players
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {gameGuides.map((g) => (
+              <li key={g.slug} className="royale-card rounded-2xl p-4">
+                <Link href={`/guides/${g.slug}`} className="block">
+                  <span className="font-['Outfit'] text-base font-extrabold text-white">
+                    {g.title}
+                  </span>
+                  <span className="text-royale-muted mt-1 block text-sm">{g.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Related games */}
       <section className="mx-auto mt-12 max-w-[1140px] px-4 sm:px-6">

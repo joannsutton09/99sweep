@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { gamesCatalogue } from '@/content/games-data';
 import { featuredBlogPost, blogPosts } from '@/content/blog';
+import { guides } from '@/content/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://99sweepstakes.com';
@@ -63,8 +64,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // Guides: only live guide URLs. The /guides index stays noindex until the hub (week 9).
+  const guideRoutes: MetadataRoute.Sitemap = guides.map((g) => ({
+    url: `${baseUrl}/guides/${g.slug}`,
+    lastModified: g.dateModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
   const blogIndex: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/blog`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.7 },
   ];
-  return [...staticRoutes, ...gameRoutes, ...blogIndex, ...blogRoutes];
+  return [...staticRoutes, ...gameRoutes, ...guideRoutes, ...blogIndex, ...blogRoutes];
 }
