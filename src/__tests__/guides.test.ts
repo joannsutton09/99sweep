@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { getBlogPostBySlug } from '@/content/blog';
 import { guides, getGuideBySlug, guideWordCount } from '@/content/guides';
 import { gamesCatalogue } from '@/content/games-data';
 import { gameExtras } from '@/content/game-extras';
@@ -43,7 +44,8 @@ describe('Guides content', () => {
         const ok =
           fixed.includes(l) ||
           (l.startsWith('/games/') && gameSlugs.includes(l.slice(7))) ||
-          (l.startsWith('/guides/') && guideSlugs.includes(l.slice(8)));
+          (l.startsWith('/guides/') && guideSlugs.includes(l.slice(8))) ||
+          (l.startsWith('/blog/') && !!getBlogPostBySlug(l.slice(6)));
         expect(ok, `${g.slug} links to ${l}`).toBe(true);
       }
       expect(allText(g)).not.toMatch(/panda-master|ultra-panda|13 games/i);

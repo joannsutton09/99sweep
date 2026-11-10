@@ -11,8 +11,11 @@ interface BuildMetadataInput {
   description: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: 'website' | 'article';
   publishedTime?: string;
+  modifiedTime?: string;
   authors?: string[];
   noindex?: boolean;
 }
@@ -24,8 +27,11 @@ export function buildMetadata({
   description,
   image = DEFAULT_OG_IMAGE,
   imageAlt = '99Sweepstakes',
+  imageWidth,
+  imageHeight,
   type = 'website',
   publishedTime,
+  modifiedTime,
   authors,
   noindex,
 }: BuildMetadataInput): Metadata {
@@ -41,14 +47,22 @@ export function buildMetadata({
       siteName: '99Sweepstakes',
       type,
       locale: 'en_US',
-      images: [{ url: image, alt: imageAlt }],
-      ...(type === 'article' && publishedTime ? { publishedTime, authors } : {}),
+      images: [
+        {
+          url: image,
+          alt: imageAlt,
+          ...(imageWidth && imageHeight ? { width: imageWidth, height: imageHeight } : {}),
+        },
+      ],
+      ...(type === 'article' && publishedTime
+        ? { publishedTime, ...(modifiedTime ? { modifiedTime } : {}), authors }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
@@ -60,4 +74,24 @@ export function breadcrumbItems(trail: Array<{ name: string; path: string }>) {
     { name: 'Home', item: SITE_URL },
     ...trail.map((t) => ({ name: t.name, item: absoluteUrl(t.path) })),
   ];
+}
+
+/** Feature image (hero WebP + 1200x630 Open Graph JPEG) for a blog post or guide slug. */
+export function featureImage(slug: string) {
+  return {
+    hero: `/images/feature/${slug}.webp`,
+    og: `${SITE_URL}/images/feature/${slug}-og.jpg`,
+    width: 1200,
+    height: 630,
+  };
+}
+
+/** "Nov 4, 2026" from an ISO date (UTC, so it never shifts a day). */
+export function formatDate(iso: string, style: 'short' | 'long' = 'short') {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: style === 'short' ? 'short' : 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }

@@ -11,7 +11,7 @@ describe('Content Pages Models & Utilities', () => {
   it('retrieves a blog post by slug', () => {
     const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos');
     expect(post).toBeDefined();
-    expect(post?.title).toBe('The Complete Guide to Sweepstakes Casinos');
+    expect(post?.title).toBe('How to Start Playing at 99sweepstakes: Step by Step');
     expect(post?.author).toBe('99sweepstakes Team');
   });
 

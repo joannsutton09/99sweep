@@ -9,8 +9,8 @@ export interface LogoProps {
 }
 
 // Exact approved brand art (raster crops of the approved logo sheet).
-const LOCKUP = { src: '/brand/99-logo-horizontal@2x.webp', w: 1594, h: 282 };
-const MARK = { src: '/brand/99-mark-small@2x.webp', w: 398, h: 282 };
+const LOCKUP = { src: '/brand/99-logo-horizontal-560.webp', w: 1594, h: 282 };
+const MARK = { src: '/brand/99-mark-small-168.webp', w: 398, h: 282 };
 
 /** 99SweepStakes brand logo: approved horizontal lockup; mark-only below sm. */
 export const Logo: React.FC<LogoProps> = ({
@@ -45,6 +45,7 @@ export const Logo: React.FC<LogoProps> = ({
           height={size}
           style={{ width: lockW, height: size }}
           className="hidden sm:block"
+          loading="lazy"
         />
       )}
     </Link>

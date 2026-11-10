@@ -7,8 +7,14 @@ import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
+import { FeatureImage } from '@/components/ui/feature-image';
+import { GuideText } from '@/components/guides/guide-text';
 import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
-import { buildMetadata } from '@/lib/seo';
+import { getGuideBySlug } from '@/content/guides';
+import { getGameBySlug } from '@/lib/games';
+import { buildMetadata, formatDate } from '@/lib/seo';
+
+const LINK_CLASS = 'font-bold text-[var(--accent)] underline';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -31,10 +37,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   return buildMetadata({
     path: `/blog/${post.slug}`,
     title: `${post.seoTitle ?? post.title} | 99sweepstakes`,
-    description:
-      post.excerpt.length <= 155 ? post.excerpt : `${post.excerpt.slice(0, 152).trimEnd()}...`,
+    description: post.metaDescription ?? post.excerpt,
+    image: post.ogImage,
+    imageAlt: post.imageAlt,
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'article',
-    publishedTime: post.date,
+    publishedTime: post.datePublished,
+    modifiedTime: post.dateModified,
     authors: [post.author],
   });
 }
@@ -76,19 +86,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: post.metaDescription ?? post.excerpt,
+    image: [post.ogImage],
     author: {
-      '@type': 'Person',
+      '@type': post.author.includes('Team') ? 'Organization' : 'Person',
       name: post.author,
     },
-    datePublished: new Date(post.date).toISOString().slice(0, 10),
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
     publisher: {
       '@type': 'Organization',
       name: '99sweepstakes',
       url: 'https://99sweepstakes.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://99sweepstakes.com/brand/99-icon-512.png',
+      },
     },
     mainEntityOfPage: `https://99sweepstakes.com/blog/${post.slug}`,
   };
+
+  const relatedGuides = post.relatedGuides.flatMap((g) => getGuideBySlug(g) ?? []);
+  const relatedPosts = post.relatedPosts.flatMap((p) => getBlogPostBySlug(p) ?? []);
+  const relatedGames = post.relatedGames.flatMap((g) => getGameBySlug(g) ?? []);
 
   return (
     <div className="pb-24">
@@ -129,7 +149,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-[var(--primary-text)]" />
-            <span>{post.date}</span>
+            <span>
+              Published <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
+              {post.dateModified !== post.datePublished && (
+                <>
+                  {' · '}Updated{' '}
+                  <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
+                </>
+              )}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-[var(--accent)]" />
@@ -137,45 +165,110 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        {/* Hero Cover Graphic */}
-        <div className="relative mt-8 h-[260px] w-full overflow-hidden rounded-[24px] border border-[var(--border-strong)] shadow-[0_0_44px_rgba(124,61,255,0.25)] sm:h-[380px]">
-          <div className="cover-art flex h-full w-full items-center justify-center p-6 text-center">
-            <div className="max-w-md">
-              <span className="font-['Outfit'] text-4xl font-black text-white/40 uppercase select-none sm:text-5xl">
-                {post.category}
-              </span>
-              <p className="mt-3 font-['Inter'] text-base text-[var(--text-heading)]">
-                {post.excerpt}
-              </p>
-            </div>
-          </div>
-        </div>
+        {/* Feature image */}
+        <FeatureImage src={post.image} alt={post.imageAlt} priority className="mt-8" />
 
         {/* Body Content */}
-        <div className="mt-10 space-y-6 font-['Inter'] text-[17px] leading-[1.8] text-[var(--text-body)] sm:text-[18px]">
-          {post.contentParagraphs.map((para, idx) => (
-            <p key={idx}>{para}</p>
+        <div className="mt-10 font-['Inter'] text-[17px] leading-[1.8] text-[var(--text-body)] sm:text-[18px]">
+          {post.sections.map((section, i) => (
+            <section key={section.heading ?? i} className={i === 0 ? '' : 'mt-10'}>
+              {section.heading && (
+                <h2 className="font-['Outfit'] text-2xl font-extrabold text-[var(--text-strong)] sm:text-3xl">
+                  {section.heading}
+                </h2>
+              )}
+              <div className={`space-y-6 ${section.heading ? 'mt-4' : ''}`}>
+                {section.paragraphs.map((para) => (
+                  <p key={para}>
+                    <GuideText text={para} linkClassName={LINK_CLASS} />
+                  </p>
+                ))}
+                {section.list && (
+                  <ul className="list-disc space-y-3 pl-6">
+                    {section.list.items.map((item) => (
+                      <li key={item}>
+                        <GuideText text={item} linkClassName={LINK_CLASS} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
           ))}
         </div>
         <p className="mt-8 font-['Inter'] text-[16px] text-[var(--text-body)]">
           Ready to play? Explore{' '}
-          <Link href="/games" className="font-bold text-[var(--accent)] underline">
+          <Link href="/games" className={LINK_CLASS}>
             all sweepstakes games
-          </Link>
-          {post.slug.includes('fire-kirin') && (
-            <>
-              , try{' '}
-              <Link href="/games/fire-kirin" className="font-bold text-[var(--accent)] underline">
-                Fire Kirin play online
-              </Link>
-            </>
-          )}{' '}
+          </Link>{' '}
           or read the{' '}
-          <Link href="/rules" className="font-bold text-[var(--accent)] underline">
+          <Link href="/rules" className={LINK_CLASS}>
             sweepstakes game rules
           </Link>
-          .
+          . 18+ only. No purchase necessary. Void where prohibited.
         </p>
+
+        {/* Related guides & posts */}
+        <section className="mt-14" aria-labelledby="related-heading">
+          <h2
+            id="related-heading"
+            className="font-['Outfit'] text-2xl font-extrabold text-[var(--text-strong)]"
+          >
+            Related guides &amp; posts
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {relatedGuides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/guides/${g.slug}`}
+                  className="block h-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-4 transition-colors hover:border-[var(--accent)]"
+                >
+                  <span className="font-['Inter'] text-xs font-bold tracking-wide text-[var(--accent)]">
+                    GUIDE
+                  </span>
+                  <span className="mt-1 block font-['Outfit'] text-lg font-extrabold text-white">
+                    {g.title}
+                  </span>
+                  <span className="mt-1 block font-['Inter'] text-sm text-[var(--text-body)]">
+                    {g.summary}
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {relatedPosts.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/blog/${p.slug}`}
+                  className="block h-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-4 transition-colors hover:border-[var(--accent)]"
+                >
+                  <span className="font-['Inter'] text-xs font-bold tracking-wide text-[var(--primary-text)]">
+                    BLOG POST
+                  </span>
+                  <span className="mt-1 block font-['Outfit'] text-lg font-extrabold text-white">
+                    {p.title}
+                  </span>
+                  <span className="mt-1 block font-['Inter'] text-sm text-[var(--text-body)]">
+                    {p.excerpt}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {relatedGames.length > 0 && (
+            <p className="mt-4 font-['Inter'] text-[16px] text-[var(--text-body)]">
+              Games mentioned:{' '}
+              {relatedGames.map((g, i) => (
+                <React.Fragment key={g.slug}>
+                  {i > 0 && ', '}
+                  <Link href={`/games/${g.slug}`} className={LINK_CLASS}>
+                    {g.title}
+                  </Link>
+                </React.Fragment>
+              ))}
+              .
+            </p>
+          )}
+        </section>
 
         {/* Navigation / Action Footer */}
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-[var(--border)] pt-8 sm:flex-row">

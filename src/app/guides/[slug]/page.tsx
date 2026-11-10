@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronDown, Clock } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
+import { FeatureImage } from '@/components/ui/feature-image';
 import { GameLogo } from '@/components/game/game-art';
 import { GuideText } from '@/components/guides/guide-text';
 import { ArticleJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
 import { buildMetadata, breadcrumbItems, absoluteUrl } from '@/lib/seo';
 import { getGameBySlug } from '@/lib/games';
+import { getBlogPostBySlug } from '@/content/blog';
 import { getGuideBySlug, guides, GUIDES_PATH } from '@/content/guides';
 
 interface GuidePageProps {
@@ -29,8 +31,13 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     path: `${GUIDES_PATH}/${guide.slug}`,
     title: guide.seoTitle,
     description: guide.metaDescription,
+    image: guide.ogImage,
+    imageAlt: guide.imageAlt,
+    imageWidth: 1200,
+    imageHeight: 630,
     type: 'article',
     publishedTime: guide.datePublished,
+    modifiedTime: guide.dateModified,
     authors: ['99sweepstakes Editorial Team'],
   });
 }
@@ -52,6 +59,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const relatedGuides = guide.relatedGuides
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
+  const relatedPosts = guide.relatedPosts
+    .map((s) => getBlogPostBySlug(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const relatedGames = guide.relatedGames
     .map((s) => getGameBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
@@ -69,7 +79,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         description={guide.metaDescription}
         datePublished={guide.datePublished}
         dateModified={guide.dateModified}
-        image="https://99sweepstakes.com/brand/99-logo-horizontal@2x.png"
+        image={guide.ogImage}
         authorName="99sweepstakes Editorial Team"
         url={url}
       />
@@ -94,13 +104,27 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <p className="text-royale-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span>By 99sweepstakes Editorial Team</span>
             <span>
-              Updated <time dateTime={guide.dateModified}>{dateLabel(guide.dateModified)}</time>
+              Published <time dateTime={guide.datePublished}>{dateLabel(guide.datePublished)}</time>
+              {guide.dateModified !== guide.datePublished && (
+                <>
+                  {' · '}Updated{' '}
+                  <time dateTime={guide.dateModified}>{dateLabel(guide.dateModified)}</time>
+                </>
+              )}
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-4 w-4" aria-hidden /> {guide.readingMinutes} min read
             </span>
           </p>
         </header>
+
+        <FeatureImage
+          src={guide.image}
+          alt={guide.imageAlt}
+          priority
+          sizes="(max-width: 860px) calc(100vw - 32px), 812px"
+          className="mt-6"
+        />
 
         <nav
           aria-label="In this guide"
@@ -204,6 +228,24 @@ export default async function GuidePage({ params }: GuidePageProps) {
                       {g.title}
                     </span>
                     <span className="text-royale-muted mt-1 block text-sm">{g.summary}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {relatedPosts.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-['Outfit'] text-2xl font-extrabold text-white">Related posts</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {relatedPosts.map((p) => (
+                <li key={p.slug} className="royale-card rounded-2xl p-4">
+                  <Link href={`/blog/${p.slug}`} className="block">
+                    <span className="font-['Outfit'] text-lg font-extrabold text-white">
+                      {p.title}
+                    </span>
+                    <span className="text-royale-muted mt-1 block text-sm">{p.excerpt}</span>
                   </Link>
                 </li>
               ))}

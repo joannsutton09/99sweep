@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Pill, PillTint } from '@/components/ui/pill';
 
@@ -12,6 +13,9 @@ export interface BlogPostItem {
   date: string;
   readMinutes: number | string;
   coverUrl?: string;
+  /** Feature image (public path) and its alt text. */
+  image?: string;
+  imageAlt?: string;
   isFeatured?: boolean;
   categoryTint?: PillTint;
 }
@@ -38,26 +42,46 @@ export const BlogCard: React.FC<BlogCardProps> = ({ post, className = '' }) => {
       className={`group flex flex-col justify-between overflow-hidden p-5 ${className}`}
     >
       <div>
-        {/* Cover image placeholder */}
-        <div className="relative h-[200px] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)]">
-          <div className="cover-art flex h-full w-full items-center justify-center font-['Outfit'] text-2xl font-black text-white/50 transition-transform duration-300 group-hover:scale-105">
-            {post.category}
-          </div>
-          <div className="absolute top-3 left-3">
-            <Pill
-              tint={post.categoryTint ?? categoryTint(post.category)}
-              size="sm"
-              className="bg-[var(--bg-base)]/80"
-            >
+        {/* Feature image */}
+        <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)]">
+          {post.image ? (
+            <Image
+              src={post.image}
+              alt={post.imageAlt ?? post.title}
+              fill
+              sizes="(max-width: 768px) 90vw, 360px"
+              quality={75}
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="cover-art flex h-full w-full items-center justify-center font-['Outfit'] text-2xl font-black text-white/50 transition-transform duration-300 group-hover:scale-105">
               {post.category}
-            </Pill>
-          </div>
+            </div>
+          )}
+          {!post.image && (
+            <div className="absolute top-3 left-3">
+              <Pill
+                tint={post.categoryTint ?? categoryTint(post.category)}
+                size="sm"
+                className="bg-[var(--bg-base)]/80"
+              >
+                {post.category}
+              </Pill>
+            </div>
+          )}
         </div>
 
         {/* Content */}
         <div className="mt-5">
+          {post.image && (
+            <Pill tint={post.categoryTint ?? categoryTint(post.category)} size="sm">
+              {post.category}
+            </Pill>
+          )}
           <Link href={`/blog/${post.slug}`}>
-            <h3 className="line-clamp-2 font-['Outfit'] text-[20px] leading-snug font-extrabold text-[var(--text-strong)] transition-colors group-hover:text-[var(--primary-text)]">
+            <h3
+              className={`${post.image ? 'mt-3' : ''}line-clamp-2 font-['Outfit'] text-[20px] leading-snug font-extrabold text-[var(--text-strong)] transition-colors group-hover:text-[var(--primary-text)]`}
+            >
               {post.title}
             </h3>
           </Link>

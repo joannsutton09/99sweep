@@ -9,6 +9,8 @@
  * Inline links use [text](/path) and are rendered by <GuideText />.
  */
 
+import { featureImage } from '@/lib/seo';
+
 export interface GuideSection {
   id: string;
   heading: string;
@@ -40,11 +42,22 @@ export interface Guide {
   faqs: GuideFaq[];
   /** Other guide slugs to link at the bottom. */
   relatedGuides: string[];
-  /** Game slugs to link at the bottom. */
+  /** Game slugs to link at the bottom (those game pages link back to the guide). */
   relatedGames: string[];
+  /** Blog post slugs to link at the bottom. */
+  relatedPosts: string[];
+  /** Responsive WebP hero (public path), 1200x630 Open Graph image and alt text. */
+  image: string;
+  ogImage: string;
+  imageAlt: string;
 }
 
 export const GUIDES_PATH = '/guides';
+
+const feature = (slug: string) => {
+  const img = featureImage(slug);
+  return { image: img.hero, ogImage: img.og };
+};
 
 export const guides: Guide[] = [
   {
@@ -94,7 +107,7 @@ export const guides: Guide[] = [
         paragraphs: [
           'Fish tables use different fish to create different risks and rewards. As a general pattern across the genre, small fish are easy to hit and give small rewards. Larger or rarer fish are harder to catch, often need several hits and give bigger rewards. Many games also add special targets or boss fish that appear for a short time.',
           'A lot of fish games let you change your bullet size or power. A stronger shot usually costs more of your balance per bullet, so it is a trade-off rather than a free upgrade. Specific numbers, fish names and special effects are different in every game, so read the in-game help screen before you start rather than relying on what another player tells you.',
-          'Be careful with any website or video that claims to know exactly which fish "always" pay or how to guarantee a win. Nobody outside the game publisher controls how the game decides outcomes, and 99sweepstakes does not publish a payout percentage for any game.',
+          'Be careful with any website or video that claims to know exactly which fish "always" pay or how to guarantee a win. Nobody outside the game publisher controls how the game decides outcomes, and 99sweepstakes does not publish a payout percentage for any game. If you want to know what RTP figures do and do not tell you, read our [explainer on understanding RTP](/blog/understanding-rtp-what-every-player-should-know).',
         ],
       },
       {
@@ -144,7 +157,7 @@ export const guides: Guide[] = [
           ],
         },
         after: [
-          'If you avoid those five, you are already ahead of most beginners. When you are ready, browse [all sweepstakes games](/games) and pick a platform that looks fun to you.',
+          'If you avoid those five, you are already ahead of most beginners. When you are ready, browse [all sweepstakes games](/games) and pick a platform that looks fun to you. For the order of steps from choosing a game to redeeming, follow our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos), and see the [Fire Kirin launch post](/blog/new-game-alert-fire-kirin-now-live) for a quick look at that platform.',
         ],
       },
     ],
@@ -182,6 +195,14 @@ export const guides: Guide[] = [
     ],
     relatedGuides: ['what-is-a-sweepstakes-casino', 'fire-kirin-how-to-add-money'],
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'new-game-alert-fire-kirin-now-live',
+      'understanding-rtp-what-every-player-should-know',
+    ],
+    ...feature('how-fish-table-games-work'),
+    imageAlt:
+      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title How Fish Table Games Work',
   },
   {
     slug: 'what-is-a-sweepstakes-casino',
@@ -249,7 +270,7 @@ export const guides: Guide[] = [
         paragraphs: [
           '99sweepstakes lets you play popular sweepstakes games, including [Fire Kirin](/games/fire-kirin), [Juwa 2.0](/games/juwa2), [Orion Stars](/games/orion-stars), [Milky Way](/games/milky-way) and others listed on the [all games](/games) page. Our team sets up your login for the game you choose, the minimum deposit is $10, and the same house rules apply to every game.',
           'Those house rules are published on the [game rules](/rules) page: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and system rules such as at least 20–25 minutes of gameplay before a redemption. Free plays, jackpots and free spins won inside a game redeem at 10%. Reading that page first is the single best thing you can do before your first deposit.',
-          'If you play fish games, the guide to [how fish table games work](/guides/how-fish-table-games-work) explains the basics. Support is available through the Play Now form on any game page or at support@99sweepstakes.com.',
+          'If you play fish games, the guide to [how fish table games work](/guides/how-fish-table-games-work) explains the basics. Support is available through the Play Now form on any game page or at support@99sweepstakes.com. When you are ready to play, our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, the first deposit and redemption in order.',
         ],
       },
       {
@@ -294,6 +315,14 @@ export const guides: Guide[] = [
     ],
     relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money'],
     relatedGames: ['fire-kirin', 'juwa2', 'milky-way'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'understanding-rtp-what-every-player-should-know',
+      'referral-program-tips-for-affiliates',
+    ],
+    ...feature('what-is-a-sweepstakes-casino'),
+    imageAlt:
+      'Slot reels showing a 7, a star and a diamond beside gold coins on a purple background, with the title What Is a Sweepstakes Casino?',
   },
   {
     slug: 'fire-kirin-how-to-add-money',
@@ -363,9 +392,9 @@ export const guides: Guide[] = [
         id: 'after-deposit',
         heading: 'After your deposit: playing and redeeming',
         paragraphs: [
-          'Once your balance is in, you can play. If you are new to fish tables, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses credits from your balance.',
+          'Once your balance is in, you can play. If you are new to fish tables, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses credits from your balance. Our [Fire Kirin launch post](/blog/new-game-alert-fire-kirin-now-live) gives a quick overview of the platform.',
           'When you want to redeem, the system rules apply to every game on the site. A minimum $10 deposit is required for each redemption request, you need at least 20–25 minutes of gameplay first, and back-to-back redemptions are not allowed. After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours, and if you reach the maximum redemption limit your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
-          'These limits are summarised from the [game rules](/rules), which are the source to trust if anything here ever differs. If you are new to the model itself, our guide on [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background.',
+          'These limits are summarised from the [game rules](/rules), which are the source to trust if anything here ever differs. If you are new to the model itself, our guide on [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background. Redeeming through an app has its own walkthrough in [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work).',
         ],
       },
       {
@@ -410,8 +439,20 @@ export const guides: Guide[] = [
     ],
     relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'new-game-alert-fire-kirin-now-live',
+      'how-cash-app-withdrawals-work',
+      'complete-guide-to-sweepstakes-casinos',
+    ],
+    ...feature('fire-kirin-how-to-add-money'),
+    imageAlt:
+      'Pink and gold fish above stacked gold dollar coins on a purple background, with the title Fire Kirin: How to Add Money',
   },
 ];
+
+/** Guides to link from a game page: every guide that lists the game as related. */
+export const guidesForGame = (gameSlug: string): Guide[] =>
+  guides.filter((g) => g.relatedGames.includes(gameSlug));
 
 export const getGuideBySlug = (slug: string): Guide | undefined =>
   guides.find((g) => g.slug === slug);

@@ -12,7 +12,8 @@ import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
 import { buildMetadata, breadcrumbItems } from '@/lib/seo';
 import { gameFaqs, gameHowToSteps } from '@/content/game-page';
 import { gameExtras } from '@/content/game-extras';
-import { getGuideBySlug } from '@/content/guides';
+import { getGuideBySlug, guidesForGame } from '@/content/guides';
+import { blogPostsForGame } from '@/content/blog';
 import { GuideText } from '@/components/guides/guide-text';
 
 const SITE = 'https://99sweepstakes.com';
@@ -49,9 +50,13 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   const extras = gameExtras[game.slug];
   const faqs = extras?.faqs ?? gameFaqs(game.title);
   const steps = extras?.steps ?? gameHowToSteps(game.title);
-  const gameGuides = (extras?.guides ?? [])
+  const guideSlugs = [
+    ...new Set([...(extras?.guides ?? []), ...guidesForGame(game.slug).map((g) => g.slug)]),
+  ];
+  const gameGuides = guideSlugs
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
+  const gamePosts = blogPostsForGame(game.slug);
 
   return (
     <div className="pb-24">
@@ -217,6 +222,24 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                     {g.title}
                   </span>
                   <span className="text-royale-muted mt-1 block text-sm">{g.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {gamePosts.length > 0 && (
+        <section className="mx-auto mt-12 max-w-[860px] px-4 sm:px-6">
+          <h2 className="royale-section-title text-center text-2xl sm:text-3xl">From the blog</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {gamePosts.map((p) => (
+              <li key={p.slug} className="royale-card rounded-2xl p-4">
+                <Link href={`/blog/${p.slug}`} className="block">
+                  <span className="font-['Outfit'] text-base font-extrabold text-white">
+                    {p.title}
+                  </span>
+                  <span className="text-royale-muted mt-1 block text-sm">{p.excerpt}</span>
                 </Link>
               </li>
             ))}
