@@ -5,43 +5,38 @@ import { guides } from '@/content/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://99sweepstakes.com';
-  const currentDate = new Date().toISOString();
 
+  // lastModified is only set where there is a real edit date (blog posts, guides). Stamping every
+  // URL with the build time teaches Google to ignore the sitemap's dates.
   // Core public static marketing routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/games`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/rules`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/free-spin`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/affiliates`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -50,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic game detail routes
   const gameRoutes: MetadataRoute.Sitemap = gamesCatalogue.map((game) => ({
     url: `${baseUrl}/games/${game.slug}`,
-    lastModified: currentDate,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
@@ -58,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic blog post routes
   const blogRoutes: MetadataRoute.Sitemap = indexableBlogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: currentDate,
+    lastModified: post.dateModified,
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
@@ -72,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const blogIndex: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/blog`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.7 },
   ];
   return [...staticRoutes, ...gameRoutes, ...guideRoutes, ...blogIndex, ...blogRoutes];
 }

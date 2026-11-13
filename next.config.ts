@@ -82,6 +82,8 @@ const nextConfig: NextConfig = {
       // Old live-site (pre-Vercel) URLs
       ['/affiliate', '/affiliates'],
       ['/support', '/contact'],
+      ['/about-us', '/about'],
+      ['/contact-us', '/contact'],
       ['/privacy-policy', '/privacy'],
       ['/terms-of-service', '/terms'],
       ['/register', '/signup'],
@@ -99,6 +101,14 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         has: [{ type: 'header' as const, key: 'x-forwarded-proto', value: 'http' }],
+        destination: 'https://99sweepstakes.com/:path*',
+        permanent: true,
+      },
+      // The two vercel.app addresses serve this same build: send them to the real domain so
+      // they never compete with 99sweepstakes.com in search results.
+      {
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: '(99sweepstakes|99sweepstakes-red)\\.vercel\\.app' }],
         destination: 'https://99sweepstakes.com/:path*',
         permanent: true,
       },

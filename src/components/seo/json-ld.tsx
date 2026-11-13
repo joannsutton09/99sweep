@@ -18,9 +18,11 @@ export function OrganizationJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name,
+    '@id': `${url}/#organization`,
     alternateName: BRAND_ALTERNATE_NAMES,
     url,
     logo,
+    // sameAs: add the official social / brand profile URLs here once they exist.
   };
 
   return (
@@ -44,8 +46,11 @@ export function WebSiteJsonLd({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name,
+    '@id': `${url}/#website`,
     alternateName: BRAND_ALTERNATE_NAMES,
     url,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${url}/#organization` },
   };
 
   return (
