@@ -31,7 +31,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: GameDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const game = getGameBySlug(slug);
-  if (!game) return { title: 'Game Not Found | 99sweepstakes' };
+  if (!game) return { title: 'Game Not Found | 99Sweepstakes' };
   return buildMetadata({
     path: `/games/${game.slug}`,
     title: game.seoTitle,

@@ -18,8 +18,8 @@ export default function GamesCataloguePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '99sweepstakes Game Catalogue',
-    description: 'All sweepstakes games available on 99sweepstakes.',
+    name: '99Sweepstakes Game Catalogue',
+    description: 'All sweepstakes games available on 99Sweepstakes.',
     itemListElement: gamesCatalogue.map((game, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -48,7 +48,7 @@ export default function GamesCataloguePage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
-            Browse all sweepstakes games on 99sweepstakes, from Fire Kirin play online and the Juwa
+            Browse all sweepstakes games on 99Sweepstakes, from Fire Kirin play online and the Juwa
             login to Milky Way casino, Orion Stars, Cash Machine 777 and the Game Vault login. Every
             game shares one simple set of{' '}
             <Link href={RULES_PATH} className="font-bold text-[var(--accent)] underline">

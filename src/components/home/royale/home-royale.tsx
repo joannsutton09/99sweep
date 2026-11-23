@@ -56,7 +56,7 @@ const bonuses = [
     icon: Users,
     tag: 'Refer & Earn',
     title: 'Refer a Friend',
-    text: 'Share 99sweepstakes with friends through our Refer & Earn program.',
+    text: 'Share 99Sweepstakes with friends through our Refer & Earn program.',
   },
 ];
 

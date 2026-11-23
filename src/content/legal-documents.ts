@@ -19,7 +19,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '1. Introduction & Scope',
         body: [
-          'This Privacy Policy describes how 99sweepstakes ("we", "our", or "the Platform") collects, uses, protects, and discloses personal information when you access our marketing website, register an account, or participate in promotional sweepstakes.',
+          'This Privacy Policy describes how 99Sweepstakes ("we", "our", or "the Platform") collects, uses, protects, and discloses personal information when you access our marketing website, register an account, or participate in promotional sweepstakes.',
           '// TODO(PM/legal): Insert operator entity name, registered office address, and designated Data Protection Officer details.',
         ],
       },
@@ -59,7 +59,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '2. Promotional Sweepstakes Model',
         body: [
-          '99sweepstakes operates exclusively under a promotional sweepstakes model. NO PURCHASE IS NECESSARY to enter or win. A purchase of Gold Coins will not increase your chances of winning.',
+          '99Sweepstakes operates exclusively under a promotional sweepstakes model. NO PURCHASE IS NECESSARY to enter or win. A purchase of Gold Coins will not increase your chances of winning.',
           'Gold Coins are recreational virtual tokens that have zero real-world monetary value and cannot be transferred, sold, or redeemed. Sweeps Coins are promotional entry entries provided free of charge, which may be redeemed for cash prizes upon fulfilling the 1x play-through and minimum redemption requirements.',
         ],
       },
@@ -86,7 +86,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '1. Our Commitment to Safe Entertainment',
         body: [
-          'At 99sweepstakes, social casino games are designed strictly for recreation and enjoyment. We are committed to fostering a safe, transparent, and balanced gaming environment.',
+          'At 99Sweepstakes, social casino games are designed strictly for recreation and enjoyment. We are committed to fostering a safe, transparent, and balanced gaming environment.',
         ],
       },
       {
@@ -115,7 +115,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '1. Certified Random Number Generators (RNG)',
         body: [
-          'Every spin, reel outcome, and card shuffle on 99sweepstakes is governed by a cryptographically secure Random Number Generator (RNG). Neither the platform, our game providers, nor the player can manipulate spin outcomes.',
+          'Every spin, reel outcome, and card shuffle on 99Sweepstakes is governed by a cryptographically secure Random Number Generator (RNG). Neither the platform, our game providers, nor the player can manipulate spin outcomes.',
         ],
       },
       {
@@ -141,7 +141,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '1. Certification Overview',
         body: [
-          'The core mathematical algorithms driving game mechanics on 99sweepstakes undergo periodic statistical testing for entropy, non-predictability, and uniform distribution.',
+          'The core mathematical algorithms driving game mechanics on 99Sweepstakes undergo periodic statistical testing for entropy, non-predictability, and uniform distribution.',
         ],
       },
       {
@@ -162,13 +162,13 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: '1. Sponsor & Eligibility',
         body: [
-          'The 99sweepstakes Promotional Sweepstakes is sponsored by [Operator Legal Entity Name], located at [Operator Address]. Open only to legal residents of the United States (excluding restricted territories) who are at least 18 years of age.',
+          'The 99Sweepstakes Promotional Sweepstakes is sponsored by [Operator Legal Entity Name], located at [Operator Address]. Open only to legal residents of the United States (excluding restricted territories) who are at least 18 years of age.',
         ],
       },
       {
         heading: '2. Alternative Method of Entry (AMOE / Mail-In Entry)',
         body: [
-          'NO PURCHASE IS NECESSARY. In addition to daily login bonuses, players may obtain complimentary Sweeps Coins by sending a handwritten 4" x 6" request card containing their full legal name, email address, and account identifier to: 99sweepstakes Mail-In Entry Department, [Operator Mailing Address]. Approved mail-in entries receive 5 free Sweeps Coins.',
+          'NO PURCHASE IS NECESSARY. In addition to daily login bonuses, players may obtain complimentary Sweeps Coins by sending a handwritten 4" x 6" request card containing their full legal name, email address, and account identifier to: 99Sweepstakes Mail-In Entry Department, [Operator Mailing Address]. Approved mail-in entries receive 5 free Sweeps Coins.',
         ],
       },
       {

@@ -12,7 +12,7 @@ export interface LogoProps {
 const LOCKUP = { src: '/brand/99-logo-horizontal-560.webp', w: 1594, h: 282 };
 const MARK = { src: '/brand/99-mark-small-168.webp', w: 398, h: 282 };
 
-/** 99SweepStakes brand logo: approved horizontal lockup; mark-only below sm. */
+/** 99Sweepstakes brand logo: approved horizontal lockup; mark-only below sm. */
 export const Logo: React.FC<LogoProps> = ({
   size = 40,
   showWordmark = true,
@@ -30,7 +30,7 @@ export const Logo: React.FC<LogoProps> = ({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={MARK.src}
-        alt="99Sweepstakes"
+        alt="99Sweepstakes logo"
         width={markW}
         height={size}
         style={{ width: markW, height: size }}
@@ -40,7 +40,7 @@ export const Logo: React.FC<LogoProps> = ({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={LOCKUP.src}
-          alt="99Sweepstakes"
+          alt="99Sweepstakes logo"
           width={lockW}
           height={size}
           style={{ width: lockW, height: size }}

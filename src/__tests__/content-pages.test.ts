@@ -11,8 +11,8 @@ describe('Content Pages Models & Utilities', () => {
   it('retrieves a blog post by slug', () => {
     const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos');
     expect(post).toBeDefined();
-    expect(post?.title).toBe('How to Start Playing at 99sweepstakes: Step by Step');
-    expect(post?.author).toBe('99sweepstakes Team');
+    expect(post?.title).toBe('How to Start Playing at 99Sweepstakes: Step by Step');
+    expect(post?.author).toBe('99Sweepstakes Team');
   });
 
   it('calculates affiliate commission correctly matching Figma 34:2065 ($1,250 for 100 players)', () => {
@@ -37,9 +37,9 @@ describe('Content Pages Models & Utilities', () => {
 });
 
 describe('Blog SEO titles', () => {
-  it('every post title fits with the "| 99sweepstakes" suffix', () => {
+  it('every post title fits with the "| 99Sweepstakes" suffix', () => {
     for (const post of allBlogPosts) {
-      const t = `${post.seoTitle ?? post.title} | 99sweepstakes`;
+      const t = `${post.seoTitle ?? post.title} | 99Sweepstakes`;
       expect(t.length).toBeLessThanOrEqual(60);
     }
   });

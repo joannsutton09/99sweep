@@ -21,7 +21,7 @@ export default function FreeSpinPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Free Spins & Bonuses | 99sweepstakes',
+    name: 'Free Spins & Bonuses | 99Sweepstakes',
     description: freeSpinHero.subtitle,
     url: 'https://99sweepstakes.com/free-spin',
   };

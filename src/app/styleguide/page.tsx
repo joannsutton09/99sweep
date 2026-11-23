@@ -55,7 +55,7 @@ export default function StyleguidePage() {
     excerpt:
       'Learn how professional players manage their balances, utilize promotions, and maximize coin potential.',
     category: 'STRATEGY',
-    author: '99sweepstakes Team',
+    author: '99Sweepstakes Team',
     date: 'Sep 5, 2025',
     readMinutes: 10,
   };
@@ -82,7 +82,7 @@ export default function StyleguidePage() {
           />
           <Pill tint="purple">Design System v1.0</Pill>
           <h1 className="mt-3 font-['Outfit'] text-4xl font-black text-white sm:text-5xl">
-            99sweepstakes Component Styleguide
+            99Sweepstakes Component Styleguide
           </h1>
           <p className="mt-2 text-sm text-[var(--text-muted)]">
             Reference catalog of all Figma-derived tokens and Section 9.1 components.

@@ -6,8 +6,8 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Service Not Available | 99sweepstakes' },
-  description: '99sweepstakes promotional sweepstakes are unavailable in your jurisdiction.',
+  title: { absolute: 'Service Not Available | 99Sweepstakes' },
+  description: '99Sweepstakes promotional sweepstakes are unavailable in your jurisdiction.',
   alternates: { canonical: 'https://99sweepstakes.com/not-available' },
   robots: {
     index: false,
@@ -37,7 +37,7 @@ export default function NotAvailablePage() {
           </h1>
 
           <p className="mt-3 font-['Inter'] text-base leading-relaxed text-[var(--text-body)]">
-            Due to state-specific gaming regulations and promotional sweepstakes laws, 99sweepstakes
+            Due to state-specific gaming regulations and promotional sweepstakes laws, 99Sweepstakes
             services, coin distributions, and prize redemptions are currently not available in your
             territory or jurisdiction.
           </p>

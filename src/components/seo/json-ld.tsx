@@ -3,27 +3,75 @@ import React from 'react';
 /** Brand-name variants people search for. */
 export const BRAND_ALTERNATE_NAMES = ['99 Sweepstakes', '99sweepstakes', '99sweepstakes.com', '99 Sweeps'];
 
-export interface OrganizationJsonLdProps {
-  name?: string;
-  url?: string;
-  logo?: string;
+export const SITE_ORIGIN = 'https://99sweepstakes.com';
+/** One brand entity, referenced from every page by this @id. */
+export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
+export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+
+/**
+ * Official brand profiles. TODO(brand): add each profile URL here only after the
+ * account actually exists (X, Facebook, Instagram, Pinterest, YouTube, etc.).
+ */
+export const BRAND_SAME_AS: string[] = [];
+
+/** Full Organization entity for 99Sweepstakes (used sitewide and on /about). */
+export function organizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: '99Sweepstakes',
+    alternateName: BRAND_ALTERNATE_NAMES,
+    url: SITE_ORIGIN,
+    description:
+      '99Sweepstakes is the official website at 99sweepstakes.com for playing popular sweepstakes games online, including Fire Kirin, Juwa, Orion Stars, Milky Way and Game Vault, with one simple set of house rules and 24/7 support.',
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_ORIGIN}/#logo`,
+      url: `${SITE_ORIGIN}/brand/99-logo-horizontal@2x.webp`,
+      contentUrl: `${SITE_ORIGIN}/brand/99-logo-horizontal@2x.webp`,
+      width: 1594,
+      height: 282,
+      caption: '99Sweepstakes logo',
+    },
+    image: { '@id': `${SITE_ORIGIN}/#logo` },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@99sweepstakes.com',
+        url: `${SITE_ORIGIN}/contact`,
+        availableLanguage: ['English'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      },
+    ],
+    sameAs: BRAND_SAME_AS,
+  };
 }
 
-export function OrganizationJsonLd({
-  name = '99Sweepstakes',
-  url = 'https://99sweepstakes.com',
-  logo = 'https://99sweepstakes.com/brand/99-logo-horizontal@2x.webp',
-}: OrganizationJsonLdProps) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name,
-    '@id': `${url}/#organization`,
-    alternateName: BRAND_ALTERNATE_NAMES,
-    url,
-    logo,
-    // sameAs: add the official social / brand profile URLs here once they exist.
-  };
+/** Reference to the sitewide brand entity (for publisher/about/isPartOf). */
+export const organizationRef = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: '99Sweepstakes',
+  url: SITE_ORIGIN,
+  logo: `${SITE_ORIGIN}/brand/99-logo-horizontal@2x.webp`,
+};
+
+export function OrganizationJsonLd() {
+  const schema = { '@context': 'https://schema.org', ...organizationSchema() };
 
   return (
     <script
@@ -33,24 +81,16 @@ export function OrganizationJsonLd({
   );
 }
 
-export interface WebSiteJsonLdProps {
-  name?: string;
-  url?: string;
-}
-
-export function WebSiteJsonLd({
-  name = '99Sweepstakes',
-  url = 'https://99sweepstakes.com',
-}: WebSiteJsonLdProps) {
+export function WebSiteJsonLd() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name,
-    '@id': `${url}/#website`,
+    '@id': WEBSITE_ID,
+    name: '99Sweepstakes',
     alternateName: BRAND_ALTERNATE_NAMES,
-    url,
+    url: SITE_ORIGIN,
     inLanguage: 'en-US',
-    publisher: { '@id': `${url}/#organization` },
+    publisher: organizationRef,
   };
 
   return (
@@ -119,6 +159,7 @@ export interface ArticleJsonLdProps {
   datePublished: string;
   dateModified?: string;
   image?: string;
+  /** Visible byline only; schema author is the single Organization entity. */
   authorName?: string;
   url: string;
 }
@@ -129,7 +170,6 @@ export function ArticleJsonLd({
   datePublished,
   dateModified,
   image = 'https://99sweepstakes.com/images/blog/blog-hero.png',
-  authorName = '99sweepstakes Editorial Team',
   url,
 }: ArticleJsonLdProps) {
   const schema = {
@@ -140,18 +180,9 @@ export function ArticleJsonLd({
     image,
     datePublished,
     dateModified: dateModified || datePublished,
-    author: {
-      '@type': 'Person',
-      name: authorName,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: '99sweepstakes',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://99sweepstakes.com/brand/99-icon-512.png',
-      },
-    },
+    // Byline (authorName) is the brand team: reference the single Organization entity.
+    author: organizationRef,
+    publisher: organizationRef,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,

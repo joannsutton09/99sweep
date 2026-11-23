@@ -16,8 +16,8 @@ export default function BlogPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: '99sweepstakes Blog',
-    description: 'Tips, strategies, and platform updates from the 99sweepstakes team.',
+    name: '99Sweepstakes Blog',
+    description: 'Tips, strategies, and platform updates from the 99Sweepstakes team.',
     url: 'https://99sweepstakes.com/blog',
   };
 
@@ -41,7 +41,7 @@ export default function BlogPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-lg text-[var(--text-body)] sm:text-xl">
-            The 99sweepstakes sweepstakes blog: tips, strategies, and platform updates from our
+            The 99Sweepstakes sweepstakes blog: tips, strategies, and platform updates from our
             team. Ready to play? Browse{' '}
             <Link href="/games" className="font-bold text-[var(--accent)] underline">
               all sweepstakes games

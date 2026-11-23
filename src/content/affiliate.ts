@@ -84,7 +84,7 @@ export const AVG_MONTHLY_COMMISSION_PER_PLAYER = 12.5;
 
 export const affiliateTestimonial = {
   quote:
-    "Switching my stream overlays to promote 99sweepstakes was the best decision I made this year. The 5% commission tracks perfectly in real-time, and my community loves the instant crypto payouts. I'm averaging over $4k in commissions every single month!",
+    "Switching my stream overlays to promote 99Sweepstakes was the best decision I made this year. The 5% commission tracks perfectly in real-time, and my community loves the instant crypto payouts. I'm averaging over $4k in commissions every single month!",
   author: 'Dustin "VegasSpins" V.',
   role: 'Verified Top Partner (2,400+ Referrals)',
   rating: 5,

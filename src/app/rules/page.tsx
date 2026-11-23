@@ -39,7 +39,7 @@ export default function RulesPage() {
           Sweepstakes Game Rules
         </h1>
         <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
-          These sweepstakes game rules apply equally to every game on 99sweepstakes, from bonuses
+          These sweepstakes game rules apply equally to every game on 99Sweepstakes, from bonuses
           and cash-outs to redemptions. See{' '}
           <Link href="/games" className="font-bold text-[var(--accent)] underline">
             all sweepstakes games

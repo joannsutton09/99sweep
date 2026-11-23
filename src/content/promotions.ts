@@ -21,7 +21,7 @@ export const freeSpinHero = {
   eyebrow: 'BONUSES & FREE PLAYS',
   title: 'Free Spins & Bonuses',
   subtitle:
-    'How free spins, free plays and bonuses work on 99sweepstakes. Every game follows the same published house rules, so you know your bonus and redemption terms before you play.',
+    'How free spins, free plays and bonuses work on 99Sweepstakes. Every game follows the same published house rules, so you know your bonus and redemption terms before you play.',
 };
 
 export const freeSpinSteps: FreeSpinStep[] = [

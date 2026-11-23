@@ -84,7 +84,7 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
               Application Received!
             </h3>
             <p className="mt-3 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
-              Thank you for applying to the 99sweepstakes VIP Partner Program. Our affiliate growth
+              Thank you for applying to the 99Sweepstakes VIP Partner Program. Our affiliate growth
               team will review your channel ({channel || 'provided profile'}) and contact you at{' '}
               <strong className="text-white">{email}</strong> within 24–48 hours.
             </p>
@@ -192,7 +192,7 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
               </div>
 
               <p className="text-center font-['Inter'] text-[12px] text-[var(--text-muted)]">
-                By applying, you agree to 99sweepstakes Partner Terms and FTC Endorsement
+                By applying, you agree to 99Sweepstakes Partner Terms and FTC Endorsement
                 Guidelines.
               </p>
             </form>

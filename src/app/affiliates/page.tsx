@@ -15,7 +15,7 @@ export default function AffiliatesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Affiliate Program | 99sweepstakes',
+    name: 'Affiliate Program | 99Sweepstakes',
     description: affiliateHero.description,
     url: 'https://99sweepstakes.com/affiliates',
   };

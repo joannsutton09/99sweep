@@ -4,11 +4,11 @@
  */
 
 export const siteConfig = {
-  name: '99sweepstakes',
+  name: '99Sweepstakes',
   domain: '99sweepstakes.com',
-  metaTitle: '99sweepstakes – Play Top Sweepstakes Games Online',
+  metaTitle: '99Sweepstakes – Play Top Sweepstakes Games Online',
   metaDescription:
-    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more sweepstakes games on 99sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
+    'Play Fire Kirin, Juwa, Orion Stars, Milky Way, Game Vault and more sweepstakes games on 99Sweepstakes. 100% first deposit bonus, simple rules, 24/7 support.',
   copyrightYear: '2026',
 };
 
@@ -46,7 +46,7 @@ export const seoSectionContent = {
   title: 'What Are Sweepstakes Casinos?',
   paragraphs: [
     'What are sweepstakes casinos? Sweepstakes casinos offer a legal and exciting way to play your favorite casino-style games online across the United States. Sweepstakes platforms operate under a promotional sweepstakes model, so you can play slots and fish games under published house rules. Availability varies by state.',
-    'At 99sweepstakes, you can play popular sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
+    'At 99Sweepstakes, you can play popular sweepstakes games online: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame). The same clear house rules apply to every game, so you always know your bonus, cash-out limits and redemption terms before you play.',
   ],
   highlightCards: [
     {
@@ -72,7 +72,7 @@ export const seoSectionContent = {
 
 export const howToPlayContent = {
   eyebrow: 'GETTING STARTED',
-  title: 'How to Play & Win at 99sweepstakes',
+  title: 'How to Play & Win at 99Sweepstakes',
   intro:
     'Getting started is quick: create an account, make your first deposit to get a 100% bonus, pick one of our sweepstakes games and play by the house rules.',
   steps: [
@@ -100,13 +100,13 @@ export const howToPlayContent = {
     },
   ],
   closing:
-    "Whether you're a seasoned player or new to sweepstakes gaming, 99sweepstakes keeps it simple: popular sweepstakes games, one set of house rules, a Refer & Earn program and 24/7 customer support.",
+    "Whether you're a seasoned player or new to sweepstakes gaming, 99Sweepstakes keeps it simple: popular sweepstakes games, one set of house rules, a Refer & Earn program and 24/7 customer support.",
 };
 
 export const trustContent = {
   eyebrow: 'Our Edge',
   title: 'Why Players Trust Us',
-  subtitle: 'What elevates 99sweepstakes to the gold standard of online entertainment.',
+  subtitle: 'What elevates 99Sweepstakes to the gold standard of online entertainment.',
   features: [
     {
       id: 'instant-payouts',

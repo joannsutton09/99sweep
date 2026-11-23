@@ -11,7 +11,7 @@ import { guides, GUIDES_PATH } from '@/content/guides';
 // out of search results (noindex) and out of the sitemap; each guide is indexable.
 export const metadata: Metadata = buildMetadata({
   path: GUIDES_PATH,
-  title: 'Sweepstakes Game Guides | 99sweepstakes',
+  title: 'Sweepstakes Game Guides | 99Sweepstakes',
   description:
     'Plain-English guides to sweepstakes games: how fish table games work, what a sweepstakes casino is and how to add money to Fire Kirin.',
   noindex: true,

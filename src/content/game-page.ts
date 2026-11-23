@@ -40,6 +40,6 @@ export const gameFaqs = (title: string): FaqItem[] => [
   {
     id: 'rules',
     question: `Does ${title} have different rules from other games?`,
-    answer: `No. ${title} follows the same house rules as every game on 99sweepstakes. Read the full game rules before you play.`,
+    answer: `No. ${title} follows the same house rules as every game on 99Sweepstakes. Read the full game rules before you play.`,
   },
 ];

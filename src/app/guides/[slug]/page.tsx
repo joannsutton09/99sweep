@@ -26,7 +26,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
-  if (!guide) return { title: 'Guide Not Found | 99sweepstakes' };
+  if (!guide) return { title: 'Guide Not Found | 99Sweepstakes' };
   return buildMetadata({
     path: `${GUIDES_PATH}/${guide.slug}`,
     title: guide.seoTitle,
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     type: 'article',
     publishedTime: guide.datePublished,
     modifiedTime: guide.dateModified,
-    authors: ['99sweepstakes Editorial Team'],
+    authors: ['99Sweepstakes Team'],
   });
 }
 
@@ -80,7 +80,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         datePublished={guide.datePublished}
         dateModified={guide.dateModified}
         image={guide.ogImage}
-        authorName="99sweepstakes Editorial Team"
+        authorName="99Sweepstakes Team"
         url={url}
       />
       <FaqPageJsonLd faqs={guide.faqs} />
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </h1>
           <p className="text-royale-muted mt-3 text-[17px] leading-relaxed">{guide.summary}</p>
           <p className="text-royale-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <span>By 99sweepstakes Editorial Team</span>
+            <span>By 99Sweepstakes Team</span>
             <span>
               Published <time dateTime={guide.datePublished}>{dateLabel(guide.datePublished)}</time>
               {guide.dateModified !== guide.datePublished && (

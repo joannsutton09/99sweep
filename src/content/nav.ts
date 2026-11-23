@@ -14,7 +14,7 @@ export const navLinks: NavItem[] = [
   { label: 'Game Rules', href: '/rules' },
   { label: 'Free Spin', href: '/free-spin' },
   { label: 'Blog', href: '/blog' },
-  { label: 'About us', href: '/about' },
+  { label: 'About 99Sweepstakes', href: '/about' },
   { label: 'Affiliates', href: '/affiliates' },
 ];
 

@@ -7,7 +7,7 @@ import { GlowBackground } from '@/components/ui/glow-background';
 import { Pill } from '@/components/ui/pill';
 
 export const metadata: Metadata = {
-  title: { absolute: '404 - Page Not Found | 99sweepstakes' },
+  title: { absolute: '404 - Page Not Found | 99Sweepstakes' },
   robots: {
     index: false,
     follow: false,

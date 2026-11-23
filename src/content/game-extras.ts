@@ -22,7 +22,7 @@ export interface GameExtras {
 export const gameExtras: Record<string, GameExtras> = {
   'fire-kirin': {
     intro:
-      'Fire Kirin is a fish table game platform: you aim, fire and catch fish on screen, with slots in the same lobby. On 99sweepstakes our team sets up your Fire Kirin login, you deposit from $10 and you play under the same published house rules as every other game on the site.',
+      'Fire Kirin is a fish table game platform: you aim, fire and catch fish on screen, with slots in the same lobby. On 99Sweepstakes our team sets up your Fire Kirin login, you deposit from $10 and you play under the same published house rules as every other game on the site.',
     steps: [
       {
         title: 'Ask for your login',
@@ -52,7 +52,7 @@ export const gameExtras: Record<string, GameExtras> = {
         ],
       },
       {
-        heading: 'Getting set up on 99sweepstakes',
+        heading: 'Getting set up on 99Sweepstakes',
         paragraphs: [
           'You do not create a Fire Kirin account by yourself on this site. You tap Play Now or leave your WhatsApp number, and our team sets up your login and tells you how to add your first deposit. The full walkthrough is in [Fire Kirin: how to add money](/guides/fire-kirin-how-to-add-money).',
         ],
@@ -80,7 +80,7 @@ export const gameExtras: Record<string, GameExtras> = {
       },
       {
         id: 'get-login',
-        question: 'How do I get a Fire Kirin login on 99sweepstakes?',
+        question: 'How do I get a Fire Kirin login on 99Sweepstakes?',
         answer:
           'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your login and explains how to add your first deposit.',
       },
@@ -100,7 +100,7 @@ export const gameExtras: Record<string, GameExtras> = {
         id: 'same-rules',
         question: 'Does Fire Kirin use the same rules as the other games?',
         answer:
-          'Yes. The house rules are the same for every game on 99sweepstakes. The in-game controls and fish are specific to each platform.',
+          'Yes. The house rules are the same for every game on 99Sweepstakes. The in-game controls and fish are specific to each platform.',
       },
     ],
     guides: [
@@ -111,7 +111,7 @@ export const gameExtras: Record<string, GameExtras> = {
   },
   'orion-stars': {
     intro:
-      'Orion Stars is a space-themed sweepstakes platform that puts fish games, slots and arcade-style titles in one lobby. On 99sweepstakes our team sets up your Orion Stars login for you, deposits start at $10, and your first deposit gets a 100% bonus under the same published house rules as every other game here.',
+      'Orion Stars is a space-themed sweepstakes platform that puts fish games, slots and arcade-style titles in one lobby. On 99Sweepstakes our team sets up your Orion Stars login for you, deposits start at $10, and your first deposit gets a 100% bonus under the same published house rules as every other game here.',
     steps: [
       {
         title: 'Request your Orion Stars login',
@@ -149,7 +149,7 @@ export const gameExtras: Record<string, GameExtras> = {
       {
         heading: 'Rules that apply to Orion Stars',
         paragraphs: [
-          'Orion Stars follows the same house rules as every game on 99sweepstakes. The [game rules page](/rules) explains the 100-50 Rule, the No Bonus Rule, the redemption requirements and the 10% rate for free plays, jackpots and free spins. Ask support which rule applies to your deposit before you pay.',
+          'Orion Stars follows the same house rules as every game on 99Sweepstakes. The [game rules page](/rules) explains the 100-50 Rule, the No Bonus Rule, the redemption requirements and the 10% rate for free plays, jackpots and free spins. Ask support which rule applies to your deposit before you pay.',
           'Orion Stars is for players aged 18 and over, and availability varies by state.',
         ],
       },
@@ -169,7 +169,7 @@ export const gameExtras: Record<string, GameExtras> = {
       },
       {
         id: 'orion-login',
-        question: 'How do I get an Orion Stars login on 99sweepstakes?',
+        question: 'How do I get an Orion Stars login on 99Sweepstakes?',
         answer:
           'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Orion Stars login and explains how to add your first deposit.',
       },
@@ -189,7 +189,7 @@ export const gameExtras: Record<string, GameExtras> = {
         id: 'orion-rules',
         question: 'Are the Orion Stars rules different from other games?',
         answer:
-          'No. The house rules are the same for every game on 99sweepstakes. Only the games themselves, such as the fish games and slots, differ between platforms.',
+          'No. The house rules are the same for every game on 99Sweepstakes. Only the games themselves, such as the fish games and slots, differ between platforms.',
       },
     ],
     guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],

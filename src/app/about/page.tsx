@@ -1,29 +1,41 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { buildMetadata } from '@/lib/seo';
-import { pageSeo } from '@/content/seo';
-import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
-import { breadcrumbItems } from '@/lib/seo';
+import Link from 'next/link';
+import { buildMetadata, breadcrumbItems } from '@/lib/seo';
+import { pageSeo, SITE_URL } from '@/content/seo';
+import {
+  BreadcrumbJsonLd,
+  FaqPageJsonLd,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from '@/components/seo/json-ld';
+import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
 import { HighlightIcon } from '@/components/ui/highlight-icon';
 import { Accordion } from '@/components/ui/accordion';
 import { CtaBanner } from '@/components/ui/cta-banner';
 import { seoSectionContent } from '@/content/site';
-import { homeFaqs } from '@/content/faqs';
-
-import { FaqPageJsonLd } from '@/components/seo/json-ld';
+import { gamesCatalogue } from '@/content/games-data';
+import { aboutContact, aboutFaqs, aboutIntro, aboutOffers } from '@/content/about';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.about });
 
 export default function AboutPage() {
+  const pageUrl = `${SITE_URL}/about`;
+  // The full Organization entity is rendered once, sitewide, in the root layout;
+  // this page points to it by @id so there is a single brand entity.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'About 99sweepstakes',
-    description:
-      'Sweepstakes casinos offer a legal and exciting way to play casino-style games online across the United States.',
-    url: 'https://99sweepstakes.com/about',
+    '@id': `${pageUrl}#webpage`,
+    name: pageSeo.about.title,
+    description: pageSeo.about.description,
+    url: pageUrl,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORGANIZATION_ID },
+    mainEntity: { '@id': ORGANIZATION_ID },
   };
 
   return (
@@ -33,76 +45,162 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <FaqPageJsonLd faqs={homeFaqs} />
+      <FaqPageJsonLd faqs={aboutFaqs} />
 
-      {/* SEO Header & Understanding Sweepstakes Section (Figma 85:194) */}
-      <section className="relative overflow-hidden pt-8 pb-16">
-        <div className="relative mx-auto max-w-[1140px] px-6">
-          <div className="text-center">
-            <Pill tint="purple">{seoSectionContent.eyebrow}</Pill>
+      <div className="mx-auto max-w-[1140px] px-6 pt-4">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About 99Sweepstakes' }]} />
+      </div>
 
-            <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
-              {seoSectionContent.title}
-            </h1>
-          </div>
-
-          {/* Clean SEO Narrative Text Block (8.6) */}
-          <div className="mx-auto mt-8 max-w-[840px] space-y-6 text-center font-['Inter'] text-[17px] leading-[1.75] text-[var(--text-body)] sm:text-[18px]">
-            {seoSectionContent.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-          </div>
-
-          {/* 3 Highlight Cards (Figma 34:919 / 85:194) */}
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {seoSectionContent.highlightCards.map((card) => (
-              <GlassCard
-                key={card.id}
-                radius={16}
-                hoverable
-                isSolid
-                className="flex flex-col justify-between border-t-4 border-t-[var(--primary-hover)] p-7 sm:p-8"
-              >
-                <div>
-                  <HighlightIcon id={card.id} />
-                  <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
-                    {card.description}
-                  </p>
-                </div>
-              </GlassCard>
-            ))}
-          </div>
+      {/* Brand entity: who we are */}
+      <section className="relative overflow-hidden pt-4 pb-12">
+        <div className="relative mx-auto max-w-[1140px] px-6 text-center">
+          <Pill tint="purple">{aboutIntro.eyebrow}</Pill>
+          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
+            {aboutIntro.h1}
+          </h1>
+          <p className="mx-auto mt-6 max-w-[840px] font-['Inter'] text-[17px] leading-[1.75] text-[var(--text-body)] sm:text-[18px]">
+            {aboutIntro.lead}
+          </p>
         </div>
       </section>
 
-      {/* FAQ Section (Figma 85:209) */}
+      {/* What 99Sweepstakes offers */}
+      <section className="mx-auto max-w-[1140px] px-6 py-8">
+        <h2 className="text-center font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
+          What 99Sweepstakes Offers
+        </h2>
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {aboutOffers.map((offer) => (
+            <GlassCard
+              key={offer.title}
+              radius={16}
+              isSolid
+              className="flex flex-col justify-between border-t-4 border-t-[var(--primary-hover)] p-7"
+            >
+              <div>
+                <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
+                  {offer.title}
+                </h3>
+                <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
+                  {offer.text}
+                </p>
+              </div>
+              <Link
+                href={offer.href}
+                className="mt-5 font-['Inter'] text-[15px] font-semibold text-[var(--primary-text)] underline-offset-4 hover:underline"
+              >
+                {offer.linkLabel} →
+              </Link>
+            </GlassCard>
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-center font-['Outfit'] text-[22px] font-extrabold text-[var(--text-heading)]">
+          Our game pages
+        </h3>
+        <ul className="mx-auto mt-5 flex max-w-[900px] flex-wrap justify-center gap-2.5">
+          {gamesCatalogue.map((g) => (
+            <li key={g.slug}>
+              <Link
+                href={`/games/${g.slug}`}
+                className="inline-block rounded-full border border-[var(--border)] px-4 py-1.5 font-['Inter'] text-[14px] text-[var(--text-body)] transition-colors hover:text-white"
+              >
+                {g.title}
+                {g.formerly ? ` (${g.formerly})` : ''}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Contact and official website */}
+      <section className="mx-auto max-w-[1140px] px-6 py-8">
+        <GlassCard radius={16} isSolid className="mx-auto max-w-[840px] p-7 text-center sm:p-9">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+            Contact 99Sweepstakes
+          </h2>
+          <p className="mt-4 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
+            Our support team is available 24/7. Email{' '}
+            <a
+              href={`mailto:${aboutContact.email}`}
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              {aboutContact.email}
+            </a>{' '}
+            for account, bonus and technical questions, or{' '}
+            <a
+              href={`mailto:${aboutContact.affiliatesEmail}`}
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              {aboutContact.affiliatesEmail}
+            </a>{' '}
+            for partner inquiries.
+          </p>
+          <p className="mt-4 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
+            Official website:{' '}
+            <a href={aboutContact.website} className="font-semibold text-[var(--primary-text)] hover:underline">
+              99sweepstakes.com
+            </a>
+            . This is the only website of 99Sweepstakes.
+          </p>
+        </GlassCard>
+      </section>
+
+      {/* Understanding sweepstakes */}
+      <section className="mx-auto max-w-[1140px] px-6 py-12">
+        <div className="text-center">
+          <Pill tint="purple">{seoSectionContent.eyebrow}</Pill>
+          <h2 className="mt-4 font-['Outfit'] text-3xl font-black tracking-tight text-[var(--text-heading)] sm:text-4xl">
+            {seoSectionContent.title}
+          </h2>
+        </div>
+        <div className="mx-auto mt-8 max-w-[840px] space-y-6 text-center font-['Inter'] text-[17px] leading-[1.75] text-[var(--text-body)] sm:text-[18px]">
+          {seoSectionContent.paragraphs.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+        </div>
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {seoSectionContent.highlightCards.map((card) => (
+            <GlassCard
+              key={card.id}
+              radius={16}
+              hoverable
+              isSolid
+              className="flex flex-col justify-between border-t-4 border-t-[var(--primary-hover)] p-7 sm:p-8"
+            >
+              <div>
+                <HighlightIcon id={card.id} />
+                <h3 className="font-['Outfit'] text-[20px] font-extrabold text-[var(--text-heading)]">
+                  {card.title}
+                </h3>
+                <p className="mt-3 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
+                  {card.description}
+                </p>
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
         <div className="mb-10 text-center">
           <Pill tint="purple">Help Desk</Pill>
           <h2 className="mt-3 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
-            Sweepstakes Casino FAQs
+            99Sweepstakes FAQs
           </h2>
-          <p className="mt-2 font-['Inter'] text-base text-[var(--text-body)] sm:text-[17px]">
-            Got questions? We&apos;ve got answers.
-          </p>
         </div>
-
         <div className="mx-auto max-w-[840px]">
           <Accordion
-            items={homeFaqs.map((faq) => ({
+            items={aboutFaqs.map((faq) => ({
               id: faq.id,
               question: faq.question,
               answer: faq.answer,
-              isDraft: faq.isDraft,
             }))}
           />
         </div>
       </section>
 
-      {/* CTA Banner */}
       <section className="mx-auto max-w-[1140px] px-6 pt-12">
         <CtaBanner
           title="Ready to Play?"

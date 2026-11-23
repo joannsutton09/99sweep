@@ -42,7 +42,7 @@ describe('Cannibalization: start-playing post vs what-is guide', () => {
     expect(post.title).toMatch(/start playing/i);
     expect(post.title).not.toMatch(/what is a sweepstakes casino/i);
     expect(linksIn(blogText(post))).toContain('/guides/what-is-a-sweepstakes-casino');
-    expect(`${post.seoTitle ?? post.title} | 99sweepstakes`.length).toBeLessThanOrEqual(60);
+    expect(`${post.seoTitle ?? post.title} | 99Sweepstakes`.length).toBeLessThanOrEqual(60);
     expect(post.metaDescription!.length).toBeLessThanOrEqual(160);
   });
 });
@@ -145,8 +145,8 @@ describe('Internal linking', () => {
 });
 
 describe('Accuracy: nothing contradicts the site rules', () => {
-  it('uses one author, 99sweepstakes Team', () => {
-    for (const p of allBlogPosts) expect(p.author).toBe('99sweepstakes Team');
+  it('uses one author, 99Sweepstakes Team', () => {
+    for (const p of allBlogPosts) expect(p.author).toBe('99Sweepstakes Team');
   });
 
   it('makes no claims about coin currencies, Cash App, weekend multiplier events or launch dates', () => {

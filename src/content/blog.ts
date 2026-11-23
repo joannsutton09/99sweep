@@ -1,7 +1,7 @@
 /**
  * 99sweepstakes.com - Blog articles
  *
- * Editorial rules: facts about how 99sweepstakes works come only from the site's own
+ * Editorial rules: facts about how 99Sweepstakes works come only from the site's own
  * pages (/rules, game pages, FAQs, guides). No invented stats or payout claims.
  * Inline links use [text](/path) and are rendered by <GuideText />.
  *
@@ -58,7 +58,7 @@ function post(input: PostInput): BlogPost {
   const img = featureImage(input.slug);
   return {
     ...input,
-    author: '99sweepstakes Team',
+    author: '99Sweepstakes Team',
     datePublished: WENT_LIVE,
     dateModified: LAST_EDIT,
     date: formatDate(WENT_LIVE),
@@ -70,7 +70,7 @@ function post(input: PostInput): BlogPost {
 
 export const featuredBlogPost: BlogPost = post({
   slug: 'complete-guide-to-sweepstakes-casinos',
-  title: 'How to Start Playing at 99sweepstakes: Step by Step',
+  title: 'How to Start Playing at 99Sweepstakes: Step by Step',
   seoTitle: 'How to Start Playing: Step-by-Step Guide',
   metaDescription:
     'A practical walkthrough for first-time players: pick a game, get your login, make a $10 first deposit, learn the house rules and redeem.',
@@ -81,11 +81,11 @@ export const featuredBlogPost: BlogPost = post({
   readMinutes: 6,
   isFeatured: true,
   imageAlt:
-    'Slot reels showing a 7, a star and a diamond beside gold coins on a purple background, with the title How to Start Playing at 99sweepstakes',
+    'Slot reels showing a 7, a star and a diamond beside gold coins on a purple background, with the title How to Start Playing at 99Sweepstakes',
   sections: [
     {
       paragraphs: [
-        'This is the practical, step-by-step version of getting started: what you actually do on 99sweepstakes, in order, from choosing a game to your first redemption. If you would rather understand the model behind these games first, our main explainer, [what is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino), covers it in plain English. Come back here when you are ready to play.',
+        'This is the practical, step-by-step version of getting started: what you actually do on 99Sweepstakes, in order, from choosing a game to your first redemption. If you would rather understand the model behind these games first, our main explainer, [what is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino), covers it in plain English. Come back here when you are ready to play.',
         'You must be 18 or older, and availability varies by state, so check that sweepstakes games are allowed where you live before you start.',
       ],
     },
@@ -105,7 +105,7 @@ export const featuredBlogPost: BlogPost = post({
     {
       heading: 'Step 3: Make your first deposit',
       paragraphs: [
-        'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Our team tells you how to add funds, so ask which payment options are available to you and which rule applies to your deposit before you pay. Only pay by a method confirmed through the contact details on 99sweepstakes.',
+        'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Our team tells you how to add funds, so ask which payment options are available to you and which rule applies to your deposit before you pay. Only pay by a method confirmed through the contact details on 99Sweepstakes.',
         'For a full walkthrough on one platform, see [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money). The steps are the same idea on the other games: login first, confirm the rule and amount, then deposit.',
       ],
     },
@@ -124,7 +124,7 @@ export const featuredBlogPost: BlogPost = post({
       heading: 'Step 5: Play, then redeem',
       paragraphs: [
         'After your first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
-        'The redemption conditions are summarised in [how redemptions work at 99sweepstakes](/blog/how-cash-app-withdrawals-work).',
+        'The redemption conditions are summarised in [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work).',
       ],
     },
     {
@@ -154,18 +154,18 @@ export const blogPosts: BlogPost[] = [
     title: 'Top 5 Tips for Managing Your Game Balance',
     seoTitle: 'Top 5 Tips for Managing Your Balance',
     metaDescription:
-      'Five practical habits for making your balance last on 99sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
+      'Five practical habits for making your balance last on 99Sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
     category: 'TIPS',
     categoryTint: 'purple',
     excerpt:
-      'Five practical habits for making your balance last on 99sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
+      'Five practical habits for making your balance last on 99Sweepstakes: set a limit, start small, know your rule, take breaks and plan your redemptions.',
     readMinutes: 4,
     imageAlt:
       'Stack of shiny gold coins with stars on a purple background, with the title Top 5 Tips for Managing Your Game Balance',
     sections: [
       {
         paragraphs: [
-          'No trick guarantees a win, and nobody outside the game publisher controls the results. What you can control is how you manage your balance. These five habits apply to every game on 99sweepstakes, and they come straight from how the games and the [house rules](/rules) work.',
+          'No trick guarantees a win, and nobody outside the game publisher controls the results. What you can control is how you manage your balance. These five habits apply to every game on 99Sweepstakes, and they come straight from how the games and the [house rules](/rules) work.',
         ],
       },
       {
@@ -206,21 +206,21 @@ export const blogPosts: BlogPost[] = [
   }),
   post({
     slug: 'new-game-alert-fire-kirin-now-live',
-    title: 'Fire Kirin on 99sweepstakes: What to Know',
+    title: 'Fire Kirin on 99Sweepstakes: What to Know',
     seoTitle: 'Fire Kirin: What to Know Before You Play',
     metaDescription:
-      'Fire Kirin is available on 99sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
+      'Fire Kirin is available on 99Sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
     category: 'GAME SPOTLIGHT',
     categoryTint: 'green',
     excerpt:
-      'Fire Kirin is available on 99sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
+      'Fire Kirin is available on 99Sweepstakes. See what kind of game it is, how to get your login and what to know before your first deposit.',
     readMinutes: 3,
     imageAlt:
-      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title Fire Kirin on 99sweepstakes: What to Know',
+      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title Fire Kirin on 99Sweepstakes: What to Know',
     sections: [
       {
         paragraphs: [
-          'Fire Kirin is available on 99sweepstakes. It is a fish table game platform: you aim, fire and catch fish on screen, and its lobby also includes slots, so you can switch between a hands-on game and a spin-and-watch one.',
+          'Fire Kirin is available on 99Sweepstakes. It is a fish table game platform: you aim, fire and catch fish on screen, and its lobby also includes slots, so you can switch between a hands-on game and a spin-and-watch one.',
         ],
       },
       {
@@ -243,7 +243,7 @@ export const blogPosts: BlogPost[] = [
   }),
   post({
     slug: 'how-cash-app-withdrawals-work',
-    title: 'How Redemptions Work at 99sweepstakes',
+    title: 'How Redemptions Work at 99Sweepstakes',
     seoTitle: 'How Redemptions Work: Limits and Rules',
     metaDescription:
       'What the published rules say about redeeming: the $10 deposit requirement, $30–$300 limits, timing rules, the 3x No Bonus cap and free plays at 10%.',
@@ -253,7 +253,7 @@ export const blogPosts: BlogPost[] = [
       'What the published rules say about redeeming winnings: the $10 deposit requirement, the $30–$300 limits, timing rules and free plays at 10%.',
     readMinutes: 4,
     imageAlt:
-      'Large gold coin with a star surrounded by smaller dollar coins on a purple background, with the title How Redemptions Work at 99sweepstakes',
+      'Large gold coin with a star surrounded by smaller dollar coins on a purple background, with the title How Redemptions Work at 99Sweepstakes',
     sections: [
       {
         paragraphs: [
@@ -282,7 +282,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Which payout method?',
         paragraphs: [
-          'The rules do not list payout methods, so ask support which options are available to you. Use the Play Now form on a game page or email support@99sweepstakes.com, and support is available 24/7. Only follow payment instructions you can trace back to 99sweepstakes.',
+          'The rules do not list payout methods, so ask support which options are available to you. Use the Play Now form on a game page or email support@99sweepstakes.com, and support is available 24/7. Only follow payment instructions you can trace back to 99Sweepstakes.',
           'A deposit comes first: [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) shows how deposits work on one platform, and our [start-to-finish walkthrough](/blog/complete-guide-to-sweepstakes-casinos) covers the whole path for new players.',
         ],
       },
@@ -313,9 +313,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        heading: 'What this means on 99sweepstakes',
+        heading: 'What this means on 99Sweepstakes',
         paragraphs: [
-          '99sweepstakes does not publish a payout percentage for any game, so be careful with any site or video that claims to know exact figures. Fish games also work differently from slots: you choose when and where to fire, as explained in [how fish table games work](/guides/how-fish-table-games-work).',
+          '99Sweepstakes does not publish a payout percentage for any game, so be careful with any site or video that claims to know exact figures. Fish games also work differently from slots: you choose when and where to fire, as explained in [how fish table games work](/guides/how-fish-table-games-work).',
           'If you want the background on the model itself, read [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino). To compare platforms, browse the [all games](/games) page, and remember that the same [house rules](/rules) apply to each one.',
         ],
       },
@@ -332,7 +332,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Referral Program Tips for Affiliates',
     category: 'AFFILIATE',
     categoryTint: 'green',
-    excerpt: 'Practical promotion, social media, and disclosure tips for 99sweepstakes affiliates.',
+    excerpt: 'Practical promotion, social media, and disclosure tips for 99Sweepstakes affiliates.',
     readMinutes: 5,
     imageAlt:
       'Pink gift box with a gold ribbon and gold coins on a purple background, with the title Referral Program Tips for Affiliates',
@@ -340,7 +340,7 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           'The affiliates page describes the program as a 5% lifetime commission on referred player activity. Read that page and the program terms for the details, and remember that what you earn depends on your audience and is not guaranteed.',
-          'Good affiliate marketing is honest: say clearly that you are an affiliate, describe what 99sweepstakes actually offers, and never promise wins or income.',
+          'Good affiliate marketing is honest: say clearly that you are an affiliate, describe what 99Sweepstakes actually offers, and never promise wins or income.',
         ],
       },
       {
@@ -357,7 +357,7 @@ export const blogPosts: BlogPost[] = [
   }),
   post({
     slug: 'weekend-promotions-double-sweeps-coins-event',
-    title: 'Bonuses at 99sweepstakes: What the Rules Offer',
+    title: 'Bonuses at 99Sweepstakes: What the Rules Offer',
     seoTitle: 'Bonuses: What the Rules Offer',
     metaDescription:
       'The bonuses in the published game rules: the first-deposit bonus, the 100-50 Rule, the No Bonus Rule, free plays at 10% and Refer & Earn.',
@@ -368,11 +368,11 @@ export const blogPosts: BlogPost[] = [
       'The bonuses in the published game rules: the first-deposit bonus, the 100-50 Rule, the No Bonus Rule, free plays at 10% and Refer & Earn.',
     readMinutes: 3,
     imageAlt:
-      'Gold coins with stars and dollar signs around a large coin on a purple background, with the title Bonuses at 99sweepstakes: What the Rules Offer',
+      'Gold coins with stars and dollar signs around a large coin on a purple background, with the title Bonuses at 99Sweepstakes: What the Rules Offer',
     sections: [
       {
         paragraphs: [
-          'The bonuses that apply to every game on 99sweepstakes are set out on the [game rules](/rules) page. This is a short summary.',
+          'The bonuses that apply to every game on 99Sweepstakes are set out on the [game rules](/rules) page. This is a short summary.',
         ],
         list: {
           items: [
@@ -387,7 +387,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Where to go next',
         paragraphs: [
-          'New here? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide to starting at 99sweepstakes](/blog/complete-guide-to-sweepstakes-casinos) shows how to pick a game and get your login. If you want to invite friends, see the [referral tips](/blog/referral-program-tips-for-affiliates).',
+          'New here? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide to starting at 99Sweepstakes](/blog/complete-guide-to-sweepstakes-casinos) shows how to pick a game and get your login. If you want to invite friends, see the [referral tips](/blog/referral-program-tips-for-affiliates).',
         ],
       },
     ],

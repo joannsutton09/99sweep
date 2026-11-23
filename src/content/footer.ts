@@ -15,7 +15,7 @@ export interface FooterColumn {
 
 export const footerContent = {
   description:
-    'Play popular sweepstakes games online with one simple set of house rules, a 100% first deposit bonus and 24/7 support.',
+    '99Sweepstakes (99sweepstakes.com) is where you play popular sweepstakes games online, with one simple set of house rules, a 100% first deposit bonus and 24/7 support.',
   ageNotice:
     '18+ only. Play responsibly. No purchase necessary. Void where prohibited. Availability varies by state.',
   responsibleGamingBadge: 'RESPONSIBLE GAMING',
@@ -34,6 +34,7 @@ export const footerContent = {
     {
       title: 'COMPANY',
       links: [
+        { label: 'About 99Sweepstakes', href: '/about' },
         { label: 'Free Spin', href: '/free-spin' },
         { label: 'Affiliate', href: '/affiliates' },
         { label: 'Guides', href: '/guides' },

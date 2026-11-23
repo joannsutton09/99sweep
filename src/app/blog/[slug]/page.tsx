@@ -12,6 +12,7 @@ import { GuideText } from '@/components/guides/guide-text';
 import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
 import { getGuideBySlug } from '@/content/guides';
 import { getGameBySlug } from '@/lib/games';
+import { organizationRef } from '@/components/seo/json-ld';
 import { buildMetadata, formatDate } from '@/lib/seo';
 
 const LINK_CLASS = 'font-bold text-[var(--accent)] underline';
@@ -30,13 +31,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!post) {
     return {
-      title: 'Post Not Found | 99sweepstakes Blog',
+      title: 'Post Not Found | 99Sweepstakes Blog',
     };
   }
 
   return buildMetadata({
     path: `/blog/${post.slug}`,
-    title: `${post.seoTitle ?? post.title} | 99sweepstakes`,
+    title: `${post.seoTitle ?? post.title} | 99Sweepstakes`,
     description: post.metaDescription ?? post.excerpt,
     image: post.ogImage,
     imageAlt: post.imageAlt,
@@ -89,21 +90,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.metaDescription ?? post.excerpt,
     image: [post.ogImage],
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-    },
+    // Byline "99Sweepstakes Team" is the brand itself: point to the one Organization entity.
+    author: organizationRef,
     datePublished: post.datePublished,
     dateModified: post.dateModified,
-    publisher: {
-      '@type': 'Organization',
-      name: '99sweepstakes',
-      url: 'https://99sweepstakes.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://99sweepstakes.com/brand/99-icon-512.png',
-      },
-    },
+    publisher: organizationRef,
     mainEntityOfPage: `https://99sweepstakes.com/blog/${post.slug}`,
   };
 
