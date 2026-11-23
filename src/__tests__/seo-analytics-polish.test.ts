@@ -114,7 +114,10 @@ describe('Sitemap generation (src/app/sitemap.ts)', () => {
 describe('Robots configuration (src/app/robots.ts)', () => {
   it('correctly sets crawl rules and disallows draft and auth routes', () => {
     const rob = robots();
-    expect(rob.sitemap).toBe('https://99sweepstakes.com/sitemap.xml');
+    expect(rob.sitemap).toEqual([
+      'https://99sweepstakes.com/sitemap_index.xml',
+      'https://99sweepstakes.com/sitemap.xml',
+    ]);
     expect(rob.host).toBe('https://99sweepstakes.com');
 
     const rules = Array.isArray(rob.rules) ? rob.rules[0] : rob.rules;
