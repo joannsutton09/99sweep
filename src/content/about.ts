@@ -13,7 +13,7 @@ export const aboutIntro = {
 
 export const aboutOffers = [
   {
-    title: '13 sweepstakes games',
+    title: 'Popular sweepstakes games',
     text: 'Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury, Ultra Thunder, Royal Treasure and Estar.',
     href: '/games',
     linkLabel: 'Browse all 99Sweepstakes games',
@@ -61,7 +61,7 @@ export const aboutFaqs: FaqItem[] = [
     id: 'games',
     question: 'Which games can I play on 99Sweepstakes?',
     answer:
-      'You can play 13 games: Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame).',
+      'You can play Fire Kirin, Juwa, Juwa 2.0, Orion Stars, Milky Way, Game Vault, Game Room, Vegas Sweeps, Cash Machine, Dragon Fury (formerly VBlink), Ultra Thunder (formerly Ultra Panda), Royal Treasure (formerly Golden Treasure) and Estar (formerly EGame).',
   },
   {
     id: 'bonus',

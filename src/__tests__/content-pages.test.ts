@@ -12,7 +12,7 @@ describe('Content Pages Models & Utilities', () => {
     const post = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos');
     expect(post).toBeDefined();
     expect(post?.title).toBe('How to Start Playing at 99Sweepstakes: Step by Step');
-    expect(post?.author).toBe('99Sweepstakes Team');
+    expect(post?.author).toBe('Olivia Jane Parker');
   });
 
   it('calculates affiliate commission correctly matching Figma 34:2065 ($1,250 for 100 players)', () => {

@@ -35,6 +35,7 @@ export const footerContent = {
       title: 'COMPANY',
       links: [
         { label: 'About 99Sweepstakes', href: '/about' },
+        { label: 'Our Author', href: '/author/olivia-jane-parker' },
         { label: 'Free Spin', href: '/free-spin' },
         { label: 'Affiliate', href: '/affiliates' },
         { label: 'Guides', href: '/guides' },
@@ -50,6 +51,7 @@ export const footerContent = {
         { label: 'Responsible Gaming', href: '/responsible-gaming' },
         { label: 'Game Fairness', href: '/game-fairness' },
         { label: 'RNG Certification', href: '/rng-certification' },
+        { label: 'Impressum', href: '/impressum' },
       ],
     },
   ] as FooterColumn[],
@@ -60,6 +62,7 @@ export const footerContent = {
       { label: 'Responsible Gaming', href: '/responsible-gaming' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
+      { label: 'Impressum', href: '/impressum' },
     ],
   },
 };

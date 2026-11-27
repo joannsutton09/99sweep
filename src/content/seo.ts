@@ -71,7 +71,7 @@ export const pageSeo = {
     secondaryKeywords: [],
     title: 'About 99Sweepstakes – What Are Sweepstakes Casinos?',
     description:
-      '99Sweepstakes is the official 99sweepstakes.com site for sweepstakes games: 13 games, one set of house rules, a 100% first deposit bonus and 24/7 support.',
+      '99Sweepstakes is the official 99sweepstakes.com site for sweepstakes games: Fire Kirin, Juwa and more, one set of house rules, a 100% first deposit bonus and 24/7 support.',
   },
   affiliates: {
     path: '/affiliates',

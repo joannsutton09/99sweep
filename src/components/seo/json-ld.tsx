@@ -1,7 +1,13 @@
 import React from 'react';
+import { author, AUTHOR_PERSON_ID, AUTHOR_URL } from '@/content/authors';
 
 /** Brand-name variants people search for. */
-export const BRAND_ALTERNATE_NAMES = ['99 Sweepstakes', '99sweepstakes', '99sweepstakes.com', '99 Sweeps'];
+export const BRAND_ALTERNATE_NAMES = [
+  '99 Sweepstakes',
+  '99sweepstakes',
+  '99sweepstakes.com',
+  '99 Sweeps',
+];
 
 export const SITE_ORIGIN = 'https://99sweepstakes.com';
 /** One brand entity, referenced from every page by this @id. */
@@ -46,23 +52,41 @@ export function organizationSchema() {
         availableLanguage: ['English'],
         hoursAvailable: {
           '@type': 'OpeningHoursSpecification',
-          dayOfWeek: [
-            'Monday',
-            'Tuesday',
-            'Wednesday',
-            'Thursday',
-            'Friday',
-            'Saturday',
-            'Sunday',
-          ],
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           opens: '00:00',
           closes: '23:59',
         },
       },
     ],
+    employee: { '@id': AUTHOR_PERSON_ID },
     sameAs: BRAND_SAME_AS,
   };
 }
+
+/** Full Person entity for the site's author (rendered on the author page). */
+export function personSchema() {
+  return {
+    '@type': 'Person',
+    '@id': AUTHOR_PERSON_ID,
+    name: author.name,
+    givenName: author.givenName,
+    familyName: author.familyName,
+    url: AUTHOR_URL,
+    jobTitle: author.jobTitle,
+    description: author.shortBio,
+    worksFor: { '@id': ORGANIZATION_ID },
+    knowsAbout: [...author.knowsAbout],
+    ...(author.sameAs.length ? { sameAs: [...author.sameAs] } : {}),
+  };
+}
+
+/** Reference to the author Person entity (for article author/reviewedBy). */
+export const personRef = {
+  '@type': 'Person',
+  '@id': AUTHOR_PERSON_ID,
+  name: author.name,
+  url: AUTHOR_URL,
+};
 
 /** Reference to the sitewide brand entity (for publisher/about/isPartOf). */
 export const organizationRef = {
@@ -162,7 +186,7 @@ export interface ArticleJsonLdProps {
   datePublished: string;
   dateModified?: string;
   image?: string;
-  /** Visible byline only; schema author is the single Organization entity. */
+  /** Visible byline only; schema author is the author Person entity. */
   authorName?: string;
   url: string;
 }
@@ -183,8 +207,7 @@ export function ArticleJsonLd({
     image,
     datePublished,
     dateModified: dateModified || datePublished,
-    // Byline (authorName) is the brand team: reference the single Organization entity.
-    author: organizationRef,
+    author: personRef,
     publisher: organizationRef,
     mainEntityOfPage: {
       '@type': 'WebPage',

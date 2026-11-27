@@ -12,7 +12,9 @@ import { GuideText } from '@/components/guides/guide-text';
 import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
 import { getGuideBySlug } from '@/content/guides';
 import { getGameBySlug } from '@/lib/games';
-import { organizationRef } from '@/components/seo/json-ld';
+import { organizationRef, personRef } from '@/components/seo/json-ld';
+import { AuthorBox } from '@/components/author/author-box';
+import { AUTHOR_PATH } from '@/content/authors';
 import { buildMetadata, formatDate } from '@/lib/seo';
 
 const LINK_CLASS = 'font-bold text-[var(--accent)] underline';
@@ -90,8 +92,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.metaDescription ?? post.excerpt,
     image: [post.ogImage],
-    // Byline "99Sweepstakes Team" is the brand itself: point to the one Organization entity.
-    author: organizationRef,
+    author: personRef,
     datePublished: post.datePublished,
     dateModified: post.dateModified,
     publisher: organizationRef,
@@ -137,7 +138,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-6 flex flex-wrap items-center gap-6 border-b border-[var(--border)] pb-6 font-['Inter'] text-base text-[var(--text-body)]">
           <div className="flex items-center gap-2">
             <User className="h-4 w-4 text-[var(--primary-text)]" />
-            <span>{post.author}</span>
+            <span>
+              By{' '}
+              <Link href={AUTHOR_PATH} rel="author" className="font-semibold hover:underline">
+                {post.author}
+              </Link>
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-[var(--primary-text)]" />
@@ -199,6 +205,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
           . 18+ only. No purchase necessary. Void where prohibited.
         </p>
+
+        <AuthorBox dateModified={post.dateModified} />
 
         {/* Related guides & posts */}
         <section className="mt-14" aria-labelledby="related-heading">

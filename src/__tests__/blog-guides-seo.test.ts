@@ -145,8 +145,8 @@ describe('Internal linking', () => {
 });
 
 describe('Accuracy: nothing contradicts the site rules', () => {
-  it('uses one author, 99Sweepstakes Team', () => {
-    for (const p of allBlogPosts) expect(p.author).toBe('99Sweepstakes Team');
+  it('uses one author, Olivia Jane Parker', () => {
+    for (const p of allBlogPosts) expect(p.author).toBe('Olivia Jane Parker');
   });
 
   it('makes no claims about coin currencies, Cash App, weekend multiplier events or launch dates', () => {

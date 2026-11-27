@@ -12,6 +12,8 @@ import { buildMetadata, breadcrumbItems, absoluteUrl } from '@/lib/seo';
 import { getGameBySlug } from '@/lib/games';
 import { getBlogPostBySlug } from '@/content/blog';
 import { getGuideBySlug, guides, GUIDES_PATH } from '@/content/guides';
+import { author, AUTHOR_PATH } from '@/content/authors';
+import { AuthorBox } from '@/components/author/author-box';
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     type: 'article',
     publishedTime: guide.datePublished,
     modifiedTime: guide.dateModified,
-    authors: ['99Sweepstakes Team'],
+    authors: [author.name],
   });
 }
 
@@ -80,7 +82,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         datePublished={guide.datePublished}
         dateModified={guide.dateModified}
         image={guide.ogImage}
-        authorName="99Sweepstakes Team"
+        authorName={author.name}
         url={url}
       />
       <FaqPageJsonLd faqs={guide.faqs} />
@@ -102,7 +104,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </h1>
           <p className="text-royale-muted mt-3 text-[17px] leading-relaxed">{guide.summary}</p>
           <p className="text-royale-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <span>By 99Sweepstakes Team</span>
+            <span>
+              By{' '}
+              <Link
+                href={AUTHOR_PATH}
+                rel="author"
+                className="font-semibold text-white hover:underline"
+              >
+                {author.name}
+              </Link>
+            </span>
             <span>
               Published <time dateTime={guide.datePublished}>{dateLabel(guide.datePublished)}</time>
               {guide.dateModified !== guide.datePublished && (
@@ -216,6 +227,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </Link>{' '}
           page.
         </p>
+
+        <AuthorBox dateModified={guide.dateModified} />
 
         {relatedGuides.length > 0 && (
           <section className="mt-12">

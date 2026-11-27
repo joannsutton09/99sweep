@@ -12,6 +12,7 @@
 
 import { BlogPostItem } from '@/components/blog/blog-card';
 import { featureImage, formatDate } from '@/lib/seo';
+import { author } from '@/content/authors';
 
 export interface BlogSection {
   heading?: string;
@@ -58,7 +59,7 @@ function post(input: PostInput): BlogPost {
   const img = featureImage(input.slug);
   return {
     ...input,
-    author: '99Sweepstakes Team',
+    author: author.name,
     datePublished: WENT_LIVE,
     dateModified: LAST_EDIT,
     date: formatDate(WENT_LIVE),

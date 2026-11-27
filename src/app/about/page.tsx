@@ -20,6 +20,9 @@ import { CtaBanner } from '@/components/ui/cta-banner';
 import { seoSectionContent } from '@/content/site';
 import { gamesCatalogue } from '@/content/games-data';
 import { aboutContact, aboutFaqs, aboutIntro, aboutOffers } from '@/content/about';
+import { author, AUTHOR_PATH, AUTHOR_PERSON_ID } from '@/content/authors';
+import { editorialPolicy } from '@/content/editorial';
+import { AuthorAvatar } from '@/components/author/author-box';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.about });
 
@@ -38,6 +41,7 @@ export default function AboutPage() {
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORGANIZATION_ID },
     mainEntity: { '@id': ORGANIZATION_ID },
+    mentions: { '@id': AUTHOR_PERSON_ID },
   };
 
   return (
@@ -115,6 +119,51 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      {/* Who's behind 99Sweepstakes */}
+      <section className="mx-auto max-w-[1140px] px-6 py-8" id="who-we-are">
+        <GlassCard radius={16} isSolid className="mx-auto max-w-[840px] p-7 sm:p-9">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+            Who&apos;s behind 99Sweepstakes
+          </h2>
+          <div className="mt-5 flex items-start gap-4">
+            <AuthorAvatar />
+            <div>
+              <p className="font-['Outfit'] text-lg font-extrabold text-white">
+                <Link href={AUTHOR_PATH} className="hover:underline">
+                  {author.name}
+                </Link>
+              </p>
+              <p className="font-['Inter'] text-sm font-semibold text-[var(--accent)]">
+                {author.jobTitle}
+              </p>
+              <p className="mt-3 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
+                {author.shortBio}
+              </p>
+              <Link
+                href={AUTHOR_PATH}
+                className="mt-3 inline-block font-['Inter'] text-[15px] font-semibold text-[var(--primary-text)] hover:underline"
+              >
+                Read Olivia&apos;s full profile →
+              </Link>
+            </div>
+          </div>
+        </GlassCard>
+      </section>
+
+      {/* Editorial policy */}
+      <section className="mx-auto max-w-[1140px] scroll-mt-32 px-6 py-8" id="editorial-policy">
+        <GlassCard radius={16} isSolid className="mx-auto max-w-[840px] p-7 sm:p-9">
+          <h2 className="font-['Outfit'] text-3xl font-black text-[var(--text-heading)]">
+            How we write and review
+          </h2>
+          <ul className="mt-5 list-disc space-y-2 pl-6 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
+            {editorialPolicy.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </GlassCard>
+      </section>
+
       {/* Contact and official website */}
       <section className="mx-auto max-w-[1140px] px-6 py-8">
         <GlassCard radius={16} isSolid className="mx-auto max-w-[840px] p-7 text-center sm:p-9">
@@ -140,7 +189,10 @@ export default function AboutPage() {
           </p>
           <p className="mt-4 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
             Official website:{' '}
-            <a href={aboutContact.website} className="font-semibold text-[var(--primary-text)] hover:underline">
+            <a
+              href={aboutContact.website}
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
               99sweepstakes.com
             </a>
             . This is the only website of 99Sweepstakes.
@@ -164,6 +216,13 @@ export default function AboutPage() {
             >
               LinkedIn
             </a>
+            . Legal details:{' '}
+            <Link
+              href="/impressum"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              Impressum
+            </Link>
             .
           </p>
         </GlassCard>

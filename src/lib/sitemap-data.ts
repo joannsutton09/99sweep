@@ -15,7 +15,7 @@ export const SITE_URL = 'https://99sweepstakes.com';
  * <lastmod> of the page-sitemap / game-sitemap entries in /sitemap_index.xml.
  * Bump these when those pages actually change (never stamp the build time).
  */
-export const CORE_PAGES_LAST_MODIFIED = '2026-11-23';
+export const CORE_PAGES_LAST_MODIFIED = '2026-11-27';
 export const GAME_PAGES_LAST_MODIFIED = '2026-11-23';
 
 type Entries = MetadataRoute.Sitemap;
@@ -38,6 +38,7 @@ function coreRoutes(): Entries {
     { url: `${SITE_URL}/free-spin`, changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/affiliates`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/author/olivia-jane-parker`, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }
 
