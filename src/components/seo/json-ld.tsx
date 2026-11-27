@@ -64,7 +64,6 @@ export function organizationSchema() {
           closes: '23:59',
         },
       },
-      ,
       {
         '@type': 'ContactPoint',
         contactType: 'press',
