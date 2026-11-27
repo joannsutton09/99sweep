@@ -5,6 +5,8 @@ import { buildMetadata, breadcrumbItems } from '@/lib/seo';
 import { pageSeo, SITE_URL } from '@/content/seo';
 import {
   BreadcrumbJsonLd,
+  BRAND_FACEBOOK_URL,
+  BRAND_LINKEDIN_URL,
   FaqPageJsonLd,
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -142,6 +144,27 @@ export default function AboutPage() {
               99sweepstakes.com
             </a>
             . This is the only website of 99Sweepstakes.
+          </p>
+          <p className="mt-4 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
+            Find us on{' '}
+            <a
+              href={BRAND_FACEBOOK_URL}
+              target="_blank"
+              rel="noopener me"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              Facebook
+            </a>{' '}
+            and{' '}
+            <a
+              href={BRAND_LINKEDIN_URL}
+              target="_blank"
+              rel="noopener me"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              LinkedIn
+            </a>
+            .
           </p>
         </GlassCard>
       </section>

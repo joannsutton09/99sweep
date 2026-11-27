@@ -8,11 +8,14 @@ export const SITE_ORIGIN = 'https://99sweepstakes.com';
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
+export const BRAND_FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596656175667';
+export const BRAND_LINKEDIN_URL = 'https://www.linkedin.com/in/99sweepstakes/';
+
 /**
- * Official brand profiles. TODO(brand): add each profile URL here only after the
- * account actually exists (X, Facebook, Instagram, Pinterest, YouTube, etc.).
+ * Official brand profiles. Add a URL here only after the account actually exists
+ * (X, Instagram, Pinterest, YouTube, etc.).
  */
-export const BRAND_SAME_AS: string[] = [];
+export const BRAND_SAME_AS: string[] = [BRAND_FACEBOOK_URL, BRAND_LINKEDIN_URL];
 
 /** Full Organization entity for 99Sweepstakes (used sitewide and on /about). */
 export function organizationSchema() {
