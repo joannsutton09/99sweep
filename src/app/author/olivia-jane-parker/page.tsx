@@ -73,7 +73,7 @@ export default function AuthorPage() {
 
       <article className="mx-auto mt-2 max-w-[860px] px-4 sm:px-6">
         <header className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-          <AuthorAvatar size={88} />
+          <AuthorAvatar size={120} lazy={false} />
           <div>
             <h1 className="font-['Outfit'] text-3xl leading-tight font-black tracking-tight text-white sm:text-5xl">
               {author.name}

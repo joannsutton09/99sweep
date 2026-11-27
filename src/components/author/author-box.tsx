@@ -1,17 +1,29 @@
 import React from 'react';
 import Link from 'next/link';
-import { author, AUTHOR_PATH } from '@/content/authors';
+import { author, AUTHOR_IMAGE, AUTHOR_PATH } from '@/content/authors';
 
-/** Initials avatar (no photo has been supplied for the author). */
-export function AuthorAvatar({ size = 56 }: { size?: number }) {
+/** Author headshot. Pre-sized square WebP files, so no image optimizer round trip. */
+export function AuthorAvatar({ size = 56, lazy = true }: { size?: number; lazy?: boolean }) {
+  const srcSet =
+    size <= 48
+      ? `${AUTHOR_IMAGE.small} 96w`
+      : size <= 96
+        ? `${AUTHOR_IMAGE.small} 96w, ${AUTHOR_IMAGE.small2x} 192w`
+        : `${AUTHOR_IMAGE.small2x} 192w, ${AUTHOR_IMAGE.medium} 400w, ${AUTHOR_IMAGE.large} 500w`;
   return (
-    <span
-      aria-hidden="true"
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }}
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--primary-hover)] font-['Outfit'] font-black text-white"
-    >
-      {author.initials}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={size <= 96 ? AUTHOR_IMAGE.small2x : AUTHOR_IMAGE.medium}
+      srcSet={srcSet}
+      sizes={`${size}px`}
+      width={size}
+      height={size}
+      alt={author.name}
+      loading={lazy ? 'lazy' : 'eager'}
+      decoding="async"
+      style={{ width: size, height: size }}
+      className="shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-solid)] object-cover"
+    />
   );
 }
 

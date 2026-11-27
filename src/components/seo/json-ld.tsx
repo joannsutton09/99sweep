@@ -1,5 +1,11 @@
 import React from 'react';
-import { author, AUTHOR_PERSON_ID, AUTHOR_URL } from '@/content/authors';
+import {
+  author,
+  AUTHOR_IMAGE,
+  AUTHOR_IMAGE_URL,
+  AUTHOR_PERSON_ID,
+  AUTHOR_URL,
+} from '@/content/authors';
 
 /** Brand-name variants people search for. */
 export const BRAND_ALTERNATE_NAMES = [
@@ -72,6 +78,15 @@ export function personSchema() {
     givenName: author.givenName,
     familyName: author.familyName,
     url: AUTHOR_URL,
+    image: {
+      '@type': 'ImageObject',
+      '@id': `${AUTHOR_URL}#image`,
+      url: AUTHOR_IMAGE_URL,
+      contentUrl: AUTHOR_IMAGE_URL,
+      width: AUTHOR_IMAGE.largeSize,
+      height: AUTHOR_IMAGE.largeSize,
+      caption: author.name,
+    },
     jobTitle: author.jobTitle,
     description: author.shortBio,
     worksFor: { '@id': ORGANIZATION_ID },
@@ -86,6 +101,7 @@ export const personRef = {
   '@id': AUTHOR_PERSON_ID,
   name: author.name,
   url: AUTHOR_URL,
+  image: AUTHOR_IMAGE_URL,
 };
 
 /** Reference to the sitewide brand entity (for publisher/about/isPartOf). */

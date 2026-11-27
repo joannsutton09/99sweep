@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Clock, Calendar, User } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Pill } from '@/components/ui/pill';
 import { GlassCard } from '@/components/ui/glass-card';
@@ -13,7 +13,7 @@ import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
 import { getGuideBySlug } from '@/content/guides';
 import { getGameBySlug } from '@/lib/games';
 import { organizationRef, personRef } from '@/components/seo/json-ld';
-import { AuthorBox } from '@/components/author/author-box';
+import { AuthorAvatar, AuthorBox } from '@/components/author/author-box';
 import { AUTHOR_PATH } from '@/content/authors';
 import { buildMetadata, formatDate } from '@/lib/seo';
 
@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div className="mt-6 flex flex-wrap items-center gap-6 border-b border-[var(--border)] pb-6 font-['Inter'] text-base text-[var(--text-body)]">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-[var(--primary-text)]" />
+            <AuthorAvatar size={28} lazy={false} />
             <span>
               By{' '}
               <Link href={AUTHOR_PATH} rel="author" className="font-semibold hover:underline">

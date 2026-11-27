@@ -12,6 +12,17 @@ export const AUTHOR_PATH = '/author/olivia-jane-parker';
 export const AUTHOR_URL = `https://99sweepstakes.com${AUTHOR_PATH}`;
 export const AUTHOR_PERSON_ID = `${AUTHOR_URL}#person`;
 
+/** Headshot (supplied and confirmed by the owner, Nov 27, 2026). Square WebP files. */
+export const AUTHOR_IMAGE = {
+  /** Largest face-centred square the source allows. */
+  large: '/authors/olivia-jane-parker-500.webp',
+  largeSize: 500,
+  medium: '/authors/olivia-jane-parker-400.webp',
+  small2x: '/authors/olivia-jane-parker-192.webp',
+  small: '/authors/olivia-jane-parker-96.webp',
+};
+export const AUTHOR_IMAGE_URL = `https://99sweepstakes.com${AUTHOR_IMAGE.large}`;
+
 export interface AuthorRole {
   organization: string;
   period: string;
