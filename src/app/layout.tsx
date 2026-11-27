@@ -27,7 +27,12 @@ export const metadata: Metadata = {
   description: pageSeo.home.description,
   applicationName: '99Sweepstakes',
   openGraph: { siteName: '99Sweepstakes', locale: 'en_US', type: 'website' },
-  verification: { google: '-36q68PYio1gsdFAdHQebeEeT8UQHpSUkP1AC8iKRIo' },
+  verification: {
+    google: [
+      '-36q68PYio1gsdFAdHQebeEeT8UQHpSUkP1AC8iKRIo',
+      'QFtq-QxoMbmEPfY8fwg6IlLu49p6n0rhPPR-P0xXEiY',
+    ],
+  },
 };
 
 export default function RootLayout({
