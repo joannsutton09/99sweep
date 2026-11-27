@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, ORGANIZATION_ID, WEBSITE_ID } from '@/components/seo/
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { CONTACT_EMAILS } from '@/content/contact';
 import { author, AUTHOR_PATH } from '@/content/authors';
+import { MK_COMPANY } from '@/content/company';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.contact });
 
@@ -91,6 +92,20 @@ export default function ContactPage() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-5">
+          <h2 className="font-['Outfit'] text-lg font-extrabold text-white">Phone & address</h2>
+          <p className="mt-2 font-['Inter'] text-[16px] text-[var(--text-body)]">
+            Phone:{' '}
+            <a href={MK_COMPANY.phoneHref} className={LINK}>
+              {MK_COMPANY.phoneDisplay}
+            </a>
+          </p>
+          <address className="mt-2 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)] not-italic">
+            99Sweepstakes, {MK_COMPANY.address.street}, {MK_COMPANY.address.city},{' '}
+            {MK_COMPANY.address.state} {MK_COMPANY.address.postalCode}, {MK_COMPANY.address.country}
+          </address>
+        </div>
 
         <p className="mt-8 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
           Learn more{' '}

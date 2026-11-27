@@ -1,5 +1,6 @@
 import React from 'react';
 import { CONTACT_EMAILS } from '@/content/contact';
+import { MK_COMPANY } from '@/content/company';
 import {
   author,
   AUTHOR_IMAGE,
@@ -50,6 +51,22 @@ export function organizationSchema() {
       caption: '99Sweepstakes logo',
     },
     image: { '@id': `${SITE_ORIGIN}/#logo` },
+    foundingDate: MK_COMPANY.foundedYear,
+    numberOfEmployees: {
+      '@type': 'QuantitativeValue',
+      minValue: MK_COMPANY.employees.min,
+      maxValue: MK_COMPANY.employees.max,
+    },
+    telephone: MK_COMPANY.phoneE164,
+    email: CONTACT_EMAILS.support,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: MK_COMPANY.address.street,
+      addressLocality: MK_COMPANY.address.city,
+      addressRegion: MK_COMPANY.address.stateCode,
+      postalCode: MK_COMPANY.address.postalCode,
+      addressCountry: MK_COMPANY.address.countryCode,
+    },
     contactPoint: [
       {
         '@type': 'ContactPoint',

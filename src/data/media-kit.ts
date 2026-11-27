@@ -9,6 +9,11 @@
  * See docs/media-kit-README.md for how to update this file.
  */
 
+import { MK_ADDRESS_LINE, MK_COMPANY } from '@/content/company';
+
+/** Company facts (founded, size, phone, address) live in src/content/company.ts (shared with schema, Impressum, Contact). */
+export { MK_ADDRESS_LINE, MK_COMPANY };
+
 export const MK_SITE = 'https://99sweepstakes.com';
 export const MK_PATH = '/media-kit';
 export const MK_URL = `${MK_SITE}${MK_PATH}`;
@@ -139,10 +144,9 @@ export const snapshot: MkField[] = [
       'Website (web platform with game information, account setup and player guides). Not SaaS: there is no software subscription or plan.',
   },
   { id: 'platforms', label: 'Platforms supported', value: 'Web: mobile and desktop browsers' },
-  { id: 'launch-date', label: 'Launch date', value: null },
   { id: 'current-stage', label: 'Current stage', value: 'Live' },
-  { id: 'founded-year', label: 'Founded year', value: null },
-  { id: 'company-size', label: 'Company size', value: null },
+  { id: 'founded-year', label: 'Founded year', value: MK_COMPANY.foundedYear },
+  { id: 'company-size', label: 'Company size', value: '10-100 employees' },
   {
     id: 'business-model',
     label: 'Business model',
@@ -298,7 +302,7 @@ export const pricing: MkField[] = [
 /* ---------------------------------------------------------------- 3. Contact & legal */
 
 export const contact: MkField[] = [
-  { id: 'phone', label: 'Phone', value: null },
+  { id: 'phone', label: 'Phone', value: MK_COMPANY.phoneDisplay },
   { id: 'email-general', label: 'Email (general)', value: 'support@99sweepstakes.com' },
   { id: 'email-support', label: 'Email (support)', value: 'support@99sweepstakes.com' },
   { id: 'email-press', label: 'Email (press & partnerships)', value: 'press@99sweepstakes.com' },
@@ -314,16 +318,13 @@ export const contact: MkField[] = [
     value: null,
     note: 'No sales address yet. Partnerships: press@99sweepstakes.com.',
   },
-  { id: 'address-street', label: 'Street address', value: null },
-  { id: 'address-city', label: 'City', value: null },
-  { id: 'address-state', label: 'State / region', value: null },
-  { id: 'address-postal-code', label: 'Postal code', value: null },
-  { id: 'address-country', label: 'Country', value: null },
+  { id: 'address-full', label: 'Full address', value: MK_ADDRESS_LINE },
+  { id: 'address-street', label: 'Street address', value: MK_COMPANY.address.street },
+  { id: 'address-city', label: 'City', value: MK_COMPANY.address.city },
+  { id: 'address-state', label: 'State / region', value: MK_COMPANY.address.state },
+  { id: 'address-postal-code', label: 'Postal code', value: MK_COMPANY.address.postalCode },
+  { id: 'address-country', label: 'Country', value: MK_COMPANY.address.country },
   { id: 'business-hours', label: 'Business hours', value: 'Support 24/7 (email)' },
-  { id: 'timezone', label: 'Timezone', value: null },
-  { id: 'legal-entity', label: 'Legal entity name', value: null },
-  { id: 'registration-country', label: 'Registration country', value: null },
-  { id: 'vat-tax-id', label: 'VAT / tax ID (optional)', value: null },
   { id: 'support-url', label: 'Support URL', value: `${MK_SITE}/contact` },
   { id: 'docs-url', label: 'Docs / guides URL', value: `${MK_SITE}/guides` },
   { id: 'status-page', label: 'Status page', value: null, note: 'No public status page.' },
@@ -869,7 +870,7 @@ export const boilerplates: MkField[] = [
 ];
 
 export const pressReleaseTemplate =
-  'FOR IMMEDIATE RELEASE\n\n[HEADLINE: e.g. 99Sweepstakes launches (TODO)]\n\n[CITY, STATE (TODO)] – [DATE] – 99Sweepstakes (https://99sweepstakes.com), the official website for playing popular sweepstakes games online, today announced [NEWS: TODO].\n\n[Paragraph 2: what is new and why it matters to players. Facts only.]\n\n“[Quote: TODO, real and approved],” said Olivia Jane Parker, author and editor at 99Sweepstakes.\n\n[Paragraph 3: how it works / availability. Include: 18+ only. Play responsibly. Availability varies by state.]\n\nAbout 99Sweepstakes\n[Paste the 100-word boilerplate]\n\nMedia contact\npress@99sweepstakes.com\nhttps://99sweepstakes.com/media-kit\n\n###';
+  'FOR IMMEDIATE RELEASE\n\n[HEADLINE: e.g. 99Sweepstakes launches (TODO)]\n\nMorristown, NJ – [DATE] – 99Sweepstakes (https://99sweepstakes.com), the official website for playing popular sweepstakes games online, today announced [NEWS: TODO].\n\n[Paragraph 2: what is new and why it matters to players. Facts only.]\n\n“[Quote: TODO, real and approved],” said Olivia Jane Parker, author and editor at 99Sweepstakes.\n\n[Paragraph 3: how it works / availability. Include: 18+ only. Play responsibly. Availability varies by state.]\n\nAbout 99Sweepstakes\n[Paste the 100-word boilerplate]\n\nMedia contact\npress@99sweepstakes.com\nhttps://99sweepstakes.com/media-kit\n\n###';
 
 /* ---------------------------------------------------------------- 9. Listing cheat sheet */
 
@@ -891,7 +892,7 @@ export const cheatSheetRows: Array<{ label: string; ref: string }> = [
   { label: 'Video URL', ref: 'demo-video' },
   { label: 'Contact email', ref: 'email-press' },
   { label: 'Maker name', ref: 'maker-name' },
-  { label: 'Location', ref: 'address-country' },
+  { label: 'Location', ref: 'address-full' },
   { label: 'Founded year', ref: 'founded-year' },
   { label: 'Social links', ref: 'social-links' },
   { label: 'Tags', ref: 'tags' },

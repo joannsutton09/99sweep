@@ -5,18 +5,14 @@ import { buildMetadata, breadcrumbItems } from '@/lib/seo';
 import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { author, AUTHOR_PATH } from '@/content/authors';
+import { MK_COMPANY } from '@/content/company';
 
-/**
- * Impressum / legal notice. Only details the owner has supplied and confirmed for
- * publication. Postal address and phone are NOT published yet (pending owner
- * confirmation), so the page stays noindex until it is complete.
- */
+/** Impressum / legal notice. Only details the owner has supplied (address + phone: t163u). */
 export const metadata: Metadata = buildMetadata({
   path: '/impressum',
   title: 'Impressum (Legal Notice) | 99Sweepstakes',
   description:
     'Impressum and legal notice for 99sweepstakes.com: who is responsible for the website and its content, and how to contact us.',
-  noindex: true,
 });
 
 const H2 = "font-['Outfit'] text-xl font-extrabold text-white sm:text-2xl";
@@ -56,8 +52,26 @@ export default function ImpressumPage() {
         </section>
 
         <section>
+          <h2 className={H2}>Address</h2>
+          <address className={`mt-2 not-italic ${P}`}>
+            99Sweepstakes
+            <br />
+            {MK_COMPANY.address.street}
+            <br />
+            {MK_COMPANY.address.city}, {MK_COMPANY.address.state} {MK_COMPANY.address.postalCode}
+            <br />
+            {MK_COMPANY.address.country}
+          </address>
+        </section>
+
+        <section>
           <h2 className={H2}>Contact</h2>
           <p className={`mt-2 ${P}`}>
+            Phone:{' '}
+            <a href={MK_COMPANY.phoneHref} className={LINK}>
+              {MK_COMPANY.phoneDisplay}
+            </a>
+            <br />
             Email:{' '}
             <a href="mailto:support@99sweepstakes.com" className={LINK}>
               support@99sweepstakes.com
