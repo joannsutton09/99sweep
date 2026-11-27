@@ -1,13 +1,4 @@
-import {
-  absUrl,
-  fieldById,
-  MK_LOGO_ZIP,
-  MK_URL,
-  MK_ZIP,
-  RESPONSIBLE_NOTE,
-  screenshots,
-  socials,
-} from '@/data/media-kit';
+import { absUrl, fieldById, RESPONSIBLE_NOTE, socials } from '@/data/media-kit';
 
 export const dynamic = 'force-static';
 
@@ -19,16 +10,7 @@ export function GET() {
     '',
     `> ${v('medium-description')}`,
     '',
-    `${RESPONSIBLE_NOTE} 99Sweepstakes is a website (not SaaS, no plans, no public API). Values marked TODO or null in the media kit are not provided yet; do not guess them.`,
-    '',
-    '## Media kit',
-    `- [Media kit (human-readable)](${MK_URL}): company facts, descriptions, logos, colors, screenshots, contacts, FAQ, listing cheat sheet`,
-    `- [media-kit.json](${absUrl('/media-kit.json')}): every field in one JSON object`,
-    `- [Full kit zip](${absUrl(MK_ZIP)}): logos, icons, social images, screenshots, headshot`,
-    `- [Logos zip](${absUrl(MK_LOGO_ZIP)}): official logo and icon files (PNG, ICO)`,
-    '',
-    '## Screenshots',
-    ...screenshots.map((s) => `- [${s.caption}](${absUrl(s.path)})`),
+    `${RESPONSIBLE_NOTE} 99Sweepstakes is a website (not SaaS, no plans, no public API).`,
     '',
     '## Key pages',
     `- [Home](${absUrl('/')})`,

@@ -47,12 +47,49 @@ describe('media kit data', () => {
       'https://99sweepstakes.com/?utm_source={directory}&utm_medium=listing&utm_campaign=directory-submission',
     );
   });
-  it('is in the sitemap; tracker is not, and is disallowed', () => {
+  it('is private: not in the sitemap; tracker disallowed', () => {
     const urls = sitemap().map((e) => e.url);
-    expect(urls).toContain('https://99sweepstakes.com/media-kit');
+    expect(urls.some((u) => u.includes('/media-kit'))).toBe(false);
     expect(urls.some((u) => u.includes('/media-kit/tracker'))).toBe(false);
     const rules = robots().rules;
     const r = Array.isArray(rules) ? rules[0] : rules;
     expect(r.disallow).toContain('/media-kit/tracker');
+  });
+});
+
+describe('media kit gate', () => {
+  it('protects the right paths only', async () => {
+    const { isProtectedMediaKitPath, wantsHtml, safeNext } = await import('@/lib/media-kit-auth');
+    for (const p of [
+      '/media-kit',
+      '/media-kit/tracker',
+      '/media-kit.json',
+      '/media-kit/99sweepstakes-media-kit.zip',
+    ])
+      expect(isProtectedMediaKitPath(p), p).toBe(true);
+    for (const p of [
+      '/brand/99-icon-512.png',
+      '/authors/olivia-jane-parker-400.webp',
+      '/media-kit-access',
+      '/llms.txt',
+    ])
+      expect(isProtectedMediaKitPath(p), p).toBe(false);
+    expect(wantsHtml('/media-kit.json')).toBe(false);
+    expect(safeNext('https://evil.example')).toBe('/media-kit');
+    expect(safeNext('//evil.example')).toBe('/media-kit');
+    expect(safeNext('/media-kit/tracker')).toBe('/media-kit/tracker');
+  });
+  it('fails closed without the env var and accepts only the right password', async () => {
+    const mod = await import('@/lib/media-kit-auth');
+    const old = process.env.MEDIA_KIT_PASSWORD;
+    delete process.env.MEDIA_KIT_PASSWORD;
+    expect(await mod.isValidPassword('anything')).toBe(false);
+    expect(await mod.isValidToken('x')).toBe(false);
+    process.env.MEDIA_KIT_PASSWORD = 'test-secret';
+    expect(await mod.isValidPassword('test-secret')).toBe(true);
+    expect(await mod.isValidPassword('wrong')).toBe(false);
+    expect(await mod.isValidToken((await mod.expectedToken())!)).toBe(true);
+    if (old === undefined) delete process.env.MEDIA_KIT_PASSWORD;
+    else process.env.MEDIA_KIT_PASSWORD = old;
   });
 });

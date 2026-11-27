@@ -1,8 +1,42 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { isStateRestricted } from './config/restricted-states';
+import {
+  isProtectedMediaKitPath,
+  isValidToken,
+  MK_COOKIE,
+  MK_GATE_PATH,
+  wantsHtml,
+} from './lib/media-kit-auth';
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+
+  // Password gate for the private media kit (page, tracker, JSON, zips).
+  if (isProtectedMediaKitPath(pathname)) {
+    if (!(await isValidToken(request.cookies.get(MK_COOKIE)?.value))) {
+      if (wantsHtml(pathname)) {
+        const url = request.nextUrl.clone();
+        url.pathname = MK_GATE_PATH;
+        url.search = '';
+        url.searchParams.set('next', pathname);
+        const res = NextResponse.redirect(url, 307);
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      return new NextResponse(JSON.stringify({ error: 'unauthorized' }), {
+        status: 401,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex',
+        },
+      });
+    }
+    const res = NextResponse.next();
+    res.headers.set('Cache-Control', 'private, no-store');
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
+  }
 
   // Skip static assets, internal paths, and the blocked page itself
   if (

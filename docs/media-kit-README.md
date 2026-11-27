@@ -55,3 +55,19 @@ add one only if a real installable app or web application with an offer exists.
 `/media-kit/tracker` is seeded with directory names only. Record submissions (date, status, listing URL,
 login email, notes) there or in a private sheet. Never store passwords in the repo.
 Use the UTM format: `https://99sweepstakes.com/?utm_source={directory}&utm_medium=listing&utm_campaign=directory-submission`.
+
+## Password gate (private kit)
+
+`/media-kit`, `/media-kit/tracker`, `/media-kit.json` and `/media-kit/*.zip` are private (owner request).
+`src/middleware.ts` + `src/lib/media-kit-auth.ts`: unauthenticated HTML requests go to the noindex form at
+`/media-kit-access` (POST `/api/media-kit-access`); JSON/zip get 401. A correct password sets the httpOnly,
+secure, sameSite=lax cookie `mk_access` (HMAC-SHA256 of the secret, 30 days). `/press` and `/press-kit`
+301 to `/media-kit`, so they land on the gate too. The kit is noindex and not in the sitemap or llms.txt.
+
+The password is **only** in the Vercel env var `MEDIA_KIT_PASSWORD` (Production) on the 99sweepstakes
+project. Never commit it. To change it:
+`vercel env rm MEDIA_KIT_PASSWORD production` then `vercel env add MEDIA_KIT_PASSWORD production --sensitive`
+(from a linked folder, `--global-config /workspace/.vercel-99 --scope 99-sweepstakes`), then redeploy.
+Changing it logs everyone out. If the env var is missing, the kit stays locked (fails closed).
+Images under `/media-kit/logos|icons|social|screenshots|team/` stay public (only the zips are gated);
+`/brand` and `/authors` are public.

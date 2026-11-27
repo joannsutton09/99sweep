@@ -78,6 +78,7 @@ export const metadata: Metadata = buildMetadata({
   imageAlt: '99Sweepstakes logo on the brand purple background',
   imageWidth: 1200,
   imageHeight: 630,
+  noindex: true,
 });
 
 /** File size from /public at build time (page is static). */
