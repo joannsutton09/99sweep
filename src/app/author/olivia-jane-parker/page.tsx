@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { AuthorAvatar } from '@/components/author/author-box';
 import { author, AUTHOR_PATH, AUTHOR_PERSON_ID, AUTHOR_URL } from '@/content/authors';
 import { editorialPolicy } from '@/content/editorial';
+import { CONTACT_EMAILS } from '@/content/contact';
 import { guides, GUIDES_PATH } from '@/content/guides';
 import { indexableBlogPosts } from '@/content/blog';
 
@@ -186,11 +187,15 @@ export default function AuthorPage() {
         <section className="mt-10">
           <h2 className={H2}>Contact</h2>
           <p className={`mt-4 ${P}`}>
-            For questions or corrections about an article, email{' '}
-            <a href="mailto:support@99sweepstakes.com" className={LINK}>
-              support@99sweepstakes.com
+            Email Olivia at{' '}
+            <a href={`mailto:${CONTACT_EMAILS.olivia}`} className={LINK}>
+              {CONTACT_EMAILS.olivia}
             </a>{' '}
-            or use the{' '}
+            with questions or corrections about an article. For player and account help, email{' '}
+            <a href={`mailto:${CONTACT_EMAILS.support}`} className={LINK}>
+              {CONTACT_EMAILS.support}
+            </a>{' '}
+            or see the{' '}
             <Link href="/contact" className={LINK}>
               contact page
             </Link>

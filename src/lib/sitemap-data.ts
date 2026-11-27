@@ -38,6 +38,7 @@ function coreRoutes(): Entries {
     { url: `${SITE_URL}/free-spin`, changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/affiliates`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE_URL}/author/olivia-jane-parker`, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }

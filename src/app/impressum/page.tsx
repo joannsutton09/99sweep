@@ -63,9 +63,9 @@ export default function ImpressumPage() {
               support@99sweepstakes.com
             </a>
             <br />
-            Partner inquiries:{' '}
-            <a href="mailto:affiliates@99sweepstakes.com" className={LINK}>
-              affiliates@99sweepstakes.com
+            Press &amp; partnerships:{' '}
+            <a href="mailto:press@99sweepstakes.com" className={LINK}>
+              press@99sweepstakes.com
             </a>
             <br />
             Contact form:{' '}

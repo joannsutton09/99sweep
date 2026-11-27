@@ -190,7 +190,8 @@ export const legalDocuments: Record<string, LegalDocument> = {
         body: [
           'Our support team is available around the clock to assist with account questions, bonus queries, and technical troubleshooting.',
           'Email Support: support@99sweepstakes.com',
-          'VIP Partner Growth: affiliates@99sweepstakes.com',
+          'Press & partnerships: press@99sweepstakes.com',
+          'Affiliates: affiliates@99sweepstakes.com',
         ],
       },
       {

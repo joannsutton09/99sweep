@@ -185,7 +185,35 @@ export default function AboutPage() {
             >
               {aboutContact.affiliatesEmail}
             </a>{' '}
-            for partner inquiries.
+            for affiliate questions. Media and partnership requests go to{' '}
+            <a
+              href="mailto:press@99sweepstakes.com"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              press@99sweepstakes.com
+            </a>
+            , and article questions to{' '}
+            <Link
+              href={AUTHOR_PATH}
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              Olivia
+            </Link>{' '}
+            at{' '}
+            <a
+              href="mailto:olivia@99sweepstakes.com"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              olivia@99sweepstakes.com
+            </a>
+            . All contacts are on the{' '}
+            <Link
+              href="/contact"
+              className="font-semibold text-[var(--primary-text)] hover:underline"
+            >
+              contact page
+            </Link>
+            .
           </p>
           <p className="mt-4 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)]">
             Official website:{' '}

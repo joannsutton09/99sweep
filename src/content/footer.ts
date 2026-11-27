@@ -40,7 +40,7 @@ export const footerContent = {
         { label: 'Affiliate', href: '/affiliates' },
         { label: 'Guides', href: '/guides' },
         { label: 'Blog', href: '/blog' },
-        { label: 'Contact Support', href: '/contact' },
+        { label: 'Contact', href: '/contact' },
       ],
     },
     {

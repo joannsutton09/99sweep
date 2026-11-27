@@ -1,4 +1,5 @@
 import React from 'react';
+import { CONTACT_EMAILS } from '@/content/contact';
 import {
   author,
   AUTHOR_IMAGE,
@@ -53,7 +54,7 @@ export function organizationSchema() {
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
-        email: 'support@99sweepstakes.com',
+        email: CONTACT_EMAILS.support,
         url: `${SITE_ORIGIN}/contact`,
         availableLanguage: ['English'],
         hoursAvailable: {
@@ -62,6 +63,14 @@ export function organizationSchema() {
           opens: '00:00',
           closes: '23:59',
         },
+      },
+      ,
+      {
+        '@type': 'ContactPoint',
+        contactType: 'press',
+        email: CONTACT_EMAILS.press,
+        url: `${SITE_ORIGIN}/contact`,
+        availableLanguage: ['English'],
       },
     ],
     employee: { '@id': AUTHOR_PERSON_ID },
@@ -87,6 +96,7 @@ export function personSchema() {
       height: AUTHOR_IMAGE.largeSize,
       caption: author.name,
     },
+    email: CONTACT_EMAILS.olivia,
     jobTitle: author.jobTitle,
     description: author.shortBio,
     worksFor: { '@id': ORGANIZATION_ID },
