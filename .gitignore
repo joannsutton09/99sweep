@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Large uncompressed design assets
 /design-assets-source/
+
+# media kit zips (built by scripts/build-media-kit-zip.mjs during build)
+/public/media-kit/*.zip

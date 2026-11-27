@@ -10,6 +10,11 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/favicon.ico') ||
     pathname.startsWith('/images') ||
+    // Press/brand material is not gameplay: keep it reachable for press and directories.
+    pathname.startsWith('/media-kit') ||
+    pathname.startsWith('/brand') ||
+    pathname.startsWith('/authors') ||
+    pathname === '/llms.txt' ||
     pathname === '/not-available'
   ) {
     return NextResponse.next();

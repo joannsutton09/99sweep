@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           '/not-available',
           '/styleguide',
           '/api/',
+          '/media-kit/tracker',
         ],
       },
     ],

@@ -95,6 +95,9 @@ const nextConfig: NextConfig = {
       ['/responsible-play', '/responsible-gaming'],
       ['/game-rules', '/rules'],
       ['/reviews', '/'],
+      // Press kit alias
+      ['/press', '/media-kit'],
+      ['/press-kit', '/media-kit'],
     ];
     return [
       // Force HTTPS on every edge IP (one Vercel IP served plain http with 200).

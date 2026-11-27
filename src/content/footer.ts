@@ -41,6 +41,7 @@ export const footerContent = {
         { label: 'Guides', href: '/guides' },
         { label: 'Blog', href: '/blog' },
         { label: 'Contact', href: '/contact' },
+        { label: 'Media Kit', href: '/media-kit' },
       ],
     },
     {
