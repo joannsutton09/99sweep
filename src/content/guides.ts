@@ -195,7 +195,11 @@ export const guides: Guide[] = [
           'The house rules on 99Sweepstakes are the same for every game. The in-game controls, fish and special effects are different on each platform.',
       },
     ],
-    relatedGuides: ['what-is-a-sweepstakes-casino', 'fire-kirin-how-to-add-money'],
+    relatedGuides: [
+      'what-is-a-sweepstakes-casino',
+      'fire-kirin-how-to-add-money',
+      'juwa-777-vs-juwa-2',
+    ],
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
     relatedPosts: [
       'complete-guide-to-sweepstakes-casinos',
@@ -315,7 +319,11 @@ export const guides: Guide[] = [
           '99Sweepstakes is for players aged 18 and over. Some places set a higher age limit, so check the rules where you live.',
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money'],
+    relatedGuides: [
+      'how-fish-table-games-work',
+      'fire-kirin-how-to-add-money',
+      'juwa-777-vs-juwa-2',
+    ],
     relatedGames: ['fire-kirin', 'juwa2', 'milky-way'],
     relatedPosts: [
       'complete-guide-to-sweepstakes-casinos',
@@ -450,6 +458,165 @@ export const guides: Guide[] = [
     ...feature('fire-kirin-how-to-add-money'),
     imageAlt:
       'Pink and gold fish above stacked gold dollar coins on a purple background, with the title Fire Kirin: How to Add Money',
+  },
+  {
+    slug: 'juwa-777-vs-juwa-2',
+    title: 'Juwa 777 vs Juwa 2.0: What’s the Difference?',
+    seoTitle: 'Juwa 777 vs Juwa 2.0: What’s the Difference? | 99Sweepstakes',
+    metaDescription:
+      'Juwa 777 vs Juwa 2.0 explained: what each version is, what stays the same on 99Sweepstakes, how to choose between them and how to get access safely.',
+    summary:
+      'Juwa and Juwa 2.0 side by side: what each version is, what is identical on 99Sweepstakes and how to decide which one to ask for.',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'short-answer',
+        heading: 'The short answer',
+        paragraphs: [
+          'Juwa (often searched as Juwa 777) is the original "Fabulous Juwa City" platform. Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games. Both offer the same two kinds of game, slots and fish games, and on 99Sweepstakes both are played under exactly the same house rules.',
+          'So the real difference is the version of the platform and the games inside it, not the deposit, the bonus or the way redemptions work. If you already know you prefer one of them, ask for that one. If you are new to both, this guide explains what is the same, what is different and how to decide.',
+          'This page is a comparison. If you just want to get started on one game, the [Juwa login page](/games/juwa) and the [Juwa 2.0 page](/games/juwa2) are the quickest way in.',
+        ],
+      },
+      {
+        id: 'juwa-777',
+        heading: 'Juwa (Juwa 777): the original platform',
+        paragraphs: [
+          'Juwa is the original "Fabulous Juwa City" platform and a long-time favourite for sweepstakes slots and fish games. Many players know it by the name Juwa 777, which is why that name shows up so often in searches, especially in searches for a "Juwa 777 download".',
+          'On 99Sweepstakes, Juwa has its own game page with its official logo. You do not have to hunt for an installer yourself: when you tap Play Now or leave your WhatsApp number on that page, our team sets up your Juwa login and tells you the current way to access the game.',
+          'Players who choose the original usually do so because it is the version they already know. If you have played Juwa before, the familiar lobby and games are the main reason to stay with it.',
+        ],
+      },
+      {
+        id: 'juwa-2',
+        heading: 'Juwa 2.0: the refreshed version',
+        paragraphs: [
+          'Juwa 2.0 is the refreshed version of Juwa. It keeps the same mix of slots and fish games but comes with an updated lobby and a new lineup of games. Players often look for it as the "Juwa APK", because it is commonly played through an app.',
+          'As with the original, you do not need to find the app on your own. Our team sets up your Juwa 2.0 login and tells you how to access the app. Only use access instructions you get through the contact details on 99Sweepstakes, and do not install files from links sent by strangers.',
+          'Juwa 2.0 is also one of the platforms that mix fish games with slots in the same lobby. If fish games are new to you, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses part of your balance and that changes how quickly a session goes.',
+        ],
+      },
+      {
+        id: 'what-is-the-same',
+        heading: 'What is exactly the same on both',
+        paragraphs: [
+          'Because the same published house rules apply to every game on 99Sweepstakes, the parts that matter most for your money do not change between Juwa and Juwa 2.0:',
+        ],
+        list: {
+          items: [
+            'Getting started: tap Play Now or leave your WhatsApp number, and our team sets up your login.',
+            'Minimum deposit: $10.',
+            'First deposit: a 100% bonus applies.',
+            'Bonus rules: you play under the 100-50 Rule or the No Bonus Rule, explained on the rules page.',
+            'Redemptions: each request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, and back-to-back redemptions are not allowed.',
+            'Free plays, jackpots and free spins won inside a game redeem at 10%.',
+            'Support: available 24/7 through the form on each game page or at support@99sweepstakes.com.',
+          ],
+        },
+        after: [
+          'The full details, including the cash-out limits, are on the [house rules page](/rules). For a plain-English walk through the redemption side, see [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work).',
+        ],
+      },
+      {
+        id: 'side-by-side',
+        heading: 'Juwa vs Juwa 2.0 side by side',
+        paragraphs: [
+          'Here is the comparison in one place, using only what is published on this site:',
+        ],
+        list: {
+          items: [
+            'Version: Juwa is the original "Fabulous Juwa City" platform; Juwa 2.0 is the refreshed version of Juwa.',
+            'Lobby: Juwa keeps the classic lobby; Juwa 2.0 has an updated lobby.',
+            'Games: both offer slots and fish games; Juwa 2.0 has a new lineup.',
+            'Common searches: Juwa is usually searched as "Juwa login" or "Juwa 777 download"; Juwa 2.0 as "Juwa APK".',
+            'Access: on both, our team sets up the login and tells you how to get into the game.',
+            'Deposit, bonus and redemption rules: identical, because one set of house rules covers every game.',
+          ],
+        },
+        after: [
+          'What this list does not include is just as important. 99Sweepstakes does not publish a payout percentage for either version, so there is no honest way to say one "pays better" than the other. If someone tells you otherwise, treat it as a sales line. Our [guide to understanding RTP](/blog/understanding-rtp-what-every-player-should-know) explains why such figures say little about a single session.',
+        ],
+      },
+      {
+        id: 'how-to-choose',
+        heading: 'How to choose between them',
+        paragraphs: [
+          'Since the rules are the same, you can choose on look, feel and familiarity. A few simple questions help:',
+        ],
+        list: {
+          items: [
+            'Have you played Juwa before? If so, the original is the one you already know.',
+            'Do you want a newer lobby and a different set of games? Juwa 2.0 is the refreshed option.',
+            'Do you mainly play fish games or slots? Both have each, so try the one whose games you enjoy more.',
+            'Not sure at all? Ask support. The team sets up your login either way and can tell you how to access each game.',
+          ],
+        },
+        after: [
+          'Your login is set up for the game you choose, so tell the team clearly whether you want Juwa or Juwa 2.0. If you would like to try both, ask support how that works for your account before you deposit.',
+          'If neither feels right, the [full list of sweepstakes games](/games) includes other platforms such as [Fire Kirin](/games/fire-kirin) and [Orion Stars](/games/orion-stars), all under the same rules.',
+        ],
+      },
+      {
+        id: 'access-safely',
+        heading: 'Downloads, APKs and staying safe',
+        paragraphs: [
+          'Searches for "Juwa 777 download" and "Juwa APK" lead to a lot of unofficial pages. On 99Sweepstakes you do not need any of them: the team gives you your login and the current access instructions for the version you chose.',
+          'A few habits protect you: only follow instructions you received through the Play Now form, WhatsApp contact or support email listed on 99Sweepstakes; do not share your login with anyone; and if a payment instruction looks unusual, stop and contact support before you send anything.',
+          'New to sweepstakes games in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, first deposit and redemption in order.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'Whichever version you pick, treat it as entertainment, not as a way to make money. Decide your budget before you start, take breaks and stop if it stops being fun. 99Sweepstakes is for players aged 18+, availability varies by state, and you can find tools and advice on our [responsible gaming](/responsible-gaming) page.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'same-game',
+        question: 'Is Juwa 777 the same as Juwa 2.0?',
+        answer:
+          'No. Juwa (Juwa 777) is the original "Fabulous Juwa City" platform. Juwa 2.0 is its refreshed version, with an updated lobby and a new lineup of slots and fish games.',
+      },
+      {
+        id: 'rules',
+        question: 'Do Juwa and Juwa 2.0 have different rules on 99Sweepstakes?',
+        answer:
+          'No. The same house rules apply to every game: a $10 minimum deposit, a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and the same redemption rules.',
+      },
+      {
+        id: 'better-payout',
+        question: 'Does one version pay out more than the other?',
+        answer:
+          '99Sweepstakes does not publish a payout percentage for either version, so we cannot say one pays more. Choose the one you enjoy playing.',
+      },
+      {
+        id: 'download',
+        question: 'Where do I get the Juwa 777 download or the Juwa APK?',
+        answer:
+          'Tap Play Now on the Juwa or Juwa 2.0 page, or leave your WhatsApp number there. Our team sets up your login and tells you the current way to access that game.',
+      },
+      {
+        id: 'both',
+        question: 'Can I play both Juwa and Juwa 2.0?',
+        answer:
+          'Your login is set up for the game you choose. If you want to try both, ask support how that works for your account before you deposit.',
+      },
+    ],
+    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    relatedGames: ['juwa', 'juwa2'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'how-cash-app-withdrawals-work',
+      'understanding-rtp-what-every-player-should-know',
+    ],
+    ...feature('juwa-777-vs-juwa-2'),
+    imageAlt:
+      'Official Juwa and Juwa 2.0 logos side by side with VS between them on a purple background, with the title Juwa 777 vs Juwa 2.0',
   },
 ];
 

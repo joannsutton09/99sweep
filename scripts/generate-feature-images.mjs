@@ -3,8 +3,9 @@
  *   public/images/feature/<slug>.webp     1200x630 hero (used with next/image)
  *   public/images/feature/<slug>-og.jpg   1200x630 Open Graph / Twitter card
  * The official 99sweepstakes logo (public/brand/99-logo-horizontal@2x.png) is composited
- * unaltered (resize only). No game logos are drawn or modified.
- * Run: node scripts/generate-feature-images.mjs
+ * unaltered (resize only). No game logos are drawn or modified: the 'versus' motif composites
+ * the official logo files from public/games/official unaltered (proportional resize only).
+ * Run: node scripts/generate-feature-images.mjs [slug ...]   (no args = all images)
  */
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
@@ -65,6 +66,20 @@ export const IMAGES = [
   ['how-fish-table-games-work', 'GUIDE', 'How Fish Table Games Work', 'fish'],
   ['what-is-a-sweepstakes-casino', 'GUIDE', 'What Is a Sweepstakes Casino?', 'slots'],
   ['fire-kirin-how-to-add-money', 'GUIDE', 'Fire Kirin: How to Add Money', 'fishcoins'],
+  [
+    'juwa-777-vs-juwa-2',
+    'GUIDE · COMPARISON',
+    'Juwa 777 vs Juwa\u00a02.0',
+    'versus',
+    ['juwa', 'juwa-2'],
+  ],
+];
+
+/** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */
+const VERSUS_BOX = 190;
+const VERSUS_SLOTS = [
+  { x: 690, y: 235 },
+  { x: 970, y: 235 },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -175,6 +190,15 @@ const motifs = {
     ${coin(790, 500, 52, 'star')}${coin(900, 540, 36, 'dollar')}${coin(1120, 500, 60, 'dollar')}
     ${star(1150, 120, 18, '#fff1a8')}${star(760, 110, 12, '#fff1a8')}${star(1170, 440, 12, '#fff1a8')}`;
   },
+  // Two official game logos are composited on top (see VERSUS_SLOTS); this only draws the frame.
+  versus: () => `
+    <circle cx="950" cy="320" r="235" fill="#ff3db8" fill-opacity=".12"/>
+    <rect x="${VERSUS_SLOTS[0].x - 10}" y="${VERSUS_SLOTS[0].y - 10}" width="${VERSUS_BOX + 20}" height="${VERSUS_BOX + 20}" rx="22" fill="#ffffff" stroke="#ffd23f" stroke-width="6"/>
+    <rect x="${VERSUS_SLOTS[1].x - 10}" y="${VERSUS_SLOTS[1].y - 10}" width="${VERSUS_BOX + 20}" height="${VERSUS_BOX + 20}" rx="22" fill="#ffffff" stroke="#ffd23f" stroke-width="6"/>
+    <circle cx="925" cy="330" r="40" fill="#ff2fa8" stroke="#ffd23f" stroke-width="5"/>
+    <text x="925" y="346" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="40" fill="#ffffff">VS</text>
+    ${coin(800, 545, 40, 'star')}${coin(1120, 545, 46, 'dollar')}
+    ${star(1150, 110, 16, '#fff1a8')}${star(770, 120, 12, '#fff1a8')}${star(960, 560, 12, '#fff1a8')}`,
   gift: () => `
     <circle cx="960" cy="330" r="220" fill="#7b2ff7" fill-opacity=".25"/>
     <rect x="840" y="290" width="240" height="190" rx="18" fill="#ff2fa8"/>
@@ -231,10 +255,26 @@ const logo = await sharp(path.join(root, 'public/brand/99-logo-horizontal@2x.png
   .png()
   .toBuffer();
 
-for (const [slug, kicker, title, motif] of IMAGES) {
-  const base = sharp(Buffer.from(svg(slug, kicker, title, motif))).composite([
-    { input: logo, left: 60, top: 44 },
-  ]);
+const only = process.argv.slice(2);
+
+for (const [slug, kicker, title, motif, gameLogos = []] of IMAGES) {
+  if (only.length && !only.includes(slug)) continue;
+  const layers = [{ input: logo, left: 60, top: 44 }];
+  for (const [i, file] of gameLogos.entries()) {
+    // Official logo file, proportional resize only (no crop, recolour or redraw).
+    const buf = await sharp(path.join(root, `public/games/official/${file}.webp`))
+      .resize({ width: VERSUS_BOX, height: VERSUS_BOX, fit: 'inside' })
+      .png()
+      .toBuffer();
+    const meta = await sharp(buf).metadata();
+    const slot = VERSUS_SLOTS[i];
+    layers.push({
+      input: buf,
+      left: slot.x + Math.round((VERSUS_BOX - meta.width) / 2),
+      top: slot.y + Math.round((VERSUS_BOX - meta.height) / 2),
+    });
+  }
+  const base = sharp(Buffer.from(svg(slug, kicker, title, motif))).composite(layers);
   const png = await base.png().toBuffer();
   await sharp(png)
     .webp({ quality: 80, effort: 6 })

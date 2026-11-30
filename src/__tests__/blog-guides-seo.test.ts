@@ -140,6 +140,8 @@ describe('Internal linking', () => {
     }
     expect(guidesForGame('fire-kirin').length).toBe(3);
     expect(guidesForGame('juwa2').map((x) => x.slug)).not.toContain('fire-kirin-how-to-add-money');
+    expect(guidesForGame('juwa').map((x) => x.slug)).toContain('juwa-777-vs-juwa-2');
+    expect(guidesForGame('juwa2').map((x) => x.slug)).toContain('juwa-777-vs-juwa-2');
     expect(blogPostsForGame('fire-kirin').length).toBeGreaterThanOrEqual(2);
   });
 });
