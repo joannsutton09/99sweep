@@ -12,6 +12,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { homeGames, gamePageHref } from '@/content/home-games';
+import { guides, GUIDES_PATH } from '@/content/guides';
 import { homeFaqs } from '@/content/faqs';
 import { MobileStickyBar } from './mobile-sticky-bar';
 import { GameTile, GameBadge } from './game-tile';
@@ -274,6 +275,34 @@ export function HomeRoyale() {
           </div>
         </section>
       </div>
+      {/* 6. GUIDES — crawlable links to every guide from the home page */}
+      <section id="guides" className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6">
+        <div className="mb-8 text-center">
+          <Eyebrow>Guides</Eyebrow>
+          <h2 className="mt-2 font-['Outfit'] text-3xl font-black text-white sm:text-4xl">
+            Sweepstakes game guides
+          </h2>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {guides.map((g) => (
+            <li key={g.slug} className="royale-card rounded-2xl p-5">
+              <Link href={`${GUIDES_PATH}/${g.slug}`} className="block">
+                <h3 className="font-['Outfit'] text-lg font-extrabold text-white">{g.title}</h3>
+                <p className="text-royale-muted mt-1 text-sm">{g.summary}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-center">
+          <Link href={GUIDES_PATH} className="text-royale-gold font-bold underline">
+            All guides
+          </Link>
+          {' · '}
+          <Link href="/blog" className="text-royale-gold font-bold underline">
+            Blog
+          </Link>
+        </p>
+      </section>
       {/* 7. FAQ */}
       <section id="faq" className="mx-auto max-w-[860px] px-4 pb-20 sm:px-6">
         <div className="mb-8 text-center">

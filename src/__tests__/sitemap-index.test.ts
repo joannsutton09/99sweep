@@ -48,7 +48,7 @@ describe('Rank Math-style sitemap index', () => {
     const guideUrls = locs(await guideGET().text());
     expect(guideUrls).toEqual(guides.map((g) => `https://99sweepstakes.com/guides/${g.slug}`));
     const pages = locs(await pageGET().text());
-    expect(pages).not.toContain('https://99sweepstakes.com/guides');
+    expect(pages).toContain('https://99sweepstakes.com/guides');
     expect(pages).not.toContain('https://99sweepstakes.com/privacy');
   });
 

@@ -7,14 +7,13 @@ import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { buildMetadata, breadcrumbItems } from '@/lib/seo';
 import { guides, GUIDES_PATH } from '@/content/guides';
 
-// The full /guides hub is planned for week 9. Until then this minimal index stays
-// out of search results (noindex) and out of the sitemap; each guide is indexable.
+// /guides is the crawlable hub for every guide: indexable and in the sitemap, so Google can
+// reach each guide from an indexable page (a long-term noindex hub stops passing crawl signals).
 export const metadata: Metadata = buildMetadata({
   path: GUIDES_PATH,
   title: 'Sweepstakes Game Guides | 99Sweepstakes',
   description:
     'Plain-English sweepstakes game guides: fish tables, sweepstakes casinos, Fire Kirin deposits, Juwa 777 vs Juwa 2.0 and getting started with Game Vault.',
-  noindex: true,
 });
 
 export default function GuidesIndexPage() {

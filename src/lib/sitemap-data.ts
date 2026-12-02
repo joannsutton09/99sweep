@@ -6,7 +6,7 @@ import { guides } from '@/content/guides';
 /**
  * Single source of truth for every sitemap: /sitemap.xml (src/app/sitemap.ts) and the
  * Rank Math-style index (/sitemap_index.xml + page/game/post/guide child sitemaps).
- * Only indexable URLs belong here (no noindex pages, no /guides index until the hub).
+ * Only indexable URLs belong here (no noindex pages).
  */
 export const SITE_URL = 'https://99sweepstakes.com';
 
@@ -48,6 +48,10 @@ function blogIndexRoute(): Entries {
   return [{ url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 }];
 }
 
+function guidesIndexRoute(): Entries {
+  return [{ url: `${SITE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 }];
+}
+
 function gameRoutes(): Entries {
   return gamesCatalogue.map((game) => ({
     url: `${SITE_URL}/games/${game.slug}`,
@@ -65,7 +69,7 @@ function postRoutes(): Entries {
   }));
 }
 
-// Guides: only live guide URLs. The /guides index stays noindex until the hub (week 9).
+// Guides: only live guide URLs (the /guides hub itself is in guidesIndexRoute).
 function guideRoutes(): Entries {
   return guides.map((g) => ({
     url: `${SITE_URL}/guides/${g.slug}`,
@@ -77,7 +81,7 @@ function guideRoutes(): Entries {
 
 /** Flat list in the historical /sitemap.xml order. */
 export function allSitemapEntries(): Entries {
-  return [...coreRoutes(), ...gameRoutes(), ...guideRoutes(), ...blogIndexRoute(), ...postRoutes()];
+  return [...coreRoutes(), ...gameRoutes(), ...guidesIndexRoute(), ...guideRoutes(), ...blogIndexRoute(), ...postRoutes()];
 }
 
 /** Rank Math-style groups for /sitemap_index.xml. */
@@ -85,7 +89,7 @@ export function sitemapGroups(): SitemapGroup[] {
   return [
     {
       file: 'page-sitemap.xml',
-      entries: [...coreRoutes(), ...blogIndexRoute()],
+      entries: [...coreRoutes(), ...guidesIndexRoute(), ...blogIndexRoute()],
       fallbackLastModified: CORE_PAGES_LAST_MODIFIED,
     },
     { file: 'game-sitemap.xml', entries: gameRoutes(), fallbackLastModified: GAME_PAGES_LAST_MODIFIED },

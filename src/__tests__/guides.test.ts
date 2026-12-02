@@ -64,10 +64,10 @@ describe('Guides content', () => {
     }
   });
 
-  it('adds only the live guide URLs to the sitemap (not the noindex /guides index)', () => {
+  it('adds only the live guide URLs to the sitemap and the indexable /guides hub', () => {
     const urls = sitemap().map((m) => m.url);
     for (const g of guides) expect(urls).toContain(`https://99sweepstakes.com/guides/${g.slug}`);
-    expect(urls).not.toContain('https://99sweepstakes.com/guides');
+    expect(urls).toContain('https://99sweepstakes.com/guides');
   });
 
   it('gives Fire Kirin its own page copy', () => {
