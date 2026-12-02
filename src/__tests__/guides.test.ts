@@ -9,12 +9,13 @@ const allText = (g: (typeof guides)[number]) =>
   JSON.stringify([g.sections, g.faqs, g.summary, g.title, g.metaDescription]);
 
 describe('Guides content', () => {
-  it('publishes the week-1 guides and the W3 Juwa comparison with the planned slugs', () => {
+  it('publishes the week-1 guides and the W3 guides with the planned slugs', () => {
     expect(guides.map((g) => g.slug)).toEqual([
       'how-fish-table-games-work',
       'what-is-a-sweepstakes-casino',
       'fire-kirin-how-to-add-money',
       'juwa-777-vs-juwa-2',
+      'game-vault-999-guide',
     ]);
   });
 

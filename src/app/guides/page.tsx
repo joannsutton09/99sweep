@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   path: GUIDES_PATH,
   title: 'Sweepstakes Game Guides | 99Sweepstakes',
   description:
-    'Plain-English guides to sweepstakes games: how fish table games work, what a sweepstakes casino is, how to add money to Fire Kirin and Juwa 777 vs Juwa 2.0.',
+    'Plain-English sweepstakes game guides: fish tables, sweepstakes casinos, Fire Kirin deposits, Juwa 777 vs Juwa 2.0 and getting started with Game Vault.',
   noindex: true,
 });
 

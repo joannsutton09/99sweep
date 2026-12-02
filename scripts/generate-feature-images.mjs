@@ -3,7 +3,7 @@
  *   public/images/feature/<slug>.webp     1200x630 hero (used with next/image)
  *   public/images/feature/<slug>-og.jpg   1200x630 Open Graph / Twitter card
  * The official 99sweepstakes logo (public/brand/99-logo-horizontal@2x.png) is composited
- * unaltered (resize only). No game logos are drawn or modified: the 'versus' motif composites
+ * unaltered (resize only). No game logos are drawn or modified: the 'versus' and 'single' motifs composite
  * the official logo files from public/games/official unaltered (proportional resize only).
  * Run: node scripts/generate-feature-images.mjs [slug ...]   (no args = all images)
  */
@@ -73,6 +73,13 @@ export const IMAGES = [
     'versus',
     ['juwa', 'juwa-2'],
   ],
+  [
+    'game-vault-999-guide',
+    'GUIDE · GETTING STARTED',
+    'Game Vault 999 Guide',
+    'single',
+    ['game-vault'],
+  ],
 ];
 
 /** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */
@@ -81,6 +88,14 @@ const VERSUS_SLOTS = [
   { x: 690, y: 235 },
   { x: 970, y: 235 },
 ];
+
+/** Logo box for the 'single' motif (one official game logo, fitted inside without cropping or recolouring). */
+const SINGLE_BOX = 300;
+const SINGLE_SLOT = { x: 800, y: 170 };
+const LOGO_LAYOUT = {
+  versus: { box: VERSUS_BOX, slots: VERSUS_SLOTS },
+  single: { box: SINGLE_BOX, slots: [SINGLE_SLOT] },
+};
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -199,6 +214,12 @@ const motifs = {
     <text x="925" y="346" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="40" fill="#ffffff">VS</text>
     ${coin(800, 545, 40, 'star')}${coin(1120, 545, 46, 'dollar')}
     ${star(1150, 110, 16, '#fff1a8')}${star(770, 120, 12, '#fff1a8')}${star(960, 560, 12, '#fff1a8')}`,
+  // One official game logo is composited on top (see SINGLE_SLOT); this only draws the frame.
+  single: () => `
+    <circle cx="950" cy="320" r="235" fill="#ff3db8" fill-opacity=".12"/>
+    <rect x="${SINGLE_SLOT.x - 14}" y="${SINGLE_SLOT.y - 14}" width="${SINGLE_BOX + 28}" height="${SINGLE_BOX + 28}" rx="26" fill="#ffffff" stroke="#ffd23f" stroke-width="6"/>
+    ${coin(790, 545, 40, 'star')}${coin(1120, 545, 46, 'dollar')}
+    ${star(1150, 110, 16, '#fff1a8')}${star(770, 120, 12, '#fff1a8')}${star(960, 560, 12, '#fff1a8')}`,
   gift: () => `
     <circle cx="960" cy="330" r="220" fill="#7b2ff7" fill-opacity=".25"/>
     <rect x="840" y="290" width="240" height="190" rx="18" fill="#ff2fa8"/>
@@ -260,18 +281,19 @@ const only = process.argv.slice(2);
 for (const [slug, kicker, title, motif, gameLogos = []] of IMAGES) {
   if (only.length && !only.includes(slug)) continue;
   const layers = [{ input: logo, left: 60, top: 44 }];
+  const { box, slots } = LOGO_LAYOUT[motif] ?? LOGO_LAYOUT.versus;
   for (const [i, file] of gameLogos.entries()) {
     // Official logo file, proportional resize only (no crop, recolour or redraw).
     const buf = await sharp(path.join(root, `public/games/official/${file}.webp`))
-      .resize({ width: VERSUS_BOX, height: VERSUS_BOX, fit: 'inside' })
+      .resize({ width: box, height: box, fit: 'inside' })
       .png()
       .toBuffer();
     const meta = await sharp(buf).metadata();
-    const slot = VERSUS_SLOTS[i];
+    const slot = slots[i];
     layers.push({
       input: buf,
-      left: slot.x + Math.round((VERSUS_BOX - meta.width) / 2),
-      top: slot.y + Math.round((VERSUS_BOX - meta.height) / 2),
+      left: slot.x + Math.round((box - meta.width) / 2),
+      top: slot.y + Math.round((box - meta.height) / 2),
     });
   }
   const base = sharp(Buffer.from(svg(slug, kicker, title, motif))).composite(layers);

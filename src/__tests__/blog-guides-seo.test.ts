@@ -142,6 +142,8 @@ describe('Internal linking', () => {
     expect(guidesForGame('juwa2').map((x) => x.slug)).not.toContain('fire-kirin-how-to-add-money');
     expect(guidesForGame('juwa').map((x) => x.slug)).toContain('juwa-777-vs-juwa-2');
     expect(guidesForGame('juwa2').map((x) => x.slug)).toContain('juwa-777-vs-juwa-2');
+    expect(guidesForGame('game-vault').map((x) => x.slug)).toContain('game-vault-999-guide');
+    expect(guidesForGame('orion-stars').map((x) => x.slug)).not.toContain('game-vault-999-guide');
     expect(blogPostsForGame('fire-kirin').length).toBeGreaterThanOrEqual(2);
   });
 });
