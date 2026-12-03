@@ -80,6 +80,9 @@ export const IMAGES = [
     'single',
     ['game-vault'],
   ],
+  // Game pages (Open Graph card for /games/<slug>; the page hero keeps the plain official logo).
+  ['game-juwa', 'GAME · LOGIN & ACCESS', 'Juwa 777 Login on 99sweepstakes', 'single', ['juwa']],
+  ['game-juwa2', 'GAME · APP ACCESS', 'Juwa 2.0 and the Juwa APK', 'single', ['juwa-2']],
 ];
 
 /** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */

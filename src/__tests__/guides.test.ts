@@ -76,4 +76,41 @@ describe('Guides content', () => {
     expect(fk.faqs && fk.faqs.length).toBeGreaterThanOrEqual(4);
     (fk.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
+  it('gives Juwa and Juwa 2.0 distinct, dated page copy that links to the comparison guide', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const j1 = gameExtras['juwa'];
+    const j2 = gameExtras['juwa2'];
+    for (const x of [j1, j2]) {
+      expect(words(x)).toBeGreaterThanOrEqual(600);
+      expect(words(x)).toBeLessThanOrEqual(1000);
+      expect(x.dateModified).toBe('2026-12-03');
+      expect(x.faqs && x.faqs.length).toBeGreaterThanOrEqual(5);
+      expect(JSON.stringify(x.sections)).toContain('(/guides/juwa-777-vs-juwa-2)');
+      expect(JSON.stringify(x.sections)).toContain('(/rules)');
+      expect(JSON.stringify(x)).not.toMatch(
+        /panda|ultra-panda|13 games|sweeps coins|gold coins|rtp of|payout rate|\d+% payout/i,
+      );
+      (x.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+    }
+    expect(JSON.stringify(j1.sections)).toContain('(/games/juwa2)');
+    expect(JSON.stringify(j2.sections)).toContain('(/games/juwa)');
+    // No shared FAQ questions, section headings or paragraphs between the two pages or with the guide.
+    const guideQs = getGuideBySlug('juwa-777-vs-juwa-2')!.faqs.map((f) => f.question);
+    const q1 = j1.faqs!.map((f) => f.question);
+    const q2 = j2.faqs!.map((f) => f.question);
+    expect(q1.filter((q) => q2.includes(q) || guideQs.includes(q))).toEqual([]);
+    expect(q2.filter((q) => guideQs.includes(q))).toEqual([]);
+    const p1 = j1.sections!.flatMap((s) => [s.heading, ...s.paragraphs]);
+    const p2 = j2.sections!.flatMap((s) => [s.heading, ...s.paragraphs]);
+    expect(p1.filter((p) => p2.includes(p))).toEqual([]);
+  });
 });

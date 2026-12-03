@@ -17,6 +17,11 @@ export interface GameExtras {
   faqs?: FaqItem[];
   /** Guide slugs shown as "Guides for ..." on the page. */
   guides?: string[];
+  /** Last real edit of this page's unique copy (YYYY-MM-DD): visible date, schema and sitemap lastmod. */
+  dateModified?: string;
+  /** 1200x630 Open Graph image (public path); falls back to the game logo tile. */
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 export const gameExtras: Record<string, GameExtras> = {
@@ -193,5 +198,219 @@ export const gameExtras: Record<string, GameExtras> = {
       },
     ],
     guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
+  juwa: {
+    dateModified: '2026-12-03',
+    ogImage: '/images/feature/game-juwa-og.jpg',
+    ogImageAlt:
+      'Official Juwa (Fabulous Juwa City) logo in a gold frame on a purple background, with the title Juwa 777 Login on 99sweepstakes',
+    intro:
+      'Looking for a Juwa login? On 99Sweepstakes you do not sign up on your own: our team sets up your Juwa account for you and tells you the current way to open the game. Juwa, which many players call Juwa 777, is the original "Fabulous Juwa City" platform, with sweepstakes slots and fish games in one lobby. Deposits start at $10, and the same published house rules apply as on every other game here.',
+    steps: [
+      {
+        title: 'Request your Juwa login',
+        text: 'Tap Play Now or leave your WhatsApp number on this page and say you want Juwa, the original version, not Juwa 2.0.',
+      },
+      {
+        title: 'Get your details and access',
+        text: 'Our team sends your login and the current way to open Juwa, so you do not need to hunt for a Juwa 777 download.',
+      },
+      {
+        title: 'Make your first deposit',
+        text: 'The minimum is $10 and a 100% bonus applies on your first deposit. Check which bonus rule applies before you pay.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How the Juwa login works on 99Sweepstakes',
+        paragraphs: [
+          'A Juwa login here is not something you create through a public sign-up form. When you tap Play Now or leave your WhatsApp number on this page, the request reaches our team with Juwa named as the game. The team sets up your account and sends your login details together with the current way to open the game. Each login is set up for the game you choose, so if you play more than one platform, keep a note of which details belong to Juwa.',
+          'Because a person handles the set-up, that first message is also the best moment to ask questions: which bonus rule suits the deposit you have in mind, how redemptions work, or how to open the game on your device. Support is available 24/7.',
+        ],
+      },
+      {
+        heading: 'Juwa 777 download: what you actually need',
+        paragraphs: [
+          'Juwa 777 is simply the name many players use for the original Juwa. Searches for a "Juwa 777 download" turn up plenty of unofficial pages and files, and none of them can give you an account on 99Sweepstakes. You do not need any of them: once your login is ready, our team tells you the current way to access Juwa.',
+          'One habit keeps you safe: only follow access instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a download link, or a payment instruction looks unusual, stop and contact support before you install or send anything.',
+        ],
+      },
+      {
+        heading: 'Keeping your Juwa login safe',
+        paragraphs: [
+          'Treat your Juwa login like any other password. Do not share it, do not post screenshots that show it, and do not hand it to someone who offers to manage your account for you. If you think someone else has your details, tell support straight away. The system rules note that an account flagged as "at risk" needs a mandatory update and that a good activity record keeps processing smooth, so a private login helps your account stay in good standing.',
+        ],
+      },
+      {
+        heading: 'If you cannot get into Juwa',
+        paragraphs: [
+          'If your login does not work, or you are unsure which details belong to Juwa, message support and name the game. Say clearly whether you are trying to open Juwa or Juwa 2.0, because they are separate games and each login is set up for one of them. You can reach the team 24/7 through the form on this page or at support@99sweepstakes.com.',
+        ],
+      },
+      {
+        heading: 'What you play once you are logged in',
+        paragraphs: [
+          'Juwa is a long-time favourite for sweepstakes slots and fish games. Slots are spin-and-watch: you choose a stake and each result is decided for you. Fish games are hands-on: every shot uses credits whether it hits or not, so your balance moves with each decision. If you have never played one, read [our explainer on fish table games](/guides/how-fish-table-games-work) before your first session and start with small stakes.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonus and redemptions on Juwa',
+        paragraphs: [
+          'Juwa has no separate rule book. The minimum deposit is $10, a 100% bonus applies on your first deposit, and you play under either the 100-50 Rule or the No Bonus Rule. Each redemption request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, and back-to-back redemptions are not allowed. The cash-out limits are on the [house rules page](/rules), and [this plain-English walk-through of redemptions](/blog/how-cash-app-withdrawals-work) explains how a cash-out request goes.',
+        ],
+      },
+      {
+        heading: 'Juwa or Juwa 2.0?',
+        paragraphs: [
+          'Juwa 2.0 is the refreshed version, with an updated lobby and a new lineup of slots and fish games. If you are unsure which one to ask for, [our Juwa 777 vs Juwa 2.0 comparison](/guides/juwa-777-vs-juwa-2) sets them side by side. Prefer the newer app? Request it on the [Juwa 2.0 page](/games/juwa2) instead. You can also browse [every sweepstakes game we offer](/games), including the fish table platform [Fire Kirin](/games/fire-kirin).',
+        ],
+      },
+      {
+        heading: 'Play within your limits',
+        paragraphs: [
+          'Juwa is for players aged 18 and over, and availability varies by state. Set a budget before you log in and treat each session as entertainment, not income. [Responsible gaming tools and advice](/responsible-gaming) are always available, and if this kind of site is new to you, [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the basics.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'juwa-get-login',
+        question: 'How do I get a Juwa login?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number and ask for Juwa. Our team sets up your Juwa account and sends your login together with the current way to open the game.',
+      },
+      {
+        id: 'juwa-signup-form',
+        question: 'Can I register for Juwa myself on 99Sweepstakes?',
+        answer:
+          'No. There is no self-service sign-up for Juwa on this site. Our team creates the account for you after you request it through Play Now or WhatsApp.',
+      },
+      {
+        id: 'juwa-777-download',
+        question: 'Do I need a Juwa 777 download before I can play?',
+        answer:
+          'You do not need to find one yourself. Once your login is ready, our team tells you the current way to access Juwa. Do not install files from links sent by strangers.',
+      },
+      {
+        id: 'juwa-login-problem',
+        question: 'What should I do if my Juwa login stops working?',
+        answer:
+          'Contact support, which is available 24/7 through the form on this page or at support@99sweepstakes.com. Mention that the problem is with Juwa, not Juwa 2.0, so the team checks the right account.',
+      },
+      {
+        id: 'juwa-first-deposit',
+        question: 'What happens after I get my Juwa login?',
+        answer:
+          'You make your first deposit, from a minimum of $10, and a 100% bonus applies. You then play under the 100-50 Rule or the No Bonus Rule, as explained on the rules page.',
+      },
+    ],
+    guides: ['juwa-777-vs-juwa-2', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
+  juwa2: {
+    dateModified: '2026-12-03',
+    ogImage: '/images/feature/game-juwa2-og.jpg',
+    ogImageAlt:
+      'Official Juwa 2.0 logo in a gold frame on a purple background, with the title Juwa 2.0 and the Juwa APK',
+    intro:
+      'Searching for the Juwa APK? Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games, and it is the version players usually mean when they look for the Juwa app. On 99Sweepstakes our team sets up your Juwa 2.0 login and tells you how to access the app. Deposits start at $10 and one published set of house rules applies.',
+    steps: [
+      {
+        title: 'Ask for Juwa 2.0',
+        text: 'Tap Play Now or leave your WhatsApp number on this page and say you want Juwa 2.0, the refreshed version.',
+      },
+      {
+        title: 'Get your login and app instructions',
+        text: 'Our team sets up your account and tells you how to access the Juwa 2.0 app, so there is no need to search for an APK.',
+      },
+      {
+        title: 'Fund your account and explore',
+        text: 'The minimum deposit is $10 and a 100% bonus applies on your first deposit. Try a slot and a fish game at small stakes first.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What the Juwa APK is',
+        paragraphs: [
+          'APK is the file format Android apps are installed from. When players search for the "Juwa APK", they are usually looking for a way to put Juwa 2.0 on their phone, because the refreshed version is commonly played through an app.',
+          'An APK that does not come from an app store comes from whoever published the file, so where you get it matters. Unofficial download pages may offer altered or outdated files, and none of them can set up a Juwa 2.0 account for you on 99Sweepstakes.',
+        ],
+      },
+      {
+        heading: 'Getting the Juwa 2.0 app through 99Sweepstakes',
+        paragraphs: [
+          'You do not have to track down the app yourself. Tap Play Now or leave your WhatsApp number on this page, name Juwa 2.0, and our team sets up your login and tells you how to access the app. Use that first conversation for questions too, for example how to open the app on your device or which bonus rule suits the deposit you plan to make. Support is available 24/7.',
+        ],
+      },
+      {
+        heading: 'A short APK safety checklist',
+        paragraphs: [
+          'Only follow app instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. Do not install APK files sent by strangers or posted in comments and groups, even when they carry the Juwa name or logo.',
+          'Keep your Juwa 2.0 login to yourself, and if a payment instruction looks unusual, stop and contact support at support@99sweepstakes.com before you send anything.',
+        ],
+      },
+      {
+        heading: 'What is new in Juwa 2.0',
+        paragraphs: [
+          'Juwa 2.0 keeps the slots-plus-fish-games mix of the original Juwa but comes with an updated lobby and a new lineup of games. If you played the original, you will recognise the two game types in a refreshed layout. If you are new, the lobby lets you move between slots and fish games with the same login.',
+        ],
+      },
+      {
+        heading: 'Your first session in the Juwa 2.0 lobby',
+        paragraphs: [
+          'Slots and fish games use your balance in different ways. A slot spin costs the stake you choose and the result is decided for you. In a fish game, every shot costs credits whether it hits or not, so your balance moves with each decision. A short session on each type at small stakes shows you how quickly your balance changes. [The fish table guide](/guides/how-fish-table-games-work) covers aiming and shot strength, and [these balance management tips](/blog/top-5-strategies-for-maximizing-sweeps-coins) help you pace a session.',
+        ],
+      },
+      {
+        heading: 'Juwa 2.0 rules on 99Sweepstakes',
+        paragraphs: [
+          'The app is new; the rules are not. Juwa 2.0 follows the same house rules as every game here: a $10 minimum deposit, a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and redemptions that need a minimum $10 deposit and at least 20–25 minutes of gameplay. Free plays, jackpots and free spins won inside the app redeem at 10%. Read the [complete sweepstakes game rules](/rules) before your first deposit, and the [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) shows the order of login, deposit and redemption.',
+        ],
+      },
+      {
+        heading: 'Juwa 2.0 or the original Juwa?',
+        paragraphs: [
+          'If you already prefer the classic lobby, request that login on the [original Juwa 777 page](/games/juwa) instead. For a full side-by-side of both versions, read [what separates Juwa 777 from Juwa 2.0](/guides/juwa-777-vs-juwa-2). Other platforms that mix fish games with slots, such as [Orion Stars](/games/orion-stars) and [Fire Kirin](/games/fire-kirin), are listed on the [sweepstakes games page](/games).',
+        ],
+      },
+      {
+        heading: 'Before you install anything',
+        paragraphs: [
+          'Juwa 2.0 is for players aged 18 and over, and availability varies by state. Decide your budget before you open the app and treat it as entertainment, not a way to make money. Our [responsible gaming page](/responsible-gaming) has tools and advice, and [this sweepstakes casino explainer](/guides/what-is-a-sweepstakes-casino) covers the basics if the model is new to you.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'juwa-apk-what',
+        question: 'What is the Juwa APK?',
+        answer:
+          'APK is the file format Android apps are installed from. People searching for the Juwa APK usually want the Juwa 2.0 app. On 99Sweepstakes our team tells you how to access the app once your login is set up.',
+      },
+      {
+        id: 'juwa-apk-other-sites',
+        question: 'Should I download a Juwa APK from another website?',
+        answer:
+          'We cannot vouch for files from other sites, and they cannot set up a 99Sweepstakes account for you. Only use the app instructions you receive through the contact details listed on 99Sweepstakes.',
+      },
+      {
+        id: 'juwa2-login',
+        question: 'How do I get a Juwa 2.0 login?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number and ask for Juwa 2.0. Our team sets up your login and explains how to access the app.',
+      },
+      {
+        id: 'juwa2-whats-new',
+        question: 'What is new in Juwa 2.0?',
+        answer:
+          'Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games.',
+      },
+      {
+        id: 'juwa2-free-plays',
+        question: 'How are free plays and jackpots won in Juwa 2.0 redeemed?',
+        answer:
+          'Free plays, jackpots and free spins won inside a game are redeemable at a 10% rate, the same as on every game on 99Sweepstakes. For example, $100 won with free play can be cashed out as $10.',
+      },
+    ],
+    guides: ['juwa-777-vs-juwa-2', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
 };

@@ -18,6 +18,14 @@ import { GuideText } from '@/components/guides/guide-text';
 
 const SITE = 'https://99sweepstakes.com';
 
+const dateLabel = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
 interface GameDetailPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -32,12 +40,19 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
   const { slug } = await params;
   const game = getGameBySlug(slug);
   if (!game) return { title: 'Game Not Found | 99Sweepstakes' };
+  const extras = gameExtras[game.slug];
   return buildMetadata({
     path: `/games/${game.slug}`,
     title: game.seoTitle,
     description: game.metaDescription,
-    image: `${SITE}${game.logo}`,
-    imageAlt: game.logoAlt,
+    ...(extras?.ogImage
+      ? {
+          image: `${SITE}${extras.ogImage}`,
+          imageAlt: extras.ogImageAlt ?? game.logoAlt,
+          imageWidth: 1200,
+          imageHeight: 630,
+        }
+      : { image: `${SITE}${game.logo}`, imageAlt: game.logoAlt }),
   });
 }
 
@@ -78,6 +93,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             url: `${SITE}/games/${game.slug}`,
             image: `${SITE}${game.logo}`,
             description: game.metaDescription,
+            ...(extras?.dateModified ? { dateModified: extras.dateModified } : {}),
           }),
         }}
       />
@@ -110,6 +126,11 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             <p className="text-royale-muted mt-3 text-[16px] leading-relaxed sm:text-lg">
               {extras?.intro ?? game.intro}
             </p>
+            {extras?.dateModified && (
+              <p className="text-royale-muted mt-2 text-sm">
+                Updated <time dateTime={extras.dateModified}>{dateLabel(extras.dateModified)}</time>
+              </p>
+            )}
             <a
               href="#get-started"
               className="royale-btn-gold mt-6 w-full max-w-[340px] justify-center py-3.5 text-lg"
@@ -270,9 +291,9 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
               <Link
                 href={`/games/${g.slug}`}
                 className="royale-btn-gold mt-3 justify-center py-2 text-sm"
-                aria-label={`Play ${g.title}`}
               >
                 <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
+                <span className="sr-only"> {g.title}</span>
               </Link>
             </li>
           ))}

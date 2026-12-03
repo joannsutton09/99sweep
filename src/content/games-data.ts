@@ -185,12 +185,12 @@ export const gamesCatalogue: GameDetailItem[] = [
     secondaryKeywords: ['juwa 777 download'],
     seoTitle: 'Juwa Login – Play Juwa 777 Online | 99Sweepstakes',
     metaDescription:
-      'Get your Juwa login on 99Sweepstakes and play the classic Juwa 777 slots and fish games online. 100% first deposit bonus. Sign up now.',
+      'Get your Juwa login on 99Sweepstakes: our team sets up your Juwa 777 account and tells you how to access the game, no unofficial download needed. From $10.',
     description:
       'Play Juwa on 99Sweepstakes: the classic "Fabulous Juwa City" sweepstakes slots and fish games.',
     intro:
       'Need a Juwa login? 99Sweepstakes sets up your account for Juwa, the original "Fabulous Juwa City" platform and a long-time favourite for sweepstakes slots and fish games. Players searching for a Juwa 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
-    aboutHeading: 'Juwa 777: slots and fish games',
+    aboutHeading: 'Juwa login and Juwa 777 access',
     about:
       'Juwa, the original "Fabulous Juwa City" platform, is a long-time favourite for sweepstakes slots and fish games.',
   }),
@@ -203,12 +203,12 @@ export const gamesCatalogue: GameDetailItem[] = [
     secondaryKeywords: [],
     seoTitle: 'Juwa APK – Play Juwa 2.0 Online | 99Sweepstakes',
     metaDescription:
-      'Looking for the Juwa APK? Play Juwa 2.0 on 99Sweepstakes with refreshed slots and fish games and a 100% first deposit bonus. Get started.',
+      'Looking for the Juwa APK? Get Juwa 2.0 app access on 99Sweepstakes: our team sets up your login and app instructions. Refreshed slots and fish games.',
     description:
       'Play Juwa 2.0 on 99Sweepstakes: the refreshed Juwa platform with updated slots and fish games.',
     intro:
       'Searching for the Juwa APK? Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games. Our team can set up your Juwa 2.0 login and tell you how to access the app, so you can deposit from $10 and start playing.',
-    aboutHeading: 'Juwa 2.0 online',
+    aboutHeading: 'Juwa APK and the Juwa 2.0 app',
     about:
       'Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games.',
   }),

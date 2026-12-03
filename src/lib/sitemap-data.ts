@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { gamesCatalogue } from '@/content/games-data';
 import { indexableBlogPosts } from '@/content/blog';
 import { guides } from '@/content/guides';
+import { gameExtras } from '@/content/game-extras';
 
 /**
  * Single source of truth for every sitemap: /sitemap.xml (src/app/sitemap.ts) and the
@@ -28,7 +29,8 @@ export interface SitemapGroup {
   fallbackLastModified: string;
 }
 
-// lastModified is only set where there is a real edit date (blog posts, guides). Stamping every
+// lastModified is only set where there is a real edit date (blog posts, guides, game pages with
+// dated unique copy in game-extras.ts). Stamping every
 // URL with the build time teaches Google to ignore the sitemap's dates.
 function coreRoutes(): Entries {
   return [
@@ -55,6 +57,10 @@ function guidesIndexRoute(): Entries {
 function gameRoutes(): Entries {
   return gamesCatalogue.map((game) => ({
     url: `${SITE_URL}/games/${game.slug}`,
+    // Only game pages with a recorded edit date (unique copy in game-extras.ts) carry a lastmod.
+    ...(gameExtras[game.slug]?.dateModified
+      ? { lastModified: gameExtras[game.slug]?.dateModified }
+      : {}),
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
@@ -81,7 +87,14 @@ function guideRoutes(): Entries {
 
 /** Flat list in the historical /sitemap.xml order. */
 export function allSitemapEntries(): Entries {
-  return [...coreRoutes(), ...gameRoutes(), ...guidesIndexRoute(), ...guideRoutes(), ...blogIndexRoute(), ...postRoutes()];
+  return [
+    ...coreRoutes(),
+    ...gameRoutes(),
+    ...guidesIndexRoute(),
+    ...guideRoutes(),
+    ...blogIndexRoute(),
+    ...postRoutes(),
+  ];
 }
 
 /** Rank Math-style groups for /sitemap_index.xml. */
@@ -92,9 +105,21 @@ export function sitemapGroups(): SitemapGroup[] {
       entries: [...coreRoutes(), ...guidesIndexRoute(), ...blogIndexRoute()],
       fallbackLastModified: CORE_PAGES_LAST_MODIFIED,
     },
-    { file: 'game-sitemap.xml', entries: gameRoutes(), fallbackLastModified: GAME_PAGES_LAST_MODIFIED },
-    { file: 'post-sitemap.xml', entries: postRoutes(), fallbackLastModified: CORE_PAGES_LAST_MODIFIED },
-    { file: 'guide-sitemap.xml', entries: guideRoutes(), fallbackLastModified: CORE_PAGES_LAST_MODIFIED },
+    {
+      file: 'game-sitemap.xml',
+      entries: gameRoutes(),
+      fallbackLastModified: GAME_PAGES_LAST_MODIFIED,
+    },
+    {
+      file: 'post-sitemap.xml',
+      entries: postRoutes(),
+      fallbackLastModified: CORE_PAGES_LAST_MODIFIED,
+    },
+    {
+      file: 'guide-sitemap.xml',
+      entries: guideRoutes(),
+      fallbackLastModified: CORE_PAGES_LAST_MODIFIED,
+    },
   ];
 }
 
