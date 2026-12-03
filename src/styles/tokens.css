@@ -1,0 +1,189 @@
+:root {
+  /* 5.1 Colours — "Arcade Royale" site-wide (bright royal purple, magenta + gold accents) */
+  --bg-base: #481c8f;
+  --bg-deep: #36167a;
+  --bg-input: #36167a;
+  --bg-card-solid: #5826a8;
+  --surface: rgba(88, 38, 168, 0.96);
+  --surface-raised: #6432ba;
+  --surface-input: #36167a;
+  --surface-chip: #6836c0;
+  --surface-overlay: #4b1e94;
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: #8a5fe0;
+  --border-input: #b9a0f0; /* form-field boundary, >= 3:1 vs input bg (WCAG 1.4.11) */
+  --primary: #7b2ff7;
+  --primary-hover: #a173ff;
+  --primary-deep: #6a22e0;
+  --primary-text: #e0d0ff;
+  --accent-magenta: #ff3db8;
+  --magenta-btn: #d31fa6;
+  --gold: #ffd23f;
+  --gold-deep: #e39a12;
+  --accent: #ffd23f;
+  --success: #3ef0a8;
+  --danger: #ef4444;
+  --danger-text: #ffc2c8;
+  --danger-strong: #d62839;
+  --on-gold: #1b0d00;
+  --text-strong: #ffffff;
+  --text-heading: #ffffff;
+  --text-body: #ede6ff;
+  --text-body-strong: #f4efff;
+  --text-muted: #d9ccff;
+  --text-hero-tag: #f4efff;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(90deg, #7c3dff 0%, #e629b8 55%, #ffc52e 100%);
+  --gradient-cta: linear-gradient(135deg, #7b2ff7 0%, #d31fa6 100%);
+  --gradient-banner: linear-gradient(115deg, #6a28ee 0%, #c71a9c 58%, #e0481f 100%);
+  --gradient-gold: linear-gradient(135deg, #ffd45c 0%, #ff9f1c 100%);
+  --gradient-surface: linear-gradient(170deg, #6432ba 0%, #5322a4 100%);
+  --wheel-a: #672eb8;
+  --wheel-b: #481c8f;
+  --gradient-surface-raised: linear-gradient(180deg, #6230b8 0%, #5122a2 100%);
+
+  /* Tint Recipes */
+  --tint-purple-bg: rgba(255, 255, 255, 0.12);
+  --tint-purple-bg-badge: rgba(124, 61, 255, 0.22);
+  --tint-purple-border: rgba(255, 210, 63, 0.5);
+  --tint-purple-border-badge: rgba(155, 112, 255, 0.55);
+  --tint-purple-text: #fff1a8;
+  --tint-purple-badge-text: #c9b6ff;
+
+  --tint-amber-bg: rgba(255, 197, 46, 0.12);
+  --tint-amber-bg-jackpot: rgba(255, 197, 46, 0.16);
+  --tint-amber-bg-promo: rgba(255, 197, 46, 0.16);
+  --tint-amber-border: rgba(255, 197, 46, 0.38);
+  --tint-amber-border-promo: rgba(255, 197, 46, 0.5);
+  --tint-amber-text: #ffc52e;
+
+  --tint-green-bg: rgba(25, 211, 154, 0.12);
+  --tint-green-bg-promo: rgba(25, 211, 154, 0.16);
+  --tint-green-bg-result: rgba(25, 211, 154, 0.14);
+  --tint-green-border: rgba(25, 211, 154, 0.38);
+  --tint-green-border-ring: rgba(25, 211, 154, 0.45);
+  --tint-green-border-promo: rgba(25, 211, 154, 0.5);
+  --tint-green-text: #19d39a;
+
+  --tint-magenta-bg: rgba(230, 41, 184, 0.14);
+  --tint-magenta-border: rgba(230, 41, 184, 0.45);
+  --tint-magenta-text: #ff7ad9;
+
+  --tint-nav-active-bg: rgba(255, 210, 63, 0.18);
+
+  /* 5.3 Radii */
+  --radius-pill: 9999px;
+  --radius-32: 32px;
+  --radius-24: 24px;
+  --radius-20: 20px;
+  --radius-16: 16px;
+  --radius-14: 14px;
+  --radius-12: 12px;
+  --radius-10: 10px;
+  --radius-8: 8px;
+  --radius-6: 6px;
+  --radius-2: 2px;
+
+  /* 5.4 Effects & Shadows */
+  --blur-glass-nav: 14px;
+  --blur-glass-auth: 16px;
+  --shadow-cta-glow: 0 8px 24px rgba(124, 61, 255, 0.5), 0 2px 6px rgba(211, 31, 166, 0.3);
+  --shadow-cta-glow-hover: 0 12px 32px rgba(158, 77, 255, 0.65), 0 4px 12px rgba(230, 41, 184, 0.4);
+  --shadow-gold-glow: 0 8px 26px rgba(255, 197, 46, 0.4);
+  --shadow-magenta-glow: 0 8px 26px rgba(230, 41, 184, 0.4);
+  --shadow-green-glow: 0 8px 22px rgba(25, 211, 154, 0.35);
+  --shadow-green-glow-sm: 0 6px 14px rgba(25, 211, 154, 0.3);
+  --shadow-card: 0 8px 20px rgba(20, 4, 50, 0.3);
+  --shadow-card-hover:
+    0 18px 44px rgba(4, 5, 14, 0.6), 0 0 0 1px rgba(124, 61, 255, 0.55),
+    0 0 32px rgba(124, 61, 255, 0.28);
+  --shadow-hero-card: 0 28px 60px rgba(4, 5, 14, 0.65), 0 0 60px rgba(124, 61, 255, 0.28);
+  --shadow-hero-left: -8px 16px 28px rgba(4, 5, 14, 0.5);
+  --shadow-hero-right: 8px 16px 28px rgba(4, 5, 14, 0.5);
+  --shadow-cta-banner: 0 20px 56px rgba(230, 41, 184, 0.35), 0 0 80px rgba(124, 61, 255, 0.25);
+  --opacity-step-num: 0.7;
+}
+
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-bg-input: var(--bg-input);
+  --color-bg-card-solid: var(--bg-card-solid);
+  --color-surface: var(--surface);
+  --color-surface-input: var(--surface-input);
+  --color-surface-chip: var(--surface-chip);
+  --color-border-default: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-text-strong: var(--text-strong);
+  --color-text-heading: var(--text-heading);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-hero-tag: var(--text-hero-tag);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-magenta: var(--accent-magenta);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-surface-raised: var(--surface-raised);
+  --color-on-gold: var(--on-gold);
+
+  --font-outfit: var(--font-outfit), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
+  --radius-pill: 9999px;
+  --radius-32: 32px;
+  --radius-24: 24px;
+  --radius-20: 20px;
+  --radius-16: 16px;
+  --radius-14: 14px;
+  --radius-12: 12px;
+  --radius-10: 10px;
+  --radius-8: 8px;
+  --radius-6: 6px;
+  --radius-2: 2px;
+}
+
+/* ============================================================
+   "Arcade Royale" palette (v2) — sampled from the 13 game logos.
+   Used by the homepage redesign; other pages can adopt gradually.
+   ============================================================ */
+:root {
+  --royale-midnight: #36167a;
+  --royale-surface: #5322a4;
+  --royale-surface-2: #6432ba;
+  --royale-border: #7a4fd0;
+  --royale-purple: #7b2ff7;
+  --royale-purple-text: #c4a8ff;
+  --royale-magenta: #ff3db8;
+  --royale-gold: #ffd23f;
+  --royale-gold-light: #fff1a8;
+  --royale-gold-deep: #e39a12;
+  --royale-cyan: #22e3ff;
+  --royale-orange: #ff6a1f;
+  --royale-text: #f4efff;
+  --royale-text-muted: #e6dcff;
+  --royale-gradient-gold: linear-gradient(180deg, #fff1a8 0%, #ffc93c 45%, #e39a12 100%);
+  --royale-gradient-brand: linear-gradient(90deg, #7b2ff7 0%, #ff2fa8 55%, #ffc93c 100%);
+  --royale-glow-purple: 0 0 32px rgba(123, 47, 247, 0.45);
+  --royale-glow-gold: 0 0 28px rgba(255, 201, 60, 0.45);
+}
+
+@theme {
+  --color-royale-midnight: #36167a;
+  --color-royale-surface: #5322a4;
+  --color-royale-surface-2: #6432ba;
+  --color-royale-border: #7a4fd0;
+  --color-royale-purple: #7b2ff7;
+  --color-royale-purple-text: #c4a8ff;
+  --color-royale-magenta: #ff3db8;
+  --color-royale-gold: #ffd23f;
+  --color-royale-gold-deep: #e39a12;
+  --color-royale-cyan: #22e3ff;
+  --color-royale-orange: #ff6a1f;
+  --color-royale-text: #f4efff;
+  --color-royale-muted: #e6dcff;
+}

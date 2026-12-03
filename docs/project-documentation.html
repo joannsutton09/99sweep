@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>99sweepstakes.com — Complete Project Documentation</title>
+  <style>
+    :root {
+      --bg-void: #0f0720;
+      --bg-base: #190b33;
+      --bg-elevated: rgba(45, 19, 92, 0.72);
+      --bg-card: rgba(58, 25, 118, 0.56);
+      --bg-card-hover: rgba(74, 34, 146, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(161, 115, 255, 0.42);
+      --primary: #7b2ff7;
+      --primary-light: #a173ff;
+      --magenta: #ff3db8;
+      --gold: #ffd23f;
+      --gold-deep: #ff9f1c;
+      --success: #3ef0a8;
+      --danger: #ef4444;
+      --text-strong: #ffffff;
+      --text-body: #e5dcff;
+      --text-muted: #b7a6e8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glow: 0 20px 50px rgba(8, 2, 20, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(123, 47, 247, 0.28), transparent 65%),
+        radial-gradient(750px 450px at 90% 10%, rgba(255, 61, 184, 0.18), transparent 60%),
+        radial-gradient(800px 600px at 50% 100%, rgba(255, 210, 63, 0.08), transparent 65%),
+        var(--bg-void);
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--magenta), var(--gold));
+      z-index: 1000;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(255, 61, 184, 0.7);
+    }
+
+    /* Ambient Animated Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--primary);
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 340px;
+      height: 340px;
+      background: var(--magenta);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -9s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.12); }
+    }
+
+    /* Layout Shell */
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 20px;
+      border-right: 1px solid var(--border);
+      background: rgba(15, 7, 32, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--magenta));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 8px 22px rgba(123, 47, 247, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-strong);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box input:focus {
+      border-color: var(--primary-light);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.22);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.22s var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-strong);
+      transform: translateX(3px);
+    }
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(123, 47, 247, 0.28), rgba(255, 61, 184, 0.14));
+      border-color: var(--border-strong);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 18px;
+      background: rgba(15, 7, 32, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 18, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 35;
+    }
+    .backdrop.open { display: block; }
+
+    /* Main Content */
+    .main {
+      padding: 40px 48px 96px;
+      max-width: 1060px;
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 40px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(88, 38, 168, 0.55), rgba(45, 16, 94, 0.72));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      margin-bottom: 44px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255, 210, 63, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 210, 63, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 210, 63, 0.35);
+      margin-bottom: 16px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-body);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 7, 32, 0.45);
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Headings & Reveal */
+    .doc-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 28px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary-light);
+      background: rgba(123, 47, 247, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(123, 47, 247, 0.3);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s var(--ease-out), background 0.28s, border-color 0.28s, box-shadow 0.28s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 34px rgba(10, 3, 24, 0.45);
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    /* Code & Inline */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 7, 32, 0.65);
+      color: var(--gold);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    pre {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: #100624;
+      border: 1px solid var(--border);
+      color: #e9e0ff;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    th {
+      padding: 13px 16px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      background: rgba(15, 7, 32, 0.55);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-done {
+      background: rgba(62, 240, 168, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(62, 240, 168, 0.35);
+    }
+    .status-gated {
+      background: rgba(255, 210, 63, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 210, 63, 0.35);
+    }
+
+    /* Filter Tabs & Interactive Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-strong);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--magenta));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(123, 47, 247, 0.38);
+    }
+
+    /* Route Chips */
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .route-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.22s var(--ease-out), border-color 0.22s;
+    }
+    .route-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .route-path {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+    }
+    .route-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* API Inspector */
+    .api-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .api-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .api-tab.active {
+      background: rgba(123, 47, 247, 0.25);
+      border-color: var(--primary-light);
+      color: var(--text-strong);
+    }
+    .api-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: rgba(16, 6, 36, 0.85);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+      animation: fadeSlide 0.28s var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .copy-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .copy-btn:active { transform: scale(0.95); }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s;
+    }
+    .swatch:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .swatch-color {
+      height: 44px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .swatch-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toast & Back to Top */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--magenta));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s var(--ease-out);
+      z-index: 200;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(45, 19, 92, 0.85);
+      backdrop-filter: blur(12px);
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s var(--ease-out);
+      z-index: 90;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #back-to-top:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .mobile-header { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        transform: translateX(-105%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 24px 20px 80px; }
+      .hero { padding: 26px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <header class="mobile-header">
+    <div class="brand" style="padding:0">
+      <div class="brand-mark">99</div>
+      <div>
+        <div class="brand-title">99sweepstakes.com</div>
+        <div class="brand-sub">Architecture Docs</div>
+      </div>
+    </div>
+    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation">Menu</button>
+  </header>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">99</div>
+        <div>
+          <div class="brand-title">99sweepstakes.com</div>
+          <div class="brand-sub">Offline Docs v1.0</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="doc-search" placeholder="Filter sections or routes..." aria-label="Filter documentation" />
+        <span class="search-kbd">/</span>
+      </div>
+
+      <nav aria-label="Documentation sections">
+        <div class="nav-group-label">Overview</div>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#overview">Project Overview <span class="nav-badge">01</span></a></li>
+          <li><a class="nav-link" href="#roadmap">Phased Roadmap <span class="nav-badge">0–9</span></a></li>
+          <li><a class="nav-link" href="#architecture">Directory & Stack <span class="nav-badge">Next 16</span></a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top:16px">Application</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#routes">App Routes <span class="nav-badge">30+</span></a></li>
+          <li><a class="nav-link" href="#api">API Endpoints <span class="nav-badge">6</span></a></li>
+          <li><a class="nav-link" href="#auth-wallet">Auth & Client State <span class="nav-badge">LS</span></a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top:16px">Interactive Pages</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./html/file-explorer.html">File &amp; Canvas Map <span class="nav-badge">195</span></a></li>
+          <li><a class="nav-link" href="./html/database-schema.html">Database &amp; FKs <span class="nav-badge">15</span></a></li>
+          <li><a class="nav-link" href="./html/pdr.html">PDR Master Plan <span class="nav-badge">Doc</span></a></li>
+          <li><a class="nav-link" href="./html/ai-rebuild-prompt.html">AI Rebuild Prompt <span class="nav-badge">Copy</span></a></li>
+        </ul>
+
+        <div class="nav-group-label" style="margin-top:16px">Platform & Ops</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#security">Middleware & Security <span class="nav-badge">CSP</span></a></li>
+          <li><a class="nav-link" href="#database">Supabase Schema <span class="nav-badge">SQL</span></a></li>
+          <li><a class="nav-link" href="#design-tokens">Arcade Royale Tokens <span class="nav-badge">CSS</span></a></li>
+          <li><a class="nav-link" href="#commands">Scripts & Testing <span class="nav-badge">pnpm</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <!-- Hero -->
+      <section class="hero reveal" id="overview">
+        <div class="pill"><span class="pill-dot"></span> Phases 0–8 Complete • Phase 9 Gated</div>
+        <h1>99sweepstakes.com<br />Technical Architecture &amp; System Docs</h1>
+        <p>
+          Complete offline reference for the dark-themed promotional sweepstakes casino platform built with
+          <strong>Next.js 16.3.8</strong> (App Router), <strong>React 19.2.8</strong>, <strong>TypeScript 5</strong>,
+          and <strong>Tailwind CSS v4</strong>. Covers every route, API handler, middleware gate, Supabase migration,
+          and design token in the repository.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;position:relative;z-index:2">
+          <a href="./html/file-explorer.html" style="padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#7b2ff7,#ff3db8);color:#fff;text-decoration:none;font-weight:700;font-size:13px">Open File &amp; Canvas Map (195 Files)</a>
+          <a href="./html/database-schema.html" style="padding:10px 16px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;text-decoration:none;font-weight:700;font-size:13px">Database ER &amp; Foreign Keys</a>
+          <a href="./html/pdr.html" style="padding:10px 16px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;text-decoration:none;font-weight:700;font-size:13px">Read PDR Plan</a>
+          <a href="./html/ai-rebuild-prompt.html" style="padding:10px 16px;border-radius:10px;background:rgba(255,210,63,0.16);border:1px solid rgba(255,210,63,0.4);color:#ffd23f;text-decoration:none;font-weight:700;font-size:13px">AI Rebuild Prompt</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">Next 16.3.8</div>
+            <div class="stat-lbl">App Router + Turbopack</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">6 APIs</div>
+            <div class="stat-lbl">Route Handlers in /api</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">16 Suites</div>
+            <div class="stat-lbl">Vitest + Playwright E2E</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">3 Migrations</div>
+            <div class="stat-lbl">Supabase Postgres SQL</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section class="doc-section reveal" id="roadmap">
+        <div class="section-header">
+          <h2>Phased Delivery Roadmap</h2>
+          <span class="section-tag">README.md</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Milestone</th>
+                <th>Status</th>
+                <th>Key Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 0</strong></td>
+                <td>Foundations</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>Scaffolding, <code>tokens.css</code>, Outfit &amp; Inter typography, layout shell.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 1</strong></td>
+                <td>Design System</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>Token-driven UI library in <code>src/components/ui/</code>, <code>/styleguide</code> route, unit tests.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2</strong></td>
+                <td>Home Page</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>12-section Figma layout, rotated hero cards, live stats ticker, 3D glows.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3</strong></td>
+                <td>Catalogue &amp; Detail</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td><code>/games</code> search &amp; grid, <code>/games/[slug]</code> specs &amp; similar games.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 4</strong></td>
+                <td>Content Pages</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td><code>/free-spin</code> wheel, <code>/affiliates</code> calculator, <code>/about</code>, <code>/blog</code> &amp; <code>/guides</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 5</strong></td>
+                <td>Auth &amp; Accounts</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td><code>/login</code>, <code>/signup</code> (DOB 18+ gate, password meter), <code>/account</code> dashboard.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 6</strong></td>
+                <td>Compliance</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>Cookie banner, geo-gate middleware, 7 draft legal pages (<code>noindex</code>), <code>CLAIMS_REGISTER.md</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 7</strong></td>
+                <td>Polish, A11y &amp; SEO</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>Responsive drawer, dynamic XML sitemaps, <code>robots.txt</code>, <code>llms.txt</code>, JSON-LD.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 8</strong></td>
+                <td>QA &amp; Launch Prep</td>
+                <td><span class="status-pill status-done">Complete</span></td>
+                <td>404/500 boundaries, CSP/HSTS headers, Playwright E2E, <code>DEPLOY.md</code>, <code>RUNBOOK.md</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 9</strong></td>
+                <td>Real Transactions</td>
+                <td><span class="status-pill status-gated">Gated</span></td>
+                <td>Live payment gateways, wallet ledger writes, and cash redemptions pending legal approval.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Directory & Stack -->
+      <section class="doc-section reveal" id="architecture">
+        <div class="section-header">
+          <h2>Directory Architecture &amp; Tech Stack</h2>
+          <span class="section-tag">src/ &amp; root</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>src/app/</code> <span>App Router</span></h3>
+            <p>Houses all page routes, dynamic <code>[slug]</code> pages, XML sitemap route handlers, <code>error.tsx</code> / <code>not-found.tsx</code> boundaries, and 6 REST endpoints under <code>src/app/api/</code>.</p>
+          </div>
+          <div class="card">
+            <h3><code>src/components/</code> <span>UI Modules</span></h3>
+            <p>Organized by domain: <code>ui/</code> (primitives), <code>home/</code>, <code>game/</code>, <code>auth/</code>, <code>affiliate/</code>, <code>blog/</code>, <code>guides/</code>, <code>compliance/</code>, <code>media-kit/</code>, <code>layout/</code>, and <code>seo/</code>.</p>
+          </div>
+          <div class="card">
+            <h3><code>src/content/</code> &amp; <code>src/data/</code> <span>Static CMS</span></h3>
+            <p>Strongly typed TypeScript content modules: <code>games-data.ts</code>, <code>home-games.ts</code>, <code>blog.ts</code>, <code>guides.ts</code>, <code>faqs.ts</code>, <code>legal-documents.ts</code>, <code>nav.ts</code>, <code>seo.ts</code>, and <code>media-kit.ts</code>.</p>
+          </div>
+          <div class="card">
+            <h3><code>src/lib/</code> &amp; <code>src/config/</code> <span>Core Logic</span></h3>
+            <p>Client auth (<code>auth-client.ts</code>), Zod schemas (<code>auth-schemas.ts</code>), game queries (<code>games.ts</code>), spin engine (<code>spin-engine.ts</code>), wallet ledger (<code>wallet-ledger.ts</code>), and geo config (<code>restricted-states.ts</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Routes Explorer -->
+      <section class="doc-section reveal" id="routes">
+        <div class="section-header">
+          <h2>Interactive Route Explorer</h2>
+          <span class="section-tag">src/app/*</span>
+        </div>
+        <div class="filter-bar" id="route-filters">
+          <button class="filter-btn active" data-filter="all">All Routes</button>
+          <button class="filter-btn" data-filter="marketing">Marketing &amp; Content</button>
+          <button class="filter-btn" data-filter="catalogue">Games</button>
+          <button class="filter-btn" data-filter="auth">Auth &amp; Account</button>
+          <button class="filter-btn" data-filter="legal">Compliance &amp; Legal</button>
+          <button class="filter-btn" data-filter="seo">SEO &amp; Media Kit</button>
+        </div>
+        <div class="route-grid" id="route-grid">
+          <div class="route-card" data-cat="marketing"><div class="route-path">/</div><div class="route-meta">12-section Royale home page</div></div>
+          <div class="route-card" data-cat="catalogue"><div class="route-path">/games</div><div class="route-meta">Searchable 4-column game catalogue</div></div>
+          <div class="route-card" data-cat="catalogue"><div class="route-path">/games/[slug]</div><div class="route-meta">Game detail, specs table &amp; similar games</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/free-spin</div><div class="route-meta">Interactive daily prize spin wheel</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/rules</div><div class="route-meta">100-50 &amp; No Bonus house rules</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/affiliates</div><div class="route-meta">Earnings calculator &amp; lead modal</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/blog &amp; /blog/[slug]</div><div class="route-meta">Editorial posts &amp; featured banner</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/guides &amp; /guides/[slug]</div><div class="route-meta">Player how-to guides</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/about &amp; /contact</div><div class="route-meta">Brand story &amp; support info</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/author/olivia-jane-parker</div><div class="route-meta">Author profile &amp; bio</div></div>
+          <div class="route-card" data-cat="marketing"><div class="route-path">/styleguide</div><div class="route-meta">Design system token showcase</div></div>
+          <div class="route-card" data-cat="auth"><div class="route-path">/login</div><div class="route-meta">Email/password sign-in (Zod validated)</div></div>
+          <div class="route-card" data-cat="auth"><div class="route-path">/signup</div><div class="route-meta">Registration with 18+ DOB &amp; password meter</div></div>
+          <div class="route-card" data-cat="auth"><div class="route-path">/forgot-password</div><div class="route-meta">Password recovery flow</div></div>
+          <div class="route-card" data-cat="auth"><div class="route-path">/verify-email</div><div class="route-meta">Email verification prompt</div></div>
+          <div class="route-card" data-cat="auth"><div class="route-path">/account</div><div class="route-meta">Player dashboard (Favorites, Store, Redeem, History)</div></div>
+          <div class="route-card" data-cat="legal"><div class="route-path">/privacy &amp; /terms</div><div class="route-meta">Draft legal pages (noindex)</div></div>
+          <div class="route-card" data-cat="legal"><div class="route-path">/sweepstakes-rules</div><div class="route-meta">Official promotional sweepstakes rules</div></div>
+          <div class="route-card" data-cat="legal"><div class="route-path">/responsible-gaming</div><div class="route-meta">Player limits &amp; help resources</div></div>
+          <div class="route-card" data-cat="legal"><div class="route-path">/game-fairness &amp; /rng-certification</div><div class="route-meta">RNG &amp; fairness disclosures</div></div>
+          <div class="route-card" data-cat="legal"><div class="route-path">/impressum &amp; /not-available</div><div class="route-meta">Company info &amp; geo-restricted fallback</div></div>
+          <div class="route-card" data-cat="seo"><div class="route-path">/media-kit &amp; /media-kit/tracker</div><div class="route-meta">Cookie-gated press &amp; brand kit</div></div>
+          <div class="route-card" data-cat="seo"><div class="route-path">/media-kit-access &amp; .json</div><div class="route-meta">Access gate &amp; JSON feed</div></div>
+          <div class="route-card" data-cat="seo"><div class="route-path">/sitemap_index.xml &amp; sub-sitemaps</div><div class="route-meta">Page, game, guide &amp; post XML sitemaps</div></div>
+          <div class="route-card" data-cat="seo"><div class="route-path">/robots.txt &amp; /llms.txt</div><div class="route-meta">Crawler directives &amp; LLM index</div></div>
+        </div>
+      </section>
+
+      <!-- API Endpoints -->
+      <section class="doc-section reveal" id="api">
+        <div class="section-header">
+          <h2>Backend API Route Handlers</h2>
+          <span class="section-tag">src/app/api/*</span>
+        </div>
+        <div class="api-tabs" id="api-tabs">
+          <button class="api-tab active" data-api="wallet">GET /api/wallet</button>
+          <button class="api-tab" data-api="spin">POST /api/spin</button>
+          <button class="api-tab" data-api="purchase">POST /api/purchase</button>
+          <button class="api-tab" data-api="redeem">POST /api/redeem</button>
+          <button class="api-tab" data-api="lead">POST /api/lead</button>
+          <button class="api-tab" data-api="mediakit">POST /api/media-kit-access</button>
+        </div>
+        <div class="api-panel">
+          <button class="copy-btn" id="copy-api-btn">Copy JSON</button>
+          <div id="api-desc" style="font-size:13.5px;color:var(--text-body);margin-bottom:12px;padding-right:90px;"></div>
+          <pre id="api-code"></pre>
+        </div>
+      </section>
+
+      <!-- Auth & Client State -->
+      <section class="doc-section reveal" id="auth-wallet">
+        <div class="section-header">
+          <h2>Auth &amp; Client-Side State</h2>
+          <span class="section-tag">localStorage + useSyncExternalStore</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Authentication (<code>src/lib/auth-client.ts</code>)</h3>
+            <p>
+              Uses React's <code>useSyncExternalStore</code> subscribed to <code>storage</code> and custom
+              <code>auth-changed</code> events. Stores the active player session in <code>localStorage</code>
+              under <code>99_current_user</code> with default welcome balances (<code>500 GC</code> + <code>5 SC</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Wallet &amp; Favorites (<code>src/app/account/page.tsx</code>)</h3>
+            <p>
+              Reads <code>99_favorites</code>, <code>99s_user_wallet</code>, and <code>99s_user_ledger</code> from
+              <code>localStorage</code>. Renders a 4-tab dashboard (<strong>Favorites</strong>, <strong>Store</strong>,
+              <strong>Redeem</strong>, and <strong>History</strong>) backed by <code>src/lib/wallet-ledger.ts</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middleware & Security -->
+      <section class="doc-section reveal" id="security">
+        <div class="section-header">
+          <h2>Middleware, Geo-Gating &amp; Security Headers</h2>
+          <span class="section-tag">middleware.ts &amp; next.config.ts</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Edge Middleware (<code>src/middleware.ts</code>)</h3>
+            <p>
+              1. <strong>Media Kit Gate</strong>: Protects <code>/media-kit*</code> via <code>MK_COOKIE</code> token validation.<br />
+              2. <strong>Geo-Gating</strong>: Reads <code>x-vercel-ip-country-region</code> (or <code>?simulated_region=</code>) against <code>restrictedStates</code> in <code>src/config/restricted-states.ts</code> and rewrites restricted visitors to <code>/not-available</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Security &amp; Redirects (<code>next.config.ts</code>)</h3>
+            <p>
+              Enforces <code>Strict-Transport-Security</code>, <code>X-Frame-Options: DENY</code>,
+              <code>X-Content-Type-Options: nosniff</code>, <code>Permissions-Policy</code>, and a strict
+              <code>Content-Security-Policy</code>. Also manages 301 redirects for legacy game and blog slugs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supabase Schema -->
+      <section class="doc-section reveal" id="database">
+        <div class="section-header">
+          <h2>Supabase PostgreSQL Schema</h2>
+          <span class="section-tag">supabase/migrations/</span>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Games Tables</h3>
+            <p><code>games</code>, <code>game_features</code>, <code>game_specs</code>, and <code>game_similar</code> with RTP, volatility, min/max SC bets, and sort ordering.</p>
+          </div>
+          <div class="card">
+            <h3>Users &amp; Compliance</h3>
+            <p><code>profiles</code> (extends <code>auth.users</code> with DOB &amp; state), <code>favorites</code>, <code>consents</code> (audit trail), <code>affiliate_leads</code>, and <code>legal_documents</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Phase 9 Financial</h3>
+            <p><code>wallets</code> (GC + unplayed/redeemable SC), append-only <code>ledger_entries</code> with idempotency keys, <code>daily_spins</code>, and <code>coin_packages</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Design Tokens -->
+      <section class="doc-section reveal" id="design-tokens">
+        <div class="section-header">
+          <h2>Arcade Royale Design Tokens</h2>
+          <span class="section-tag">src/styles/tokens.css (Click to copy)</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch" data-copy="#481c8f">
+            <div class="swatch-color" style="background:#481c8f"></div>
+            <div class="swatch-name">--bg-base</div>
+            <div class="swatch-hex">#481c8f</div>
+          </div>
+          <div class="swatch" data-copy="#36167a">
+            <div class="swatch-color" style="background:#36167a"></div>
+            <div class="swatch-name">--bg-deep</div>
+            <div class="swatch-hex">#36167a</div>
+          </div>
+          <div class="swatch" data-copy="#7b2ff7">
+            <div class="swatch-color" style="background:#7b2ff7"></div>
+            <div class="swatch-name">--primary</div>
+            <div class="swatch-hex">#7b2ff7</div>
+          </div>
+          <div class="swatch" data-copy="#ff3db8">
+            <div class="swatch-color" style="background:#ff3db8"></div>
+            <div class="swatch-name">--accent-magenta</div>
+            <div class="swatch-hex">#ff3db8</div>
+          </div>
+          <div class="swatch" data-copy="#ffd23f">
+            <div class="swatch-color" style="background:#ffd23f"></div>
+            <div class="swatch-name">--gold</div>
+            <div class="swatch-hex">#ffd23f</div>
+          </div>
+          <div class="swatch" data-copy="#3ef0a8">
+            <div class="swatch-color" style="background:#3ef0a8"></div>
+            <div class="swatch-name">--success</div>
+            <div class="swatch-hex">#3ef0a8</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Commands -->
+      <section class="doc-section reveal" id="commands">
+        <div class="section-header">
+          <h2>Development, Testing &amp; Build Scripts</h2>
+          <span class="section-tag">package.json</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Underlying Script</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>pnpm dev</code></td>
+                <td><code>next dev</code></td>
+                <td>Starts local Next.js 16 dev server at <code>localhost:3000</code>.</td>
+              </tr>
+              <tr>
+                <td><code>pnpm build</code></td>
+                <td><code>node scripts/build-media-kit-zip.mjs &amp;&amp; next build</code></td>
+                <td>Packages media-kit ZIPs and builds production bundle.</td>
+              </tr>
+              <tr>
+                <td><code>pnpm lint</code></td>
+                <td><code>eslint .</code></td>
+                <td>Runs ESLint 9 with <code>eslint-config-next</code>.</td>
+              </tr>
+              <tr>
+                <td><code>pnpm typecheck</code></td>
+                <td><code>tsc --noEmit</code></td>
+                <td>Strict TypeScript 5 type verification.</td>
+              </tr>
+              <tr>
+                <td><code>pnpm test</code></td>
+                <td><code>vitest run</code></td>
+                <td>Executes Vitest unit &amp; component test suites in <code>src/__tests__/</code>.</td>
+              </tr>
+              <tr>
+                <td><code>pnpm test:e2e</code></td>
+                <td><code>playwright test</code></td>
+                <td>Runs Playwright end-to-end browser tests in <code>e2e/</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast">Copied to clipboard</div>
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      // 1. Scroll Progress & Back-to-Top
+      const progress = document.getElementById('scroll-progress');
+      const backBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progress.style.width = pct + '%';
+        backBtn.classList.toggle('visible', scrollTop > 360);
+      }, { passive: true });
+      backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // 2. Mobile Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+      const menuToggle = document.getElementById('menu-toggle');
+      const closeDrawer = () => {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      };
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 960) closeDrawer();
+        });
+      });
+
+      // 3. Reveal on Scroll & Active Nav Tracking
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach((el) => revealObs.observe(el));
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((l) => l.classList.remove('active'));
+            const active = document.querySelector('.nav-link[href="#' + entry.target.id + '"]');
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      sections.forEach((sec) => navObs.observe(sec));
+
+      // 4. Route Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const routeCards = document.querySelectorAll('.route-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.filter;
+          routeCards.forEach((card) => {
+            const show = cat === 'all' || card.dataset.cat === cat;
+            card.style.display = show ? 'block' : 'none';
+          });
+        });
+      });
+
+      // 5. Quick Search Filter (with '/' shortcut)
+      const searchInput = document.getElementById('doc-search');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        routeCards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = !q || text.includes(q) ? 'block' : 'none';
+        });
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          const text = link.textContent.toLowerCase();
+          link.parentElement.style.display = !q || text.includes(q) ? 'block' : 'none';
+        });
+      });
+
+      // 6. API Inspector
+      const apiData = {
+        wallet: {
+          desc: 'Returns demo/initial dual-currency balances and redemption rules.',
+          json: {
+            goldCoins: 500,
+            sweepsCoins: 5,
+            sweepsCoinsUnplayed: 5,
+            sweepsCoinsRedeemable: 0,
+            minRedemptionSc: 20.0,
+            playthroughRequired: '1x'
+          }
+        },
+        spin: {
+          desc: 'Performs server-side weighted random prize selection from SPIN_PRIZES with a 24h cooldown.',
+          json: {
+            success: true,
+            prize: { id: 'sample', label: 'Daily Spin Reward', weight: 10 },
+            cooldownUntil: '2026-12-03T19:42:00.000Z',
+            serverTimestamp: '2026-12-02T19:42:00.000Z'
+          }
+        },
+        purchase: {
+          desc: 'Validates packageId against COIN_PACKAGES and returns simulated order & coin credits.',
+          json: {
+            success: true,
+            orderId: 'ord_k9x2m1a',
+            goldCoinsCredited: 10000,
+            freeSweepsCoinsCredited: 10,
+            status: 'completed'
+          }
+        },
+        redeem: {
+          desc: 'Validates minimum 20.00 SC, payout method (cash_app, crypto_usdt, crypto_btc, bank_transfer), and destination.',
+          json: {
+            success: true,
+            redemptionId: 'rdm_7p4q9z2',
+            status: 'pending',
+            amountSC: 25,
+            method: 'cash_app',
+            estimatedProcessing: 'Under 24 Hours'
+          }
+        },
+        lead: {
+          desc: 'Zod-validates WhatsApp number and optional game ID from homeGames, logging leads server-side.',
+          json: { ok: true }
+        },
+        mediakit: {
+          desc: 'Validates media-kit access password and sets the MK_COOKIE session for /media-kit routes.',
+          json: { ok: true, redirect: '/media-kit' }
+        }
+      };
+
+      const apiDesc = document.getElementById('api-desc');
+      const apiCode = document.getElementById('api-code');
+      const apiTabs = document.querySelectorAll('.api-tab');
+      let currentApiJson = '';
+
+      function renderApi(key) {
+        const item = apiData[key];
+        apiDesc.textContent = item.desc;
+        currentApiJson = JSON.stringify(item.json, null, 2);
+        apiCode.textContent = currentApiJson;
+      }
+      renderApi('wallet');
+
+      apiTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          apiTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderApi(tab.dataset.api);
+        });
+      });
+
+      // 7. Copy to Clipboard & Toast
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      document.getElementById('copy-api-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(currentApiJson);
+        showToast('API response JSON copied!');
+      });
+
+      document.querySelectorAll('.swatch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const val = sw.dataset.copy;
+          navigator.clipboard?.writeText(val);
+          showToast('Copied ' + val);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

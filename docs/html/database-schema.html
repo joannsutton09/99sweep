@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Schema &amp; Foreign Key Canvas — 99sweepstakes.com</title>
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .db-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      gap: 16px;
+      height: calc(100vh - 70px);
+      padding: 16px;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: rgba(25, 11, 51, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 7, 32, 0.55);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .table-list { flex: 1; overflow-y: auto; padding: 10px; }
+    .tbl-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 5px;
+      transition: all 0.18s;
+    }
+    .tbl-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .tbl-item.active {
+      background: linear-gradient(90deg, rgba(123, 47, 247, 0.35), rgba(255, 61, 184, 0.15));
+      border-color: var(--border-strong);
+    }
+    .tbl-name { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff; }
+    .tbl-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      background: radial-gradient(circle at center, rgba(88, 38, 168, 0.22), rgba(15, 7, 32, 0.92));
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+    .insp-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .insp-box { padding: 13px; border-radius: 12px; background: rgba(15, 7, 32, 0.55); border: 1px solid var(--border); }
+    .insp-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; }
+    .fk-chip {
+      display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #fff;
+      font-family: var(--font-mono); font-size: 12px; cursor: pointer; margin-bottom: 6px;
+      transition: all 0.18s;
+    }
+    .fk-chip:hover { border-color: var(--gold); transform: translateX(3px); }
+
+    @media (max-width: 1100px) {
+      .db-shell { grid-template-columns: 1fr; height: auto; }
+      .canvas-wrap { min-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="../project-documentation.html">
+      <div class="brand-mark">99</div>
+      <span>99sweepstakes.com Docs</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="topbar-link" href="../project-documentation.html">Overview</a>
+      <a class="topbar-link" href="./file-explorer.html">File &amp; Canvas Map</a>
+      <a class="topbar-link active" href="./database-schema.html">Database &amp; FKs</a>
+      <a class="topbar-link" href="./pdr.html">PDR Plan</a>
+      <a class="topbar-link" href="./ai-rebuild-prompt.html">AI Rebuild Prompt</a>
+    </nav>
+  </header>
+
+  <div class="db-shell">
+    <aside class="panel">
+      <div class="panel-head">
+        <span>SQL Tables</span>
+        <span id="tbl-count" style="font-family:var(--font-mono);font-size:12px;color:var(--gold)">0</span>
+      </div>
+      <div class="table-list" id="tbl-list"></div>
+    </aside>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span>Entity-Relationship &amp; Foreign Key Canvas</span>
+        <span style="font-size:11.5px;color:var(--text-muted)">Click any table node • Emerald = Outbound FK • Gold = Inbound FK</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="db-canvas"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head"><span>Table &amp; Foreign Key Inspector</span></div>
+      <div class="insp-body" id="db-inspector"></div>
+    </aside>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const tables = (window.__PROJECT_DATA__ && window.__PROJECT_DATA__.tables) || [];
+      // Add virtual auth.users node for Supabase Auth references
+      const allTables = [
+        { name: 'auth.users', file: 'Supabase Managed Auth', columnCount: 0, foreignKeys: [], referencedBy: [] },
+        ...tables
+      ];
+      const tblMap = new Map(allTables.map((t) => [t.name, t]));
+      tables.forEach((t) => {
+        t.foreignKeys.forEach((fk) => {
+          if (fk.referencesTable === 'auth.users') {
+            tblMap.get('auth.users').referencedBy.push({
+              table: t.name,
+              column: fk.column,
+              referencesColumn: fk.referencesColumn
+            });
+          }
+        });
+      });
+
+      let selected = 'games';
+      const listEl = document.getElementById('tbl-list');
+      document.getElementById('tbl-count').textContent = allTables.length;
+
+      function renderList() {
+        listEl.innerHTML = '';
+        allTables.forEach((t) => {
+          const div = document.createElement('div');
+          div.className = 'tbl-item' + (t.name === selected ? ' active' : '');
+          div.innerHTML =
+            '<div class="tbl-name">' + t.name + '</div>' +
+            '<div class="tbl-sub">' + (t.columnCount ? t.columnCount + ' cols • ' : '') + '→' + t.foreignKeys.length + ' FK / ←' + t.referencedBy.length + ' Ref</div>';
+          div.addEventListener('click', () => selectTable(t.name));
+          listEl.appendChild(div);
+        });
+      }
+
+      function renderInspector() {
+        const t = tblMap.get(selected);
+        const el = document.getElementById('db-inspector');
+        if (!t) return;
+
+        const outHtml = t.foreignKeys.length
+          ? t.foreignKeys.map((fk) =>
+              '<button class="fk-chip" data-tbl="' + fk.referencesTable + '">' +
+              '<span style="color:#3ef0a8">→ ' + fk.referencesTable + '.' + fk.referencesColumn + '</span>' +
+              '<div style="font-size:11px;color:var(--text-muted)">via column: ' + fk.column + '</div>' +
+              '</button>'
+            ).join('')
+          : '<span style="font-size:12px;color:var(--text-muted)">No outbound foreign keys</span>';
+
+        const inHtml = t.referencedBy.length
+          ? t.referencedBy.map((ref) =>
+              '<button class="fk-chip" data-tbl="' + ref.table + '">' +
+              '<span style="color:#ffd23f">← ' + ref.table + '.' + ref.column + '</span>' +
+              '<div style="font-size:11px;color:var(--text-muted)">references: ' + selected + '.' + ref.referencesColumn + '</div>' +
+              '</button>'
+            ).join('')
+          : '<span style="font-size:12px;color:var(--text-muted)">Not referenced by other tables</span>';
+
+        el.innerHTML =
+          '<div class="insp-box">' +
+          '<div class="insp-label">Table Name</div>' +
+          '<div style="font-family:var(--font-mono);font-size:15px;font-weight:800;color:#fff">' + t.name + '</div>' +
+          '<div style="font-size:12px;color:var(--text-muted);margin-top:4px">Source: ' + t.file + '</div>' +
+          '</div>' +
+          '<div class="insp-box"><div class="insp-label" style="color:#3ef0a8">Outbound Foreign Keys (' + t.foreignKeys.length + ')</div>' + outHtml + '</div>' +
+          '<div class="insp-box"><div class="insp-label" style="color:#ffd23f">Inbound References (' + t.referencedBy.length + ')</div>' + inHtml + '</div>';
+
+        el.querySelectorAll('[data-tbl]').forEach((btn) => {
+          btn.addEventListener('click', () => selectTable(btn.dataset.tbl));
+        });
+      }
+
+      // Canvas
+      const canvas = document.getElementById('db-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 800, height = 600;
+      const positions = new Map();
+
+      function layout() {
+        const cx = width / 2, cy = height / 2;
+        const rx = Math.min(width * 0.37, 310);
+        const ry = Math.min(height * 0.37, 230);
+        allTables.forEach((t, i) => {
+          if (t.name === 'auth.users') {
+            positions.set(t.name, { x: cx, y: cy });
+          } else {
+            const angle = ((i - 1) / Math.max(allTables.length - 1, 1)) * Math.PI * 2 - Math.PI / 2;
+            positions.set(t.name, { x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry });
+          }
+        });
+      }
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        width = r.width;
+        height = r.height;
+        canvas.width = width * window.devicePixelRatio;
+        canvas.height = height * window.devicePixelRatio;
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+        layout();
+        draw();
+      }
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const sel = tblMap.get(selected);
+        const outSet = new Set((sel?.foreignKeys || []).map((f) => f.referencesTable));
+        const inSet = new Set((sel?.referencedBy || []).map((r) => r.table));
+
+        // Edges
+        allTables.forEach((t) => {
+          const p1 = positions.get(t.name);
+          t.foreignKeys.forEach((fk) => {
+            const p2 = positions.get(fk.referencesTable);
+            if (!p1 || !p2) return;
+            const isOut = t.name === selected;
+            const isIn = fk.referencesTable === selected;
+            ctx.strokeStyle = isOut ? '#3ef0a8' : isIn ? '#ffd23f' : 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = isOut || isIn ? 2.2 : 1;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          });
+        });
+
+        // Nodes
+        allTables.forEach((t) => {
+          const p = positions.get(t.name);
+          const isSel = t.name === selected;
+          const isOut = outSet.has(t.name);
+          const isIn = inSet.has(t.name);
+          const w = 128, h = 34;
+
+          ctx.fillStyle = isSel ? '#ff3db8' : isOut ? '#14533e' : isIn ? '#6b4f0b' : 'rgba(58, 25, 118, 0.9)';
+          ctx.strokeStyle = isSel ? '#fff' : isOut ? '#3ef0a8' : isIn ? '#ffd23f' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = isSel ? 2.2 : 1.2;
+          ctx.beginPath();
+          ctx.roundRect(p.x - w / 2, p.y - h / 2, w, h, 9);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff';
+          ctx.font = '700 11.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(t.name, p.x, p.y);
+        });
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        for (const t of allTables) {
+          const p = positions.get(t.name);
+          if (Math.abs(x - p.x) <= 64 && Math.abs(y - p.y) <= 17) {
+            selectTable(t.name);
+            break;
+          }
+        }
+      });
+
+      function selectTable(name) {
+        selected = name;
+        renderList();
+        renderInspector();
+        draw();
+      }
+
+      resize();
+      renderList();
+      renderInspector();
+    })();
+  </script>
+</body>
+</html>

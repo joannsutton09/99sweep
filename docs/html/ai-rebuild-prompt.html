@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete AI Rebuild Prompt — 99sweepstakes.com</title>
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .prompt-wrap {
+      position: relative;
+      background: #100624;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(8, 2, 20, 0.55);
+    }
+    .prompt-pre {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #ede6ff;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="../project-documentation.html">
+      <div class="brand-mark">99</div>
+      <span>99sweepstakes.com Docs</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="topbar-link" href="../project-documentation.html">Overview</a>
+      <a class="topbar-link" href="./file-explorer.html">File &amp; Canvas Map</a>
+      <a class="topbar-link" href="./database-schema.html">Database &amp; FKs</a>
+      <a class="topbar-link" href="./pdr.html">PDR Plan</a>
+      <a class="topbar-link active" href="./ai-rebuild-prompt.html">AI Rebuild Prompt</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner reveal">
+      <div class="pill">Zero-Gap Master Specification</div>
+      <h1>Complete AI Rebuild Prompt</h1>
+      <p>
+        Give this single prompt to any AI coding assistant to scaffold and build the exact <strong>99sweepstakes.com</strong>
+        platform—including UI/UX, Arcade Royale design tokens, all routes, backend API handlers, Supabase SQL schema &amp; foreign keys,
+        middleware, security headers, SEO, and testing suites.
+      </p>
+    </section>
+
+    <div class="toolbar reveal">
+      <span style="font-size:13px;color:var(--text-muted)">Click to copy the full specification below:</span>
+      <button class="btn" id="copy-master">Copy Full Master Prompt</button>
+    </div>
+
+    <div class="prompt-wrap reveal">
+      <pre class="prompt-pre" id="master-prompt">Build the complete "99sweepstakes.com" web application — a dark-themed, high-performance promotional sweepstakes casino marketing, game catalogue, and player platform.
+
+======================================================================
+1. TECH STACK & TOOLING
+======================================================================
+- Framework: Next.js 16 (App Router, Turbopack, React 19, reactStrictMode: true, poweredByHeader: false)
+- Language: TypeScript 5 (Strict Mode)
+- Styling: Tailwind CSS v4 + CSS custom properties in `src/styles/tokens.css`
+- Typography: Google Fonts via `next/font` — `Outfit` (weights 400-900) for headings & `Inter` (weights 400-800) for body
+- Validation: Zod v4 (`zod`) for client and server schemas
+- Icons: `lucide-react`, Utilities: `clsx`, `tailwind-merge`
+- Database/Auth Target: Supabase PostgreSQL (SQL migrations in `supabase/migrations/` + `seed.sql`)
+- Quality Gates: ESLint 9 (`eslint-config-next`), Prettier (`prettier-plugin-tailwindcss`), Vitest + React Testing Library (`src/__tests__/`), Playwright E2E (`e2e/`)
+- Package Manager: pnpm (`dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `format`)
+
+======================================================================
+2. UI / UX & "ARCADE ROYALE" DESIGN SYSTEM (`src/styles/tokens.css`)
+======================================================================
+- Color Tokens:
+  --bg-base: #481c8f; --bg-deep: #36167a; --bg-input: #36167a; --bg-card-solid: #5826a8;
+  --surface: rgba(88, 38, 168, 0.96); --surface-raised: #6432ba; --surface-chip: #6836c0;
+  --border: rgba(255, 255, 255, 0.16); --border-strong: #8a5fe0; --border-input: #b9a0f0 (WCAG 1.4.11 >= 3:1 contrast);
+  --primary: #7b2ff7; --primary-hover: #a173ff; --primary-deep: #6a22e0;
+  --accent-magenta: #ff3db8; --magenta-btn: #d31fa6;
+  --gold: #ffd23f; --gold-deep: #e39a12; --accent: #ffd23f; --on-gold: #1b0d00;
+  --success: #3ef0a8; --danger: #ef4444; --danger-text: #ffc2c8;
+  --text-strong: #ffffff; --text-body: #ede6ff; --text-muted: #d9ccff;
+- Gradients:
+  --gradient-brand: linear-gradient(90deg, #7c3dff 0%, #e629b8 55%, #ffc52e 100%);
+  --gradient-cta: linear-gradient(135deg, #7b2ff7 0%, #d31fa6 100%);
+  --gradient-gold: linear-gradient(135deg, #ffd45c 0%, #ff9f1c 100%);
+  --gradient-surface: linear-gradient(170deg, #6432ba 0%, #5322a4 100%);
+- Core UI Primitives (`src/components/ui/`):
+  Accordion, Badge, Breadcrumbs, Button, Calculator, CtaBanner, FeatureBullet, FeatureCard, FeatureImage, FilterTabs, GlassCard, GlowBackground (with auth/hero spotlight variants), HighlightIcon, Logo, MetricCard, Pagination, Pill, PromoCard, SearchInput, SectionHeader, SpecTable, SpinWheel (500px interactive wheel), StarRating, StatPill, StepCard, TestimonialCard.
+- Layout Shell (`src/components/layout/`):
+  Sticky Navbar (responsive mobile drawer 360px-1440px, nav links from `src/content/nav.ts`: Home, All Games, Game Rules, Free Spin, Blog, About 99Sweepstakes, Affiliates + Sign In / Join buttons) and Footer.
+
+======================================================================
+3. COMPLETE APPLICATION ROUTES (`src/app/`)
+======================================================================
+- Marketing & Content:
+  `/` (12-section Royale Home Page with rotated hero cards, live stats ticker, 3D glows, WhatsApp lead form)
+  `/games` (Searchable 4-column game grid using `GamesCatalogueView` + `PlayModal` + `ItemList` JSON-LD)
+  `/games/[slug]` (Game detail page: H1, intro, specs table, house rules summary, similar games)
+  `/rules` (100-50 Rule & No Bonus Rule)
+  `/free-spin` (Interactive 500px SpinWheel + `win-chime.ts` audio + 24h cooldown)
+  `/affiliates` (Earnings calculator + `AffiliateLeadModal`)
+  `/blog` & `/blog/[slug]` (Blog listing with featured post banner + article pages)
+  `/guides` & `/guides/[slug]` (Player guides)
+  `/about`, `/contact`, `/author/olivia-jane-parker`, `/styleguide`
+- Auth & Player Account:
+  `/login`, `/signup` (4-level `PasswordStrength` meter + 18+ DOB gate), `/forgot-password`, `/verify-email`
+  `/account` (Protected/client player dashboard with tabs: Favorites, Store, Redeem, History)
+- Compliance & Legal (`noindex`, "Draft – Pending Legal Review" banner):
+  `/privacy`, `/terms`, `/responsible-gaming`, `/sweepstakes-rules`, `/game-fairness`, `/rng-certification`, `/impressum`, `/not-available`
+  Plus `CookieConsentBanner` in root layout.
+- Media Kit (Cookie-gated):
+  `/media-kit`, `/media-kit/tracker`, `/media-kit-access`, `/media-kit.json`
+- SEO & Error Boundaries:
+  `/sitemap.ts`, `/sitemap_index.xml`, `/page-sitemap.xml`, `/game-sitemap.xml`, `/guide-sitemap.xml`, `/post-sitemap.xml`, `/robots.ts`, `/llms.txt`, `error.tsx`, `not-found.tsx`.
+
+======================================================================
+4. BACKEND API ROUTE HANDLERS (`src/app/api/`)
+======================================================================
+1. `GET /api/wallet`: Returns `{ goldCoins: 500, sweepsCoins: 5, sweepsCoinsUnplayed: 5, sweepsCoinsRedeemable: 0, minRedemptionSc: 20.0, playthroughRequired: '1x' }`.
+2. `POST /api/spin`: Server-side weighted random selection from `SPIN_PRIZES` (`src/lib/spin-engine.ts`), returns `{ success, prize, cooldownUntil (+24h), serverTimestamp }`.
+3. `POST /api/purchase`: Validates `packageId` against `COIN_PACKAGES` (`src/lib/wallet-ledger.ts`), returns `{ success, orderId, package, goldCoinsCredited, freeSweepsCoinsCredited, status: 'completed' }`.
+4. `POST /api/redeem`: Validates `amountSC >= 20.0`, `method` in `['cash_app', 'crypto_usdt', 'crypto_btc', 'bank_transfer']`, and `destinationAccount` (min 3 chars), returns `{ success, redemptionId, status: 'pending', estimatedProcessing: 'Under 24 Hours' }`.
+5. `POST /api/lead`: Zod-validates `whatsapp` (`^\+?[0-9 ()-]{7,20}$`) and optional `game` enum from `homeGames`, logs server-side, returns `{ ok: true }`.
+6. `POST /api/media-kit-access`: Validates access token/password and sets `MK_COOKIE` for `/media-kit*`.
+
+======================================================================
+5. CLIENT STATE & AUTH (`src/lib/`)
+======================================================================
+- `src/lib/auth-client.ts`: `useAuth()` using `useSyncExternalStore` subscribed to `storage` & `auth-changed` events, persisting `AuthUser` in `localStorage` key `99_current_user` (welcome bonus: 500 GC, 5 SC).
+- `src/lib/auth-schemas.ts`: Zod validation schemas for login, signup (18+ age check), and forgot password.
+- `src/lib/wallet-ledger.ts`: Client-side wallet (`99s_user_wallet`), ledger (`99s_user_ledger`), `COIN_PACKAGES`, `purchasePackage()`, and `requestRedemption()`.
+
+======================================================================
+6. MIDDLEWARE, GEO-GATING & SECURITY (`src/middleware.ts` & `next.config.ts`)
+======================================================================
+- `src/middleware.ts`:
+  - Checks `isProtectedMediaKitPath(pathname)` -> validates `MK_COOKIE` via `isValidToken()`, redirects HTML requests to `/media-kit-access?next=...` or returns 401 JSON.
+  - Geo-gating: reads `simulated_region` query param or `x-vercel-ip-country-region` header, checks `isStateRestricted(region)` (`src/config/restricted-states.ts`), rewrites restricted visitors to `/not-available` (supports `?bypass_geo=true`).
+- `next.config.ts`:
+  - Security headers: `X-DNS-Prefetch-Control: on`, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and strict `Content-Security-Policy`.
+  - 301 Redirects for legacy blog slugs and renamed/retired game slugs (`/games/ultra-panda` -> `/games/ultra-thunder`, `/games/v-blink` -> `/games/dragon-fury`, `/games/golden-treasure` -> `/games/royal-treasure`, `/games/e-game` -> `/games/estar`, etc.).
+
+======================================================================
+7. DATABASE SCHEMA (`supabase/migrations/*.sql` + `seed.sql`)
+======================================================================
+- Migration 1 (Games):
+  `games` (UUID PK, slug UNIQUE, title, genre, badge, rtp_percent, rating, provider, volatility, max_win_ratio, min_bet_sc, max_bet_sc, descriptions, status)
+  `game_features` (FK `game_id` -> `games.id` ON DELETE CASCADE)
+  `game_specs` (FK `game_id` -> `games.id` ON DELETE CASCADE)
+  `game_similar` (FK `game_id` -> `games.id`, FK `similar_game_id` -> `games.id`, UNIQUE pair)
+- Migration 2 (Users & Compliance):
+  `profiles` (PK/FK `id` -> `auth.users.id`, full_name, date_of_birth, state_code, referred_by_code, marketing_opt_in, age_verified_at)
+  `favorites` (FK `user_id` -> `auth.users.id`, FK `game_id` -> `games.id`, UNIQUE pair)
+  `consents` (FK `user_id` -> `auth.users.id`, document_slug, version, accepted_at, ip_address, user_agent)
+  `affiliate_leads` (name, email, audience_channel, website_url, status)
+  `legal_documents` (slug UNIQUE, title, version, effective_date, body_markdown, is_draft)
+- Migration 3 (Phase 9 Financial & Gameplay):
+  `wallets` (FK `user_id` -> `auth.users.id` UNIQUE, gold_coins >= 0, sweeps_coins >= 0, sweeps_coins_unplayed >= 0, sweeps_coins_redeemable >= 0)
+  `ledger_entries` (append-only, FK `wallet_id` -> `wallets.id`, currency IN ('GC','SC'), amount, balance_after, reason, idempotency_key UNIQUE)
+  `daily_spins` (FK `user_id` -> `auth.users.id`, prize_type, gc_amount, sc_amount, streak_day, cooldown_until)
+  `coin_packages` (id PK, name, price_usd, gold_coins, free_sweeps_coins, badge, is_popular, sort_order)
+
+======================================================================
+8. TESTING & VERIFICATION
+======================================================================
+- Vitest unit/component tests in `src/__tests__/` covering UI components, auth schemas, password strength, games catalogue, compliance, guides, media kit, sitemaps, SEO, and Phase 9 wallet transactions.
+- Playwright E2E tests in `e2e/` verifying navigation, catalogue search, auth flows, and compliance gates.</pre>
+    </div>
+  </main>
+
+  <div id="toast">Master prompt copied to clipboard!</div>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+    const toast = document.getElementById('toast');
+    document.getElementById('copy-master').addEventListener('click', () => {
+      const text = document.getElementById('master-prompt').textContent;
+      navigator.clipboard?.writeText(text);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  </script>
+</body>
+</html>

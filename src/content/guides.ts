@@ -1,0 +1,641 @@
+/**
+ * 99sweepstakes.com - Guides (/guides/<slug>)
+ *
+ * Editorial rules: facts about how 99Sweepstakes works come only from the site's
+ * own pages (/rules, game pages, FAQs). No invented stats, payout or income claims,
+ * no payout percentages. Where a step depends on the account team, the copy says to
+ * contact support through the site (Play Now / WhatsApp form or support@99sweepstakes.com).
+ *
+ * Inline links use [text](/path) and are rendered by <GuideText />.
+ */
+
+import { featureImage } from '@/lib/seo';
+
+export interface GuideSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  /** Optional list shown after the paragraphs. */
+  list?: { ordered?: boolean; items: string[] };
+  /** Optional paragraphs shown after the list. */
+  after?: string[];
+}
+
+export interface GuideFaq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface Guide {
+  slug: string;
+  title: string;
+  /** Unique <title> (absolute, includes brand). */
+  seoTitle: string;
+  metaDescription: string;
+  /** One-line summary shown on the index and under the H1. */
+  summary: string;
+  datePublished: string;
+  dateModified: string;
+  readingMinutes: number;
+  sections: GuideSection[];
+  faqs: GuideFaq[];
+  /** Other guide slugs to link at the bottom. */
+  relatedGuides: string[];
+  /** Game slugs to link at the bottom (those game pages link back to the guide). */
+  relatedGames: string[];
+  /** If set, only this game's page links to the guide (the guide is about that one platform). */
+  onlyGame?: string;
+  /** Blog post slugs to link at the bottom. */
+  relatedPosts: string[];
+  /** Responsive WebP hero (public path), 1200x630 Open Graph image and alt text. */
+  image: string;
+  ogImage: string;
+  imageAlt: string;
+}
+
+export const GUIDES_PATH = '/guides';
+
+const feature = (slug: string) => {
+  const img = featureImage(slug);
+  return { image: img.hero, ogImage: img.og };
+};
+
+export const guides: Guide[] = [
+  {
+    slug: 'how-fish-table-games-work',
+    title: 'How Fish Table Games Work',
+    seoTitle: 'How Fish Table Games Work: Beginner Guide | 99Sweepstakes',
+    metaDescription:
+      'Learn how fish table games work: aiming, bullets, fish values, skill versus chance and how to manage your balance. A plain-English beginner guide.',
+    summary:
+      'Aiming, bullets, fish values and balance: a plain-English look at how fish table games work before you play one.',
+    datePublished: '2026-11-10',
+    dateModified: '2026-11-10',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'what-is-a-fish-table-game',
+        heading: 'What a fish table game is',
+        paragraphs: [
+          'A fish table game is an arcade-style shooting game. The screen shows an underwater scene, and fish of different sizes swim across it. You control a cannon or turret at the edge of the screen, aim it at a fish and fire. If your shot hits, the fish is caught and you are credited for it.',
+          'The name comes from the physical arcade cabinets these games copy, where several players stand around one shared "table" screen and shoot at the same fish. Online versions keep the same idea: a lively screen, quick rounds and a balance that goes up and down as you play.',
+          'Fish games are a different kind of game from slots. In a slot you press spin and the result is decided for you. In a fish game you are actively aiming, choosing targets and deciding when to fire, which is why many players find them more hands-on. On 99Sweepstakes, platforms such as [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) put fish games and slots in the same lobby.',
+        ],
+      },
+      {
+        id: 'the-basic-loop',
+        heading: 'The basic loop of a round',
+        paragraphs: [
+          'Details differ from game to game, but almost every fish table follows the same loop:',
+        ],
+        list: {
+          ordered: true,
+          items: [
+            'You start with a balance of credits in your account.',
+            'You aim your cannon at a fish by moving it with your finger or cursor.',
+            'You fire. Every shot uses a small amount of your balance.',
+            'If a shot hits, the fish is caught and credits are added to your balance.',
+            'If it misses, the credits are gone and you try again with the next shot.',
+          ],
+        },
+        after: [
+          'This is the most important idea in the whole game: every bullet has a cost. Firing constantly at fast-moving targets uses your balance quickly, even when it feels like you are doing well.',
+        ],
+      },
+      {
+        id: 'fish-and-values',
+        heading: 'Fish, bullets and values',
+        paragraphs: [
+          'Fish tables use different fish to create different risks and rewards. As a general pattern across the genre, small fish are easy to hit and give small rewards. Larger or rarer fish are harder to catch, often need several hits and give bigger rewards. Many games also add special targets or boss fish that appear for a short time.',
+          'A lot of fish games let you change your bullet size or power. A stronger shot usually costs more of your balance per bullet, so it is a trade-off rather than a free upgrade. Specific numbers, fish names and special effects are different in every game, so read the in-game help screen before you start rather than relying on what another player tells you.',
+          'Be careful with any website or video that claims to know exactly which fish "always" pay or how to guarantee a win. Nobody outside the game publisher controls how the game decides outcomes, and 99Sweepstakes does not publish a payout percentage for any game. If you want to know what RTP figures do and do not tell you, read our [explainer on understanding RTP](/blog/understanding-rtp-what-every-player-should-know).',
+        ],
+      },
+      {
+        id: 'skill-and-chance',
+        heading: 'Skill versus chance',
+        paragraphs: [
+          'Players often ask whether fish tables are skill games or luck games. The honest answer is that both play a part. Aim, timing and choosing sensible targets affect how you play, and good habits such as not wasting shots on fast fish you cannot hit will help your balance last longer. But the games also contain random elements, so no technique can promise a result.',
+          'The practical lesson is simple: treat fish tables as entertainment, not as a way to make money. If a session stops being fun, stop. You can learn more about setting limits on our [responsible gaming](/responsible-gaming) page.',
+        ],
+      },
+      {
+        id: 'managing-your-balance',
+        heading: 'Managing your balance',
+        paragraphs: [
+          'Because a fish table spends credits with every shot, your balance can fall faster than in a slot where you choose when to press spin. A few habits keep that under control:',
+        ],
+        list: {
+          items: [
+            'Decide before you start how much you are willing to spend and treat that as your limit.',
+            'Start with smaller, cheaper shots to learn how the game feels before you raise your bullet power.',
+            'Do not chase losses by firing faster or raising your shot cost when your balance is low.',
+            'Take breaks. Fast games make it easy to lose track of time.',
+            'Remember that winnings are subject to the redemption rules, which are explained below.',
+          ],
+        },
+      },
+      {
+        id: 'on-99sweepstakes',
+        heading: 'How it works on 99Sweepstakes',
+        paragraphs: [
+          'On 99Sweepstakes you do not set up a fish game on your own. When you tap Play Now on a game page, or leave your WhatsApp number there, our team sets up your login for the game you chose. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
+          'Every game on the site follows the same published house rules: the 100-50 Rule or the No Bonus Rule, plus system rules such as at least 20–25 minutes of gameplay before a redemption and no back-to-back redemptions. Read the full [game rules](/rules) before you deposit so there are no surprises. If you want to see how a deposit works on one specific platform, the guide on [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) walks through it step by step.',
+          'New to the whole idea of sweepstakes games? Start with [what is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) to understand the model behind them.',
+        ],
+      },
+      {
+        id: 'beginner-mistakes',
+        heading: 'Common beginner mistakes',
+        paragraphs: ['Most first-time players run into the same few problems:'],
+        list: {
+          items: [
+            'Firing non-stop at the biggest fish at the start, which burns the balance before learning how the game feels.',
+            'Raising bullet power too early because it looks exciting.',
+            'Ignoring the rules page and then being surprised by cash-out conditions.',
+            'Believing guaranteed-win tips from strangers online.',
+            'Playing for much longer than planned because rounds are quick.',
+          ],
+        },
+        after: [
+          'If you avoid those five, you are already ahead of most beginners. When you are ready, browse [all sweepstakes games](/games) and pick a platform that looks fun to you. For the order of steps from choosing a game to redeeming, follow our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos), and see the [Fire Kirin overview](/blog/new-game-alert-fire-kirin-now-live) for a quick look at that platform.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'skill',
+        question: 'Are fish table games skill-based?',
+        answer:
+          'Both skill and chance are involved. Aiming and choosing targets affect how you play, but the games also contain random elements, so no technique can guarantee a result.',
+      },
+      {
+        id: 'bigger-fish',
+        question: 'Do bigger fish give bigger rewards?',
+        answer:
+          'In general, yes: larger or rarer fish are harder to hit and usually give more. Exact values are different in every game, so check the in-game help screen.',
+      },
+      {
+        id: 'bullet-cost',
+        question: 'Does every shot cost credits?',
+        answer:
+          'Yes. Every bullet you fire uses part of your balance, whether it hits or misses. Stronger shots usually cost more.',
+      },
+      {
+        id: 'start',
+        question: 'How do I start playing fish games on 99Sweepstakes?',
+        answer:
+          'Open a game page, tap Play Now or leave your WhatsApp number, and our team will set up your login. The minimum deposit is $10 and a 100% bonus applies on your first deposit.',
+      },
+      {
+        id: 'rules',
+        question: 'Are the rules the same for every fish game?',
+        answer:
+          'The house rules on 99Sweepstakes are the same for every game. The in-game controls, fish and special effects are different on each platform.',
+      },
+    ],
+    relatedGuides: [
+      'what-is-a-sweepstakes-casino',
+      'fire-kirin-how-to-add-money',
+      'juwa-777-vs-juwa-2',
+    ],
+    relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'new-game-alert-fire-kirin-now-live',
+      'understanding-rtp-what-every-player-should-know',
+    ],
+    ...feature('how-fish-table-games-work'),
+    imageAlt:
+      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, with the title How Fish Table Games Work',
+  },
+  {
+    slug: 'what-is-a-sweepstakes-casino',
+    title: 'What Is a Sweepstakes Casino?',
+    seoTitle: 'What Is a Sweepstakes Casino? Simple Guide | 99Sweepstakes',
+    metaDescription:
+      'What is a sweepstakes casino? Learn the sweepstakes model, how it differs from a regular casino, what to check before you play and why state rules matter.',
+    summary:
+      'The sweepstakes model explained in plain English: how it works, how it differs from a regular casino and what to check first.',
+    datePublished: '2026-11-10',
+    dateModified: '2026-11-10',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'short-answer',
+        heading: 'The short answer',
+        paragraphs: [
+          'A sweepstakes casino is an online gaming site that offers casino-style games, such as slots and fish table games, under a promotional sweepstakes model instead of the cash-wagering model used by a traditional online casino. Players use virtual currencies to play, and eligible prizes can be redeemed under the sweepstakes rules.',
+          'The most important phrase in that definition is "promotional sweepstakes". The platform is run as a promotion, and by law a sweepstakes cannot require a purchase to take part. That one rule shapes almost everything about how these sites work.',
+        ],
+      },
+      {
+        id: 'how-the-model-works',
+        heading: 'How the sweepstakes model works',
+        paragraphs: [
+          'Sweepstakes platforms commonly use virtual currencies, often called Gold Coins and Sweeps Coins. Gold Coins are generally for play only. Sweeps Coins are the entries tied to the prize side of the promotion. The exact names, and how each currency is obtained, are set by each platform. On 99Sweepstakes, play works through deposits and the published house rules described below rather than through those coin names.',
+          'The legal idea behind the model is "no purchase necessary". A genuine sweepstakes must offer a free way to take part, often called an alternative method of entry. Typical examples across the industry are free daily bonuses, promotional giveaways and mail-in requests. Buying extra playing credit is optional on a compliant platform and should not increase your chances of winning.',
+          "In practice a session usually looks like this: you create an account, you get some playing credit, you play the games, and if you have eligible winnings you ask for a redemption. Redemptions normally involve checks, such as confirming who you are and meeting the platform's play requirements.",
+        ],
+      },
+      {
+        id: 'how-it-differs',
+        heading: 'How it differs from a regular online casino',
+        paragraphs: [
+          'A traditional real-money online casino takes deposits, lets you wager them and pays out winnings, and it needs a gambling licence in each place it operates. A sweepstakes site is built as a promotion rather than a wagering product, which is why it can be offered in some places where real-money online casinos are not.',
+          'It also differs from a "social casino", where coins are for entertainment only and cannot be redeemed for anything. A sweepstakes site includes a prize-redemption side, which means rules and conditions matter much more.',
+          'None of this means a sweepstakes site is risk-free. You can still lose the money you spend, and the games are still designed to be played for entertainment.',
+        ],
+      },
+      {
+        id: 'state-rules',
+        heading: 'Why where you live matters',
+        paragraphs: [
+          'Sweepstakes rules are set at the state level in the United States, and the picture changes over time. Some states restrict or prohibit sweepstakes casinos, and many sites do not allow players from those places. 99Sweepstakes shows "No purchase necessary. Void where prohibited. 18+ only" on its pages, and availability varies by state.',
+          "Before you play on any sweepstakes site, check that it is allowed where you live and that you meet the age requirement. This guide is general information, not legal advice. If you are unsure whether you are allowed to play, check your state's rules or ask a qualified professional.",
+        ],
+      },
+      {
+        id: 'what-to-check',
+        heading: 'What to check before you play',
+        paragraphs: ['A few minutes of checking up front avoids most problems:'],
+        list: {
+          items: [
+            'Age and location: make sure you are old enough and that the site is available in your state.',
+            'The rules page: read how bonuses, cash-out limits and redemptions work before you deposit.',
+            'Support: look for a real way to reach the team, such as an email address or a contact form.',
+            'Honesty: be wary of any site that promises guaranteed wins, fixed income or "secret" tricks.',
+            'Your budget: decide in advance how much you are comfortable spending, and stick to it.',
+          ],
+        },
+      },
+      {
+        id: 'on-99sweepstakes',
+        heading: 'How 99Sweepstakes fits in',
+        paragraphs: [
+          '99Sweepstakes lets you play popular sweepstakes games, including [Fire Kirin](/games/fire-kirin), [Juwa 2.0](/games/juwa2), [Orion Stars](/games/orion-stars), [Milky Way](/games/milky-way) and others listed on the [all games](/games) page. Our team sets up your login for the game you choose, the minimum deposit is $10, and the same house rules apply to every game.',
+          'Those house rules are published on the [game rules](/rules) page: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and system rules such as at least 20–25 minutes of gameplay before a redemption. Free plays, jackpots and free spins won inside a game redeem at 10%. Reading that page first is the single best thing you can do before your first deposit.',
+          'If you play fish games, the guide to [how fish table games work](/guides/how-fish-table-games-work) explains the basics. Support is available through the Play Now form on any game page or at support@99sweepstakes.com. When you are ready to play, our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, the first deposit and redemption in order.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Playing responsibly',
+        paragraphs: [
+          'Sweepstakes games are meant to be entertainment, and the odds are not in your favour over time. Set a spending limit, take breaks, and never play with money you need for bills or essentials. If playing stops being fun, step away. Tools and contacts are on our [responsible gaming](/responsible-gaming) page, and confidential help is available from the National Council on Problem Gambling at 1-800-GAMBLER.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'what',
+        question: 'What is a sweepstakes casino in simple terms?',
+        answer:
+          'It is a site that offers casino-style games under a promotional sweepstakes model. Players use virtual currencies, and eligible prizes can be redeemed under the sweepstakes rules.',
+      },
+      {
+        id: 'purchase',
+        question: 'Do I have to buy anything to take part?',
+        answer:
+          'A genuine sweepstakes must offer a free way to take part, so a purchase should not be required to enter. Any purchase is optional and should not increase your chances of winning.',
+      },
+      {
+        id: 'legal-everywhere',
+        question: 'Are sweepstakes casinos available in every state?',
+        answer:
+          'No. Rules are set by each state and change over time, and some states restrict them. Availability on 99Sweepstakes varies by state, so check where you live before you play.',
+      },
+      {
+        id: 'different',
+        question: 'How is it different from a social casino?',
+        answer:
+          'A social casino uses coins for entertainment only. A sweepstakes site also has a prize-redemption side, which is why its rules and conditions matter more.',
+      },
+      {
+        id: 'age',
+        question: 'What age do I need to be?',
+        answer:
+          '99Sweepstakes is for players aged 18 and over. Some places set a higher age limit, so check the rules where you live.',
+      },
+    ],
+    relatedGuides: [
+      'how-fish-table-games-work',
+      'fire-kirin-how-to-add-money',
+      'juwa-777-vs-juwa-2',
+    ],
+    relatedGames: ['fire-kirin', 'juwa2', 'milky-way'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'understanding-rtp-what-every-player-should-know',
+      'referral-program-tips-for-affiliates',
+    ],
+    ...feature('what-is-a-sweepstakes-casino'),
+    imageAlt:
+      'Slot reels showing a 7, a star and a diamond beside gold coins on a purple background, with the title What Is a Sweepstakes Casino?',
+  },
+  {
+    slug: 'fire-kirin-how-to-add-money',
+    title: 'Fire Kirin: How to Add Money',
+    seoTitle: 'Fire Kirin: How to Add Money (Step by Step) | 99Sweepstakes',
+    metaDescription:
+      'How to add money to Fire Kirin on 99Sweepstakes: how your account is set up, the $10 minimum, the first deposit bonus and what to confirm with support.',
+    summary:
+      'How a Fire Kirin deposit works on 99Sweepstakes: getting your account, the $10 minimum, the bonus and what to confirm first.',
+    datePublished: '2026-11-10',
+    dateModified: '2026-11-10',
+    readingMinutes: 5,
+    sections: [
+      {
+        id: 'overview',
+        heading: 'The short version',
+        paragraphs: [
+          'Adding money to Fire Kirin on 99Sweepstakes is handled with our team, not through a button inside a public app. You ask for your account on the [Fire Kirin page](/games/fire-kirin), the team sets up your login, and support confirms how to add your first deposit. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
+          "This guide explains each step, what the house rules say about deposits and what to confirm before you send anything. Because the exact payment method can depend on the account and on what support offers at the time, we do not list amounts or methods here beyond what the site's rules already state.",
+        ],
+      },
+      {
+        id: 'steps',
+        heading: 'Step by step',
+        paragraphs: ['Follow these steps in order:'],
+        list: {
+          ordered: true,
+          items: [
+            'Open the Fire Kirin page and tap Play Now, or leave your WhatsApp number in the form on that page.',
+            'Our team contacts you to set up your Fire Kirin login. If something is unclear, you can also email support@99sweepstakes.com.',
+            'Ask support how to add funds to your account and which payment options are available to you right now.',
+            'Confirm the amount and the rule that applies to your deposit before you pay (see below).',
+            'Make your deposit only by the method support has confirmed to you.',
+            'Check that your balance in the game shows the amount you expect, and tell support straight away if it does not.',
+          ],
+        },
+        after: [
+          'The payment details come from the support team during setup, so follow what they tell you for your account. Never act on payment instructions from a source you cannot trace back to 99Sweepstakes.',
+        ],
+      },
+      {
+        id: 'minimum-and-bonus',
+        heading: 'The $10 minimum and the 100% bonus',
+        paragraphs: [
+          'According to the [game rules](/rules), the minimum deposit is $10 and you receive a 100% bonus on your first deposit. The rules also describe the 100-50 Rule, where every deposit receives a 100% bonus and any winnings are shared 50/50 between the player and the game. Their example: if you deposit $10, the game adds $10 more for a total of $20, and if you then win $100, you receive $50 and the game keeps $50. The rules state that there is no deposit limit.',
+          'The rules also describe a No Bonus Rule for players who prefer straightforward play: you deposit and can cash out up to 3x your deposit, for example up to $30 on a $10 deposit, with no bonuses or promotions. Before you pay, ask support to confirm which rule applies to your deposit so you know exactly what the balance and the cash-out limits will be.',
+        ],
+      },
+      {
+        id: 'before-you-deposit',
+        heading: 'What to confirm before you deposit',
+        paragraphs: ['A short checklist protects you from most misunderstandings:'],
+        list: {
+          items: [
+            'The exact amount you should send and the total balance you should see afterwards.',
+            'Whether the 100% bonus and the 100-50 Rule or the No Bonus Rule applies to this deposit.',
+            'The payment method support wants you to use, confirmed through the contact details on 99Sweepstakes.',
+            'How long support expects the deposit to take to appear, since this is not something the website promises.',
+            'That you are 18 or older and that sweepstakes games are available in your state.',
+          ],
+        },
+        after: [
+          'Only deposit what you can afford to lose. Sweepstakes games are entertainment, and there is no guarantee of winning. If you want to set a limit, see our [responsible gaming](/responsible-gaming) page.',
+        ],
+      },
+      {
+        id: 'after-deposit',
+        heading: 'After your deposit: playing and redeeming',
+        paragraphs: [
+          'Once your balance is in, you can play. If you are new to fish tables, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses credits from your balance. Our [overview of Fire Kirin on 99Sweepstakes](/blog/new-game-alert-fire-kirin-now-live) gives a quick summary of the platform.',
+          'When you want to redeem, the system rules apply to every game on the site. A minimum $10 deposit is required for each redemption request, you need at least 20–25 minutes of gameplay first, and back-to-back redemptions are not allowed. After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours, and if you reach the maximum redemption limit your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
+          'These limits are summarised from the [game rules](/rules), which are the source to trust if anything here ever differs. If you are new to the model itself, our guide on [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background. The redemption conditions are also summarised in [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work).',
+        ],
+      },
+      {
+        id: 'problems',
+        heading: 'If something goes wrong',
+        paragraphs: [
+          'If your balance does not look right, or you are unsure about a payment instruction, stop and contact support before doing anything else. Use the form on the game page or email support@99sweepstakes.com, and keep a record of what you were told and when. Support is available 24/7.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'minimum',
+        question: 'What is the minimum deposit for Fire Kirin?',
+        answer:
+          'The minimum deposit on 99Sweepstakes is $10, and the same minimum applies to every game on the site.',
+      },
+      {
+        id: 'bonus',
+        question: 'Do I get a bonus on my first Fire Kirin deposit?',
+        answer:
+          'Yes, a 100% bonus applies on your first deposit. Ask support to confirm which rule applies to your deposit before you pay.',
+      },
+      {
+        id: 'method',
+        question: 'Which payment methods can I use?',
+        answer:
+          'Support confirms the available methods when your account is set up, so ask the team. Only pay by a method confirmed through the contact details on 99Sweepstakes.',
+      },
+      {
+        id: 'get-account',
+        question: 'How do I get a Fire Kirin account first?',
+        answer:
+          'Tap Play Now on the Fire Kirin page or leave your WhatsApp number there. Our team sets up your login and tells you how to add funds.',
+      },
+      {
+        id: 'cash-out',
+        question: 'When can I cash out after depositing?',
+        answer:
+          'You need a minimum $10 deposit per redemption, at least 20–25 minutes of gameplay and no back-to-back redemptions. See the game rules for the full limits.',
+      },
+    ],
+    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    onlyGame: 'fire-kirin',
+    relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'new-game-alert-fire-kirin-now-live',
+      'how-cash-app-withdrawals-work',
+      'complete-guide-to-sweepstakes-casinos',
+    ],
+    ...feature('fire-kirin-how-to-add-money'),
+    imageAlt:
+      'Pink and gold fish above stacked gold dollar coins on a purple background, with the title Fire Kirin: How to Add Money',
+  },
+  {
+    slug: 'juwa-777-vs-juwa-2',
+    title: 'Juwa 777 vs Juwa 2.0: What’s the Difference?',
+    seoTitle: 'Juwa 777 vs Juwa 2.0: What’s the Difference? | 99Sweepstakes',
+    metaDescription:
+      'Juwa 777 vs Juwa 2.0 explained: what each version is, what stays the same on 99Sweepstakes, how to choose between them and how to get access safely.',
+    summary:
+      'Juwa and Juwa 2.0 side by side: what each version is, what is identical on 99Sweepstakes and how to decide which one to ask for.',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'short-answer',
+        heading: 'The short answer',
+        paragraphs: [
+          'Juwa (often searched as Juwa 777) is the original "Fabulous Juwa City" platform. Juwa 2.0 is the refreshed version of Juwa, with an updated lobby and a new lineup of slots and fish games. Both offer the same two kinds of game, slots and fish games, and on 99Sweepstakes both are played under exactly the same house rules.',
+          'So the real difference is the version of the platform and the games inside it, not the deposit, the bonus or the way redemptions work. If you already know you prefer one of them, ask for that one. If you are new to both, this guide explains what is the same, what is different and how to decide.',
+          'This page is a comparison. If you just want to get started on one game, the [Juwa login page](/games/juwa) and the [Juwa 2.0 page](/games/juwa2) are the quickest way in.',
+        ],
+      },
+      {
+        id: 'juwa-777',
+        heading: 'Juwa (Juwa 777): the original platform',
+        paragraphs: [
+          'Juwa is the original "Fabulous Juwa City" platform and a long-time favourite for sweepstakes slots and fish games. Many players know it by the name Juwa 777, which is why that name shows up so often in searches, especially in searches for a "Juwa 777 download".',
+          'On 99Sweepstakes, Juwa has its own game page with its official logo. You do not have to hunt for an installer yourself: when you tap Play Now or leave your WhatsApp number on that page, our team sets up your Juwa login and tells you the current way to access the game.',
+          'Players who choose the original usually do so because it is the version they already know. If you have played Juwa before, the familiar lobby and games are the main reason to stay with it.',
+        ],
+      },
+      {
+        id: 'juwa-2',
+        heading: 'Juwa 2.0: the refreshed version',
+        paragraphs: [
+          'Juwa 2.0 is the refreshed version of Juwa. It keeps the same mix of slots and fish games but comes with an updated lobby and a new lineup of games. Players often look for it as the "Juwa APK", because it is commonly played through an app.',
+          'As with the original, you do not need to find the app on your own. Our team sets up your Juwa 2.0 login and tells you how to access the app. Only use access instructions you get through the contact details on 99Sweepstakes, and do not install files from links sent by strangers.',
+          'Juwa 2.0 is also one of the platforms that mix fish games with slots in the same lobby. If fish games are new to you, read [how fish table games work](/guides/how-fish-table-games-work) first, because every shot uses part of your balance and that changes how quickly a session goes.',
+        ],
+      },
+      {
+        id: 'what-is-the-same',
+        heading: 'What is exactly the same on both',
+        paragraphs: [
+          'Because the same published house rules apply to every game on 99Sweepstakes, the parts that matter most for your money do not change between Juwa and Juwa 2.0:',
+        ],
+        list: {
+          items: [
+            'Getting started: tap Play Now or leave your WhatsApp number, and our team sets up your login.',
+            'Minimum deposit: $10.',
+            'First deposit: a 100% bonus applies.',
+            'Bonus rules: you play under the 100-50 Rule or the No Bonus Rule, explained on the rules page.',
+            'Redemptions: each request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, and back-to-back redemptions are not allowed.',
+            'Free plays, jackpots and free spins won inside a game redeem at 10%.',
+            'Support: available 24/7 through the form on each game page or at support@99sweepstakes.com.',
+          ],
+        },
+        after: [
+          'The full details, including the cash-out limits, are on the [house rules page](/rules). For a plain-English walk through the redemption side, see [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work).',
+        ],
+      },
+      {
+        id: 'side-by-side',
+        heading: 'Juwa vs Juwa 2.0 side by side',
+        paragraphs: [
+          'Here is the comparison in one place, using only what is published on this site:',
+        ],
+        list: {
+          items: [
+            'Version: Juwa is the original "Fabulous Juwa City" platform; Juwa 2.0 is the refreshed version of Juwa.',
+            'Lobby: Juwa keeps the classic lobby; Juwa 2.0 has an updated lobby.',
+            'Games: both offer slots and fish games; Juwa 2.0 has a new lineup.',
+            'Common searches: Juwa is usually searched as "Juwa login" or "Juwa 777 download"; Juwa 2.0 as "Juwa APK".',
+            'Access: on both, our team sets up the login and tells you how to get into the game.',
+            'Deposit, bonus and redemption rules: identical, because one set of house rules covers every game.',
+          ],
+        },
+        after: [
+          'What this list does not include is just as important. 99Sweepstakes does not publish a payout percentage for either version, so there is no honest way to say one "pays better" than the other. If someone tells you otherwise, treat it as a sales line. Our [guide to understanding RTP](/blog/understanding-rtp-what-every-player-should-know) explains why such figures say little about a single session.',
+        ],
+      },
+      {
+        id: 'how-to-choose',
+        heading: 'How to choose between them',
+        paragraphs: [
+          'Since the rules are the same, you can choose on look, feel and familiarity. A few simple questions help:',
+        ],
+        list: {
+          items: [
+            'Have you played Juwa before? If so, the original is the one you already know.',
+            'Do you want a newer lobby and a different set of games? Juwa 2.0 is the refreshed option.',
+            'Do you mainly play fish games or slots? Both have each, so try the one whose games you enjoy more.',
+            'Not sure at all? Ask support. The team sets up your login either way and can tell you how to access each game.',
+          ],
+        },
+        after: [
+          'Your login is set up for the game you choose, so tell the team clearly whether you want Juwa or Juwa 2.0. If you would like to try both, ask support how that works for your account before you deposit.',
+          'If neither feels right, the [full list of sweepstakes games](/games) includes other platforms such as [Fire Kirin](/games/fire-kirin) and [Orion Stars](/games/orion-stars), all under the same rules.',
+        ],
+      },
+      {
+        id: 'access-safely',
+        heading: 'Downloads, APKs and staying safe',
+        paragraphs: [
+          'Searches for "Juwa 777 download" and "Juwa APK" lead to a lot of unofficial pages. On 99Sweepstakes you do not need any of them: the team gives you your login and the current access instructions for the version you chose.',
+          'A few habits protect you: only follow instructions you received through the Play Now form, WhatsApp contact or support email listed on 99Sweepstakes; do not share your login with anyone; and if a payment instruction looks unusual, stop and contact support before you send anything.',
+          'New to sweepstakes games in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, first deposit and redemption in order.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'Whichever version you pick, treat it as entertainment, not as a way to make money. Decide your budget before you start, take breaks and stop if it stops being fun. 99Sweepstakes is for players aged 18+, availability varies by state, and you can find tools and advice on our [responsible gaming](/responsible-gaming) page.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'same-game',
+        question: 'Is Juwa 777 the same as Juwa 2.0?',
+        answer:
+          'No. Juwa (Juwa 777) is the original "Fabulous Juwa City" platform. Juwa 2.0 is its refreshed version, with an updated lobby and a new lineup of slots and fish games.',
+      },
+      {
+        id: 'rules',
+        question: 'Do Juwa and Juwa 2.0 have different rules on 99Sweepstakes?',
+        answer:
+          'No. The same house rules apply to every game: a $10 minimum deposit, a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and the same redemption rules.',
+      },
+      {
+        id: 'better-payout',
+        question: 'Does one version pay out more than the other?',
+        answer:
+          '99Sweepstakes does not publish a payout percentage for either version, so we cannot say one pays more. Choose the one you enjoy playing.',
+      },
+      {
+        id: 'download',
+        question: 'Where do I get the Juwa 777 download or the Juwa APK?',
+        answer:
+          'Tap Play Now on the Juwa or Juwa 2.0 page, or leave your WhatsApp number there. Our team sets up your login and tells you the current way to access that game.',
+      },
+      {
+        id: 'both',
+        question: 'Can I play both Juwa and Juwa 2.0?',
+        answer:
+          'Your login is set up for the game you choose. If you want to try both, ask support how that works for your account before you deposit.',
+      },
+    ],
+    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    relatedGames: ['juwa', 'juwa2'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'how-cash-app-withdrawals-work',
+      'understanding-rtp-what-every-player-should-know',
+    ],
+    ...feature('juwa-777-vs-juwa-2'),
+    imageAlt:
+      'Official Juwa and Juwa 2.0 logos side by side with VS between them on a purple background, with the title Juwa 777 vs Juwa 2.0',
+  },
+];
+
+/** Guides to link from a game page: every guide that lists the game as related. */
+export const guidesForGame = (gameSlug: string): Guide[] =>
+  guides.filter(
+    (g) => g.relatedGames.includes(gameSlug) && (!g.onlyGame || g.onlyGame === gameSlug),
+  );
+
+export const getGuideBySlug = (slug: string): Guide | undefined =>
+  guides.find((g) => g.slug === slug);
+
+/** Plain text of a guide, used for word counts and tests. */
+export const guideWordCount = (g: Guide): number => {
+  const strip = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const parts: string[] = [g.title, g.summary];
+  for (const s of g.sections) {
+    parts.push(s.heading, ...s.paragraphs, ...(s.list?.items ?? []), ...(s.after ?? []));
+  }
+  for (const f of g.faqs) parts.push(f.question, f.answer);
+  return parts.map(strip).join(' ').split(/\s+/).filter(Boolean).length;
+};
