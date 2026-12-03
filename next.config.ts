@@ -50,6 +50,10 @@ const nextConfig: NextConfig = {
   images: { qualities: [75, 90], formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
   reactStrictMode: true,
+  // Default Next.js trailing-slash 308 is marked internal/priority and runs
+  // before our 301s, so /games/ultra-panda/ was a 308+301 chain. Handle
+  // slash stripping ourselves after the moved-URL redirects.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     const moved: Array<[string, string]> = [
       // Blog slugs cleaned up (dated/unverifiable wording)
@@ -120,6 +124,14 @@ const nextConfig: NextConfig = {
         destination,
         statusCode: 301 as const,
       })),
+      // After legacy 301s: strip trailing slashes in one 308 (same as Next default).
+      // Moved sources already match an optional trailing slash in the routes
+      // manifest, so /games/ultra-panda/ 301s straight to the new slug.
+      {
+        source: '/:path+/',
+        destination: '/:path+',
+        statusCode: 308 as const,
+      },
     ];
   },
   async headers() {
