@@ -1,5 +1,12 @@
 import { z } from 'zod';
 
+function normalizeUrl(val?: string): string | undefined {
+  const trimmed = val?.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default('https://99sweepstakes.com'),
@@ -15,13 +22,13 @@ const envSchema = z.object({
 function validateEnv() {
   const parsed = envSchema.safeParse({
     NODE_ENV: process.env.NODE_ENV,
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://99sweepstakes.com',
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || undefined,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || undefined,
-    UAPI_BASE_URL: process.env.UAPI_BASE_URL || undefined,
-    UAPI_API_KEY: process.env.UAPI_API_KEY || undefined,
-    UAPI_API_SECRET: process.env.UAPI_API_SECRET || undefined,
-    UAPI_ORIGIN: process.env.UAPI_ORIGIN || undefined,
+    NEXT_PUBLIC_SITE_URL: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) || 'https://99sweepstakes.com',
+    NEXT_PUBLIC_SUPABASE_URL: normalizeUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || undefined,
+    UAPI_BASE_URL: normalizeUrl(process.env.UAPI_BASE_URL),
+    UAPI_API_KEY: process.env.UAPI_API_KEY?.trim() || undefined,
+    UAPI_API_SECRET: process.env.UAPI_API_SECRET?.trim() || undefined,
+    UAPI_ORIGIN: normalizeUrl(process.env.UAPI_ORIGIN),
     UAPI_REQUIRE_SIGNATURE: process.env.UAPI_REQUIRE_SIGNATURE === 'true' ? 'true' : 'false',
   });
 
