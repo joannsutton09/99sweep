@@ -295,15 +295,15 @@ export const gamesCatalogue: GameDetailItem[] = [
     title: 'Fire Kirin',
     logoFile: 'fire-kirin',
     primaryKeyword: 'fire kirin play online',
-    secondaryKeywords: ['fire kirin online', 'play fire kirin online', 'fire kirin casino'],
-    seoTitle: 'Fire Kirin Play Online – Fish Table Games | 99Sweepstakes',
+    secondaryKeywords: ['fire kirin 777 login', 'fire kirin 777', 'fire kirin 777 online', 'fire kirin online fish game', 'fire kirin online', 'play fire kirin online', 'fire kirin casino'],
+    seoTitle: 'Fire Kirin Play Online – 777 Login | 99Sweepstakes',
     metaDescription:
-      'Fire Kirin play online on 99Sweepstakes: the well-known fish table games plus slots. 100% first deposit bonus and simple rules. Play now.',
+      'Fire Kirin play online on 99Sweepstakes: get a Fire Kirin 777 login through our team, play fish table games plus slots, and a 100% first deposit bonus.',
     description:
       'Play Fire Kirin on 99Sweepstakes: the well-known fish table game platform, plus slots.',
     intro:
       'Fire Kirin play online is easy on 99Sweepstakes. Fire Kirin is one of the best-known fish table game platforms, with shooting-style fish games alongside slots. Our team sets up your Fire Kirin online account, you deposit from $10, and you play under one simple set of house rules.',
-    aboutHeading: 'Play Fire Kirin online',
+    aboutHeading: 'How the Fire Kirin 777 login works',
     about:
       'Fire Kirin is one of the best-known fish table game platforms, offering shooting-style fish games alongside slots. Fans of the Fire Kirin casino experience get the same games with clear bonus and cash-out rules.',
   }),

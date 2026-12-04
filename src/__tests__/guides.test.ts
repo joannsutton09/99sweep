@@ -72,10 +72,32 @@ describe('Guides content', () => {
     expect(urls).toContain('https://99sweepstakes.com/guides');
   });
 
-  it('gives Fire Kirin its own page copy', () => {
+  it('gives Fire Kirin dated login-focused page copy that keeps play-online as the H1 focus', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
     const fk = gameExtras['fire-kirin'];
-    expect(fk.sections && fk.sections.length).toBeGreaterThanOrEqual(4);
-    expect(fk.faqs && fk.faqs.length).toBeGreaterThanOrEqual(4);
+    expect(words(fk)).toBeGreaterThanOrEqual(600);
+    expect(words(fk)).toBeLessThanOrEqual(1100);
+    expect(fk.dateModified).toBe('2026-12-04');
+    expect(fk.faqs && fk.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(fk.ogImage).toBe('/images/feature/game-fire-kirin-og.jpg');
+    const blob = JSON.stringify(fk);
+    expect(blob).toContain('Fire Kirin 777 login');
+    expect(JSON.stringify(fk.sections)).toContain('(/guides/fire-kirin-how-to-add-money)');
+    expect(JSON.stringify(fk.sections)).toContain('(/guides/how-fish-table-games-work)');
+    expect(JSON.stringify(fk.sections)).toContain('(/rules)');
+    expect(fk.faqs!.some((f) => /fire kirin 777 login/i.test(f.question))).toBe(true);
+    expect(blob).not.toMatch(
+      /panda master|panda-master|13 games|sweeps coins|gold coins|firekirin\.xyz|rtp of|payout rate|\d+% payout/i,
+    );
     (fk.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
   it('gives Juwa and Juwa 2.0 distinct, dated page copy that links to the comparison guide', () => {

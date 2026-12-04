@@ -26,40 +26,53 @@ export interface GameExtras {
 
 export const gameExtras: Record<string, GameExtras> = {
   'fire-kirin': {
+    dateModified: '2026-12-04',
+    ogImage: '/images/feature/game-fire-kirin-og.jpg',
+    ogImageAlt:
+      'Official Fire Kirin logo in a gold frame on a purple background, with the title Fire Kirin 777 Login on 99sweepstakes',
     intro:
-      'Fire Kirin is a fish table game platform: you aim, fire and catch fish on screen, with slots in the same lobby. On 99Sweepstakes our team sets up your Fire Kirin login, you deposit from $10 and you play under the same published house rules as every other game on the site.',
+      'Fire Kirin play online on 99Sweepstakes starts with a login our team sets up for you. Fire Kirin, which many players search for as Fire Kirin 777, is a well-known fish table game platform, with shooting-style fish games and slots in the same lobby. You deposit from $10 and play under the same published house rules as every other game on the site.',
     steps: [
       {
-        title: 'Ask for your login',
+        title: 'Ask for your Fire Kirin 777 login',
         text: 'Tap Play Now on this page or leave your WhatsApp number. That starts your Fire Kirin set-up.',
       },
       {
-        title: 'Confirm your first deposit',
-        text: 'Our team tells you how to add funds. The minimum deposit is $10 and a 100% bonus applies on your first deposit.',
+        title: 'Get your details and access',
+        text: 'Our team sends your login and the current way to open Fire Kirin, so you do not need to hunt for an unofficial page.',
       },
       {
-        title: 'Learn the fish table, then play',
-        text: 'Start with small shots, watch your balance and keep the redemption rules in mind.',
+        title: 'Confirm your first deposit',
+        text: 'The minimum is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay.',
       },
     ],
     sections: [
       {
         heading: 'What Fire Kirin is',
         paragraphs: [
-          'Fire Kirin is one of the best-known fish table game platforms. Its lobby pairs shooting-style fish games with slots, so you can switch between a hands-on game, where you choose when and where to fire, and a spin-and-watch game, where the result is decided for you.',
+          'Fire Kirin is one of the best-known fish table game platforms. Its lobby pairs an online fish game, where you aim and fire at fish on screen, with slots, so you can switch between a hands-on game and a spin-and-watch game. Many players also look for it as Fire Kirin 777; on 99Sweepstakes that is the same Fire Kirin platform this page is about.',
           'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
         ],
       },
       {
-        heading: 'What a Fire Kirin session looks like',
+        heading: 'Getting your login on 99Sweepstakes',
         paragraphs: [
-          'In a fish game, each shot uses credits from your balance, whether it hits or not. That makes a session a series of small decisions: which fish to aim at, how strong a shot to use and when to stop. Keeping an eye on your balance matters more here than in a slot, because it changes with every bullet.',
+          'You do not create a Fire Kirin account by yourself on this site. There is no public sign-up form that issues a Fire Kirin 777 login on its own. You tap Play Now or leave your WhatsApp number on this page, our team sets up your login and tells you the current way to open the game, and support can also be reached at support@99sweepstakes.com. Support is available 24/7.',
+          'Because a person handles the set-up, that first message is the best moment to ask how to add your first deposit and which bonus rule applies. The full deposit walkthrough is in [Fire Kirin: how to add money](/guides/fire-kirin-how-to-add-money).',
         ],
       },
       {
-        heading: 'Getting set up on 99Sweepstakes',
+        heading: 'If you cannot sign in',
         paragraphs: [
-          'You do not create a Fire Kirin account by yourself on this site. You tap Play Now or leave your WhatsApp number, and our team sets up your login and tells you how to add your first deposit. The full walkthrough is in [Fire Kirin: how to add money](/guides/fire-kirin-how-to-add-money).',
+          'If your Fire Kirin 777 login does not work, or you are unsure which details belong to Fire Kirin, message support and name the game. Use the form on this page or email support@99sweepstakes.com. Do not try to fix a failed login by following a page or file you found in a search result; only the team that set up your account can confirm the current access path.',
+          'Treat your login like any other password. Do not share it, do not post screenshots that show it, and do not hand it to someone who offers to manage your account for you. If you think someone else has your details, tell support straight away. The system rules note that an account flagged as "at risk" needs a mandatory update and that a good activity record keeps processing smooth, so a private login helps your account stay in good standing.',
+        ],
+      },
+      {
+        heading: 'Unofficial copycat sites',
+        paragraphs: [
+          'Searches for a Fire Kirin 777 login, or for a way to play Fire Kirin 777 online, often turn up unofficial pages and files. None of them can give you an account on 99Sweepstakes, and we cannot vouch for what they ask you to install or where they tell you to send money.',
+          'One habit keeps you safe: only follow access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a link, or a payment instruction looks unusual, stop and contact support before you install or send anything.',
         ],
       },
       {
@@ -67,6 +80,12 @@ export const gameExtras: Record<string, GameExtras> = {
         paragraphs: [
           'The minimum deposit is $10, and the 100% bonus on your first deposit is explained on the [game rules](/rules) page along with the 100-50 Rule, the No Bonus Rule and the cash-out limits. Ask support which rule applies to your deposit before you pay.',
           'Fire Kirin is for players aged 18 and over, and availability varies by state. New to the whole model? Read [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino).',
+        ],
+      },
+      {
+        heading: 'What a Fire Kirin session looks like',
+        paragraphs: [
+          'In a fish game, each shot uses credits from your balance, whether it hits or not. That makes a session a series of small decisions: which fish to aim at, how strong a shot to use and when to stop. Keeping an eye on your balance matters more here than in a slot, because it changes with every bullet. Start with small shots and keep the redemption rules in mind.',
         ],
       },
       {
@@ -78,34 +97,34 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     faqs: [
       {
-        id: 'what-kind',
-        question: 'What kind of game is Fire Kirin?',
+        id: 'fk-777-login',
+        question: 'How do I get a Fire Kirin 777 login on 99Sweepstakes?',
         answer:
-          'Fire Kirin is a fish table game platform. You aim and fire at fish on screen, and its lobby also includes slots.',
+          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Fire Kirin 777 login and tells you the current way to open the game. You can also email support@99sweepstakes.com. Support is available 24/7.',
       },
       {
-        id: 'get-login',
-        question: 'How do I get a Fire Kirin login on 99Sweepstakes?',
+        id: 'fk-777-same',
+        question: 'Is Fire Kirin 777 the same as Fire Kirin?',
         answer:
-          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your login and explains how to add your first deposit.',
+          'Yes. Fire Kirin 777 is the name many players use when they search for Fire Kirin. On 99Sweepstakes it is the same fish table game platform this page describes, with fish games and slots in one lobby.',
       },
       {
-        id: 'add-money',
+        id: 'fk-cannot-signin',
+        question: 'What should I do if I cannot sign in to Fire Kirin?',
+        answer:
+          'Message support and name Fire Kirin. Use the form on this page or email support@99sweepstakes.com. Do not try to fix a failed login through an unofficial page or file you found in search results.',
+      },
+      {
+        id: 'fk-other-sites',
+        question: 'Should I use a Fire Kirin login page I found on another website?',
+        answer:
+          'We cannot vouch for pages or files from other sites, and they cannot set up a 99Sweepstakes account for you. Only follow access or payment instructions that reach you through the contact details listed on 99Sweepstakes.',
+      },
+      {
+        id: 'fk-add-money',
         question: 'How do I add money to Fire Kirin?',
         answer:
-          'Our team confirms how to add funds when your account is set up. The minimum deposit is $10 and a 100% bonus applies on your first deposit. The Fire Kirin how-to-add-money guide covers the steps.',
-      },
-      {
-        id: 'redeem',
-        question: 'What do I need before I can redeem?',
-        answer:
-          'Each redemption request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, and back-to-back redemptions are not allowed. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
-      },
-      {
-        id: 'same-rules',
-        question: 'Does Fire Kirin use the same rules as the other games?',
-        answer:
-          'Yes. The house rules are the same for every game on 99Sweepstakes. The in-game controls and fish are specific to each platform.',
+          'Our team confirms how to add funds when your account is set up. The minimum deposit is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay. The Fire Kirin how-to-add-money guide covers the steps.',
       },
     ],
     guides: [

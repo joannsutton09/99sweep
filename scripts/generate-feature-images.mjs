@@ -88,6 +88,7 @@ export const IMAGES = [
     ['ultra-thunder'],
   ],
   // Game pages (Open Graph card for /games/<slug>; the page hero keeps the plain official logo).
+  ['game-fire-kirin', 'GAME · LOGIN & ACCESS', 'Fire Kirin 777 Login on 99sweepstakes', 'single', ['fire-kirin']],
   ['game-juwa', 'GAME · LOGIN & ACCESS', 'Juwa 777 Login on 99sweepstakes', 'single', ['juwa']],
   ['game-juwa2', 'GAME · APP ACCESS', 'Juwa 2.0 and the Juwa APK', 'single', ['juwa-2']],
 ];
