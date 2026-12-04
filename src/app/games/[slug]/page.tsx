@@ -72,6 +72,10 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
   const gamePosts = blogPostsForGame(game.slug);
+  // Renamed game with its own name-change guide: link it from the about card body.
+  const renameGuide = game.formerly
+    ? guidesForGame(game.slug).find((g) => g.onlyGame === game.slug)
+    : undefined;
 
   return (
     <div className="pb-24">
@@ -201,6 +205,18 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                   </Link>{' '}
                   that apply to {game.title}.
                 </p>
+                {renameGuide && (
+                  <p>
+                    Know it as {game.formerly}? Our guide{' '}
+                    <Link
+                      href={`/guides/${renameGuide.slug}`}
+                      className="text-royale-gold font-bold underline"
+                    >
+                      {renameGuide.title}
+                    </Link>{' '}
+                    explains what the name change means and what stayed the same.
+                  </p>
+                )}
               </>
             )}
           </div>

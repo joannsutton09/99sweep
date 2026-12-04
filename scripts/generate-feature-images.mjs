@@ -80,6 +80,13 @@ export const IMAGES = [
     'single',
     ['game-vault'],
   ],
+  [
+    'ultra-panda-now-ultra-thunder',
+    'GUIDE · NAME CHANGE',
+    'Ultra Panda Is Now Ultra Thunder',
+    'single',
+    ['ultra-thunder'],
+  ],
   // Game pages (Open Graph card for /games/<slug>; the page hero keeps the plain official logo).
   ['game-juwa', 'GAME · LOGIN & ACCESS', 'Juwa 777 Login on 99sweepstakes', 'single', ['juwa']],
   ['game-juwa2', 'GAME · APP ACCESS', 'Juwa 2.0 and the Juwa APK', 'single', ['juwa-2']],

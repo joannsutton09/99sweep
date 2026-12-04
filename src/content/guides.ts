@@ -609,7 +609,11 @@ export const guides: Guide[] = [
           'Your login is set up for the game you choose. If you want to try both, ask support how that works for your account before you deposit.',
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    relatedGuides: [
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+      'ultra-panda-now-ultra-thunder',
+    ],
     relatedGames: ['juwa', 'juwa2'],
     relatedPosts: [
       'complete-guide-to-sweepstakes-casinos',
@@ -783,6 +787,7 @@ export const guides: Guide[] = [
       'how-fish-table-games-work',
       'what-is-a-sweepstakes-casino',
       'juwa-777-vs-juwa-2',
+      'ultra-panda-now-ultra-thunder',
     ],
     onlyGame: 'game-vault',
     relatedGames: ['game-vault', 'orion-stars', 'milky-way'],
@@ -794,6 +799,179 @@ export const guides: Guide[] = [
     ...feature('game-vault-999-guide'),
     imageAlt:
       'Official Game Vault logo in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title Game Vault 999 Guide',
+  },
+  {
+    slug: 'ultra-panda-now-ultra-thunder',
+    title: 'Ultra Panda Is Now Ultra Thunder',
+    seoTitle: 'Ultra Panda Is Now Ultra Thunder: What Changed | 99Sweepstakes',
+    metaDescription:
+      'Ultra Panda is now called Ultra Thunder on 99Sweepstakes. What the rename changed, what stayed the same, and how to get access and play safely.',
+    summary:
+      'The game players knew as Ultra Panda has a new name. What changed, what stayed the same and how to get access on 99Sweepstakes.',
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'short-version',
+        heading: 'The short version',
+        paragraphs: [
+          'Ultra Thunder is the new name of the game many players know as Ultra Panda, Ultra Panda 777 or the Ultra Panda club. On 99Sweepstakes it is one game under one name now: Ultra Thunder. The lobby of fish shooting games and slot titles is still there, access still runs through our support team, and the same house rules apply as before.',
+          'This guide explains the rename itself: what is different, what is not, what happens to old links and bookmarks, and what to say when you ask for access. If you already know all that and just want to play, the [Ultra Thunder game page](/games/ultra-thunder) is where you request your login.',
+        ],
+      },
+      {
+        id: 'what-changed',
+        heading: 'What actually changed',
+        paragraphs: [
+          'Two things changed on 99Sweepstakes, and both are about names rather than gameplay:',
+        ],
+        list: {
+          items: [
+            'The name. The game is listed as Ultra Thunder across the site: in the game catalogue, on the home page and on its own game page. The old name still appears next to it, as "formerly Ultra Panda", so players who know the game by that name can still recognise it.',
+            'The page address. The game page now lives at /games/ultra-thunder. The old Ultra Panda page address sends you there automatically with a permanent (301) redirect, so an old bookmark or a link shared before the rename still lands on the right page.',
+          ],
+        },
+        after: [
+          'A permanent redirect also tells search engines that the Ultra Panda page has moved to Ultra Thunder. Nothing on the site was split into two games, and there is no separate Ultra Panda page to keep track of.',
+        ],
+      },
+      {
+        id: 'what-stayed-the-same',
+        heading: 'What stayed the same',
+        paragraphs: [
+          'For players, the more useful part of the news is how much did not change. On 99Sweepstakes:',
+        ],
+        list: {
+          items: [
+            'The game library you know is still here: fish shooting games and slot titles in one lobby.',
+            'You still do not create the account yourself. Our team sets up your login.',
+            'The minimum deposit is still $10, and the first deposit still gets a 100% bonus.',
+            'The house rules are the same rules that cover every game on the site, Ultra Thunder included.',
+            'Support is still available 24/7 through the Play Now form, the WhatsApp contact or support@99sweepstakes.com.',
+          ],
+        },
+      },
+      {
+        id: 'names-you-may-see',
+        heading: 'Ultra Panda, Ultra Panda 777, Ultra Thunder: one game',
+        paragraphs: [
+          'Players use several names for this game, and it is easy to think they are different platforms. On 99Sweepstakes they all point to the same place. Ultra Panda 777 and the Ultra Panda club are common ways people refer to the old name, and Ultra Thunder is the current one. That is why the game page heading shows both names side by side.',
+          'If you see a different name elsewhere, do not assume it is a new or extra game. Check the game list on our site, and if you are still unsure, ask support which game you are being offered before you deposit anything.',
+        ],
+      },
+      {
+        id: 'getting-access',
+        heading: 'How to get access to Ultra Thunder through the team',
+        paragraphs: [
+          'Getting started works the same way it did under the old name. There is no public sign-up form for the game itself:',
+        ],
+        list: {
+          ordered: true,
+          items: [
+            'Open the Ultra Thunder page and tap Play Now, or leave your WhatsApp number in the form there.',
+            'Tell the team you want Ultra Thunder. If it helps, mention that you knew it as Ultra Panda, so there is no confusion about which game you mean.',
+            'Our team sets up your Ultra Thunder login and tells you how to access the game.',
+            'Make your deposit (from $10) and choose a game in the lobby.',
+          ],
+        },
+        after: [
+          'If this is your first time on a site like ours, our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) walks through the first login, deposit and redemption in order.',
+        ],
+      },
+      {
+        id: 'played-before',
+        heading: 'If you played Ultra Panda before',
+        paragraphs: [
+          'If you previously looked for an Ultra Panda login, the same 99Sweepstakes support team can set up your Ultra Thunder account. It does not promise that older details will carry over unchanged, so do not guess. Contact support, say that you played under the old name, and follow the instructions you are given.',
+          'Two account rules are worth knowing: keeping a good activity record helps your account process smoothly, and if an account is flagged as "at risk", an update is mandatory.',
+        ],
+      },
+      {
+        id: 'links-and-safety',
+        heading: 'Old links, mobile sites and staying safe',
+        paragraphs: [
+          'Searches for an Ultra Panda link or an Ultra Panda mobile site can turn up pages that have nothing to do with us, some of them offering logins or downloads. You do not need any of them to play on 99Sweepstakes: the team gives you your login and the current access instructions directly.',
+          'A simple rule keeps you safe. Only act on instructions that come through the Play Now form, the WhatsApp contact or the support email on 99Sweepstakes. Never share your login, and if a payment request looks different from what you expected, pause and check with support first.',
+        ],
+      },
+      {
+        id: 'house-rules',
+        heading: 'The rules did not change with the name',
+        paragraphs: [
+          'Ultra Thunder has no rule set of its own. One set of house rules covers every game on 99Sweepstakes, so the headline points are exactly what they were under the old name:',
+        ],
+        list: {
+          items: [
+            '100-50 Rule: every deposit gets a 100% bonus, and winnings are shared 50/50 between you and the game.',
+            'No Bonus Rule: no bonus is added, and you can cash out up to 3x your current deposit.',
+            'Each redemption request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, with no back-to-back redemptions.',
+            'Free plays, jackpots and free spins won inside a game redeem at a 10% rate.',
+          ],
+        },
+        after: [
+          'The [complete house rules](/rules) list the cash-out limits and examples in full, and [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work) explains the redemption side step by step.',
+        ],
+      },
+      {
+        id: 'other-renamed-games',
+        heading: 'Other games that changed name',
+        paragraphs: [
+          'Ultra Thunder is not the only game on the site with a new name. [Dragon Fury](/games/dragon-fury) was formerly V-Blink, [Royal Treasure](/games/royal-treasure) was formerly Golden Treasure, and [Estar](/games/estar) was formerly E-Game. Each game page shows the former name once, and the old addresses redirect to the new pages in the same way.',
+          'Ultra Thunder mixes fish games and slots, so if fish shooting games are new to you, [our explainer on how fish tables work](/guides/how-fish-table-games-work) covers aiming, bullets and fish values first. If you are choosing between two versions of one platform rather than one game with two names, the [Juwa 777 vs Juwa 2.0 comparison](/guides/juwa-777-vs-juwa-2) is the better read. You can also browse [every sweepstakes game we offer](/games).',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'A new name does not change what this is: entertainment, not a way to make money. Set a budget before you log in, take breaks and stop when it stops being fun. Our [tips for managing your game balance](/blog/top-5-strategies-for-maximizing-sweeps-coins) can help you keep track. 99Sweepstakes is for players aged 18+, availability varies by state, and support tools are on our [responsible gaming page](/responsible-gaming).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'same-game',
+        question: 'Is Ultra Thunder the same game as Ultra Panda?',
+        answer:
+          'Yes. On 99Sweepstakes, Ultra Thunder is the new name of the game formerly known as Ultra Panda, also searched as Ultra Panda 777 or the Ultra Panda club. The fish games and slots lobby is still there.',
+      },
+      {
+        id: 'old-bookmark',
+        question: 'Will my old Ultra Panda bookmark still work?',
+        answer:
+          'Yes. The old Ultra Panda page address on 99Sweepstakes permanently redirects to the Ultra Thunder page, so old bookmarks and links open the current page.',
+      },
+      {
+        id: 'new-login',
+        question: 'Do I need a new login after the rename?',
+        answer:
+          'Ask support. The same 99Sweepstakes support team sets up Ultra Thunder accounts and will tell you what you need. Tap Play Now on the Ultra Thunder page or leave your WhatsApp number there.',
+      },
+      {
+        id: 'rules-changed',
+        question: 'Did the house rules change when Ultra Panda became Ultra Thunder?',
+        answer:
+          'No. The same house rules cover every game on 99Sweepstakes, including the 100% first deposit bonus, the 100-50 Rule or the No Bonus Rule, and the redemption rules.',
+      },
+      {
+        id: 'other-renames',
+        question: 'Which other games on 99Sweepstakes have new names?',
+        answer:
+          'Dragon Fury was formerly V-Blink, Royal Treasure was formerly Golden Treasure and Estar was formerly E-Game. Their old page addresses redirect to the new ones.',
+      },
+    ],
+    relatedGuides: ['how-fish-table-games-work', 'juwa-777-vs-juwa-2', 'game-vault-999-guide'],
+    onlyGame: 'ultra-thunder',
+    relatedGames: ['ultra-thunder', 'dragon-fury', 'royal-treasure'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'how-cash-app-withdrawals-work',
+      'top-5-strategies-for-maximizing-sweeps-coins',
+    ],
+    ...feature('ultra-panda-now-ultra-thunder'),
+    imageAlt:
+      'Official Ultra Panda logo artwork used for Ultra Thunder, in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title Ultra Panda Is Now Ultra Thunder',
   },
 ];
 

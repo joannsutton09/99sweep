@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { getBlogPostBySlug } from '@/content/blog';
-import { guides, getGuideBySlug, guideWordCount } from '@/content/guides';
+import { guides, getGuideBySlug, guideWordCount, guidesForGame } from '@/content/guides';
+import { gameFaqs } from '@/content/game-page';
 import { gamesCatalogue } from '@/content/games-data';
 import { gameExtras } from '@/content/game-extras';
 import sitemap from '@/app/sitemap';
@@ -16,6 +17,7 @@ describe('Guides content', () => {
       'fire-kirin-how-to-add-money',
       'juwa-777-vs-juwa-2',
       'game-vault-999-guide',
+      'ultra-panda-now-ultra-thunder',
     ]);
   });
 
@@ -112,5 +114,35 @@ describe('Guides content', () => {
     const p1 = j1.sections!.flatMap((s) => [s.heading, ...s.paragraphs]);
     const p2 = j2.sections!.flatMap((s) => [s.heading, ...s.paragraphs]);
     expect(p1.filter((p) => p2.includes(p))).toEqual([]);
+  });
+
+  it('explains the Ultra Panda to Ultra Thunder rename from site facts and links in both directions', () => {
+    const g = getGuideBySlug('ultra-panda-now-ultra-thunder')!;
+    expect(g).toBeDefined();
+    expect(g.datePublished).toBe('2026-12-04');
+    expect(g.dateModified).toBe('2026-12-04');
+    const text = allText(g);
+    // Links the live game page (never the old slug), the rules and responsible gaming.
+    for (const l of ['/games/ultra-thunder', '/rules', '/responsible-gaming']) {
+      expect(text).toContain(`(${l})`);
+    }
+    expect(text).not.toMatch(
+      /panda-master|panda master|ultra-panda|13 games|sweeps coins|gold coins|rtp|payout rate|\d+% payout|limited time|act now|hurry/i,
+    );
+    // The old slug redirects to the live page.
+    const game = gamesCatalogue.find((x) => x.slug === 'ultra-thunder')!;
+    expect(game.formerly).toBe('Ultra Panda');
+    expect(game.legacySlug).toBe('ultra-panda');
+    // Only the Ultra Thunder game page lists it; two other guides link to it in their related block.
+    expect(guidesForGame('ultra-thunder').map((x) => x.slug)).toContain(g.slug);
+    expect(guidesForGame('dragon-fury').map((x) => x.slug)).not.toContain(g.slug);
+    const inbound = guides.filter((x) => x.relatedGuides.includes(g.slug)).map((x) => x.slug);
+    expect(inbound.length).toBeGreaterThanOrEqual(2);
+    // FAQs are its own, not copies of the game page template or other guides.
+    const otherQs = [
+      ...gameFaqs('Ultra Thunder').map((f) => f.question),
+      ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
   });
 });
