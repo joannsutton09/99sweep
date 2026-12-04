@@ -170,7 +170,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
       </section>
 
       {/* About + rules */}
-      <section className="mx-auto mt-12 grid max-w-[1140px] gap-6 px-4 sm:px-6 lg:grid-cols-2">
+      <section className="mx-auto mt-12 grid max-w-[1140px] items-start gap-6 px-4 sm:px-6 lg:grid-cols-2">
         <div className="royale-card rounded-3xl p-6 sm:p-8">
           <h2 className="royale-section-title text-2xl">{game.aboutHeading}</h2>
           <div className="text-royale-muted mt-4 space-y-4 text-[16px] leading-relaxed">
