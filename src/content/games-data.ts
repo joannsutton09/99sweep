@@ -129,14 +129,14 @@ export const gamesCatalogue: GameDetailItem[] = [
     title: 'Milky Way',
     logoFile: 'milky-way',
     primaryKeyword: 'milky way casino',
-    secondaryKeywords: ['milkyway 777', 'milkyway online'],
-    seoTitle: 'Milky Way Casino – Play Milkyway 777 Online | 99Sweepstakes',
+    secondaryKeywords: ['milky way 777', 'milky way 777 apk', 'milky way 777 download', '777 milky way', 'milkyway 777', 'milkyway online'],
+    seoTitle: 'Milky Way Casino – Milky Way 777 | 99Sweepstakes',
     metaDescription:
-      'Milky Way casino on 99Sweepstakes: play Milkyway 777 slots and fish games online with a 100% first deposit bonus. Get your login today.',
+      'Milky Way casino on 99Sweepstakes: get a Milky Way 777 login through our team, play galaxy-themed slots and fish games, and a 100% first deposit bonus.',
     description: 'Play Milky Way on 99Sweepstakes: galaxy-themed sweepstakes slots and fish games.',
     intro:
       'Milky Way casino is a galaxy-themed sweepstakes platform with colourful slots and fish games. On 99Sweepstakes you can get a Milkyway 777 login from our team, deposit from $10 and play Milkyway online under one simple set of house rules.',
-    aboutHeading: 'Milkyway 777 slots and fish games',
+    aboutHeading: 'How to get a Milky Way 777 login',
     about:
       'Milky Way offers galaxy-themed sweepstakes slots and fish games with a colourful cosmic look.',
   }),

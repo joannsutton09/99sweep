@@ -432,4 +432,109 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     guides: ['juwa-777-vs-juwa-2', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
+
+  'milky-way': {
+    dateModified: '2026-12-04',
+    ogImage: '/images/feature/game-milky-way-og.jpg',
+    ogImageAlt:
+      'Official Milky Way logo in a gold frame on a purple background, with the title Milky Way 777 on 99sweepstakes',
+    intro:
+      'Milky Way 777 is the name many players use for Milky Way, a galaxy-themed sweepstakes platform with colourful slots and fish games. On 99Sweepstakes our team sets up your login, you deposit from $10, and you play under the same published house rules as every other game on the site.',
+    steps: [
+      {
+        title: 'Ask for your Milky Way 777 login',
+        text: 'Tap Play Now on this page or leave your WhatsApp number. That starts your Milky Way set-up.',
+      },
+      {
+        title: 'Get your details and access',
+        text: 'Our team sends your login and the current way to open Milky Way, so you do not need to hunt for an unofficial Milky Way 777 download or APK.',
+      },
+      {
+        title: 'Confirm your first deposit',
+        text: 'The minimum is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What Milky Way 777 is',
+        paragraphs: [
+          'Milky Way is a galaxy-themed sweepstakes platform. Its lobby pairs colourful slots, where each spin is decided for you, with fish games, where you aim and fire at targets on screen. Players often search for it as Milky Way 777, and some listings write the name as one word; on 99Sweepstakes those searches point to the same Milky Way platform this page is about.',
+          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
+        ],
+      },
+      {
+        heading: 'Getting your login on 99Sweepstakes',
+        paragraphs: [
+          'You do not create a Milky Way account by yourself on this site. There is no public sign-up form that issues a Milky Way 777 login on its own. You tap Play Now or leave your WhatsApp number on this page, our team sets up your login and tells you the current way to open the game, and support can also be reached at support@99sweepstakes.com. Support is available 24/7.',
+          'Because a person handles the set-up, that first message is the best moment to ask how to add your first deposit and which bonus rule applies.',
+        ],
+      },
+      {
+        heading: 'Downloads, APKs and unofficial sites',
+        paragraphs: [
+          'Searches for a Milky Way 777 APK or a Milky Way 777 download often turn up unofficial pages and files. None of them can give you an account on 99Sweepstakes, and we cannot vouch for what they ask you to install or where they tell you to send money.',
+          'One habit keeps you safe: only follow access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a link, or a payment instruction looks unusual, stop and contact support before you install or send anything.',
+        ],
+      },
+      {
+        heading: 'If you cannot sign in',
+        paragraphs: [
+          'If your Milky Way 777 login does not work, or you are unsure which details belong to Milky Way, message support and name the game. Use the form on this page or email support@99sweepstakes.com. Do not try to fix a failed login by following a page or file you found in a search result; only the team that set up your account can confirm the current access path.',
+          'Treat your login like any other password. Do not share it, do not post screenshots that show it, and do not hand it to someone who offers to manage your account for you. If you think someone else has your details, tell support straight away. The system rules note that an account flagged as "at risk" needs a mandatory update and that a good activity record keeps processing smooth, so a private login helps your account stay in good standing.',
+        ],
+      },
+      {
+        heading: 'Before your first deposit',
+        paragraphs: [
+          'The minimum deposit is $10, and the 100% bonus on your first deposit is explained on the [game rules](/rules) page along with the 100-50 Rule, the No Bonus Rule and the cash-out limits. Ask support which rule applies to your deposit before you pay.',
+          'Milky Way is for players aged 18 and over, and availability varies by state. New to the whole model? Read [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino).',
+        ],
+      },
+      {
+        heading: 'What a Milky Way session looks like',
+        paragraphs: [
+          'Slots are the simpler choice: you set a stake and each result is decided for you. In a fish game, each shot uses credits from your balance, whether it hits or not, so your balance moves with every decision. Start with small stakes, watch how quickly the balance changes, and keep the redemption rules in mind.',
+        ],
+      },
+      {
+        heading: 'Other platforms on the site',
+        paragraphs: [
+          'The same house rules apply whichever game you choose, so you can compare platforms on look and feel rather than on terms. [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) also offer fish games alongside slots, and the [all games](/games) page lists every platform.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'mw-777-login',
+        question: 'How do I get a Milky Way 777 login on 99Sweepstakes?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Milky Way 777 login and tells you the current way to open the game. You can also email support@99sweepstakes.com. Support is available 24/7.',
+      },
+      {
+        id: 'mw-777-same',
+        question: 'Is Milky Way 777 the same as Milky Way?',
+        answer:
+          'Yes. Milky Way 777 is the name many players use when they search for Milky Way. On 99Sweepstakes it is the same galaxy-themed platform this page describes, with slots and fish games in one lobby.',
+      },
+      {
+        id: 'mw-apk',
+        question: 'Should I download a Milky Way 777 APK from another website?',
+        answer:
+          'We cannot vouch for pages or files from other sites, and they cannot set up a 99Sweepstakes account for you. Only follow access or payment instructions that reach you through the contact details listed on 99Sweepstakes.',
+      },
+      {
+        id: 'mw-cannot-signin',
+        question: 'What should I do if I cannot sign in to Milky Way?',
+        answer:
+          'Message support and name Milky Way. Use the form on this page or email support@99sweepstakes.com. Do not try to fix a failed login through an unofficial page or file you found in search results.',
+      },
+      {
+        id: 'mw-add-money',
+        question: 'How do I add money to Milky Way?',
+        answer:
+          'Our team confirms how to add funds when your account is set up. The minimum deposit is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay.',
+      },
+    ],
+    guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
 };

@@ -100,6 +100,34 @@ describe('Guides content', () => {
     );
     (fk.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
+  it('gives Milky Way dated unique copy built around Milky Way 777', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const mw = gameExtras['milky-way'];
+    expect(words(mw)).toBeGreaterThanOrEqual(600);
+    expect(words(mw)).toBeLessThanOrEqual(1100);
+    expect(mw.dateModified).toBe('2026-12-04');
+    expect(mw.faqs && mw.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(mw.ogImage).toBe('/images/feature/game-milky-way-og.jpg');
+    const blob = JSON.stringify(mw);
+    expect(blob).toContain('Milky Way 777');
+    expect(JSON.stringify(mw.sections)).toContain('(/guides/how-fish-table-games-work)');
+    expect(JSON.stringify(mw.sections)).toContain('(/guides/what-is-a-sweepstakes-casino)');
+    expect(JSON.stringify(mw.sections)).toContain('(/rules)');
+    expect(mw.faqs!.some((f) => /milky way 777/i.test(f.question))).toBe(true);
+    expect(blob).not.toMatch(
+      /panda master|panda-master|13 games|sweeps coins|gold coins|rtp of|payout rate|\d+% payout/i,
+    );
+    (mw.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+  });
   it('gives Juwa and Juwa 2.0 distinct, dated page copy that links to the comparison guide', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [
