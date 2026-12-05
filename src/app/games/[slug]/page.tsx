@@ -15,7 +15,14 @@ import { gameExtras } from '@/content/game-extras';
 import { getGuideBySlug, guidesForGame } from '@/content/guides';
 import { blogPostsForGame } from '@/content/blog';
 import { GuideText } from '@/components/guides/guide-text';
-import { getUapiPlayerUrl, isUapiConfigured, SLUG_TO_UAPI_CODE } from '@/lib/uapi';
+import {
+  getUapiPlayerUrl,
+  isUapiConfigured,
+  listUapiGames,
+  SLUG_TO_UAPI_CODE,
+  UAPI_CODE_TO_SLUG,
+} from '@/lib/uapi';
+import type { GameDetailItem } from '@/content/games-data';
 
 const SITE = 'https://99sweepstakes.com';
 
@@ -23,7 +30,8 @@ interface GameDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
   return getAllGameSlugs().map((slug) => ({ slug }));
@@ -44,7 +52,54 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
 
 export default async function GameDetailPage({ params }: GameDetailPageProps) {
   const { slug } = await params;
-  const game = getGameBySlug(slug);
+  let game = getGameBySlug(slug);
+  let livePlayerUrl: string | null = null;
+
+  if (isUapiConfigured()) {
+    try {
+      const list = await listUapiGames();
+      const matched = (list.data ?? []).find((ug) => {
+        const mappedSlug = UAPI_CODE_TO_SLUG[ug.code] ?? ug.code.toLowerCase().replace(/_/g, '-');
+        return mappedSlug === slug || ug.code.toLowerCase() === slug.toLowerCase();
+      });
+
+      if (matched) {
+        livePlayerUrl = matched.player_game_url || null;
+        if (!game) {
+          game = {
+            slug,
+            title: matched.name,
+            description: matched.category || `${matched.name} sweepstakes game`,
+            logo: matched.logo_url || `/games/tiles/${slug}.webp`,
+            logoAlt: `${matched.name} sweepstakes game logo`,
+            tileBg: '#f7f7f7',
+            leadId: slug,
+            primaryKeyword: matched.name.toLowerCase(),
+            secondaryKeywords: [],
+            seoTitle: `${matched.name} – Play Online | 99Sweepstakes`,
+            metaDescription: `Play ${matched.name} online at 99Sweepstakes.`,
+            h1: matched.name,
+            intro: `Play ${matched.name} on 99Sweepstakes with instant setup and simple house rules.`,
+            aboutHeading: `About ${matched.name}`,
+            aboutParagraphs: [
+              `${matched.name} is available on 99Sweepstakes (${matched.category || 'Sweepstakes'}).`,
+            ],
+          } satisfies GameDetailItem;
+        } else if (matched.logo_url) {
+          game = { ...game, title: matched.name, logo: matched.logo_url };
+        }
+      }
+
+      const uapiCode = matched?.code ?? SLUG_TO_UAPI_CODE[slug];
+      if (uapiCode) {
+        const urlRes = await getUapiPlayerUrl(uapiCode);
+        if (urlRes.player_game_url) livePlayerUrl = urlRes.player_game_url;
+      }
+    } catch {
+      // Keep resolved state if UApi request fails
+    }
+  }
+
   if (!game) notFound();
 
   const otherGames = getOtherGames(game, 4);
@@ -58,19 +113,6 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
   const gamePosts = blogPostsForGame(game.slug);
-
-  let livePlayerUrl: string | null = null;
-  if (isUapiConfigured()) {
-    const uapiCode = SLUG_TO_UAPI_CODE[game.slug];
-    if (uapiCode) {
-      try {
-        const res = await getUapiPlayerUrl(uapiCode);
-        livePlayerUrl = res.player_game_url || null;
-      } catch {
-        livePlayerUrl = null;
-      }
-    }
-  }
 
   return (
     <div className="pb-24">

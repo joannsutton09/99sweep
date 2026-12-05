@@ -54,6 +54,11 @@ export const GameDetailActions: React.FC<GameDetailActionsProps> = ({ game }) =>
       }
       localStorage.setItem('99_favorites', JSON.stringify(favs));
       window.dispatchEvent(new Event('favorites-changed'));
+      fetch('/api/favorites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: game.slug }),
+      }).catch(() => null);
     } catch {
       // Ignore local storage error
     }

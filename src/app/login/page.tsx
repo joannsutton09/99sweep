@@ -15,14 +15,14 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { loginWithApi } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
 
@@ -39,11 +39,13 @@ export default function LoginPage() {
 
     setIsLoading(true);
 
-    setTimeout(() => {
-      login(email);
-      setIsLoading(false);
-      router.push('/account');
-    }, 600);
+    const authRes = await loginWithApi(email, password);
+    setIsLoading(false);
+    if (!authRes.ok) {
+      setErrors({ form: authRes.error || 'Sign in failed.' });
+      return;
+    }
+    router.push('/account');
   };
 
   return (

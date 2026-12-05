@@ -47,7 +47,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  images: { qualities: [75, 90], formats: ['image/avif', 'image/webp'] },
+  images: {
+    qualities: [75, 90],
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      { protocol: 'https', hostname: '**' },
+      { protocol: 'http', hostname: '**' },
+    ],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {

@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getUapiAccountBalance, getUapiWalletBalance, isUapiConfigured } from '@/lib/uapi';
+import { getAuthenticatedSupabaseUser } from '@/lib/supabase';
+import { loadPlayerState } from '@/lib/player-db';
 
 export async function GET(request: NextRequest) {
-  const baseWallet = {
+  let baseWallet = {
     goldCoins: 500,
     sweepsCoins: 5,
     sweepsCoinsUnplayed: 5,
@@ -10,6 +12,20 @@ export async function GET(request: NextRequest) {
     minRedemptionSc: 20.0,
     playthroughRequired: '1x',
   };
+
+  const auth = await getAuthenticatedSupabaseUser();
+  if (auth) {
+    const state = await loadPlayerState(auth.user.id);
+    if (state?.wallet) {
+      baseWallet = {
+        ...baseWallet,
+        goldCoins: Number(state.wallet.gold_coins),
+        sweepsCoins: Number(state.wallet.sweeps_coins),
+        sweepsCoinsUnplayed: Number(state.wallet.sweeps_coins_unplayed),
+        sweepsCoinsRedeemable: Number(state.wallet.sweeps_coins_redeemable),
+      };
+    }
+  }
 
   if (!isUapiConfigured()) {
     return NextResponse.json(baseWallet);

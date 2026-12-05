@@ -11,7 +11,7 @@ import {
   Play,
   ChevronDown,
 } from 'lucide-react';
-import { homeGames, gamePageHref } from '@/content/home-games';
+import { homeGames, gamePageHref, type HomeGame } from '@/content/home-games';
 import { homeFaqs } from '@/content/faqs';
 import { MobileStickyBar } from './mobile-sticky-bar';
 import { GameTile, GameBadge } from './game-tile';
@@ -86,7 +86,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function HomeRoyale() {
+export function HomeRoyale({ games = homeGames }: { games?: HomeGame[] }) {
   return (
     <div className="royale-home text-royale-text relative -mt-[110px] overflow-hidden pt-[110px] pb-24 lg:pb-0">
       {/* 1. HERO — simple text + icons + one CTA */}
@@ -167,7 +167,7 @@ export function HomeRoyale() {
           </p>
         </div>
         <ul className="flex flex-wrap justify-center gap-3 sm:gap-5">
-          {homeGames.map((g) => (
+          {games.map((g) => (
             <li
               key={g.id}
               className="royale-card flex w-[calc(50%-0.375rem)] flex-col rounded-2xl p-3 sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(20%-1rem)]"

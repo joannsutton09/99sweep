@@ -12,6 +12,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default('https://99sweepstakes.com'),
   NEXT_PUBLIC_SUPABASE_URL: z.string().url().optional(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).optional(),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
   UAPI_BASE_URL: z.string().url().optional(),
   UAPI_API_KEY: z.string().min(1).optional(),
   UAPI_API_SECRET: z.string().min(1).optional(),
@@ -24,7 +25,14 @@ function validateEnv() {
     NODE_ENV: process.env.NODE_ENV,
     NEXT_PUBLIC_SITE_URL: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) || 'https://99sweepstakes.com',
     NEXT_PUBLIC_SUPABASE_URL: normalizeUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || undefined,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY:
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+      undefined,
+    SUPABASE_SERVICE_ROLE_KEY:
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+      process.env.SUPABASE_SECRET_KEY?.trim() ||
+      undefined,
     UAPI_BASE_URL: normalizeUrl(process.env.UAPI_BASE_URL),
     UAPI_API_KEY: process.env.UAPI_API_KEY?.trim() || undefined,
     UAPI_API_SECRET: process.env.UAPI_API_SECRET?.trim() || undefined,

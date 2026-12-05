@@ -18,7 +18,7 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signup } = useAuth();
+  const { signupWithApi } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,7 +30,7 @@ export default function SignupPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
 
@@ -57,11 +57,13 @@ export default function SignupPage() {
 
     setIsLoading(true);
 
-    setTimeout(() => {
-      signup(fullName, email, dateOfBirth);
-      setIsLoading(false);
-      router.push('/verify-email');
-    }, 600);
+    const authRes = await signupWithApi(fullName, email, password, dateOfBirth);
+    setIsLoading(false);
+    if (!authRes.ok) {
+      setErrors({ form: authRes.error || 'Unable to create account.' });
+      return;
+    }
+    router.push(authRes.needsEmailVerification ? '/verify-email' : '/account');
   };
 
   return (
