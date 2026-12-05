@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
 import { PromoCard } from '@/components/ui/promo-card';
+import { SpinWheel } from '@/components/ui/spin-wheel';
 import {
   freeSpinHero,
   freeSpinSteps,
@@ -51,6 +52,11 @@ export default function FreeSpinPage() {
             {freeSpinHero.subtitle}
           </p>
         </div>
+      </section>
+
+      {/* Interactive 24h Daily Spin Wheel */}
+      <section className="mx-auto max-w-[1140px] px-6 py-6">
+        <SpinWheel />
       </section>
 
       {/* How It Works (Figma 34:1895, H2 32) */}

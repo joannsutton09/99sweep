@@ -18,6 +18,11 @@ const envSchema = z.object({
   UAPI_API_SECRET: z.string().min(1).optional(),
   UAPI_ORIGIN: z.string().url().optional(),
   UAPI_REQUIRE_SIGNATURE: z.enum(['true', 'false']).default('false'),
+  UAPI_CREDITS_PER_USD: z.coerce.number().positive().default(1),
+  MAILGUN_API_KEY: z.string().min(1).optional(),
+  MAILGUN_DOMAIN: z.string().min(1).optional(),
+  MAILGUN_FROM: z.string().min(1).optional(),
+  MAILGUN_BASE_URL: z.string().url().default('https://api.mailgun.net'),
 });
 
 function validateEnv() {
@@ -38,6 +43,11 @@ function validateEnv() {
     UAPI_API_SECRET: process.env.UAPI_API_SECRET?.trim() || undefined,
     UAPI_ORIGIN: normalizeUrl(process.env.UAPI_ORIGIN),
     UAPI_REQUIRE_SIGNATURE: process.env.UAPI_REQUIRE_SIGNATURE === 'true' ? 'true' : 'false',
+    UAPI_CREDITS_PER_USD: process.env.UAPI_CREDITS_PER_USD?.trim() || undefined,
+    MAILGUN_API_KEY: process.env.MAILGUN_API_KEY?.trim() || undefined,
+    MAILGUN_DOMAIN: process.env.MAILGUN_DOMAIN?.trim() || undefined,
+    MAILGUN_FROM: process.env.MAILGUN_FROM?.trim() || undefined,
+    MAILGUN_BASE_URL: normalizeUrl(process.env.MAILGUN_BASE_URL) || 'https://api.mailgun.net',
   });
 
   if (!parsed.success) {
@@ -52,6 +62,8 @@ function validateEnv() {
       NODE_ENV: 'development' as const,
       NEXT_PUBLIC_SITE_URL: 'https://99sweepstakes.com',
       UAPI_REQUIRE_SIGNATURE: 'false' as const,
+      UAPI_CREDITS_PER_USD: 1,
+      MAILGUN_BASE_URL: 'https://api.mailgun.net',
     }
   );
 }

@@ -189,6 +189,52 @@ export async function getUapiDownloadCode(gameCode: string) {
   }>('POST', '/api/v1/games/download-code', { body: { game_code: gameCode } });
 }
 
+export interface UapiGameAccount {
+  account_id: string;
+  game_code: string;
+  game_username: string;
+  game_password?: string;
+  balance: number;
+  status: string;
+  player_game_url?: string;
+}
+
+export async function createUapiGameAccount(payload: {
+  game_code: string;
+  username?: string;
+  password?: string;
+  nickname?: string;
+}) {
+  return uapiRequest<{
+    success: boolean;
+    message?: string;
+    data: UapiGameAccount;
+  }>('POST', '/api/v1/accounts', { body: payload });
+}
+
+export async function listUapiGameAccounts(params?: {
+  game_code?: string;
+  search?: string;
+  per_page?: number;
+}) {
+  const qs = new URLSearchParams();
+  if (params?.game_code) qs.set('game_code', params.game_code);
+  if (params?.search) qs.set('search', params.search);
+  if (params?.per_page) qs.set('per_page', String(params.per_page));
+  const query = qs.toString() ? `?${qs.toString()}` : '';
+  return uapiRequest<{ success: boolean; data: UapiGameAccount[] }>(
+    'GET',
+    `/api/v1/accounts${query}`,
+  );
+}
+
+export async function getUapiGameAccount(account: string) {
+  return uapiRequest<{ success: boolean; data: UapiGameAccount }>(
+    'GET',
+    `/api/v1/accounts/${encodeURIComponent(account)}`,
+  );
+}
+
 // ---------------------------------------------------------------------------
 // 2. Transactions & Wallet Transfers
 // ---------------------------------------------------------------------------

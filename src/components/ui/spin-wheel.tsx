@@ -52,9 +52,11 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
     const wonPrize = result.prize;
     const prizeIndex = SPIN_PRIZES.findIndex((p) => p.id === wonPrize.id);
     const segmentAngle = 360 / SPIN_PRIZES.length;
-    // Calculate rotation to land pointer on selected segment
-    const targetDegree = 1800 + prizeIndex * segmentAngle + segmentAngle / 2;
-    const totalRotation = rotation + targetDegree;
+    // Align selected segment's midpoint with the top pointer (0 deg)
+    const desiredFinalAngle = (360 - (prizeIndex * segmentAngle + segmentAngle / 2)) % 360;
+    const currentMod = rotation % 360;
+    const delta = (desiredFinalAngle - currentMod + 360) % 360;
+    const totalRotation = rotation + 1800 + delta;
 
     setRotation(totalRotation);
 
@@ -135,11 +137,11 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
                   <path d={rimPath} fill="none" stroke={seg.color} strokeWidth="2.6" />
                   <text
                     x="50"
-                    y="18"
+                    y="22"
                     transform={`rotate(${startAngle + angle / 2}, 50, 50)`}
                     textAnchor="middle"
-                    style={{ fill: seg.id === 'p6' ? 'var(--gold)' : 'var(--text-strong)' }}
-                    fontSize="3.9"
+                    style={{ fill: seg.id === 'p_5' ? 'var(--gold)' : 'var(--text-strong)' }}
+                    fontSize={seg.label.length > 3 ? '4.8' : '7.5'}
                     fontWeight="bold"
                     fontFamily="var(--font-outfit)"
                   >
@@ -168,7 +170,9 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
       {prize && (
         <div className="shadow-green-glow mt-8 rounded-full border-2 border-[var(--success)] bg-[var(--tint-green-bg-result)] px-6 py-3 text-center">
           <span className="font-['Outfit'] text-lg font-black text-[var(--success)]">
-            🎉 You Won: {prize.label}! Added to your wallet!
+            {prize.scAmount === 0 && prize.gcAmount === 0
+              ? 'Try Again! Your next free spin resets in 24 hours.'
+              : `🎉 You Won ${prize.label} Sweeps Coins! Added to your wallet!`}
           </span>
         </div>
       )}

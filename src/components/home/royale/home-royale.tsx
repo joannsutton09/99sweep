@@ -172,20 +172,22 @@ export function HomeRoyale({ games = homeGames }: { games?: HomeGame[] }) {
               key={g.id}
               className="royale-card flex w-[calc(50%-0.375rem)] flex-col rounded-2xl p-3 sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(20%-1rem)]"
             >
-              <div className="relative">
-                <GameTile game={g} sizes="(max-width:640px) 45vw, 260px" />
-                {g.badge && (
-                  <span className="absolute top-2 left-2">
-                    <GameBadge kind={g.badge} />
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-3 font-['Outfit'] text-lg leading-tight font-extrabold text-white">
-                {g.name}
-              </h3>
-              <p className="text-royale-muted min-h-[1rem] text-xs">
-                {g.formerly ? `formerly ${g.formerly}` : ' '}
-              </p>
+              <Link href={gamePageHref(g)} className="block">
+                <div className="relative">
+                  <GameTile game={g} sizes="(max-width:640px) 45vw, 260px" />
+                  {g.badge && (
+                    <span className="absolute top-2 left-2">
+                      <GameBadge kind={g.badge} />
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-3 font-['Outfit'] text-lg leading-tight font-extrabold text-white transition-colors hover:text-[var(--accent)]">
+                  {g.name}
+                </h3>
+                <p className="text-royale-muted min-h-[1rem] text-xs">
+                  {g.formerly ? `formerly ${g.formerly}` : ' '}
+                </p>
+              </Link>
               <div className="mt-3 flex flex-col gap-2">
                 <Link href={gamePageHref(g)} className="royale-btn-gold justify-center py-2.5">
                   <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now

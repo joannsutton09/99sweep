@@ -2,10 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronDown, Play } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { GameLogo } from '@/components/game/game-art';
-import { LeadRow } from '@/components/home/royale/chat-hero';
+import { GameUapiAccountBox } from '@/components/game/game-uapi-account-box';
 import { RulesSummary } from '@/components/rules/rules-summary';
 import { BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
 import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
@@ -166,20 +166,12 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             <p className="text-royale-muted mt-3 text-[16px] leading-relaxed sm:text-lg">
               {extras?.intro ?? game.intro}
             </p>
-            <a
-              href={livePlayerUrl ?? '#get-started'}
-              target={livePlayerUrl ? '_blank' : undefined}
-              rel={livePlayerUrl ? 'noopener noreferrer' : undefined}
-              className="royale-btn-gold mt-6 w-full max-w-[340px] justify-center py-3.5 text-lg"
-            >
-              <Play className="h-5 w-5 fill-current" aria-hidden /> Play Now
-            </a>
-            <div id="get-started" className="mt-4 w-full max-w-[340px] scroll-mt-32">
-              <p className="mb-2 text-sm font-semibold text-white">
-                Leave your WhatsApp number and we&apos;ll set up {game.title} for you.
-              </p>
-              <LeadRow game={{ id: game.leadId, name: game.title }} location="Game Page" />
-            </div>
+            <GameUapiAccountBox
+              gameSlug={game.slug}
+              gameTitle={game.title}
+              leadId={game.leadId}
+              fallbackPlayerUrl={livePlayerUrl}
+            />
           </div>
         </div>
       </section>

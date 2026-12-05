@@ -11,6 +11,11 @@ import {
   SupabaseUser,
 } from '@/lib/supabase';
 import { ensurePlayerRecords, loadPlayerState } from '@/lib/player-db';
+import { isSmtpConfigured, sendEmail } from '@/lib/mailer';
+import { renderWelcomeEmail } from '@/lib/email-templates';
+import { isUapiConfigured, listUapiGames, UAPI_CODE_TO_SLUG } from '@/lib/uapi';
+import { gamesCatalogue } from '@/content/games-data';
+import { env } from '@/config/env';
 
 const schema = z.object({
   fullName: z.string().trim().min(2),
@@ -95,6 +100,35 @@ export async function POST(request: NextRequest) {
   }
 
   const state = user?.id ? await loadPlayerState(user.id) : null;
+
+  if (isSmtpConfigured()) {
+    try {
+      let topGames = gamesCatalogue.slice(0, 4).map((g) => ({
+        title: g.title,
+        slug: g.slug,
+        category: 'Sweepstakes Slots & Fish',
+      }));
+      if (isUapiConfigured()) {
+        const uapi = await listUapiGames().catch(() => null);
+        if (uapi?.data?.length) {
+          topGames = uapi.data.slice(0, 4).map((g) => ({
+            title: g.name,
+            slug: UAPI_CODE_TO_SLUG[g.code] ?? g.code.toLowerCase().replace(/_/g, '-'),
+            category: g.category,
+          }));
+        }
+      }
+      const welcome = renderWelcomeEmail({
+        fullName,
+        siteUrl: env.NEXT_PUBLIC_SITE_URL,
+        topGames,
+      });
+      await sendEmail({ to: email, subject: welcome.subject, html: welcome.html });
+    } catch (mailErr) {
+      console.warn('[signup-welcome-email]', (mailErr as Error).message);
+    }
+  }
+
   const response = NextResponse.json(
     {
       success: true,

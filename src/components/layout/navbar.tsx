@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Menu, X, ChevronDown, User, LogOut, Gamepad2, Sparkles } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { navLinks, navAuthButtons } from '@/content/nav';
+import { useAuth } from '@/lib/auth-client';
 
 export interface NavbarProps {
   variant?: 'default' | 'auth';
@@ -14,7 +15,21 @@ export interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className = '' }) => {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isLoggedIn, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
 
   const isAuthVariant =
     variant === 'auth' ||
@@ -69,20 +84,100 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
           </nav>
         )}
 
-        {/* Right: Auth Action Buttons */}
+        {/* Right: Auth Action Buttons or Player Profile Dropdown */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href={navAuthButtons.signIn.href}
-            className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[15px] font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
-          >
-            {navAuthButtons.signIn.label}
-          </Link>
-          <Link
-            href={navAuthButtons.join.href}
-            className="royale-btn-gold hidden min-h-[44px] py-2 text-[15px] sm:inline-flex"
-          >
-            {navAuthButtons.join.label}
-          </Link>
+          {isLoggedIn && user ? (
+            <div className="relative" ref={profileRef}>
+              <button
+                type="button"
+                onClick={() => setProfileOpen((prev) => !prev)}
+                className="flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white/[0.08] px-3 py-1.5 font-['Inter'] text-[14px] font-semibold text-white transition-colors hover:bg-white/[0.14]"
+                aria-expanded={profileOpen}
+                aria-haspopup="menu"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#7b2ff7] to-[#ff3db8] text-xs font-extrabold text-white uppercase">
+                  {(user.fullName || user.email || 'P').charAt(0)}
+                </span>
+                <span className="hidden max-w-[120px] truncate sm:inline">
+                  {user.fullName || user.email.split('@')[0]}
+                </span>
+                <ChevronDown className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              </button>
+
+              {profileOpen && (
+                <div
+                  role="menu"
+                  className="glass-card absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-overlay)] p-2 shadow-2xl"
+                >
+                  <div className="border-b border-white/10 px-3 py-2">
+                    <p className="truncate font-['Outfit'] text-sm font-bold text-white">
+                      {user.fullName}
+                    </p>
+                    <p className="truncate font-['Inter'] text-xs text-[var(--text-muted)]">
+                      {user.email}
+                    </p>
+                  </div>
+                  <div className="mt-1 flex flex-col gap-0.5">
+                    <Link
+                      href="/account"
+                      role="menuitem"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-body)] hover:bg-white/10 hover:text-white"
+                    >
+                      <User className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Player Profile
+                    </Link>
+                    <Link
+                      href="/games"
+                      role="menuitem"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-body)] hover:bg-white/10 hover:text-white"
+                    >
+                      <Gamepad2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      All Games
+                    </Link>
+                    <Link
+                      href="/free-spin"
+                      role="menuitem"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-body)] hover:bg-white/10 hover:text-white"
+                    >
+                      <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Daily Free Spin
+                    </Link>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        logout();
+                        router.push('/');
+                      }}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[var(--danger-text)] hover:bg-red-500/15"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <Link
+                href={navAuthButtons.signIn.href}
+                className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[15px] font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
+              >
+                {navAuthButtons.signIn.label}
+              </Link>
+              <Link
+                href={navAuthButtons.join.href}
+                className="royale-btn-gold hidden min-h-[44px] py-2 text-[15px] sm:inline-flex"
+              >
+                {navAuthButtons.join.label}
+              </Link>
+            </>
+          )}
 
           {/* Mobile Menu Hamburger */}
           {!isAuthVariant && (

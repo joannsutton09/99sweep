@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useSyncExternalStore, useMemo } from 'react';
+import React, { useEffect, useState, useSyncExternalStore, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Coins, Sparkles, Heart, LogOut, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
@@ -97,6 +97,154 @@ export default function AccountPage() {
 
   // Store modal state
   const [purchaseSuccess, setPurchaseSuccess] = useState<string | null>(null);
+
+  // UApi Deposit (TapTapUp) & Transaction History state
+  const [creditsPerUsd, setCreditsPerUsd] = useState(1);
+  const [paymentMethods, setPaymentMethods] = useState<
+    Array<{ code: string; label: string; preset_amounts?: number[]; min_amount?: number; max_amount?: number }>
+  >([]);
+  const [depositAmount, setDepositAmount] = useState('25');
+  const [depositMethod, setDepositMethod] = useState('cashapp');
+  const [selectedGameAccount, setSelectedGameAccount] = useState('');
+  const [isDepositing, setIsDepositing] = useState(false);
+  const [depositNotice, setDepositNotice] = useState<{ ok?: boolean; text?: string }>({});
+  const [uapiTransactions, setUapiTransactions] = useState<
+    Array<{
+      transaction_id?: string;
+      action?: string;
+      type?: string;
+      amount?: number;
+      credits?: number;
+      balance_before?: number;
+      balance_after?: number;
+      game_code?: string;
+      game_username?: string;
+      created_at?: string;
+    }>
+  >([]);
+
+  const playerGameAccounts = useMemo(() => {
+    if (typeof window === 'undefined' || !user?.id) return [];
+    try {
+      const raw = localStorage.getItem(`99_uapi_accounts_${user.id}`);
+      const map: Record<string, { game_code: string; game_username: string }> = raw
+        ? JSON.parse(raw)
+        : {};
+      return Object.entries(map).map(([slug, acc]) => ({
+        slug,
+        game_code: acc.game_code,
+        game_username: acc.game_username,
+      }));
+    } catch {
+      return [];
+    }
+  }, [user?.id]);
+
+  useEffect(() => {
+    fetch('/api/uapi/payments/methods')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (typeof res?.creditsPerUsd === 'number') setCreditsPerUsd(res.creditsPerUsd);
+        if (Array.isArray(res?.methods) && res.methods.length > 0) {
+          setPaymentMethods(res.methods);
+          setDepositMethod(res.methods[0].code);
+        }
+      })
+      .catch(() => null);
+
+    fetch('/api/uapi/transactions?per_page=25')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (Array.isArray(res?.data)) setUapiTransactions(res.data);
+      })
+      .catch(() => null);
+  }, []);
+
+  // Verify TapTapUp return token if redirected back to /account?token=...
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const gameCode = params.get('game_code') || undefined;
+    const account = params.get('account') || undefined;
+    if (!token) return;
+
+    setActiveTab('store');
+    fetch('/api/uapi/payments/verify-and-credit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, game_code: gameCode, account }),
+    })
+      .then((r) => r.json())
+      .then((res) => {
+        if (res?.success) {
+          setDepositNotice({
+            ok: true,
+            text: `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits processed!`,
+          });
+        } else {
+          setDepositNotice({
+            ok: false,
+            text: res?.message || res?.error || 'Could not verify deposit token.',
+          });
+        }
+        window.history.replaceState({}, '', '/account');
+      })
+      .catch(() => null);
+  }, []);
+
+  const handleUapiDeposit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user?.email) {
+      setDepositNotice({ ok: false, text: 'Please sign in before making a deposit.' });
+      return;
+    }
+    const amt = parseFloat(depositAmount);
+    if (!amt || amt < 1) {
+      setDepositNotice({ ok: false, text: 'Enter a valid deposit amount ($1 minimum).' });
+      return;
+    }
+
+    setIsDepositing(true);
+    setDepositNotice({});
+
+    try {
+      const chosen = playerGameAccounts.find((a) => a.game_username === selectedGameAccount);
+      const returnUrl = new URL('/account', window.location.origin);
+      if (chosen) {
+        returnUrl.searchParams.set('game_code', chosen.game_code);
+        returnUrl.searchParams.set('account', chosen.game_username);
+      }
+
+      const res = await fetch('/api/uapi/payments/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: amt,
+          email: user.email,
+          payment_method: depositMethod || undefined,
+          player_id: user.id,
+          return_url: returnUrl.toString(),
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json?.redirect_url) {
+        setDepositNotice({
+          ok: false,
+          text: json?.message || json?.error || 'Failed to initiate payment.',
+        });
+        return;
+      }
+      window.location.href = json.redirect_url;
+    } catch (err) {
+      setDepositNotice({
+        ok: false,
+        text: (err as Error)?.message || 'Network error initiating deposit.',
+      });
+    } finally {
+      setIsDepositing(false);
+    }
+  };
 
   // Redemption form state
   const [redeemAmount, setRedeemAmount] = useState('20');
@@ -383,9 +531,106 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 2: Coin Store */}
+        {/* Tab 2: Coin Store & UApi Deposit */}
         {activeTab === 'store' && (
-          <section className="mt-8">
+          <section className="mt-8 space-y-10">
+            {/* UApi TapTapUp Deposit Card */}
+            <GlassCard radius={24} className="border border-[var(--border-strong)] p-6 sm:p-8">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <div>
+                  <h3 className="font-['Outfit'] text-2xl font-black text-white">
+                    Deposit &amp; Load Game Credits
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)]">
+                    Rate: <strong className="text-[var(--accent)]">$1.00 = {creditsPerUsd} Credit{creditsPerUsd === 1 ? '' : 's'}</strong>. Pay securely via TapTapUp and load straight into your game account.
+                  </p>
+                </div>
+              </div>
+
+              {depositNotice.text && (
+                <div
+                  className={`mt-4 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
+                    depositNotice.ok
+                      ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                      : 'border border-red-500/20 bg-red-500/10 text-red-400'
+                  }`}
+                >
+                  <span>{depositNotice.text}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleUapiDeposit} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-4 sm:items-end">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
+                    Game Account
+                  </label>
+                  <select
+                    value={selectedGameAccount}
+                    onChange={(e) => setSelectedGameAccount(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                  >
+                    <option value="">General Deposit</option>
+                    {playerGameAccounts.map((acc) => (
+                      <option key={acc.game_username} value={acc.game_username}>
+                        {acc.game_code} ({acc.game_username})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
+                    Amount ($ USD)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value={depositAmount}
+                    onChange={(e) => setDepositAmount(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 font-mono text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
+                    Payment Method
+                  </label>
+                  <select
+                    value={depositMethod}
+                    onChange={(e) => setDepositMethod(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                  >
+                    {paymentMethods.length > 0 ? (
+                      paymentMethods.map((m) => (
+                        <option key={m.code} value={m.code}>
+                          {m.label}
+                        </option>
+                      ))
+                    ) : (
+                      <>
+                        <option value="cashapp">Cash App</option>
+                        <option value="card">Card</option>
+                        <option value="chime">Chime</option>
+                      </>
+                    )}
+                  </select>
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary-gradient"
+                  size="md"
+                  disabled={isDepositing}
+                  className="w-full justify-center py-3"
+                >
+                  {isDepositing
+                    ? 'Redirecting...'
+                    : `Deposit $${Number(depositAmount || 0).toFixed(0)} (${(Number(depositAmount || 0) * creditsPerUsd).toFixed(0)} Cr)`}
+                </Button>
+              </form>
+            </GlassCard>
+
             {purchaseSuccess && (
               <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] p-4 text-sm font-bold text-[var(--success)]">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
@@ -556,12 +801,57 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 4: Ledger Audit */}
+        {/* Tab 4: Ledger Audit & UApi Deposit History */}
         {activeTab === 'history' && (
-          <section className="mt-8">
-            <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
-              Immutable Ledger History
-            </h3>
+          <section className="mt-8 space-y-8">
+            <div>
+              <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
+                UApi Deposit &amp; Game Transaction History
+              </h3>
+              {uapiTransactions.length > 0 ? (
+                <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">Transaction ID</th>
+                        <th className="px-4 py-3 font-semibold">Date</th>
+                        <th className="px-4 py-3 font-semibold">Action</th>
+                        <th className="px-4 py-3 font-semibold">Amount / Credits</th>
+                        <th className="px-4 py-3 font-semibold">Balance After</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)] font-mono">
+                      {uapiTransactions.map((tx, idx) => (
+                        <tr key={tx.transaction_id || idx} className="hover:bg-white/[0.02]">
+                          <td className="px-4 py-3 text-[var(--text-muted)]">
+                            {tx.transaction_id || '—'}
+                          </td>
+                          <td className="px-4 py-3 text-[var(--text-body)]">
+                            {tx.created_at ? new Date(tx.created_at).toLocaleString() : '—'}
+                          </td>
+                          <td className="px-4 py-3 text-white capitalize">
+                            {(tx.action || tx.type || 'deposit').replace(/_/g, ' ')}
+                          </td>
+                          <td className="px-4 py-3 font-bold text-[var(--success)]">
+                            +{tx.amount ?? tx.credits ?? 0}
+                          </td>
+                          <td className="px-4 py-3 text-white">{tx.balance_after ?? '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <GlassCard radius={20} className="p-6 text-center text-sm text-[var(--text-muted)]">
+                  No UApi deposit or game transactions found yet.
+                </GlassCard>
+              )}
+            </div>
+
+            <div>
+              <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
+                Immutable Ledger History
+              </h3>
             {ledger.length > 0 ? (
               <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
                 <table className="w-full text-left text-xs">
@@ -615,6 +905,7 @@ export default function AccountPage() {
                 to generate activity.
               </GlassCard>
             )}
+            </div>
           </section>
         )}
       </div>
