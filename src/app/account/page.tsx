@@ -160,10 +160,14 @@ export default function AccountPage() {
       .catch(() => null);
   }, []);
 
-  // Verify TapTapUp return token if redirected back to /account?token=...
+  // Verify TapTapUp return token or ?tab=... query param
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'favorites' || tabParam === 'store' || tabParam === 'redeem' || tabParam === 'history') {
+      setActiveTab(tabParam);
+    }
     const token = params.get('token');
     const gameCode = params.get('game_code') || undefined;
     const account = params.get('account') || undefined;

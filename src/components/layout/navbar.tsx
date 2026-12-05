@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react';
+import { Menu, X, ChevronDown, User, LogOut, Wallet } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { navLinks, navAuthButtons } from '@/content/nav';
 import { useAuth } from '@/lib/auth-client';
@@ -13,10 +13,33 @@ export interface NavbarProps {
   className?: string;
 }
 
+const subscribeWallet = (cb: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', cb);
+  window.addEventListener('99s_wallet_updated', cb);
+  return () => {
+    window.removeEventListener('storage', cb);
+    window.removeEventListener('99s_wallet_updated', cb);
+  };
+};
+const getWalletSnap = () =>
+  typeof window === 'undefined' ? '' : localStorage.getItem('99s_user_wallet') || '';
+const getWalletServerSnap = () => '';
+
 export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className = '' }) => {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isLoggedIn, logout } = useAuth();
+  const walletRaw = useSyncExternalStore(subscribeWallet, getWalletSnap, getWalletServerSnap);
+  let walletSc = user?.sweepsCoins ?? 0;
+  if (walletRaw) {
+    try {
+      const parsed = JSON.parse(walletRaw);
+      if (typeof parsed?.sweepsCoins === 'number') walletSc = parsed.sweepsCoins;
+    } catch {
+      // ignore
+    }
+  }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -82,10 +105,19 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
           })}
         </nav>
 
-        {/* Right: Auth Action Buttons or Player Profile Dropdown */}
+        {/* Right: Auth Action Buttons or Wallet + Player Profile Dropdown */}
         <div className="flex items-center gap-2 sm:gap-3">
           {isLoggedIn && user ? (
-            <div className="relative" ref={profileRef}>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/account?tab=store"
+                title="Deposit & Wallet"
+                className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--royale-gold)]/45 bg-[var(--tint-amber-bg)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--accent)] transition-colors hover:bg-[var(--tint-amber-bg-promo)]"
+              >
+                <Wallet className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>${walletSc.toFixed(2)}</span>
+              </Link>
+              <div className="relative" ref={profileRef}>
               <button
                 type="button"
                 onClick={() => setProfileOpen((prev) => !prev)}
@@ -141,6 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                   </div>
                 </div>
               )}
+              </div>
             </div>
           ) : (
             <>

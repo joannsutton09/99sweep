@@ -6,7 +6,7 @@ import { uapiErrorResponse } from '@/lib/uapi-route';
 const transferInSchema = z.object({
   game_code: z.string().trim().min(1),
   account: z.string().trim().min(1),
-  credits: z.number().min(0.01).max(100_000_000),
+  credits: z.number().min(5, 'Minimum credit-in amount is 5').max(100_000_000),
   type: z.enum(['transfer_in', 'deposit', 'bonus', 'freeplay', 'manual_deposit']).optional(),
   notes: z.string().max(255).optional(),
 });

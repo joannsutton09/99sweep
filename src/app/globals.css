@@ -7,6 +7,16 @@
     box-sizing: border-box;
   }
 
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-base);

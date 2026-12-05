@@ -59,6 +59,7 @@ const createSchema = z.object({
 export async function GET(request: NextRequest) {
   const rawCode = request.nextUrl.searchParams.get('game_code') || '';
   const username = request.nextUrl.searchParams.get('username') || '';
+  const firstName = request.nextUrl.searchParams.get('first_name') || '';
   if (!rawCode) {
     return NextResponse.json({ success: false, error: 'game_code is required' }, { status: 422 });
   }
@@ -70,10 +71,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const urlRes = await getUapiPlayerUrl(gameCode).catch(() => null);
     if (username) {
       const single = await getUapiGameAccount(username).catch(() => null);
       if (single?.data) {
-        const urlRes = await getUapiPlayerUrl(gameCode).catch(() => null);
         return NextResponse.json({
           success: true,
           source: 'uapi',
@@ -85,11 +86,34 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const list = await listUapiGameAccounts({ game_code: gameCode, search: username || undefined, per_page: 5 });
+    const searchPrefix = firstName
+      .trim()
+      .split(/\s+/)[0]
+      ?.toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 12);
+    const list = await listUapiGameAccounts({
+      game_code: gameCode,
+      search: username || searchPrefix || undefined,
+      per_page: 5,
+    });
+    const found = list.data?.[0];
+    if (found?.game_username) {
+      const full = await getUapiGameAccount(found.game_username).catch(() => null);
+      const merged = full?.data ?? found;
+      return NextResponse.json({
+        success: true,
+        source: 'uapi',
+        data: {
+          ...merged,
+          player_game_url: merged.player_game_url || urlRes?.player_game_url,
+        },
+      });
+    }
     return NextResponse.json({
       success: true,
       source: 'uapi',
-      data: list.data?.[0] ?? null,
+      data: null,
     });
   } catch (err) {
     return uapiErrorResponse(err);

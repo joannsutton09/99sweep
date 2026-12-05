@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Copy, Check, Eye, EyeOff, Play, UserPlus } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ArrowDownCircle, ArrowUpCircle, Copy, Check, Eye, EyeOff, Play, UserPlus } from 'lucide-react';
 import { useAuth } from '@/lib/auth-client';
 import { LeadRow } from '@/components/home/royale/chat-hero';
 
@@ -10,6 +10,7 @@ interface StoredGameAccount {
   game_code: string;
   game_username: string;
   game_password: string;
+  balance?: number;
   player_game_url?: string;
 }
 
@@ -33,26 +34,90 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<'user' | 'pass' | null>(null);
 
+  const [transferAmount, setTransferAmount] = useState('5');
+  const [isTransferring, setIsTransferring] = useState(false);
+  const [transferMsg, setTransferMsg] = useState<{ ok?: boolean; text?: string } | null>(null);
+  const [gameBalance, setGameBalance] = useState<number | null>(null);
+
   const storageKey = user?.id ? `99_uapi_accounts_${user.id}` : null;
 
-  // Load existing account for this user + game (1 account per user per game)
+  const saveAccountLocally = useCallback(
+    (saved: StoredGameAccount) => {
+      if (!storageKey) return;
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const map: Record<string, StoredGameAccount> = raw ? JSON.parse(raw) : {};
+        map[gameSlug] = saved;
+        localStorage.setItem(storageKey, JSON.stringify(map));
+      } catch {
+        // ignore
+      }
+    },
+    [storageKey, gameSlug],
+  );
+
+  const refreshGameBalance = useCallback(async (accUsername: string, gameCode: string) => {
+    try {
+      const res = await fetch(
+        `/api/wallet?account=${encodeURIComponent(accUsername)}&game_code=${encodeURIComponent(gameCode)}`,
+      );
+      const json = await res.json().catch(() => null);
+      const bal = json?.uapi?.data?.balance;
+      if (typeof bal === 'number') setGameBalance(bal);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  // Load existing account for this user + game from localStorage and UApi
   useEffect(() => {
-    if (!isLoggedIn || !storageKey) {
+    if (!isLoggedIn || !user || !storageKey) {
       setAccount(null);
+      setGameBalance(null);
       return;
     }
+
+    let localFound: StoredGameAccount | null = null;
     try {
       const raw = localStorage.getItem(storageKey);
       const map: Record<string, StoredGameAccount> = raw ? JSON.parse(raw) : {};
       if (map[gameSlug]) {
-        setAccount(map[gameSlug]);
+        localFound = map[gameSlug];
+        setAccount(localFound);
+        if (typeof localFound.balance === 'number') setGameBalance(localFound.balance);
+        refreshGameBalance(localFound.game_username, localFound.game_code);
       } else {
         setAccount(null);
       }
     } catch {
       setAccount(null);
     }
-  }, [isLoggedIn, storageKey, gameSlug]);
+
+    if (!localFound) {
+      const firstName = (user.fullName || user.email.split('@')[0] || 'Player').split(/\s+/)[0];
+      fetch(
+        `/api/uapi/accounts?game_code=${encodeURIComponent(gameSlug)}&first_name=${encodeURIComponent(firstName)}`,
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json) => {
+          if (json?.success && json?.data?.game_username) {
+            const loaded: StoredGameAccount = {
+              account_id: json.data.account_id,
+              game_code: json.data.game_code,
+              game_username: json.data.game_username,
+              game_password: json.data.game_password || '',
+              balance: typeof json.data.balance === 'number' ? json.data.balance : undefined,
+              player_game_url: json.data.player_game_url || fallbackPlayerUrl || undefined,
+            };
+            setAccount(loaded);
+            if (typeof loaded.balance === 'number') setGameBalance(loaded.balance);
+            saveAccountLocally(loaded);
+            refreshGameBalance(loaded.game_username, loaded.game_code);
+          }
+        })
+        .catch(() => null);
+    }
+  }, [isLoggedIn, user, storageKey, gameSlug, fallbackPlayerUrl, saveAccountLocally, refreshGameBalance]);
 
   const handleCreateAccount = async () => {
     if (!user || isCreating) return;
@@ -81,20 +146,72 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         game_code: json.data.game_code,
         game_username: json.data.game_username,
         game_password: json.data.game_password || '',
+        balance: typeof json.data.balance === 'number' ? json.data.balance : 0,
         player_game_url: json.data.player_game_url || fallbackPlayerUrl || undefined,
       };
 
       setAccount(saved);
-      if (storageKey) {
-        const raw = localStorage.getItem(storageKey);
-        const map: Record<string, StoredGameAccount> = raw ? JSON.parse(raw) : {};
-        map[gameSlug] = saved;
-        localStorage.setItem(storageKey, JSON.stringify(map));
-      }
+      setGameBalance(saved.balance ?? 0);
+      saveAccountLocally(saved);
     } catch (err) {
       setError((err as Error)?.message || 'Network error while creating account.');
     } finally {
       setIsCreating(false);
+    }
+  };
+
+  const handleTransfer = async (direction: 'in' | 'out') => {
+    if (!account || isTransferring) return;
+    const credits = parseFloat(transferAmount);
+    if (!credits || (direction === 'in' && credits < 5) || (direction === 'out' && credits <= 0)) {
+      setTransferMsg({
+        ok: false,
+        text: direction === 'in' ? 'Minimum Credit In amount is 5.' : 'Enter a valid amount to Credit Out.',
+      });
+      return;
+    }
+
+    setIsTransferring(true);
+    setTransferMsg(null);
+
+    try {
+      const endpoint =
+        direction === 'in' ? '/api/uapi/wallet/transfer-in' : '/api/uapi/wallet/transfer-out';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          game_code: account.game_code || gameSlug,
+          account: account.game_username,
+          credits,
+          ...(direction === 'in' ? { type: 'deposit', notes: 'Player vault credit in' } : {}),
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json?.success) {
+        setTransferMsg({
+          ok: false,
+          text: json?.message || json?.error || `Credit ${direction} failed.`,
+        });
+        return;
+      }
+
+      const newAccBal = json?.data?.account_balance;
+      if (typeof newAccBal === 'number') setGameBalance(newAccBal);
+      setTransferMsg({
+        ok: true,
+        text:
+          direction === 'in'
+            ? `Loaded ${credits} credits into ${gameTitle}!`
+            : `Withdrew ${credits} credits back to vault!`,
+      });
+    } catch (err) {
+      setTransferMsg({
+        ok: false,
+        text: (err as Error)?.message || 'Network error during transfer.',
+      });
+    } finally {
+      setIsTransferring(false);
     }
   };
 
@@ -126,11 +243,11 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
     );
   }
 
-  // Logged-in view: Create Account -> Username & Password with toggle -> Play Now
+  // Logged-in view: Create Account -> Username & Password + Credit In/Out -> Play Now
   const playUrl = account?.player_game_url || fallbackPlayerUrl;
 
   return (
-    <div className="mt-6 w-full max-w-[380px] space-y-4">
+    <div className="mt-6 w-full max-w-[400px] space-y-4">
       {!account ? (
         <>
           <button
@@ -150,9 +267,16 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         </>
       ) : (
         <div className="royale-card space-y-3 rounded-2xl border border-[var(--border-strong)] p-4 text-left">
-          <p className="font-['Outfit'] text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
-            Your {gameTitle} Account
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-['Outfit'] text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+              Your {gameTitle} Account
+            </p>
+            {gameBalance !== null && (
+              <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--success)]">
+                Balance: {gameBalance.toFixed(2)}
+              </span>
+            )}
+          </div>
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-[var(--text-muted)]">
@@ -212,6 +336,50 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
                 )}
               </button>
             </div>
+          </div>
+
+          {/* Credit In (min 5) / Credit Out from Player Vault */}
+          <div className="border-t border-white/10 pt-3">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--text-muted)]">
+              Vault Transfer (Min Credit In: 5)
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min="1"
+                step="1"
+                value={transferAmount}
+                onChange={(e) => setTransferAmount(e.target.value)}
+                className="w-24 rounded-xl border border-white/15 bg-[var(--bg-input)] px-3 py-2 font-mono text-sm font-bold text-white outline-none"
+              />
+              <button
+                type="button"
+                disabled={isTransferring}
+                onClick={() => handleTransfer('in')}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--success)]/20 px-3 py-2 text-xs font-extrabold text-[var(--success)] transition-colors hover:bg-[var(--success)]/30 disabled:opacity-50"
+              >
+                <ArrowDownCircle className="h-4 w-4" aria-hidden />
+                Credit In
+              </button>
+              <button
+                type="button"
+                disabled={isTransferring}
+                onClick={() => handleTransfer('out')}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-extrabold text-white transition-colors hover:bg-white/20 disabled:opacity-50"
+              >
+                <ArrowUpCircle className="h-4 w-4" aria-hidden />
+                Credit Out
+              </button>
+            </div>
+            {transferMsg?.text && (
+              <p
+                className={`mt-2 text-xs font-semibold ${
+                  transferMsg.ok ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'
+                }`}
+              >
+                {transferMsg.text}
+              </p>
+            )}
           </div>
 
           {playUrl && (
