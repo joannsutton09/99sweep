@@ -185,7 +185,30 @@ export async function POST(request: NextRequest) {
       nickname: firstName.split(/\s+/)[0]?.slice(0, 50) || 'Player',
     });
 
-    return NextResponse.json(created, { status: 201 });
+    const rawData = (created?.data ?? created) as unknown as Record<string, unknown>;
+    const urlRes = !rawData?.player_game_url
+      ? await getUapiPlayerUrl(gameCode).catch(() => null)
+      : null;
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: created?.message || 'Game account created.',
+        data: {
+          account_id: String(rawData?.account_id ?? rawData?.id ?? ''),
+          game_code: String(rawData?.game_code ?? gameCode),
+          game_username: String(rawData?.game_username ?? rawData?.username ?? username),
+          game_password: String(rawData?.game_password ?? rawData?.password ?? password),
+          balance: Number(rawData?.balance ?? 0),
+          status: String(rawData?.status ?? 'active'),
+          player_game_url:
+            (typeof rawData?.player_game_url === 'string' && rawData.player_game_url) ||
+            urlRes?.player_game_url ||
+            '',
+        },
+      },
+      { status: 201 },
+    );
   } catch (err) {
     return uapiErrorResponse(err);
   }

@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { signupSchema } from '@/lib/auth-schemas';
 import { useAuth } from '@/lib/auth-client';
+import { toast } from '@/components/ui/toast-provider';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -60,9 +61,16 @@ export default function SignupPage() {
     const authRes = await signupWithApi(fullName, email, password, dateOfBirth);
     setIsLoading(false);
     if (!authRes.ok) {
-      setErrors({ form: authRes.error || 'Unable to create account.' });
+      const msg = authRes.error || 'Unable to create account.';
+      setErrors({ form: msg });
+      toast.error(msg);
       return;
     }
+    toast.success(
+      authRes.needsEmailVerification
+        ? 'Account created! Check your email to verify.'
+        : 'Account created! Welcome to 99Sweepstakes.',
+    );
     router.push(authRes.needsEmailVerification ? '/verify-email' : '/account');
   };
 

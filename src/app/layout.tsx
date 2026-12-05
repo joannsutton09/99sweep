@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
+import { ToastContainer } from '@/components/ui/toast-provider';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -49,6 +50,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieConsentBanner />
+        <ToastContainer />
       </body>
     </html>
   );

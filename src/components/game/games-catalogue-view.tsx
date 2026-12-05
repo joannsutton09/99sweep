@@ -34,13 +34,13 @@ export const GamesCatalogueView: React.FC = () => {
         } else if (r.ok && res?.success && res.source === 'local_fallback') {
           setStatus('local_fallback');
         } else {
-          setErrorMsg(res?.message || res?.error || `UApi returned HTTP ${r.status}`);
+          setErrorMsg(res?.message || res?.error || `Unable to load games (HTTP ${r.status})`);
           setStatus('error');
         }
       })
       .catch((err) => {
         if (!active) return;
-        setErrorMsg((err as Error)?.message || 'Failed to load games from UApi.');
+        setErrorMsg((err as Error)?.message || 'Failed to load games.');
         setStatus('error');
       });
     return () => {
@@ -93,13 +93,13 @@ export const GamesCatalogueView: React.FC = () => {
       {status === 'loading' ? (
         <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] px-6 py-16 text-center">
           <p className="font-['Outfit'] text-xl font-bold text-[var(--text-heading)]">
-            Fetching games from UApi...
+            Loading games...
           </p>
         </div>
       ) : status === 'error' ? (
         <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] px-6 py-16 text-center">
           <p className="font-['Outfit'] text-2xl font-bold text-[var(--text-heading)]">
-            Unable to load UApi games
+            Unable to load games
           </p>
           <p className="mt-2 font-['Inter'] text-sm text-[var(--text-muted)]">{errorMsg}</p>
         </div>

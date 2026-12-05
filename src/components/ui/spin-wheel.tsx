@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
 import { track } from '@/lib/analytics';
+import { toast } from '@/components/ui/toast-provider';
 
 export interface SpinWheelProps {
   onSpinComplete?: (prize: string) => void;
@@ -63,6 +64,11 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
     setTimeout(() => {
       setIsSpinning(false);
       setPrize(wonPrize);
+      if (wonPrize.scAmount === 0 && wonPrize.gcAmount === 0) {
+        toast.info('Try Again! Next free spin resets in 24 hours.');
+      } else {
+        toast.success(`You won ${wonPrize.label} Sweeps Coins!`);
+      }
       onSpinComplete?.(wonPrize.label);
       track('free_spin_interaction', { action: 'spin_complete', prize: wonPrize.label });
       const status = getSpinStatus();

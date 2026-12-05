@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowDownCircle, ArrowUpCircle, Copy, Check, Eye, EyeOff, Play, UserPlus } from 'lucide-react';
 import { useAuth } from '@/lib/auth-client';
 import { LeadRow } from '@/components/home/royale/chat-hero';
+import { toast } from '@/components/ui/toast-provider';
 
 interface StoredGameAccount {
   account_id?: string;
@@ -29,6 +30,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
 }) => {
   const { user, isLoggedIn } = useAuth();
   const [account, setAccount] = useState<StoredGameAccount | null>(null);
+  const [resolvedUrl, setResolvedUrl] = useState<string | null>(fallbackPlayerUrl || null);
   const [showPassword, setShowPassword] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +71,26 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
     }
   }, []);
 
-  // Load existing account for this user + game from localStorage and UApi
+  // Ensure launch URL is available when account exists
+  useEffect(() => {
+    if (account?.player_game_url) {
+      setResolvedUrl(account.player_game_url);
+      return;
+    }
+    if (fallbackPlayerUrl) {
+      setResolvedUrl(fallbackPlayerUrl);
+      return;
+    }
+    if (!account) return;
+    fetch(`/api/uapi/games/${encodeURIComponent(gameSlug)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.player_game_url) setResolvedUrl(res.player_game_url);
+      })
+      .catch(() => null);
+  }, [account, fallbackPlayerUrl, gameSlug]);
+
+  // Load existing account for this user + game from localStorage and backend
   useEffect(() => {
     if (!isLoggedIn || !user || !storageKey) {
       setAccount(null);
@@ -81,7 +102,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
     try {
       const raw = localStorage.getItem(storageKey);
       const map: Record<string, StoredGameAccount> = raw ? JSON.parse(raw) : {};
-      if (map[gameSlug]) {
+      if (map[gameSlug]?.game_username) {
         localFound = map[gameSlug];
         setAccount(localFound);
         if (typeof localFound.balance === 'number') setGameBalance(localFound.balance);
@@ -136,25 +157,33 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         }),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json?.success || !json?.data) {
-        setError(json?.message || json?.error || 'Could not create game account.');
+      const rawData = json?.data ?? json;
+      const username = rawData?.game_username || rawData?.username;
+      if (!res.ok || !username) {
+        const msg = json?.message || json?.error || 'Could not create game account.';
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
       const saved: StoredGameAccount = {
-        account_id: json.data.account_id,
-        game_code: json.data.game_code,
-        game_username: json.data.game_username,
-        game_password: json.data.game_password || '',
-        balance: typeof json.data.balance === 'number' ? json.data.balance : 0,
-        player_game_url: json.data.player_game_url || fallbackPlayerUrl || undefined,
+        account_id: rawData.account_id || rawData.id,
+        game_code: rawData.game_code || gameSlug,
+        game_username: username,
+        game_password: rawData.game_password || rawData.password || '',
+        balance: typeof rawData.balance === 'number' ? rawData.balance : 0,
+        player_game_url: rawData.player_game_url || fallbackPlayerUrl || undefined,
       };
 
       setAccount(saved);
       setGameBalance(saved.balance ?? 0);
+      if (saved.player_game_url) setResolvedUrl(saved.player_game_url);
       saveAccountLocally(saved);
+      toast.success(`${gameTitle} account created!`);
     } catch (err) {
-      setError((err as Error)?.message || 'Network error while creating account.');
+      const msg = (err as Error)?.message || 'Network error while creating account.';
+      setError(msg);
+      toast.error(msg);
     } finally {
       setIsCreating(false);
     }
@@ -164,10 +193,10 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
     if (!account || isTransferring) return;
     const credits = parseFloat(transferAmount);
     if (!credits || (direction === 'in' && credits < 5) || (direction === 'out' && credits <= 0)) {
-      setTransferMsg({
-        ok: false,
-        text: direction === 'in' ? 'Minimum Credit In amount is 5.' : 'Enter a valid amount to Credit Out.',
-      });
+      const msg =
+        direction === 'in' ? 'Minimum Credit In amount is 5.' : 'Enter a valid amount to Credit Out.';
+      setTransferMsg({ ok: false, text: msg });
+      toast.error(msg);
       return;
     }
 
@@ -189,27 +218,24 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json?.success) {
-        setTransferMsg({
-          ok: false,
-          text: json?.message || json?.error || `Credit ${direction} failed.`,
-        });
+        const msg = json?.message || json?.error || `Credit ${direction} failed.`;
+        setTransferMsg({ ok: false, text: msg });
+        toast.error(msg);
         return;
       }
 
       const newAccBal = json?.data?.account_balance;
       if (typeof newAccBal === 'number') setGameBalance(newAccBal);
-      setTransferMsg({
-        ok: true,
-        text:
-          direction === 'in'
-            ? `Loaded ${credits} credits into ${gameTitle}!`
-            : `Withdrew ${credits} credits back to vault!`,
-      });
+      const okMsg =
+        direction === 'in'
+          ? `Loaded ${credits} credits into ${gameTitle}!`
+          : `Withdrew ${credits} credits back to vault!`;
+      setTransferMsg({ ok: true, text: okMsg });
+      toast.success(okMsg);
     } catch (err) {
-      setTransferMsg({
-        ok: false,
-        text: (err as Error)?.message || 'Network error during transfer.',
-      });
+      const msg = (err as Error)?.message || 'Network error during transfer.';
+      setTransferMsg({ ok: false, text: msg });
+      toast.error(msg);
     } finally {
       setIsTransferring(false);
     }
@@ -218,6 +244,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
   const copyText = (val: string, which: 'user' | 'pass') => {
     navigator.clipboard?.writeText(val);
     setCopiedField(which);
+    toast.success(which === 'user' ? 'Username copied!' : 'Password copied!');
     setTimeout(() => setCopiedField(null), 1500);
   };
 
@@ -244,7 +271,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
   }
 
   // Logged-in view: Create Account -> Username & Password + Credit In/Out -> Play Now
-  const playUrl = account?.player_game_url || fallbackPlayerUrl;
+  const playUrl = resolvedUrl || account?.player_game_url || fallbackPlayerUrl;
 
   return (
     <div className="mt-6 w-full max-w-[400px] space-y-4">
@@ -382,16 +409,20 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
             )}
           </div>
 
-          {playUrl && (
-            <a
-              href={playUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="royale-btn-gold mt-2 w-full justify-center py-3 text-base"
-            >
-              <Play className="h-5 w-5 fill-current" aria-hidden /> Play Now
-            </a>
-          )}
+          <a
+            href={playUrl || '#'}
+            target={playUrl ? '_blank' : undefined}
+            rel={playUrl ? 'noopener noreferrer' : undefined}
+            onClick={(e) => {
+              if (!playUrl) {
+                e.preventDefault();
+                toast.info('Launch URL is not configured for this game yet.');
+              }
+            }}
+            className="royale-btn-gold mt-2 w-full justify-center py-3 text-base"
+          >
+            <Play className="h-5 w-5 fill-current" aria-hidden /> Play Now
+          </a>
         </div>
       )}
     </div>

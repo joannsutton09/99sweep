@@ -5,6 +5,7 @@ import { X, CheckCircle2, Handshake, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
 import { useAuth } from '@/lib/auth-client';
+import { toast } from '@/components/ui/toast-provider';
 
 export interface AffiliateLeadModalProps {
   isOpen: boolean;
@@ -41,12 +42,14 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
     } catch {
       // ignore
     }
+    toast.success('Affiliate partner link activated!');
   };
 
   const handleCopy = () => {
     if (!affiliateLink) return;
     navigator.clipboard?.writeText(affiliateLink);
     setCopied(true);
+    toast.success('Affiliate link copied!');
     setTimeout(() => setCopied(false), 1800);
   };
 

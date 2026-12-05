@@ -9,6 +9,7 @@ import { Pill } from '@/components/ui/pill';
 import { GameCard } from '@/components/game/game-card';
 import { useAuth } from '@/lib/auth-client';
 import { gamesCatalogue } from '@/content/games-data';
+import { toast } from '@/components/ui/toast-provider';
 import {
   purchasePackage,
   requestRedemption,
@@ -182,15 +183,13 @@ export default function AccountPage() {
       .then((r) => r.json())
       .then((res) => {
         if (res?.success) {
-          setDepositNotice({
-            ok: true,
-            text: `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits processed!`,
-          });
+          const msg = `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits processed!`;
+          setDepositNotice({ ok: true, text: msg });
+          toast.success(msg);
         } else {
-          setDepositNotice({
-            ok: false,
-            text: res?.message || res?.error || 'Could not verify deposit token.',
-          });
+          const msg = res?.message || res?.error || 'Could not verify deposit token.';
+          setDepositNotice({ ok: false, text: msg });
+          toast.error(msg);
         }
         window.history.replaceState({}, '', '/account');
       })
@@ -200,12 +199,16 @@ export default function AccountPage() {
   const handleUapiDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user?.email) {
-      setDepositNotice({ ok: false, text: 'Please sign in before making a deposit.' });
+      const msg = 'Please sign in before making a deposit.';
+      setDepositNotice({ ok: false, text: msg });
+      toast.error(msg);
       return;
     }
     const amt = parseFloat(depositAmount);
     if (!amt || amt < 1) {
-      setDepositNotice({ ok: false, text: 'Enter a valid deposit amount ($1 minimum).' });
+      const msg = 'Enter a valid deposit amount ($1 minimum).';
+      setDepositNotice({ ok: false, text: msg });
+      toast.error(msg);
       return;
     }
 
@@ -233,18 +236,16 @@ export default function AccountPage() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json?.redirect_url) {
-        setDepositNotice({
-          ok: false,
-          text: json?.message || json?.error || 'Failed to initiate payment.',
-        });
+        const msg = json?.message || json?.error || 'Failed to initiate payment.';
+        setDepositNotice({ ok: false, text: msg });
+        toast.error(msg);
         return;
       }
       window.location.href = json.redirect_url;
     } catch (err) {
-      setDepositNotice({
-        ok: false,
-        text: (err as Error)?.message || 'Network error initiating deposit.',
-      });
+      const msg = (err as Error)?.message || 'Network error initiating deposit.';
+      setDepositNotice({ ok: false, text: msg });
+      toast.error(msg);
     } finally {
       setIsDepositing(false);
     }
@@ -282,9 +283,9 @@ export default function AccountPage() {
   const handlePurchase = (pkgId: string) => {
     const res = purchasePackage(pkgId);
     if (res.success && res.pkg) {
-      setPurchaseSuccess(
-        `Successfully acquired ${res.pkg.goldCoins.toLocaleString()} GC + ${res.pkg.freeSweepsCoins} Free Promotional SC!`,
-      );
+      const msg = `Successfully acquired ${res.pkg.goldCoins.toLocaleString()} GC + ${res.pkg.freeSweepsCoins} Free Promotional SC!`;
+      setPurchaseSuccess(msg);
+      toast.success(msg);
       setTimeout(() => setPurchaseSuccess(null), 5000);
     }
   };
@@ -294,16 +295,14 @@ export default function AccountPage() {
     setRedeemStatus({});
     const res = requestRedemption(parseFloat(redeemAmount), redeemMethod, redeemDestination);
     if (res.success) {
-      setRedeemStatus({
-        success: true,
-        message: `Redemption requested (ID: ${res.redemptionId}). Estimated processing: under 24 hours.`,
-      });
+      const msg = `Redemption requested (ID: ${res.redemptionId}). Estimated processing: under 24 hours.`;
+      setRedeemStatus({ success: true, message: msg });
+      toast.success(msg);
       setRedeemDestination('');
     } else {
-      setRedeemStatus({
-        success: false,
-        message: res.error || 'Failed to submit redemption.',
-      });
+      const msg = res.error || 'Failed to submit redemption.';
+      setRedeemStatus({ success: false, message: msg });
+      toast.error(msg);
     }
   };
 
@@ -810,7 +809,7 @@ export default function AccountPage() {
           <section className="mt-8 space-y-8">
             <div>
               <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
-                UApi Deposit &amp; Game Transaction History
+                Deposit &amp; Game Transaction History
               </h3>
               {uapiTransactions.length > 0 ? (
                 <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
@@ -847,7 +846,7 @@ export default function AccountPage() {
                 </div>
               ) : (
                 <GlassCard radius={20} className="p-6 text-center text-sm text-[var(--text-muted)]">
-                  No UApi deposit or game transactions found yet.
+                  No deposit or game transactions found yet.
                 </GlassCard>
               )}
             </div>

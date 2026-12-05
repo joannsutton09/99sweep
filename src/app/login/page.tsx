@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { loginSchema } from '@/lib/auth-schemas';
 import { useAuth } from '@/lib/auth-client';
+import { toast } from '@/components/ui/toast-provider';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,9 +43,12 @@ export default function LoginPage() {
     const authRes = await loginWithApi(email, password);
     setIsLoading(false);
     if (!authRes.ok) {
-      setErrors({ form: authRes.error || 'Sign in failed.' });
+      const msg = authRes.error || 'Sign in failed.';
+      setErrors({ form: msg });
+      toast.error(msg);
       return;
     }
+    toast.success('Signed in successfully!');
     router.push('/account');
   };
 
