@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Play } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { GameLogo } from '@/components/game/game-art';
 import { GameUapiAccountBox } from '@/components/game/game-uapi-account-box';

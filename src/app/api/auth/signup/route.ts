@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
           topGames = uapi.data.slice(0, 4).map((g) => ({
             title: g.name,
             slug: UAPI_CODE_TO_SLUG[g.code] ?? g.code.toLowerCase().replace(/_/g, '-'),
-            category: g.category,
+            category: g.category || 'Sweepstakes Slots & Fish',
           }));
         }
       }
