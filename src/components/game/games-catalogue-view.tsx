@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SearchInput } from '@/components/ui/search-input';
 import { GameCard, GameItem } from '@/components/game/game-card';
-import { PlayModal } from '@/components/game/play-modal';
 import { searchGames } from '@/lib/games';
 
 interface UapiCatalogueEntry {
@@ -16,8 +15,6 @@ interface UapiCatalogueEntry {
 
 export const GamesCatalogueView: React.FC = () => {
   const [query, setQuery] = useState('');
-  const [selectedGame, setSelectedGame] = useState<GameItem | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [status, setStatus] = useState<'loading' | 'uapi' | 'local_fallback' | 'error'>('loading');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [uapiGames, setUapiGames] = useState<UapiCatalogueEntry[]>([]);
@@ -106,15 +103,7 @@ export const GamesCatalogueView: React.FC = () => {
       ) : games.length > 0 ? (
         <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {games.map((game) => (
-            <GameCard
-              key={game.slug}
-              game={game}
-              variant="catalogue"
-              onPlay={(g) => {
-                setSelectedGame(g);
-                setIsModalOpen(true);
-              }}
-            />
+            <GameCard key={game.slug} game={game} variant="catalogue" />
           ))}
         </div>
       ) : (
@@ -130,13 +119,6 @@ export const GamesCatalogueView: React.FC = () => {
           </button>
         </div>
       )}
-
-      <PlayModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        gameTitle={selectedGame?.title}
-        isLoggedIn={false}
-      />
     </>
   );
 };

@@ -11,9 +11,7 @@ import { useAuth } from '@/lib/auth-client';
 import { gamesCatalogue } from '@/content/games-data';
 import { toast } from '@/components/ui/toast-provider';
 import {
-  purchasePackage,
   requestRedemption,
-  COIN_PACKAGES,
   WalletState,
   LedgerEntry,
 } from '@/lib/wallet-ledger';
@@ -96,16 +94,13 @@ export default function AccountPage() {
     'favorites',
   );
 
-  // Store modal state
-  const [purchaseSuccess, setPurchaseSuccess] = useState<string | null>(null);
-
-  // UApi Deposit (TapTapUp) & Transaction History state
+  // Deposit & Transaction History state
   const [creditsPerUsd, setCreditsPerUsd] = useState(1);
   const [paymentMethods, setPaymentMethods] = useState<
     Array<{ code: string; label: string; preset_amounts?: number[]; min_amount?: number; max_amount?: number }>
   >([]);
   const [depositAmount, setDepositAmount] = useState('25');
-  const [depositMethod, setDepositMethod] = useState('cashapp');
+  const [depositMethod, setDepositMethod] = useState('');
   const [selectedGameAccount, setSelectedGameAccount] = useState('');
   const [isDepositing, setIsDepositing] = useState(false);
   const [depositNotice, setDepositNotice] = useState<{ ok?: boolean; text?: string }>({});
@@ -123,6 +118,18 @@ export default function AccountPage() {
       created_at?: string;
     }>
   >([]);
+
+  // Table 1 (Deposit & Game Transactions) controls
+  const [txSearch, setTxSearch] = useState('');
+  const [txActionFilter, setTxActionFilter] = useState('all');
+  const [txPerPage, setTxPerPage] = useState(10);
+  const [txPage, setTxPage] = useState(1);
+
+  // Table 2 (Immutable Ledger) controls
+  const [ledgerSearch, setLedgerSearch] = useState('');
+  const [ledgerCurrencyFilter, setLedgerCurrencyFilter] = useState('all');
+  const [ledgerPerPage, setLedgerPerPage] = useState(10);
+  const [ledgerPage, setLedgerPage] = useState(1);
 
   const playerGameAccounts = useMemo(() => {
     if (typeof window === 'undefined' || !user?.id) return [];
@@ -275,19 +282,48 @@ export default function AccountPage() {
 
   const favoriteGames = gamesCatalogue.filter((game) => favoriteSlugs.includes(game.slug));
 
+  const filteredTx = useMemo(() => {
+    const q = txSearch.toLowerCase().trim();
+    return uapiTransactions.filter((tx) => {
+      const amt = Number(tx.amount ?? tx.credits ?? 0);
+      const act = (tx.action || tx.type || '').toLowerCase();
+      if (amt === 0 || act.includes('account_create') || act === 'account created') return false;
+      if (txActionFilter !== 'all' && act !== txActionFilter) return false;
+      if (!q) return true;
+      return (
+        (tx.transaction_id || '').toLowerCase().includes(q) ||
+        act.includes(q) ||
+        (tx.game_code || '').toLowerCase().includes(q) ||
+        (tx.game_username || '').toLowerCase().includes(q)
+      );
+    });
+  }, [uapiTransactions, txSearch, txActionFilter]);
+
+  const txTotalPages = Math.max(1, Math.ceil(filteredTx.length / txPerPage));
+  const pagedTx = filteredTx.slice((txPage - 1) * txPerPage, txPage * txPerPage);
+
+  const filteredLedger = useMemo(() => {
+    const q = ledgerSearch.toLowerCase().trim();
+    return ledger.filter((entry) => {
+      if (ledgerCurrencyFilter !== 'all' && entry.currency !== ledgerCurrencyFilter) return false;
+      if (!q) return true;
+      return (
+        entry.id.toLowerCase().includes(q) ||
+        entry.reason.toLowerCase().includes(q) ||
+        entry.currency.toLowerCase().includes(q)
+      );
+    });
+  }, [ledger, ledgerSearch, ledgerCurrencyFilter]);
+
+  const ledgerTotalPages = Math.max(1, Math.ceil(filteredLedger.length / ledgerPerPage));
+  const pagedLedger = filteredLedger.slice(
+    (ledgerPage - 1) * ledgerPerPage,
+    ledgerPage * ledgerPerPage,
+  );
+
   const handleLogout = () => {
     logout();
     router.push('/');
-  };
-
-  const handlePurchase = (pkgId: string) => {
-    const res = purchasePackage(pkgId);
-    if (res.success && res.pkg) {
-      const msg = `Successfully acquired ${res.pkg.goldCoins.toLocaleString()} GC + ${res.pkg.freeSweepsCoins} Free Promotional SC!`;
-      setPurchaseSuccess(msg);
-      toast.success(msg);
-      setTimeout(() => setPurchaseSuccess(null), 5000);
-    }
   };
 
   const handleRedemptionSubmit = (e: React.FormEvent) => {
@@ -413,7 +449,7 @@ export default function AccountPage() {
                   </strong>
                 </span>
                 <span>
-                  Unplayed:{' '}
+                  Freeplay:{' '}
                   <strong className="text-white">{wallet.sweepsCoinsUnplayed.toFixed(2)} SC</strong>
                 </span>
               </div>
@@ -482,7 +518,7 @@ export default function AccountPage() {
                 : 'text-[var(--text-muted)] hover:text-white'
             }`}
           >
-            Coin Store
+            Deposit
           </button>
           <button
             onClick={() => setActiveTab('redeem')}
@@ -534,10 +570,9 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 2: Coin Store & UApi Deposit */}
+        {/* Tab 2: Deposit & Load Game Credits */}
         {activeTab === 'store' && (
-          <section className="mt-8 space-y-10">
-            {/* UApi TapTapUp Deposit Card */}
+          <section className="mt-8 space-y-8">
             <GlassCard radius={24} className="border border-[var(--border-strong)] p-6 sm:p-8">
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <div>
@@ -545,7 +580,7 @@ export default function AccountPage() {
                     Deposit &amp; Load Game Credits
                   </h3>
                   <p className="text-sm text-[var(--text-muted)]">
-                    Rate: <strong className="text-[var(--accent)]">$1.00 = {creditsPerUsd} Credit{creditsPerUsd === 1 ? '' : 's'}</strong>. Pay securely via TapTapUp and load straight into your game account.
+                    Rate: <strong className="text-[var(--accent)]">$1.00 = {creditsPerUsd} Credit{creditsPerUsd === 1 ? '' : 's'}</strong>. Pay securely and load credits straight into your game account.
                   </p>
                 </div>
               </div>
@@ -570,11 +605,17 @@ export default function AccountPage() {
                   <select
                     value={selectedGameAccount}
                     onChange={(e) => setSelectedGameAccount(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
                   >
-                    <option value="">General Deposit</option>
+                    <option value="" className="bg-[#2a1059] text-white">
+                      General Deposit
+                    </option>
                     {playerGameAccounts.map((acc) => (
-                      <option key={acc.game_username} value={acc.game_username}>
+                      <option
+                        key={acc.game_username}
+                        value={acc.game_username}
+                        className="bg-[#2a1059] text-white"
+                      >
                         {acc.game_code} ({acc.game_username})
                       </option>
                     ))}
@@ -591,7 +632,7 @@ export default function AccountPage() {
                     step="1"
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 font-mono text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 font-mono text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
                   />
                 </div>
 
@@ -602,20 +643,19 @@ export default function AccountPage() {
                   <select
                     value={depositMethod}
                     onChange={(e) => setDepositMethod(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-3 py-3 text-sm text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                    disabled={paymentMethods.length === 0}
+                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none disabled:opacity-60"
                   >
                     {paymentMethods.length > 0 ? (
                       paymentMethods.map((m) => (
-                        <option key={m.code} value={m.code}>
+                        <option key={m.code} value={m.code} className="bg-[#2a1059] text-white">
                           {m.label}
                         </option>
                       ))
                     ) : (
-                      <>
-                        <option value="cashapp">Cash App</option>
-                        <option value="card">Card</option>
-                        <option value="chime">Chime</option>
-                      </>
+                      <option value="" className="bg-[#2a1059] text-white">
+                        No payment methods enabled
+                      </option>
                     )}
                   </select>
                 </div>
@@ -624,7 +664,7 @@ export default function AccountPage() {
                   type="submit"
                   variant="primary-gradient"
                   size="md"
-                  disabled={isDepositing}
+                  disabled={isDepositing || paymentMethods.length === 0}
                   className="w-full justify-center py-3"
                 >
                   {isDepositing
@@ -633,72 +673,6 @@ export default function AccountPage() {
                 </Button>
               </form>
             </GlassCard>
-
-            {purchaseSuccess && (
-              <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] p-4 text-sm font-bold text-[var(--success)]">
-                <CheckCircle2 className="h-5 w-5 shrink-0" />
-                <span>{purchaseSuccess}</span>
-              </div>
-            )}
-
-            <div className="mb-6">
-              <h3 className="font-['Outfit'] text-2xl font-black text-white">
-                Promotional Coin Bundles
-              </h3>
-              <p className="text-sm text-[var(--text-muted)]">
-                Gold Coins are purchased for entertainment. Sweeps Coins are complimentary
-                promotional bonuses.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {COIN_PACKAGES.map((pkg) => (
-                <GlassCard
-                  key={pkg.id}
-                  radius={20}
-                  className={`flex flex-col justify-between border p-6 ${
-                    pkg.isPopular
-                      ? 'border-[var(--primary)] bg-[var(--primary)]/5'
-                      : 'border-[var(--border)]'
-                  }`}
-                >
-                  <div>
-                    {pkg.badge && (
-                      <span className="mb-3 inline-block rounded-full bg-[var(--accent)] px-3 py-1 font-['Outfit'] text-xs font-black text-black uppercase">
-                        {pkg.badge}
-                      </span>
-                    )}
-                    <h4 className="font-['Outfit'] text-xl font-bold text-white">{pkg.name}</h4>
-                    <div className="mt-3 font-['Outfit'] text-3xl font-black text-white">
-                      ${pkg.priceUsd.toFixed(2)}
-                    </div>
-                    <div className="mt-4 space-y-2 text-sm">
-                      <div className="flex items-center justify-between text-white">
-                        <span>Gold Coins:</span>
-                        <strong className="font-mono text-[var(--accent)]">
-                          {pkg.goldCoins.toLocaleString()} GC
-                        </strong>
-                      </div>
-                      <div className="flex items-center justify-between text-white">
-                        <span>Free Sweeps Coins:</span>
-                        <strong className="font-mono text-[var(--success)]">
-                          +{pkg.freeSweepsCoins} Free SC
-                        </strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  <Button
-                    onClick={() => handlePurchase(pkg.id)}
-                    variant="primary-gradient"
-                    size="md"
-                    className="mt-6 w-full justify-center"
-                  >
-                    Buy Package
-                  </Button>
-                </GlassCard>
-              ))}
-            </div>
           </section>
         )}
 
@@ -804,110 +778,245 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 4: Ledger Audit & UApi Deposit History */}
+        {/* Tab 4: Deposit & Ledger History */}
         {activeTab === 'history' && (
-          <section className="mt-8 space-y-8">
+          <section className="mt-8 space-y-10">
             <div>
-              <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
-                Deposit &amp; Game Transaction History
-              </h3>
-              {uapiTransactions.length > 0 ? (
-                <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
-                      <tr>
-                        <th className="px-4 py-3 font-semibold">Transaction ID</th>
-                        <th className="px-4 py-3 font-semibold">Date</th>
-                        <th className="px-4 py-3 font-semibold">Action</th>
-                        <th className="px-4 py-3 font-semibold">Amount / Credits</th>
-                        <th className="px-4 py-3 font-semibold">Balance After</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border)] font-mono">
-                      {uapiTransactions.map((tx, idx) => (
-                        <tr key={tx.transaction_id || idx} className="hover:bg-white/[0.02]">
-                          <td className="px-4 py-3 text-[var(--text-muted)]">
-                            {tx.transaction_id || '—'}
-                          </td>
-                          <td className="px-4 py-3 text-[var(--text-body)]">
-                            {tx.created_at ? new Date(tx.created_at).toLocaleString() : '—'}
-                          </td>
-                          <td className="px-4 py-3 text-white capitalize">
-                            {(tx.action || tx.type || 'deposit').replace(/_/g, ' ')}
-                          </td>
-                          <td className="px-4 py-3 font-bold text-[var(--success)]">
-                            +{tx.amount ?? tx.credits ?? 0}
-                          </td>
-                          <td className="px-4 py-3 text-white">{tx.balance_after ?? '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <h3 className="font-['Outfit'] text-2xl font-black text-white">
+                  Deposit &amp; Game Transaction History
+                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Search ID, action, game..."
+                    value={txSearch}
+                    onChange={(e) => {
+                      setTxSearch(e.target.value);
+                      setTxPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs text-white placeholder:text-[var(--text-muted)] focus:outline-none"
+                  />
+                  <select
+                    value={txActionFilter}
+                    onChange={(e) => {
+                      setTxActionFilter(e.target.value);
+                      setTxPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                  >
+                    <option value="all" className="bg-[#2a1059] text-white">All Actions</option>
+                    <option value="deposit" className="bg-[#2a1059] text-white">Deposit</option>
+                    <option value="transfer_in" className="bg-[#2a1059] text-white">Credit In</option>
+                    <option value="transfer_out" className="bg-[#2a1059] text-white">Credit Out</option>
+                  </select>
+                  <select
+                    value={txPerPage}
+                    onChange={(e) => {
+                      setTxPerPage(Number(e.target.value));
+                      setTxPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                  >
+                    <option value={10} className="bg-[#2a1059] text-white">10 / page</option>
+                    <option value={25} className="bg-[#2a1059] text-white">25 / page</option>
+                    <option value={50} className="bg-[#2a1059] text-white">50 / page</option>
+                  </select>
                 </div>
+              </div>
+
+              {pagedTx.length > 0 ? (
+                <>
+                  <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold">Transaction ID</th>
+                          <th className="px-4 py-3 font-semibold">Date</th>
+                          <th className="px-4 py-3 font-semibold">Action</th>
+                          <th className="px-4 py-3 font-semibold">Amount / Credits</th>
+                          <th className="px-4 py-3 font-semibold">Balance After</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)] font-mono">
+                        {pagedTx.map((tx, idx) => {
+                          const amt = Number(tx.amount ?? tx.credits ?? 0);
+                          return (
+                            <tr key={tx.transaction_id || idx} className="hover:bg-white/[0.02]">
+                              <td className="px-4 py-3 text-[var(--text-muted)]">
+                                {tx.transaction_id || '—'}
+                              </td>
+                              <td className="px-4 py-3 text-[var(--text-body)]">
+                                {tx.created_at ? new Date(tx.created_at).toLocaleString() : '—'}
+                              </td>
+                              <td className="px-4 py-3 text-white capitalize">
+                                {(tx.action || tx.type || 'deposit').replace(/_/g, ' ')}
+                              </td>
+                              <td
+                                className={`px-4 py-3 font-bold ${
+                                  amt >= 0 ? 'text-[var(--success)]' : 'text-red-400'
+                                }`}
+                              >
+                                {amt >= 0 ? `+${amt}` : amt}
+                              </td>
+                              <td className="px-4 py-3 text-white">{tx.balance_after ?? '—'}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span>
+                      Page {txPage} of {txTotalPages} ({filteredTx.length} records)
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={txPage <= 1}
+                        onClick={() => setTxPage((p) => Math.max(1, p - 1))}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 font-semibold text-white disabled:opacity-40"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        disabled={txPage >= txTotalPages}
+                        onClick={() => setTxPage((p) => Math.min(txTotalPages, p + 1))}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 font-semibold text-white disabled:opacity-40"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                </>
               ) : (
                 <GlassCard radius={20} className="p-6 text-center text-sm text-[var(--text-muted)]">
-                  No deposit or game transactions found yet.
+                  No deposit or game transactions found.
                 </GlassCard>
               )}
             </div>
 
             <div>
-              <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
-                Immutable Ledger History
-              </h3>
-            {ledger.length > 0 ? (
-              <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
-                    <tr>
-                      <th className="px-4 py-3 font-semibold">ID</th>
-                      <th className="px-4 py-3 font-semibold">Date</th>
-                      <th className="px-4 py-3 font-semibold">Reason</th>
-                      <th className="px-4 py-3 font-semibold">Currency</th>
-                      <th className="px-4 py-3 font-semibold">Amount</th>
-                      <th className="px-4 py-3 font-semibold">Balance After</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border)] font-mono">
-                    {ledger.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
-                        <td className="px-4 py-3 text-[var(--text-body)]">
-                          {new Date(entry.createdAt).toLocaleDateString()}
-                        </td>
-                        <td className="px-4 py-3 text-white capitalize">
-                          {entry.reason.replace(/_/g, ' ')}
-                        </td>
-                        <td className="px-4 py-3">
-                          <span
-                            className={`rounded px-1.5 py-0.5 font-bold ${
-                              entry.currency === 'SC'
-                                ? 'bg-[var(--success)]/20 text-[var(--success)]'
-                                : 'bg-[var(--accent)]/20 text-[var(--accent)]'
-                            }`}
-                          >
-                            {entry.currency}
-                          </span>
-                        </td>
-                        <td
-                          className={`px-4 py-3 font-bold ${
-                            entry.amount >= 0 ? 'text-[var(--success)]' : 'text-red-400'
-                          }`}
-                        >
-                          {entry.amount >= 0 ? `+${entry.amount}` : entry.amount}
-                        </td>
-                        <td className="px-4 py-3 text-white">{entry.balanceAfter}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <h3 className="font-['Outfit'] text-2xl font-black text-white">
+                  Immutable Ledger History
+                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Search ID or reason..."
+                    value={ledgerSearch}
+                    onChange={(e) => {
+                      setLedgerSearch(e.target.value);
+                      setLedgerPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs text-white placeholder:text-[var(--text-muted)] focus:outline-none"
+                  />
+                  <select
+                    value={ledgerCurrencyFilter}
+                    onChange={(e) => {
+                      setLedgerCurrencyFilter(e.target.value);
+                      setLedgerPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                  >
+                    <option value="all" className="bg-[#2a1059] text-white">All Currencies</option>
+                    <option value="GC" className="bg-[#2a1059] text-white">GC Only</option>
+                    <option value="SC" className="bg-[#2a1059] text-white">SC Only</option>
+                  </select>
+                  <select
+                    value={ledgerPerPage}
+                    onChange={(e) => {
+                      setLedgerPerPage(Number(e.target.value));
+                      setLedgerPage(1);
+                    }}
+                    className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs font-semibold text-white focus:outline-none"
+                  >
+                    <option value={10} className="bg-[#2a1059] text-white">10 / page</option>
+                    <option value={25} className="bg-[#2a1059] text-white">25 / page</option>
+                    <option value={50} className="bg-[#2a1059] text-white">50 / page</option>
+                  </select>
+                </div>
               </div>
-            ) : (
-              <GlassCard radius={20} className="p-8 text-center text-sm text-[var(--text-muted)]">
-                No ledger transactions recorded yet. Spin the wheel, purchase coins, or play games
-                to generate activity.
-              </GlassCard>
-            )}
+
+              {pagedLedger.length > 0 ? (
+                <>
+                  <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold">ID</th>
+                          <th className="px-4 py-3 font-semibold">Date</th>
+                          <th className="px-4 py-3 font-semibold">Reason</th>
+                          <th className="px-4 py-3 font-semibold">Currency</th>
+                          <th className="px-4 py-3 font-semibold">Amount</th>
+                          <th className="px-4 py-3 font-semibold">Balance After</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)] font-mono">
+                        {pagedLedger.map((entry) => (
+                          <tr key={entry.id} className="hover:bg-white/[0.02]">
+                            <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
+                            <td className="px-4 py-3 text-[var(--text-body)]">
+                              {new Date(entry.createdAt).toLocaleDateString()}
+                            </td>
+                            <td className="px-4 py-3 text-white capitalize">
+                              {entry.reason.replace(/_/g, ' ')}
+                            </td>
+                            <td className="px-4 py-3">
+                              <span
+                                className={`rounded px-1.5 py-0.5 font-bold ${
+                                  entry.currency === 'SC'
+                                    ? 'bg-[var(--success)]/20 text-[var(--success)]'
+                                    : 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                                }`}
+                              >
+                                {entry.currency}
+                              </span>
+                            </td>
+                            <td
+                              className={`px-4 py-3 font-bold ${
+                                entry.amount >= 0 ? 'text-[var(--success)]' : 'text-red-400'
+                              }`}
+                            >
+                              {entry.amount >= 0 ? `+${entry.amount}` : entry.amount}
+                            </td>
+                            <td className="px-4 py-3 text-white">{entry.balanceAfter}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span>
+                      Page {ledgerPage} of {ledgerTotalPages} ({filteredLedger.length} records)
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={ledgerPage <= 1}
+                        onClick={() => setLedgerPage((p) => Math.max(1, p - 1))}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 font-semibold text-white disabled:opacity-40"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        disabled={ledgerPage >= ledgerTotalPages}
+                        onClick={() => setLedgerPage((p) => Math.min(ledgerTotalPages, p + 1))}
+                        className="rounded-lg border border-white/15 px-3 py-1.5 font-semibold text-white disabled:opacity-40"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <GlassCard radius={20} className="p-8 text-center text-sm text-[var(--text-muted)]">
+                  No ledger transactions recorded yet.
+                </GlassCard>
+              )}
             </div>
           </section>
         )}

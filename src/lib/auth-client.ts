@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
 
 export interface AuthUser {
   id: string;
@@ -44,6 +44,14 @@ function persistSessionLocally(
     sweeps_coins_redeemable?: number;
   } | null,
   favoriteSlugs?: string[],
+  ledgerEntries?: Array<{
+    id?: string;
+    currency?: 'GC' | 'SC';
+    amount?: number;
+    balance_after?: number;
+    reason?: string;
+    created_at?: string;
+  }>,
 ) {
   localStorage.setItem('99_current_user', JSON.stringify(authUser));
   if (wallet) {
@@ -57,6 +65,38 @@ function persistSessionLocally(
       }),
     );
     window.dispatchEvent(new Event('99s_wallet_updated'));
+  }
+  if (Array.isArray(ledgerEntries) && ledgerEntries.length > 0) {
+    const mapped = ledgerEntries.map((e, i) => ({
+      id: e.id || `led_${i}`,
+      currency: e.currency || 'SC',
+      amount: Number(e.amount ?? 0),
+      balanceAfter: Number(e.balance_after ?? 0),
+      reason: e.reason || 'welcome_bonus',
+      createdAt: e.created_at || new Date().toISOString(),
+    }));
+    localStorage.setItem('99s_user_ledger', JSON.stringify(mapped));
+    window.dispatchEvent(new Event('99s_wallet_updated'));
+  } else if (!localStorage.getItem('99s_user_ledger')) {
+    const initialLedger = [
+      {
+        id: 'led_welcome_gc',
+        currency: 'GC',
+        amount: 500,
+        balanceAfter: 500,
+        reason: 'welcome_bonus',
+        createdAt: authUser.createdAt || new Date().toISOString(),
+      },
+      {
+        id: 'led_welcome_sc',
+        currency: 'SC',
+        amount: 5,
+        balanceAfter: 5,
+        reason: 'welcome_bonus',
+        createdAt: authUser.createdAt || new Date().toISOString(),
+      },
+    ];
+    localStorage.setItem('99s_user_ledger', JSON.stringify(initialLedger));
   }
   if (Array.isArray(favoriteSlugs)) {
     localStorage.setItem('99_favorites', JSON.stringify(favoriteSlugs));
@@ -75,7 +115,7 @@ export function useAuth() {
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
         if (res?.authenticated && res.user) {
-          persistSessionLocally(res.user, res.wallet, res.favoriteSlugs);
+          persistSessionLocally(res.user, res.wallet, res.favoriteSlugs, res.ledger);
         }
       })
       .catch(() => {
@@ -83,14 +123,14 @@ export function useAuth() {
       });
   }, []);
 
-  let user: AuthUser | null = null;
-  if (userJson) {
+  const user = useMemo<AuthUser | null>(() => {
+    if (!userJson) return null;
     try {
-      user = JSON.parse(userJson);
+      return JSON.parse(userJson);
     } catch {
-      user = null;
+      return null;
     }
-  }
+  }, [userJson]);
 
   const login = (email: string, fullName?: string): AuthUser => {
     const existing = user;
@@ -121,7 +161,7 @@ export function useAuth() {
     if (!res.ok || !data?.success || !data?.user) {
       return { ok: false, error: data?.error || 'Invalid email or password.' };
     }
-    persistSessionLocally(data.user, data.wallet, data.favoriteSlugs);
+    persistSessionLocally(data.user, data.wallet, data.favoriteSlugs, data.ledger);
     return { ok: true, user: data.user };
   };
 
@@ -146,6 +186,7 @@ export function useAuth() {
     email: string,
     password: string,
     dateOfBirth: string,
+    referralCode?: string,
   ): Promise<{
     ok: boolean;
     error?: string;
@@ -155,13 +196,19 @@ export function useAuth() {
     const res = await fetch('/api/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fullName, email, password, dateOfBirth }),
+      body: JSON.stringify({
+        fullName,
+        email,
+        password,
+        dateOfBirth,
+        ...(referralCode ? { referralCode } : {}),
+      }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data?.success || !data?.user) {
       return { ok: false, error: data?.error || 'Unable to create account.' };
     }
-    persistSessionLocally(data.user, data.wallet, []);
+    persistSessionLocally(data.user, data.wallet, [], data.ledger);
     return {
       ok: true,
       user: data.user,

@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
-import { Button } from '@/components/ui/button';
 import { GameLogo } from '@/components/game/game-art';
 
 export interface GameItem {
@@ -71,10 +70,8 @@ export const GameCard: React.FC<GameCardProps> = ({
   }
 
   return (
-    <GlassCard
-      radius={variant === 'home-grid' ? 24 : 20}
-      hoverable
-      className={`group flex flex-col justify-between overflow-hidden p-3.5 sm:p-4 ${className}`}
+    <div
+      className={`royale-card group flex flex-col justify-between rounded-2xl p-3 ${className}`}
     >
       <Link href={`/games/${game.slug}`} className="block">
         <GameLogo
@@ -83,14 +80,13 @@ export const GameCard: React.FC<GameCardProps> = ({
           alt={altOf(game)}
           className="w-full rounded-xl border border-white/20 transition-transform duration-300 group-hover:scale-[1.02]"
         />
-        <h3 className="mt-3.5 font-['Outfit'] text-lg font-extrabold text-white group-hover:text-[var(--accent)]">
+        <h3 className="mt-3 font-['Outfit'] text-lg leading-tight font-extrabold text-white transition-colors group-hover:text-[var(--accent)]">
           {game.title}
         </h3>
       </Link>
-      <div className="mt-4 flex flex-col gap-2">
-        <Button
+      <div className="mt-3 flex flex-col gap-2">
+        <Link
           href={`/games/${game.slug}`}
-          variant="card-play"
           onClick={
             onPlay
               ? (e) => {
@@ -99,17 +95,18 @@ export const GameCard: React.FC<GameCardProps> = ({
                 }
               : undefined
           }
+          className="royale-btn-gold justify-center py-2.5"
         >
-          Play Now
-        </Button>
+          <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
+        </Link>
         <Link
           href={`/games/${game.slug}`}
-          className="flex min-h-[40px] items-center justify-center rounded-xl font-['Inter'] text-[14px] font-bold text-[var(--text-body)] underline-offset-4 hover:text-white hover:underline"
+          className="royale-btn-ghost justify-center py-2 text-sm"
           aria-label={`${game.title} details and rules`}
         >
           Details
         </Link>
       </div>
-    </GlassCard>
+    </div>
   );
 };

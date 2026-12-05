@@ -20,6 +20,7 @@ export async function ensurePlayerRecords(
   userId: string,
   fullName: string,
   dateOfBirth: string = '1995-01-01',
+  referredByCode?: string,
 ) {
   if (!isSupabaseConfigured()) return;
 
@@ -30,6 +31,7 @@ export async function ensurePlayerRecords(
       id: userId,
       full_name: fullName,
       date_of_birth: dateOfBirth,
+      ...(referredByCode ? { referred_by_code: referredByCode } : {}),
       age_verified_at: new Date().toISOString(),
     },
   });

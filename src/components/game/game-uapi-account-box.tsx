@@ -41,7 +41,10 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
   const [transferMsg, setTransferMsg] = useState<{ ok?: boolean; text?: string } | null>(null);
   const [gameBalance, setGameBalance] = useState<number | null>(null);
 
-  const storageKey = user?.id ? `99_uapi_accounts_${user.id}` : null;
+  const userId = user?.id;
+  const userEmail = user?.email;
+  const userFullName = user?.fullName;
+  const storageKey = userId ? `99_uapi_accounts_${userId}` : userEmail ? `99_uapi_accounts_${userEmail}` : null;
 
   const saveAccountLocally = useCallback(
     (saved: StoredGameAccount) => {
@@ -92,9 +95,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
 
   // Load existing account for this user + game from localStorage and backend
   useEffect(() => {
-    if (!isLoggedIn || !user || !storageKey) {
-      setAccount(null);
-      setGameBalance(null);
+    if (!isLoggedIn || !storageKey) {
       return;
     }
 
@@ -107,15 +108,13 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         setAccount(localFound);
         if (typeof localFound.balance === 'number') setGameBalance(localFound.balance);
         refreshGameBalance(localFound.game_username, localFound.game_code);
-      } else {
-        setAccount(null);
       }
     } catch {
-      setAccount(null);
+      // ignore
     }
 
     if (!localFound) {
-      const firstName = (user.fullName || user.email.split('@')[0] || 'Player').split(/\s+/)[0];
+      const firstName = (userFullName || userEmail?.split('@')[0] || 'Player').split(/\s+/)[0];
       fetch(
         `/api/uapi/accounts?game_code=${encodeURIComponent(gameSlug)}&first_name=${encodeURIComponent(firstName)}`,
       )
@@ -138,7 +137,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         })
         .catch(() => null);
     }
-  }, [isLoggedIn, user, storageKey, gameSlug, fallbackPlayerUrl, saveAccountLocally, refreshGameBalance]);
+  }, [isLoggedIn, userId, userEmail, userFullName, storageKey, gameSlug, fallbackPlayerUrl, saveAccountLocally, refreshGameBalance]);
 
   const handleCreateAccount = async () => {
     if (!user || isCreating) return;

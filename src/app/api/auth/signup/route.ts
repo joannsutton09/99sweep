@@ -24,6 +24,7 @@ const schema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(8),
   dateOfBirth: z.string().min(1),
+  referralCode: z.string().trim().max(64).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { fullName, email, password, dateOfBirth } = parsed.data;
+  const { fullName, email, password, dateOfBirth, referralCode } = parsed.data;
 
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
@@ -117,7 +118,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (user?.id) {
-    await ensurePlayerRecords(user.id, fullName, dateOfBirth);
+    await ensurePlayerRecords(user.id, fullName, dateOfBirth, referralCode || undefined);
     await supabaseAdminRest('/consents', {
       method: 'POST',
       body: ['terms', 'privacy', 'sweepstakes-rules'].map((slug) => ({

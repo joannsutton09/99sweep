@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AuthCard } from '@/components/auth/auth-card';
@@ -26,7 +26,14 @@ export default function SignupPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
+  const [referralCode, setReferralCode] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const ref = new URLSearchParams(window.location.search).get('ref');
+    if (ref) setReferralCode(ref);
+  }, []);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
@@ -58,7 +65,13 @@ export default function SignupPage() {
 
     setIsLoading(true);
 
-    const authRes = await signupWithApi(fullName, email, password, dateOfBirth);
+    const authRes = await signupWithApi(
+      fullName,
+      email,
+      password,
+      dateOfBirth,
+      referralCode.trim() || undefined,
+    );
     setIsLoading(false);
     if (!authRes.ok) {
       const msg = authRes.error || 'Unable to create account.';
@@ -135,6 +148,14 @@ export default function SignupPage() {
               value={dateOfBirth}
               onChange={(val) => setDateOfBirth(val)}
               error={errors.dateOfBirth}
+            />
+
+            <TextField
+              label="Affiliate / Referral Code (Optional)"
+              type="text"
+              placeholder="e.g. partner123"
+              value={referralCode}
+              onChange={(e) => setReferralCode(e.target.value)}
             />
 
             <div className="pt-1">

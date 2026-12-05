@@ -17,28 +17,33 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
   const [affiliateLink, setAffiliateLink] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const userKey = user?.id || user?.email;
+
   useEffect(() => {
-    if (!isLoggedIn || !user?.id || typeof window === 'undefined') {
+    if (!isLoggedIn || !userKey || typeof window === 'undefined') {
       setAffiliateLink(null);
       return;
     }
     try {
-      const saved = localStorage.getItem(`99_affiliate_link_${user.id}`);
+      const saved = localStorage.getItem(`99_affiliate_link_${userKey}`);
       if (saved) setAffiliateLink(saved);
     } catch {
       // ignore
     }
-  }, [isLoggedIn, user?.id]);
+  }, [isLoggedIn, userKey]);
 
   if (!isOpen) return null;
 
   const handleConfirm = () => {
-    if (!user?.id || typeof window === 'undefined') return;
-    const refCode = user.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'partner';
+    if (!userKey || typeof window === 'undefined') {
+      toast.error('Please sign in first to activate your affiliate link.');
+      return;
+    }
+    const refCode = userKey.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'partner';
     const link = `${window.location.origin}/signup?ref=${refCode}`;
     setAffiliateLink(link);
     try {
-      localStorage.setItem(`99_affiliate_link_${user.id}`, link);
+      localStorage.setItem(`99_affiliate_link_${userKey}`, link);
     } catch {
       // ignore
     }
@@ -147,9 +152,13 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
               Activate your VIP Partner link for <strong className="text-white">{user?.email}</strong> and start earning 5% commission.
             </p>
             <div className="mt-6 flex justify-center gap-3">
-              <Button variant="success-green" size="lg" onClick={handleConfirm}>
+              <button
+                type="button"
+                onClick={handleConfirm}
+                className="royale-btn-gold px-7 py-3 text-base font-extrabold"
+              >
                 Confirm &amp; Get Affiliate Link
-              </Button>
+              </button>
             </div>
           </div>
         )}
