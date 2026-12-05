@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
-import { X, CheckCircle2, Handshake } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, CheckCircle2, Handshake, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
+import { useAuth } from '@/lib/auth-client';
 
 export interface AffiliateLeadModalProps {
   isOpen: boolean;
@@ -11,48 +12,42 @@ export interface AffiliateLeadModalProps {
 }
 
 export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, onClose }) => {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [channel, setChannel] = useState('');
-  const [url, setUrl] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const { user, isLoggedIn } = useAuth();
+  const [affiliateLink, setAffiliateLink] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isLoggedIn || !user?.id || typeof window === 'undefined') {
+      setAffiliateLink(null);
+      return;
+    }
+    try {
+      const saved = localStorage.getItem(`99_affiliate_link_${user.id}`);
+      if (saved) setAffiliateLink(saved);
+    } catch {
+      // ignore
+    }
+  }, [isLoggedIn, user?.id]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    // Save lead to local storage for interim prototype
+  const handleConfirm = () => {
+    if (!user?.id || typeof window === 'undefined') return;
+    const refCode = user.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'partner';
+    const link = `${window.location.origin}/signup?ref=${refCode}`;
+    setAffiliateLink(link);
     try {
-      const stored = localStorage.getItem('99_affiliate_leads');
-      const leads = stored ? JSON.parse(stored) : [];
-      leads.push({
-        fullName,
-        email,
-        channel,
-        url,
-        createdAt: new Date().toISOString(),
-      });
-      localStorage.setItem('99_affiliate_leads', JSON.stringify(leads));
+      localStorage.setItem(`99_affiliate_link_${user.id}`, link);
     } catch {
-      // Ignore
+      // ignore
     }
-
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsSubmitted(true);
-    }, 600);
   };
 
-  const handleReset = () => {
-    setIsSubmitted(false);
-    setFullName('');
-    setEmail('');
-    setChannel('');
-    setUrl('');
-    onClose();
+  const handleCopy = () => {
+    if (!affiliateLink) return;
+    navigator.clipboard?.writeText(affiliateLink);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -75,127 +70,84 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
           <X className="h-5 w-5" />
         </button>
 
-        {isSubmitted ? (
-          <div className="py-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--success)]/30 bg-[var(--success)]/15 text-[var(--success)]">
-              <CheckCircle2 className="h-8 w-8" />
+        {!isLoggedIn ? (
+          <div className="py-6 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--primary)]/20 text-[var(--accent)]">
+              <Handshake className="h-7 w-7" />
             </div>
-            <h3 className="mt-5 font-['Outfit'] text-2xl font-black text-[var(--text-strong)]">
-              Application Received!
+            <h3
+              id="affiliate-modal-title"
+              className="mt-4 font-['Outfit'] text-2xl font-black text-[var(--text-strong)]"
+            >
+              Sign In to Join Affiliates
             </h3>
-            <p className="mt-3 font-['Inter'] text-[14px] leading-relaxed text-[var(--text-body)]">
-              Thank you for applying to the 99Sweepstakes VIP Partner Program. Our affiliate growth
-              team will review your channel ({channel || 'provided profile'}) and contact you at{' '}
-              <strong className="text-white">{email}</strong> within 24–48 hours.
+            <p className="mt-2 font-['Inter'] text-sm text-[var(--text-body)]">
+              You must be logged into your player account to activate your affiliate link.
             </p>
-            <div className="mt-6 flex justify-center">
-              <Button variant="primary-solid" size="md" onClick={handleReset}>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button href="/login" variant="primary-gradient" size="md" onClick={onClose}>
+                Sign In
+              </Button>
+              <Button href="/signup" variant="secondary-outline" size="md" onClick={onClose}>
+                Create Account
+              </Button>
+            </div>
+          </div>
+        ) : affiliateLink ? (
+          <div className="py-4 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--success)]/30 bg-[var(--success)]/15 text-[var(--success)]">
+              <CheckCircle2 className="h-7 w-7" />
+            </div>
+            <h3
+              id="affiliate-modal-title"
+              className="mt-4 font-['Outfit'] text-2xl font-black text-[var(--text-strong)]"
+            >
+              Your Affiliate Link Is Active!
+            </h3>
+            <p className="mt-2 font-['Inter'] text-sm text-[var(--text-body)]">
+              Share this link to earn 5% lifetime recurring commission on referred players.
+            </p>
+            <div className="mt-5 flex items-center gap-2 rounded-xl border border-white/15 bg-[var(--bg-input)] px-3 py-2.5">
+              <input
+                type="text"
+                readOnly
+                value={affiliateLink}
+                className="w-full bg-transparent font-mono text-xs text-white outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="flex shrink-0 items-center gap-1 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+            <div className="mt-6">
+              <Button variant="primary-solid" size="md" onClick={onClose}>
                 Done
               </Button>
             </div>
           </div>
         ) : (
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--success)]/30 bg-[var(--success)]/15 text-[var(--success)]">
-                <Handshake className="h-6 w-6" />
-              </div>
-              <div>
-                <h3
-                  id="affiliate-modal-title"
-                  className="font-['Outfit'] text-2xl font-black text-[var(--text-strong)]"
-                >
-                  Apply to VIP Partners
-                </h3>
-                <p className="font-['Inter'] text-xs text-[var(--text-body)]">
-                  Earn 5% lifetime recurring commission on all referred activity.
-                </p>
-              </div>
+          <div className="py-4 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--success)]/30 bg-[var(--success)]/15 text-[var(--success)]">
+              <Handshake className="h-7 w-7" />
             </div>
-
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-              <div>
-                <label className="mb-1.5 block font-['Inter'] text-xs font-semibold text-[var(--text-body)]">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Alex Morgan"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 font-['Inter'] text-sm text-white placeholder:text-[var(--text-muted)] focus:border-[var(--success)] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-['Inter'] text-xs font-semibold text-[var(--text-body)]">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@example.com"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 font-['Inter'] text-sm text-white placeholder:text-[var(--text-muted)] focus:border-[var(--success)] focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block font-['Inter'] text-xs font-semibold text-[var(--text-body)]">
-                    Primary Channel
-                  </label>
-                  <select
-                    value={channel}
-                    onChange={(e) => setChannel(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 font-['Inter'] text-sm text-white focus:border-[var(--success)] focus:outline-none"
-                  >
-                    <option value="">Select Platform</option>
-                    <option value="Twitch Streamer">Twitch Streamer</option>
-                    <option value="YouTube Creator">YouTube Creator</option>
-                    <option value="Discord Community">Discord Community</option>
-                    <option value="Social Media (X / IG / TikTok)">
-                      Social Media (X / IG / TikTok)
-                    </option>
-                    <option value="Casino / Review Website">Casino / Review Website</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block font-['Inter'] text-xs font-semibold text-[var(--text-body)]">
-                    Channel / Profile URL
-                  </label>
-                  <input
-                    type="url"
-                    required
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    placeholder="https://twitch.tv/..."
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 font-['Inter'] text-sm text-white placeholder:text-[var(--text-muted)] focus:border-[var(--success)] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Button
-                  type="submit"
-                  variant="success-green"
-                  size="md"
-                  disabled={isLoading}
-                  className="w-full justify-center py-3.5 font-bold shadow-lg"
-                >
-                  {isLoading ? 'Submitting Application...' : 'Submit Partner Application'}
-                </Button>
-              </div>
-
-              <p className="text-center font-['Inter'] text-[12px] text-[var(--text-muted)]">
-                By applying, you agree to 99Sweepstakes Partner Terms and FTC Endorsement
-                Guidelines.
-              </p>
-            </form>
+            <h3
+              id="affiliate-modal-title"
+              className="mt-4 font-['Outfit'] text-2xl font-black text-[var(--text-strong)]"
+            >
+              Confirm Affiliate Partner
+            </h3>
+            <p className="mt-2 font-['Inter'] text-sm text-[var(--text-body)]">
+              Activate your VIP Partner link for <strong className="text-white">{user?.email}</strong> and start earning 5% commission.
+            </p>
+            <div className="mt-6 flex justify-center gap-3">
+              <Button variant="success-green" size="lg" onClick={handleConfirm}>
+                Confirm &amp; Get Affiliate Link
+              </Button>
+            </div>
           </div>
         )}
       </GlassCard>

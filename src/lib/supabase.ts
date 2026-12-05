@@ -102,6 +102,50 @@ export async function supabaseAdminRest<T = unknown>(
   return { ok: res.ok, status: res.status, data };
 }
 
+export async function supabaseAdminGenerateSignupLink(params: {
+  email: string;
+  password: string;
+  data?: Record<string, unknown>;
+  redirectTo: string;
+}): Promise<{ ok: boolean; status: number; user?: SupabaseUser; actionLink?: string; error?: string }> {
+  const baseUrl = getBaseUrl();
+  const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const res = await fetch(`${baseUrl}/auth/v1/admin/generate_link`, {
+    method: 'POST',
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      type: 'signup',
+      email: params.email,
+      password: params.password,
+      data: params.data,
+      redirect_to: params.redirectTo,
+    }),
+    cache: 'no-store',
+  });
+
+  const json = (await res.json().catch(() => ({}))) as {
+    user?: SupabaseUser;
+    action_link?: string;
+    properties?: { action_link?: string };
+    msg?: string;
+    error_description?: string;
+  };
+  const actionLink = json.action_link || json.properties?.action_link;
+  const user = json.user || (json as unknown as SupabaseUser);
+  return {
+    ok: res.ok,
+    status: res.status,
+    user: user?.id ? user : undefined,
+    actionLink,
+    error: json.msg || json.error_description,
+  };
+}
+
 export async function getAuthenticatedSupabaseUser(): Promise<{
   user: SupabaseUser;
   accessToken: string;

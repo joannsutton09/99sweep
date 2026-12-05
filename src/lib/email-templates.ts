@@ -92,6 +92,38 @@ export function renderOtpEmail(params: {
   };
 }
 
+export function renderConfirmEmail(params: {
+  fullName?: string;
+  confirmUrl: string;
+  siteUrl?: string;
+}): { subject: string; html: string } {
+  const name = escapeHtml(params.fullName || 'Player');
+  const url = escapeHtml(params.confirmUrl);
+  const siteUrl = params.siteUrl || 'https://99sweepstakes.com';
+
+  const bodyHtml = `
+    <h1 style="margin:0 0 12px;font-size:26px;font-weight:900;color:#ffffff;text-align:center;">
+      Confirm Your Email Address
+    </h1>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#ede6ff;text-align:center;">
+      Hi <strong style="color:#ffffff;">${name}</strong>, click the button below to verify your email address and activate your 99Sweepstakes player account.
+    </p>
+    <div style="text-align:center;margin:0 0 24px;">
+      <a href="${url}" style="display:inline-block;padding:15px 36px;border-radius:999px;background:linear-gradient(135deg,#ffd45c 0%,#ff9f1c 100%);color:#1b0d00;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px rgba(255,210,63,0.35);">
+        Confirm Email &amp; Start Playing →
+      </a>
+    </div>
+    <p style="margin:0;font-size:12px;color:#d9ccff;opacity:0.85;text-align:center;">
+      If you did not create an account on 99Sweepstakes, you can safely ignore this email.
+    </p>
+  `;
+
+  return {
+    subject: 'Confirm your 99Sweepstakes account',
+    html: wrapEmailLayout('Confirm Your Email | 99Sweepstakes', 'Account Activation', bodyHtml, siteUrl),
+  };
+}
+
 export function renderWelcomeEmail(params: {
   fullName?: string;
   siteUrl?: string;

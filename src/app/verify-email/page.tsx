@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Mail, CheckCircle2 } from 'lucide-react';
 import { AuthCard } from '@/components/auth/auth-card';
 import { Button } from '@/components/ui/button';
@@ -8,8 +9,35 @@ import { GlowBackground } from '@/components/ui/glow-background';
 import { useAuth } from '@/lib/auth-client';
 
 export default function VerifyEmailPage() {
+  const router = useRouter();
   const { user } = useAuth();
   const [isResent, setIsResent] = useState(false);
+  const [verifiedMsg, setVerifiedMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.hash) return;
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const accessToken = hashParams.get('access_token');
+    const refreshToken = hashParams.get('refresh_token') || undefined;
+    if (!accessToken) return;
+
+    fetch('/api/auth/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && res?.user) {
+          localStorage.setItem('99_current_user', JSON.stringify(res.user));
+          window.dispatchEvent(new Event('auth-changed'));
+          setVerifiedMsg('Email verified! Redirecting to your account...');
+          window.history.replaceState({}, '', '/verify-email');
+          setTimeout(() => router.push('/account'), 900);
+        }
+      })
+      .catch(() => null);
+  }, [router]);
 
   const handleResend = () => {
     setIsResent(true);
@@ -36,6 +64,13 @@ export default function VerifyEmailPage() {
               <strong className="text-white">{user?.email || 'your email address'}</strong>. Click
               the link in your message to verify your email address.
             </p>
+
+            {verifiedMsg && (
+              <div className="mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-[var(--success)]/30 bg-[var(--success)]/15 p-2.5 text-sm font-semibold text-[var(--success)]">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>{verifiedMsg}</span>
+              </div>
+            )}
 
             {isResent && (
               <div className="mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-[var(--success)]/20 bg-[var(--success)]/10 p-2 text-sm font-semibold text-[var(--success)]">

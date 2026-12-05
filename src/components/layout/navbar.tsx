@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, ChevronDown, User, LogOut, Gamepad2, Sparkles } from 'lucide-react';
+import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { navLinks, navAuthButtons } from '@/content/nav';
 import { useAuth } from '@/lib/auth-client';
@@ -59,30 +59,28 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
         {/* Left: Brand Logo */}
         <Logo size={40} showWordmark={true} />
 
-        {/* Center: Desktop Navigation Links (Hidden on Auth pages) */}
-        {!isAuthVariant && (
-          <nav className="hidden items-center gap-1 xl:flex" aria-label="Desktop Menu">
-            {navLinks.map((item) => {
-              const isActive =
-                item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+        {/* Center: Desktop Navigation Links */}
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Desktop Menu">
+          {navLinks.map((item) => {
+            const isActive =
+              item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-full px-3 py-2 font-['Inter'] text-[14px] transition-all duration-150 ${
-                    isActive
-                      ? 'border border-[var(--royale-gold)]/60 bg-[var(--tint-nav-active-bg)] font-bold text-[var(--royale-gold)]'
-                      : 'font-medium text-[var(--text-body)] hover:bg-white/[0.08] hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        )}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex min-h-[40px] items-center rounded-full px-2.5 py-2 font-['Inter'] text-[13.5px] whitespace-nowrap transition-all duration-150 ${
+                  isActive
+                    ? 'border border-[var(--royale-gold)]/60 bg-[var(--tint-nav-active-bg)] font-bold text-[var(--royale-gold)]'
+                    : 'font-medium text-[var(--text-body)] hover:bg-white/[0.08] hover:text-white'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         {/* Right: Auth Action Buttons or Player Profile Dropdown */}
         <div className="flex items-center gap-2 sm:gap-3">
@@ -127,24 +125,6 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                       <User className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                       Player Profile
                     </Link>
-                    <Link
-                      href="/games"
-                      role="menuitem"
-                      onClick={() => setProfileOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-body)] hover:bg-white/10 hover:text-white"
-                    >
-                      <Gamepad2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      All Games
-                    </Link>
-                    <Link
-                      href="/free-spin"
-                      role="menuitem"
-                      onClick={() => setProfileOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-body)] hover:bg-white/10 hover:text-white"
-                    >
-                      <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      Daily Free Spin
-                    </Link>
                     <button
                       type="button"
                       role="menuitem"
@@ -180,27 +160,25 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
           )}
 
           {/* Mobile Menu Hamburger */}
-          {!isAuthVariant && (
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-heading)] transition-colors hover:bg-white/10 xl:hidden"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation-drawer"
-            >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-heading)] transition-colors hover:bg-white/10 xl:hidden"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </header>
 
       {/* Mobile Menu Drawer Overlay & Container */}
-      {!isAuthVariant && mobileMenuOpen && (
+      {mobileMenuOpen && (
         <>
           <div
             className="fixed inset-0 z-30 bg-[#07050f]/70 xl:hidden"

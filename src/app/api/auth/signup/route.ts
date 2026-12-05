@@ -2,17 +2,19 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import {
   cookieOptions,
+  isSupabaseAdminConfigured,
   isSupabaseConfigured,
   SB_ACCESS_COOKIE,
   SB_REFRESH_COOKIE,
+  supabaseAdminGenerateSignupLink,
   supabaseAdminRest,
   supabaseAuthFetch,
   SupabaseSession,
   SupabaseUser,
 } from '@/lib/supabase';
 import { ensurePlayerRecords, loadPlayerState } from '@/lib/player-db';
-import { isSmtpConfigured, sendEmail } from '@/lib/mailer';
-import { renderWelcomeEmail } from '@/lib/email-templates';
+import { isMailgunConfigured, sendEmail } from '@/lib/mailer';
+import { renderConfirmEmail, renderWelcomeEmail } from '@/lib/email-templates';
 import { isUapiConfigured, listUapiGames, UAPI_CODE_TO_SLUG } from '@/lib/uapi';
 import { gamesCatalogue } from '@/content/games-data';
 import { env } from '@/config/env';
@@ -61,31 +63,59 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const signUpRes = await supabaseAuthFetch<
-    Partial<SupabaseSession> & { user?: SupabaseUser; msg?: string; error_description?: string }
-  >('/signup', {
-    method: 'POST',
-    body: {
+  const originHeader = request.headers.get('origin') || env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl = originHeader.replace(/\/+$/, '');
+  const redirectTo = `${siteUrl}/verify-email`;
+
+  let user: SupabaseUser | undefined;
+  let accessToken: string | undefined;
+  let refreshToken: string | undefined;
+  let confirmLink: string | undefined;
+
+  if (isMailgunConfigured() && isSupabaseAdminConfigured()) {
+    const adminRes = await supabaseAdminGenerateSignupLink({
       email,
       password,
       data: { full_name: fullName, date_of_birth: dateOfBirth },
-    },
-  });
-
-  if (!signUpRes.ok) {
-    return NextResponse.json(
-      {
-        success: false,
-        error:
-          signUpRes.data?.msg ||
-          signUpRes.data?.error_description ||
-          'Unable to create account with Supabase.',
+      redirectTo,
+    });
+    if (!adminRes.ok) {
+      return NextResponse.json(
+        { success: false, error: adminRes.error || 'Unable to create account with Supabase.' },
+        { status: adminRes.status || 400 },
+      );
+    }
+    user = adminRes.user;
+    confirmLink = adminRes.actionLink;
+  } else {
+    const signUpRes = await supabaseAuthFetch<
+      Partial<SupabaseSession> & { user?: SupabaseUser; msg?: string; error_description?: string }
+    >(`/signup?redirect_to=${encodeURIComponent(redirectTo)}`, {
+      method: 'POST',
+      body: {
+        email,
+        password,
+        data: { full_name: fullName, date_of_birth: dateOfBirth },
       },
-      { status: signUpRes.status || 400 },
-    );
+    });
+
+    if (!signUpRes.ok) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            signUpRes.data?.msg ||
+            signUpRes.data?.error_description ||
+            'Unable to create account with Supabase.',
+        },
+        { status: signUpRes.status || 400 },
+      );
+    }
+    user = signUpRes.data.user;
+    accessToken = signUpRes.data.access_token;
+    refreshToken = signUpRes.data.refresh_token;
   }
 
-  const user = signUpRes.data.user;
   if (user?.id) {
     await ensurePlayerRecords(user.id, fullName, dateOfBirth);
     await supabaseAdminRest('/consents', {
@@ -101,31 +131,43 @@ export async function POST(request: NextRequest) {
 
   const state = user?.id ? await loadPlayerState(user.id) : null;
 
-  if (isSmtpConfigured()) {
+  if (isMailgunConfigured()) {
     try {
-      let topGames = gamesCatalogue.slice(0, 4).map((g) => ({
-        title: g.title,
-        slug: g.slug,
-        category: 'Sweepstakes Slots & Fish',
-      }));
-      if (isUapiConfigured()) {
-        const uapi = await listUapiGames().catch(() => null);
-        if (uapi?.data?.length) {
-          topGames = uapi.data.slice(0, 4).map((g) => ({
-            title: g.name,
-            slug: UAPI_CODE_TO_SLUG[g.code] ?? g.code.toLowerCase().replace(/_/g, '-'),
-            category: g.category || 'Sweepstakes Slots & Fish',
-          }));
+      if (confirmLink) {
+        // Ensure redirect_to points to the live siteUrl even if Supabase Site URL was localhost
+        const parsedLink = new URL(confirmLink);
+        parsedLink.searchParams.set('redirect_to', redirectTo);
+        const confirmEmail = renderConfirmEmail({
+          fullName,
+          confirmUrl: parsedLink.toString(),
+          siteUrl,
+        });
+        await sendEmail({ to: email, subject: confirmEmail.subject, html: confirmEmail.html });
+      } else {
+        let topGames = gamesCatalogue.slice(0, 4).map((g) => ({
+          title: g.title,
+          slug: g.slug,
+          category: 'Sweepstakes Slots & Fish',
+        }));
+        if (isUapiConfigured()) {
+          const uapi = await listUapiGames().catch(() => null);
+          if (uapi?.data?.length) {
+            topGames = uapi.data.slice(0, 4).map((g) => ({
+              title: g.name,
+              slug: UAPI_CODE_TO_SLUG[g.code] ?? g.code.toLowerCase().replace(/_/g, '-'),
+              category: g.category || 'Sweepstakes Slots & Fish',
+            }));
+          }
         }
+        const welcome = renderWelcomeEmail({
+          fullName,
+          siteUrl,
+          topGames,
+        });
+        await sendEmail({ to: email, subject: welcome.subject, html: welcome.html });
       }
-      const welcome = renderWelcomeEmail({
-        fullName,
-        siteUrl: env.NEXT_PUBLIC_SITE_URL,
-        topGames,
-      });
-      await sendEmail({ to: email, subject: welcome.subject, html: welcome.html });
     } catch (mailErr) {
-      console.warn('[signup-welcome-email]', (mailErr as Error).message);
+      console.warn('[signup-email]', (mailErr as Error).message);
     }
   }
 
@@ -133,7 +175,7 @@ export async function POST(request: NextRequest) {
     {
       success: true,
       source: 'supabase',
-      needsEmailVerification: !signUpRes.data.access_token,
+      needsEmailVerification: !accessToken,
       user: {
         id: user?.id ?? '',
         fullName,
@@ -148,11 +190,11 @@ export async function POST(request: NextRequest) {
     { status: 201 },
   );
 
-  if (signUpRes.data.access_token) {
-    response.cookies.set(SB_ACCESS_COOKIE, signUpRes.data.access_token, cookieOptions());
+  if (accessToken) {
+    response.cookies.set(SB_ACCESS_COOKIE, accessToken, cookieOptions());
   }
-  if (signUpRes.data.refresh_token) {
-    response.cookies.set(SB_REFRESH_COOKIE, signUpRes.data.refresh_token, cookieOptions());
+  if (refreshToken) {
+    response.cookies.set(SB_REFRESH_COOKIE, refreshToken, cookieOptions());
   }
 
   return response;
