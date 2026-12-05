@@ -34,16 +34,24 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
 
   if (!isOpen) return null;
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!userKey || typeof window === 'undefined') {
       toast.error('Please sign in first to activate your affiliate link.');
       return;
     }
-    const refCode = userKey.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12) || 'partner';
+    let refCode = `ref_${userKey.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10) || 'partner'}`;
+    try {
+      const res = await fetch('/api/affiliates/stats', { method: 'POST' });
+      const json = await res.json().catch(() => null);
+      if (json?.referralCode) refCode = json.referralCode;
+    } catch {
+      // fallback to local code
+    }
     const link = `${window.location.origin}/signup?ref=${refCode}`;
     setAffiliateLink(link);
     try {
       localStorage.setItem(`99_affiliate_link_${userKey}`, link);
+      window.dispatchEvent(new Event('affiliate-updated'));
     } catch {
       // ignore
     }

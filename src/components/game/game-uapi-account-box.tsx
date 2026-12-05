@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDownCircle, ArrowUpCircle, Copy, Check, Eye, EyeOff, Play, UserPlus } from 'lucide-react';
 import { useAuth } from '@/lib/auth-client';
 import { LeadRow } from '@/components/home/royale/chat-hero';
@@ -40,6 +40,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
   const [isTransferring, setIsTransferring] = useState(false);
   const [transferMsg, setTransferMsg] = useState<{ ok?: boolean; text?: string } | null>(null);
   const [gameBalance, setGameBalance] = useState<number | null>(null);
+  const createdRef = useRef(false);
 
   const userId = user?.id;
   const userEmail = user?.email;
@@ -113,13 +114,14 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
       // ignore
     }
 
-    if (!localFound) {
+    if (!localFound && !createdRef.current) {
       const firstName = (userFullName || userEmail?.split('@')[0] || 'Player').split(/\s+/)[0];
       fetch(
         `/api/uapi/accounts?game_code=${encodeURIComponent(gameSlug)}&first_name=${encodeURIComponent(firstName)}`,
       )
         .then((r) => (r.ok ? r.json() : null))
         .then((json) => {
+          if (createdRef.current) return;
           if (json?.success && json?.data?.game_username) {
             const loaded: StoredGameAccount = {
               account_id: json.data.account_id,
@@ -174,6 +176,7 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
         player_game_url: rawData.player_game_url || fallbackPlayerUrl || undefined,
       };
 
+      createdRef.current = true;
       setAccount(saved);
       setGameBalance(saved.balance ?? 0);
       if (saved.player_game_url) setResolvedUrl(saved.player_game_url);

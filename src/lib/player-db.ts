@@ -24,6 +24,8 @@ export async function ensurePlayerRecords(
 ) {
   if (!isSupabaseConfigured()) return;
 
+  const myReferralCode = `ref_${userId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)}`;
+
   await supabaseAdminRest('/profiles', {
     method: 'POST',
     prefer: 'resolution=ignore-duplicates',
@@ -31,10 +33,33 @@ export async function ensurePlayerRecords(
       id: userId,
       full_name: fullName,
       date_of_birth: dateOfBirth,
+      referral_code: myReferralCode,
       ...(referredByCode ? { referred_by_code: referredByCode } : {}),
       age_verified_at: new Date().toISOString(),
     },
   });
+
+  if (referredByCode) {
+    const referrerRes = await supabaseAdminRest<Array<{ id: string }>>(
+      `/profiles?referral_code=eq.${encodeURIComponent(referredByCode)}&select=id&limit=1`,
+    );
+    const referrerId = Array.isArray(referrerRes.data) ? referrerRes.data[0]?.id : undefined;
+    if (referrerId && referrerId !== userId) {
+      await supabaseAdminRest('/affiliate_referrals', {
+        method: 'POST',
+        prefer: 'resolution=ignore-duplicates',
+        body: {
+          referrer_user_id: referrerId,
+          referrer_code: referredByCode,
+          referred_user_id: userId,
+          referred_name: fullName,
+          reward_sc: 5,
+          total_win_sc: 0,
+          status: 'pending',
+        },
+      });
+    }
+  }
 
   const existingWallet = await supabaseAdminRest<DbWallet[]>(
     `/wallets?user_id=eq.${encodeURIComponent(userId)}&limit=1`,

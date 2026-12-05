@@ -8,17 +8,32 @@ import {
   isUapiConfigured,
   listUapiGameAccounts,
   SLUG_TO_UAPI_CODE,
+  UAPI_CODE_TO_SLUG,
 } from '@/lib/uapi';
 import { uapiErrorResponse } from '@/lib/uapi-route';
-import { getAuthenticatedSupabaseUser } from '@/lib/supabase';
+import { getAuthenticatedSupabaseUser, isSupabaseConfigured, supabaseAdminRest } from '@/lib/supabase';
+
+interface DbGameAccount {
+  id: string;
+  user_id: string;
+  game_code: string;
+  game_slug: string;
+  account_id: string | null;
+  game_username: string;
+  game_password: string;
+  player_game_url: string | null;
+  balance: number;
+  status: string;
+}
 
 function generatePlayerUsername(firstNameRaw: string): string {
-  const cleaned = firstNameRaw
-    .trim()
-    .split(/\s+/)[0]
-    ?.toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-    .slice(0, 12) || 'player';
+  const cleaned =
+    firstNameRaw
+      .trim()
+      .split(/\s+/)[0]
+      ?.toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 12) || 'player';
   const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
   let suffix = '';
   for (let i = 0; i < 5; i += 1) {
@@ -42,7 +57,6 @@ function generatePlayerPassword(length: number = 9): string {
   for (let i = chars.length; i < len; i += 1) {
     chars.push(all[randomInt(all.length)]);
   }
-  // Fisher-Yates shuffle
   for (let i = chars.length - 1; i > 0; i -= 1) {
     const j = randomInt(i + 1);
     [chars[i], chars[j]] = [chars[j], chars[i]];
@@ -65,6 +79,30 @@ export async function GET(request: NextRequest) {
   }
 
   const gameCode = SLUG_TO_UAPI_CODE[rawCode.toLowerCase()] ?? rawCode.toUpperCase();
+  const auth = await getAuthenticatedSupabaseUser();
+
+  // 1. Check Supabase game_accounts table first for authenticated user
+  if (auth && isSupabaseConfigured()) {
+    const dbRes = await supabaseAdminRest<DbGameAccount[]>(
+      `/game_accounts?user_id=eq.${encodeURIComponent(auth.user.id)}&game_code=eq.${encodeURIComponent(gameCode)}&limit=1`,
+    );
+    const dbAcc = Array.isArray(dbRes.data) ? dbRes.data[0] : undefined;
+    if (dbAcc) {
+      return NextResponse.json({
+        success: true,
+        source: 'supabase',
+        data: {
+          account_id: dbAcc.account_id || dbAcc.id,
+          game_code: dbAcc.game_code,
+          game_username: dbAcc.game_username,
+          game_password: dbAcc.game_password,
+          balance: Number(dbAcc.balance ?? 0),
+          status: dbAcc.status,
+          player_game_url: dbAcc.player_game_url || '',
+        },
+      });
+    }
+  }
 
   if (!isUapiConfigured()) {
     return NextResponse.json({ success: true, source: 'local_fallback', data: null });
@@ -110,11 +148,7 @@ export async function GET(request: NextRequest) {
         },
       });
     }
-    return NextResponse.json({
-      success: true,
-      source: 'uapi',
-      data: null,
-    });
+    return NextResponse.json({ success: true, source: 'uapi', data: null });
   } catch (err) {
     return uapiErrorResponse(err);
   }
@@ -139,6 +173,7 @@ export async function POST(request: NextRequest) {
   const gameCode =
     SLUG_TO_UAPI_CODE[parsed.data.game_code.toLowerCase()] ??
     parsed.data.game_code.toUpperCase();
+  const gameSlug = UAPI_CODE_TO_SLUG[gameCode] ?? gameCode.toLowerCase().replace(/_/g, '-');
 
   const auth = await getAuthenticatedSupabaseUser();
   const metaName =
@@ -147,18 +182,40 @@ export async function POST(request: NextRequest) {
       : undefined;
   const firstName = parsed.data.first_name || metaName || 'Player';
 
+  // Enforce 1 account per user per game in Supabase if authenticated
+  if (auth && isSupabaseConfigured()) {
+    const existingDb = await supabaseAdminRest<DbGameAccount[]>(
+      `/game_accounts?user_id=eq.${encodeURIComponent(auth.user.id)}&game_code=eq.${encodeURIComponent(gameCode)}&limit=1`,
+    );
+    const dbAcc = Array.isArray(existingDb.data) ? existingDb.data[0] : undefined;
+    if (dbAcc) {
+      return NextResponse.json({
+        success: true,
+        alreadyExists: true,
+        data: {
+          account_id: dbAcc.account_id || dbAcc.id,
+          game_code: dbAcc.game_code,
+          game_username: dbAcc.game_username,
+          game_password: dbAcc.game_password,
+          balance: Number(dbAcc.balance ?? 0),
+          status: dbAcc.status,
+          player_game_url: dbAcc.player_game_url || '',
+        },
+      });
+    }
+  }
+
   if (!isUapiConfigured()) {
     return NextResponse.json(
       {
         success: false,
-        error: 'UAPI_NOT_CONFIGURED',
-        message: 'Set UAPI_BASE_URL and UAPI_API_KEY in environment variables.',
+        error: 'GATEWAY_NOT_CONFIGURED',
+        message: 'Game gateway credentials are not configured.',
       },
       { status: 503 },
     );
   }
 
-  // Enforce 1 account per user per game if existing_username is provided
   if (parsed.data.existing_username) {
     const existing = await getUapiGameAccount(parsed.data.existing_username).catch(() => null);
     if (existing?.data) {
@@ -190,22 +247,43 @@ export async function POST(request: NextRequest) {
       ? await getUapiPlayerUrl(gameCode).catch(() => null)
       : null;
 
+    const finalAccount = {
+      account_id: String(rawData?.account_id ?? rawData?.id ?? ''),
+      game_code: String(rawData?.game_code ?? gameCode),
+      game_username: String(rawData?.game_username ?? rawData?.username ?? username),
+      game_password: String(rawData?.game_password ?? rawData?.password ?? password),
+      balance: Number(rawData?.balance ?? 0),
+      status: String(rawData?.status ?? 'active'),
+      player_game_url:
+        (typeof rawData?.player_game_url === 'string' && rawData.player_game_url) ||
+        urlRes?.player_game_url ||
+        '',
+    };
+
+    // Persist in Supabase game_accounts for the authenticated player
+    if (auth && isSupabaseConfigured()) {
+      await supabaseAdminRest('/game_accounts', {
+        method: 'POST',
+        prefer: 'resolution=ignore-duplicates',
+        body: {
+          user_id: auth.user.id,
+          game_code: finalAccount.game_code,
+          game_slug: gameSlug,
+          account_id: finalAccount.account_id,
+          game_username: finalAccount.game_username,
+          game_password: finalAccount.game_password,
+          player_game_url: finalAccount.player_game_url,
+          balance: finalAccount.balance,
+          status: finalAccount.status,
+        },
+      });
+    }
+
     return NextResponse.json(
       {
         success: true,
         message: created?.message || 'Game account created.',
-        data: {
-          account_id: String(rawData?.account_id ?? rawData?.id ?? ''),
-          game_code: String(rawData?.game_code ?? gameCode),
-          game_username: String(rawData?.game_username ?? rawData?.username ?? username),
-          game_password: String(rawData?.game_password ?? rawData?.password ?? password),
-          balance: Number(rawData?.balance ?? 0),
-          status: String(rawData?.status ?? 'active'),
-          player_game_url:
-            (typeof rawData?.player_game_url === 'string' && rawData.player_game_url) ||
-            urlRes?.player_game_url ||
-            '',
-        },
+        data: finalAccount,
       },
       { status: 201 },
     );

@@ -18,6 +18,7 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { StarRating } from '@/components/ui/star-rating';
 import { Accordion } from '@/components/ui/accordion';
 import { AffiliateLeadModal } from '@/components/affiliate/affiliate-lead-modal';
+import { AffiliateDashboard } from '@/components/affiliate/affiliate-dashboard';
 import {
   affiliateHero,
   affiliateSteps,
@@ -67,6 +68,9 @@ export const AffiliatesView: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Affiliate Partner Dashboard (visible once logged-in user activates link) */}
+      <AffiliateDashboard />
 
       {/* How It Works (Figma 34:2008) */}
       <section className="mx-auto max-w-[1140px] px-6 py-12">
