@@ -18,7 +18,7 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signupWithApi } = useAuth();
+  const { signup, signupWithApi } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
