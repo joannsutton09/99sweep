@@ -537,4 +537,109 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
+
+  'ultra-thunder': {
+    dateModified: '2026-12-05',
+    ogImage: '/images/feature/game-ultra-thunder-og.jpg',
+    ogImageAlt:
+      'Official Ultra Panda logo artwork used for Ultra Thunder, in a gold frame on a purple background, with the title Ultra Panda Login and Ultra Thunder on 99sweepstakes',
+    intro:
+      'Ultra Thunder is the game many players still search for as Ultra Panda, Ultra Panda 777 or the Ultra Panda club. On 99Sweepstakes your Ultra Panda login now opens Ultra Thunder: our team sets up your access, you deposit from $10, and you play fish shooting games and slots under the same published house rules as every other game on the site.',
+    steps: [
+      {
+        title: 'Request your Ultra Thunder login',
+        text: 'Tap Play Now on this page or leave your WhatsApp number. Mention Ultra Panda if that is the name you know; it is the same game.',
+      },
+      {
+        title: 'Receive your details from the team',
+        text: 'Our team sends your login and the current way to open Ultra Thunder, so there is no need to look for an Ultra Panda download on another website.',
+      },
+      {
+        title: 'Make your first deposit and play',
+        text: 'The minimum deposit is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay, then start with small stakes.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Ultra Panda online, under its new name',
+        paragraphs: [
+          'Ultra Thunder is a sweepstakes platform with fish shooting games and slot titles in one bright lobby. On 99Sweepstakes it used to be listed as Ultra Panda, and the old page address now forwards here, so a search for Ultra Panda online or an old bookmark ends up on this page.',
+          'Only the name and the page address changed. If you want the full story of what moved and what stayed the same, our guide [Ultra Panda Is Now Ultra Thunder](/guides/ultra-panda-now-ultra-thunder) covers the rename step by step. This page is about getting access and playing.',
+        ],
+      },
+      {
+        heading: 'How the Ultra Panda login works here',
+        paragraphs: [
+          'There is no self-service sign-up that creates an Ultra Thunder account on this site. You ask for access with Play Now or your WhatsApp number, a member of our team sets up your login, and you receive the details together with the current way to open the game. Support is available 24/7 and can also be reached at support@99sweepstakes.com.',
+          'If you already had an Ultra Panda login through 99Sweepstakes, tell support the name you used before. The team can confirm whether your existing details still work or set up new ones for Ultra Thunder.',
+        ],
+      },
+      {
+        heading: 'Ultra Panda downloads and copycat pages',
+        paragraphs: [
+          'Searching for an Ultra Panda download or APK brings up many pages that are not connected to 99Sweepstakes. They cannot create an account for you here, and we cannot vouch for the files they offer or the payment details they show.',
+          'Keep it simple: only act on access or payment instructions that come through the Play Now form, the WhatsApp contact or the support email listed on this site. If someone messages you a link or asks you to pay in an unusual way, stop and check with support first.',
+        ],
+      },
+      {
+        heading: 'Login not working?',
+        paragraphs: [
+          'Message support, say whether you know the game as Ultra Panda or Ultra Thunder, and describe what happens when you try to sign in. Use the form on this page or email support@99sweepstakes.com. Do not try to fix a failed login with a page or file from a search result; only the team that set up your account can confirm the current access path.',
+          'Keep your details private and never share screenshots that show them. The [system rules](/rules) say that an account flagged as "at risk" needs a mandatory update and that a good activity record keeps processing smooth, so a login only you use helps your account stay in good standing.',
+        ],
+      },
+      {
+        heading: 'Fish games and slots in the lobby',
+        paragraphs: [
+          'The lobby mixes two kinds of play. In a slot, you pick a stake and each spin is decided for you. In a fish shooting game, you aim and fire at targets, and every shot uses credits whether it hits or not, so your balance moves with each decision. If fish tables are new to you, read [how fish table games work](/guides/how-fish-table-games-work) before your first session.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonus and redemptions',
+        paragraphs: [
+          'Ultra Thunder uses the same house rules as every game on 99Sweepstakes: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, at least 20-25 minutes of gameplay before a redemption, and no back-to-back redemptions. The full details, including cash-out limits, are on the [game rules page](/rules).',
+          'For a plain explanation of how cash-outs reach you, see [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work). Ultra Thunder is for players aged 18 and over, availability varies by state, and our [responsible gaming](/responsible-gaming) page lists tools for keeping play in check.',
+        ],
+      },
+      {
+        heading: 'Other renamed games',
+        paragraphs: [
+          'Ultra Thunder is not the only platform with a new name on 99Sweepstakes. [Dragon Fury](/games/dragon-fury) was formerly V-Blink, [Royal Treasure](/games/royal-treasure) was formerly Golden Treasure and [Estar](/games/estar) was formerly E-Game. New to the model as a whole? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino), or browse [every game on the site](/games).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'ut-ultra-panda-login',
+        question: 'How do I get an Ultra Panda login on 99Sweepstakes?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your login for Ultra Thunder, the new name of Ultra Panda, and tells you the current way to open the game. You can also email support@99sweepstakes.com. Support is available 24/7.',
+      },
+      {
+        id: 'ut-same-game',
+        question: 'Is Ultra Thunder the same game as Ultra Panda 777?',
+        answer:
+          'Yes. On 99Sweepstakes, Ultra Thunder is the new name of the game players know as Ultra Panda, Ultra Panda 777 or the Ultra Panda club. The fish shooting games and slots are still in the lobby, and the same house rules apply.',
+      },
+      {
+        id: 'ut-old-login',
+        question: 'Does my old Ultra Panda login still work?',
+        answer:
+          'Ask support and mention the name you used before. The team can confirm whether your existing details still work or set up new access for Ultra Thunder.',
+      },
+      {
+        id: 'ut-download',
+        question: 'Should I install an Ultra Panda download from another website?',
+        answer:
+          'We cannot vouch for pages or files from other websites, and they cannot set up a 99Sweepstakes account for you. Only follow access or payment instructions that come through the contact details listed on 99Sweepstakes.',
+      },
+      {
+        id: 'ut-deposit',
+        question: 'What is the minimum deposit for Ultra Thunder?',
+        answer:
+          'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay; the full rules are on the game rules page.',
+      },
+    ],
+    guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
 };

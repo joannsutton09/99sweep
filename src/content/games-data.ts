@@ -76,14 +76,14 @@ export const gamesCatalogue: GameDetailItem[] = [
     formerly: 'Ultra Panda',
     logoFile: 'ultra-thunder',
     primaryKeyword: 'ultra thunder casino',
-    secondaryKeywords: ['ultra panda 777', 'ultra panda club', 'ultra panda login'],
-    seoTitle: 'Ultra Panda (Ultra Thunder) – Play Online | 99Sweepstakes',
+    secondaryKeywords: ['ultra panda login', 'ultra panda 777', 'ultra panda club', 'ultra panda download', 'ultra panda online'],
+    seoTitle: 'Ultra Panda (Ultra Thunder) Login | 99Sweepstakes',
     metaDescription:
-      'Ultra Thunder casino, formerly Ultra Panda 777, with fish games and slots. Get your login on 99Sweepstakes and claim a 100% first deposit bonus.',
+      'Ultra Thunder casino, formerly Ultra Panda 777: get your Ultra Panda login from our team, play fish games and slots, and a 100% first deposit bonus.',
     description: 'Play Ultra Thunder on 99Sweepstakes: fish games and slots in one bright lobby.',
     intro:
       'Ultra Thunder casino, also called Ultra Panda, is the new name of the game formerly known as Ultra Panda, known to many players as Ultra Panda 777 or the Ultra Panda club. The game library you know is still here: fish shooting games and slot titles in one lobby. Request your login through 99Sweepstakes, top up from $10 and play under one simple set of house rules.',
-    aboutHeading: 'Ultra Panda 777 is now Ultra Thunder',
+    aboutHeading: 'How the Ultra Panda login works now',
     about:
       'Ultra Thunder is a popular sweepstakes platform packed with fish shooting games and slot titles. If you previously searched for an Ultra Panda login, the same 99Sweepstakes support team can set up your Ultra Thunder account.',
   }),

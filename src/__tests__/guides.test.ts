@@ -100,6 +100,35 @@ describe('Guides content', () => {
     );
     (fk.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
+  it('gives Ultra Thunder dated unique copy built around the Ultra Panda login', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const ut = gameExtras['ultra-thunder'];
+    expect(words(ut)).toBeGreaterThanOrEqual(600);
+    expect(words(ut)).toBeLessThanOrEqual(1100);
+    expect(ut.dateModified).toBe('2026-12-05');
+    expect(ut.faqs && ut.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(ut.ogImage).toBe('/images/feature/game-ultra-thunder-og.jpg');
+    const blob = JSON.stringify(ut);
+    expect(blob).toContain('Ultra Panda login');
+    const secs = JSON.stringify(ut.sections);
+    expect(secs).toContain('(/guides/ultra-panda-now-ultra-thunder)');
+    expect(secs).toContain('(/guides/how-fish-table-games-work)');
+    expect(secs).toContain('(/rules)');
+    expect(ut.faqs!.some((f) => /ultra panda login/i.test(f.question))).toBe(true);
+    expect(blob).not.toMatch(
+      /panda master|panda-master|\/games\/ultra-panda|ultra ?panda\.|mobi|13 games|sweeps coins|gold coins|rtp of|payout rate|\d+% payout/i,
+    );
+    (ut.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+  });
   it('gives Milky Way dated unique copy built around Milky Way 777', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [
