@@ -642,4 +642,110 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
+
+  'game-vault': {
+    dateModified: '2026-12-06',
+    ogImage: '/images/feature/game-game-vault-og.jpg',
+    ogImageAlt:
+      'Official Game Vault logo in a white card with a gold border on a purple background with coin icons, with the title Game Vault 999 Login and Online Play on 99sweepstakes',
+    intro:
+      'Game Vault 999 online play on 99Sweepstakes starts with a login our team sets up for you. Game Vault, which many players search for as Game Vault 999, is a sweepstakes platform with a large library of slots, fish games and keno-style titles. You ask for access on this page, deposit from $10 and play under the same published house rules as every other game on the site.',
+    steps: [
+      {
+        title: 'Ask for your Game Vault 999 login',
+        text: 'Tap Play Now on this page or leave your WhatsApp number. Say Game Vault 999 if that is the name you searched for; it is the same platform.',
+      },
+      {
+        title: 'Get your login and access details',
+        text: 'A member of our team sets up your Game Vault login and sends it with the current way to open the game, so you never need a login from a stranger.',
+      },
+      {
+        title: 'Deposit from $10 and start playing',
+        text: 'The minimum deposit is $10 and a 100% bonus applies on your first deposit. Check with support which bonus rule you are on before you pay.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Game Vault 999 online, in one lobby',
+        paragraphs: [
+          'Game Vault is listed on 99Sweepstakes under that name with its official logo, and Game Vault 999 is simply the name a lot of players type into search. Once you are logged in, one lobby holds three kinds of game: slots, fish games and keno-style number games, so you can switch between them without a second account.',
+          'This page is about getting your login and playing. If you would rather understand the platform first, our [Game Vault 999 guide for new players](/guides/game-vault-999-guide) walks through what is inside, how the rules work in practice and how to plan a first session.',
+        ],
+      },
+      {
+        heading: 'How the Game Vault 999 online login works here',
+        paragraphs: [
+          'There is no self-service registration on this site that creates a Game Vault account by itself. You request access with Play Now or your WhatsApp number, our team creates your login, and you receive your details together with instructions for opening the game. Support is available 24/7 and also answers at support@99sweepstakes.com.',
+          'One login covers the whole Game Vault lobby. If you also want to play another platform on the site, ask the team; each game is set up through the same contact, and the same house rules apply to all of them.',
+        ],
+      },
+      {
+        heading: 'Forgot your password or cannot sign in?',
+        paragraphs: [
+          'If your Game Vault 999 login or password stops working, message support through the form on this page or by email, mention Game Vault and describe what you see when you try to sign in. Only the team that set up your account can check it or issue new details, so do not try a password or access file you found in a search result.',
+          'Keep your login to yourself and never post screenshots that show it. Under the [system rules](/rules), an account flagged as "at risk" needs a mandatory update, and a good activity record keeps processing smooth, so an account only you use is the easiest one to keep in good standing.',
+        ],
+      },
+      {
+        heading: 'Download pages and login sellers',
+        paragraphs: [
+          'Searching for a Game Vault 999 download or a free login turns up many sites and social accounts that have nothing to do with 99Sweepstakes. They cannot set up an account on this site, and we cannot vouch for their files, their logins or the payment details they show.',
+          'The safe route is short: only act on access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed here. If anyone sends you a link or asks you to pay in an unusual way, stop and check with support before you send anything.',
+        ],
+      },
+      {
+        heading: 'Slots, fish games and keno-style titles',
+        paragraphs: [
+          'Each part of the Game Vault lobby plays differently. Slots are the simplest: you choose a stake and the reels decide the result. Keno-style titles ask you to pick numbers before a draw. Fish games are hands-on: you aim at targets crossing the screen, and every shot uses credits whether it lands or not, so your balance moves faster than it does on a slot.',
+          'If you have never played a fish shooting game, read [how fish table games work](/guides/how-fish-table-games-work) before you try one. Starting on a single title and learning its on-screen information is a calmer way into a large library.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonus and redemptions',
+        paragraphs: [
+          'Game Vault has no separate rule set on 99Sweepstakes. Your first deposit gets a 100% bonus, you then play under the 100-50 Rule or the No Bonus Rule, each redemption needs at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. Cash-out limits and examples are on our [house rules page](/rules).',
+          'To see how a redemption reaches you, read [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work). Game Vault is for players aged 18 and over, availability varies by state, and the [responsible gaming](/responsible-gaming) page has tools for setting limits before you play.',
+        ],
+      },
+      {
+        heading: 'Other platforms you can play',
+        paragraphs: [
+          'If you want a different lobby, [Orion Stars](/games/orion-stars), the galaxy-themed [Milky Way](/games/milky-way) and [Fire Kirin](/games/fire-kirin), known for its fish table games, are set up the same way, through our team, under the same rules. New to the whole model? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains it in plain English, or [browse all sweepstakes games](/games) on the site.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'gv-login',
+        question: 'How do I get a Game Vault 999 login on 99Sweepstakes?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Game Vault login and tells you the current way to open the game. You can also email support@99sweepstakes.com; support is available 24/7.',
+      },
+      {
+        id: 'gv-online',
+        question: 'Can I play Game Vault 999 online after I get my login?',
+        answer:
+          'Yes. Your login opens the Game Vault lobby with its slots, fish games and keno-style titles. The team that sets up your account tells you the current way to access it.',
+      },
+      {
+        id: 'gv-password',
+        question: 'What should I do if I forget my Game Vault password?',
+        answer:
+          'Contact support through the form on this page or at support@99sweepstakes.com and mention Game Vault. Only the team that set up your account can check it or issue new details.',
+      },
+      {
+        id: 'gv-download',
+        question: 'Should I use a Game Vault 999 download or login from another website?',
+        answer:
+          'No. Other websites cannot set up a 99Sweepstakes account for you, and we cannot vouch for their files or logins. Only follow access or payment instructions that come through the contact details listed on 99Sweepstakes.',
+      },
+      {
+        id: 'gv-deposit',
+        question: 'What is the minimum deposit for Game Vault?',
+        answer:
+          'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay; the full rules are on the house rules page.',
+      },
+    ],
+    guides: ['game-vault-999-guide', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
 };

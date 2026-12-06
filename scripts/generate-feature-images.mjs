@@ -93,6 +93,7 @@ export const IMAGES = [
   ['game-juwa', 'GAME · LOGIN & ACCESS', 'Juwa 777 Login on 99sweepstakes', 'single', ['juwa']],
   ['game-juwa2', 'GAME · APP ACCESS', 'Juwa 2.0 and the Juwa APK', 'single', ['juwa-2']],
   ['game-ultra-thunder', 'GAME · LOGIN & ACCESS', 'Ultra Panda Login: Ultra Thunder', 'single', ['ultra-thunder']],
+  ['game-game-vault', 'GAME · LOGIN & ACCESS', 'Game Vault 999 Login and Online Play', 'single', ['game-vault']],
 ];
 
 /** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */

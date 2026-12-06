@@ -146,15 +146,15 @@ export const gamesCatalogue: GameDetailItem[] = [
     title: 'Game Vault',
     logoFile: 'game-vault',
     primaryKeyword: 'game vault login',
-    secondaryKeywords: [],
-    seoTitle: 'Game Vault Login – Play Game Vault Online | 99Sweepstakes',
+    secondaryKeywords: ['game vault 999 online login', 'game vault 999 play online login', 'game vault 999 login', 'game vault 999 online'],
+    seoTitle: 'Game Vault 999 Login – Play Online | 99Sweepstakes',
     metaDescription:
-      'Need a Game Vault login? Get one on 99Sweepstakes and play Game Vault slots, fish games and keno online. 100% first deposit bonus. Join now.',
+      'Get a Game Vault 999 login from the 99Sweepstakes team and play Game Vault online: slots, fish games, keno-style titles and a 100% first deposit bonus.',
     description:
       'Play Game Vault on 99Sweepstakes: a large library of sweepstakes slots and fish games.',
     intro:
       'Looking for a Game Vault login? 99Sweepstakes can set up your account so you can play Game Vault online, with its large library of slots, fish games and keno-style titles. Deposit from $10 and every game follows the same clear house rules.',
-    aboutHeading: 'Play Game Vault online',
+    aboutHeading: 'How the Game Vault 999 login works',
     about:
       'Game Vault is a well-known sweepstakes platform with a large library of slots, fish games and keno-style titles.',
   }),

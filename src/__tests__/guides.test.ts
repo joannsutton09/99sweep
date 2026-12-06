@@ -100,6 +100,38 @@ describe('Guides content', () => {
     );
     (fk.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
+  it('gives Game Vault dated unique copy built around the Game Vault 999 login', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const gv = gameExtras['game-vault'];
+    expect(words(gv)).toBeGreaterThanOrEqual(600);
+    expect(words(gv)).toBeLessThanOrEqual(1100);
+    expect(gv.dateModified).toBe('2026-12-06');
+    expect(gv.faqs && gv.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(gv.ogImage).toBe('/images/feature/game-game-vault-og.jpg');
+    const blob = JSON.stringify(gv);
+    expect(blob).toContain('Game Vault 999 login');
+    const secs = JSON.stringify(gv.sections);
+    expect(secs).toContain('(/guides/game-vault-999-guide)');
+    expect(secs).toContain('(/guides/how-fish-table-games-work)');
+    expect(secs).toContain('(/rules)');
+    expect(gv.faqs!.some((f) => /game vault 999 login/i.test(f.question))).toBe(true);
+    expect(blob).not.toMatch(
+      /panda master|panda-master|\/games\/ultra-panda|game ?vault ?999\.|\.com\/|mobi|13 games|sweeps coins|gold coins|no.deposit bonus|backend|admin|rtp of|payout rate|\d+% payout/i,
+    );
+    expect(secs).toContain('(/blog/how-cash-app-withdrawals-work)');
+    expect(secs).toContain('(/responsible-gaming)');
+    expect((secs.match(/\(\/guides\/game-vault-999-guide\)/g) ?? []).length).toBe(1);
+    (gv.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+  });
   it('gives Ultra Thunder dated unique copy built around the Ultra Panda login', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [
