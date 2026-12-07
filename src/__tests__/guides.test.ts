@@ -132,6 +132,46 @@ describe('Guides content', () => {
     expect((secs.match(/\(\/guides\/game-vault-999-guide\)/g) ?? []).length).toBe(1);
     (gv.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
+  it('gives Dragon Fury dated unique copy built around the VBlink 777 login', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const df = gameExtras['dragon-fury'];
+    expect(words(df)).toBeGreaterThanOrEqual(700);
+    expect(words(df)).toBeLessThanOrEqual(1000);
+    expect(df.dateModified).toBe('2026-12-07');
+    expect(df.faqs && df.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(df.ogImage).toBe('/images/feature/game-dragon-fury-og.jpg');
+    const blob = JSON.stringify(df);
+    expect(blob).toContain('VBlink 777 login');
+    expect(blob).toContain('formerly called V-Blink');
+    const secs = JSON.stringify(df.sections);
+    expect(secs).toContain('(/guides/how-fish-table-games-work)');
+    expect(secs).toContain('(/guides/what-is-a-sweepstakes-casino)');
+    expect(secs).toContain('(/guides/ultra-panda-now-ultra-thunder)');
+    expect(secs).toContain('(/rules)');
+    expect(secs).toContain('(/blog/how-cash-app-withdrawals-work)');
+    expect(secs).toContain('(/responsible-gaming)');
+    expect(secs).toContain('(/games/ultra-thunder)');
+    expect(df.faqs!.some((f) => /vblink 777 login/i.test(f.question))).toBe(true);
+    // "vblink download" / APK intent is reserved for the planned /guides/vblink-now-dragon-fury guide.
+    expect(blob).not.toMatch(/download|\bapk\b|\(\/games\/v-blink\)/i);
+    expect(blob).not.toMatch(
+      /panda master|panda-master|\/games\/ultra-panda|vblink ?777\.|vblink\.[a-z]|\.com\/|\.club|mobi|xyz|13 games|sweeps coins|gold coins|no.deposit|backend|admin|agent|near me|rtp of|payout rate|\d+% payout/i,
+    );
+    (df.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+    const otherFaqs = Object.entries(gameExtras)
+      .filter(([k]) => k !== 'dragon-fury')
+      .flatMap(([, v]) => (v.faqs ?? []).map((f) => f.question));
+    df.faqs!.forEach((f) => expect(otherFaqs).not.toContain(f.question));
+  });
   it('gives Ultra Thunder dated unique copy built around the Ultra Panda login', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [

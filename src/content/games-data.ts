@@ -220,15 +220,15 @@ export const gamesCatalogue: GameDetailItem[] = [
     formerly: 'V-Blink',
     logoFile: 'dragon-fury',
     primaryKeyword: 'dragon fury online',
-    secondaryKeywords: ['dragon fury online casino', 'vblink 777 online', 'vblink777 login'],
-    seoTitle: 'V-Blink (Dragon Fury) – Play Online | 99Sweepstakes',
+    secondaryKeywords: ['vblink login', 'vblink 777 login', 'vblink 777', 'vblink casino', 'dragon fury online casino'],
+    seoTitle: 'VBlink 777 Login – Dragon Fury Online | 99Sweepstakes',
     metaDescription:
-      'Dragon Fury online, formerly VBlink 777: fast, colourful slots and fish games. Get your login on 99Sweepstakes with a 100% first deposit bonus.',
+      'VBlink 777 is now Dragon Fury. Get your login from the 99Sweepstakes team and play fast slots and fish games, with a 100% bonus on your first deposit.',
     description:
       'Play Dragon Fury on 99Sweepstakes: fast, colourful sweepstakes slots and fish games.',
     intro:
       'Dragon Fury online is the new name of the game formerly called V-Blink (also called VBlink), the fast, colourful sweepstakes platform many players knew as VBlink 777 online. The slots and fish games are still here. Get your Dragon Fury login from 99Sweepstakes, deposit from $10 and play under our simple house rules.',
-    aboutHeading: 'Dragon Fury online casino games',
+    aboutHeading: 'How the VBlink login works on Dragon Fury',
     about:
       'Dragon Fury is a fast, colourful sweepstakes platform featuring slots and fish games. If you used to search for a VBlink777 login, our support team can set up your Dragon Fury account instead.',
   }),
