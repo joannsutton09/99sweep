@@ -77,6 +77,9 @@ export async function supabaseAdminRest<T = unknown>(
     prefer?: string;
   },
 ): Promise<{ ok: boolean; status: number; data: T }> {
+  if (typeof window !== 'undefined') {
+    throw new Error('supabaseAdminRest is server-only and cannot run in the browser.');
+  }
   const baseUrl = getBaseUrl();
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
   const headers: Record<string, string> = {

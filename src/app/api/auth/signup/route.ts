@@ -18,6 +18,7 @@ import { renderConfirmEmail, renderWelcomeEmail } from '@/lib/email-templates';
 import { isUapiConfigured, listUapiGames, UAPI_CODE_TO_SLUG } from '@/lib/uapi';
 import { gamesCatalogue } from '@/content/games-data';
 import { env } from '@/config/env';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 const schema = z.object({
   fullName: z.string().trim().min(2),
@@ -28,6 +29,13 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const rl = checkRateLimit(request, 'auth-signup', 15, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { success: false, error: 'Too many signup attempts. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();

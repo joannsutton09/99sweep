@@ -9,6 +9,7 @@ import {
   SupabaseSession,
 } from '@/lib/supabase';
 import { ensurePlayerRecords, loadPlayerState } from '@/lib/player-db';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 const schema = z.object({
   email: z.string().trim().email(),
@@ -16,6 +17,13 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const rl = checkRateLimit(request, 'auth-login', 20, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { success: false, error: 'Too many login attempts. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
