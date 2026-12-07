@@ -83,10 +83,15 @@ export const GamesCatalogueView: React.FC = () => {
       </div>
 
       {status === 'loading' ? (
-        <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] px-6 py-16 text-center">
-          <p className="font-['Outfit'] text-xl font-bold text-[var(--text-heading)]">
-            Loading games...
-          </p>
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="royale-card flex animate-pulse flex-col rounded-2xl p-3">
+              <div className="aspect-square w-full rounded-xl bg-white/10" />
+              <div className="mt-3 h-5 w-2/3 rounded bg-white/10" />
+              <div className="mt-3 h-10 w-full rounded-xl bg-white/10" />
+              <div className="mt-2 h-9 w-full rounded-xl bg-white/10" />
+            </div>
+          ))}
         </div>
       ) : status === 'error' ? (
         <div className="glass-card my-12 flex flex-col items-center justify-center rounded-[24px] px-6 py-16 text-center">

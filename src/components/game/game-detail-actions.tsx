@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDetailItem } from '@/content/games-data';
+import { toast } from '@/components/ui/toast-provider';
 
 const PlayModal = dynamic(
   () => import('@/components/game/play-modal').then((m) => m.PlayModal),
@@ -48,24 +49,38 @@ export const GameDetailActions: React.FC<GameDetailActionsProps> = ({ game }) =>
     isFavorite = false;
   }
 
-  const toggleFavorite = () => {
+  const toggleFavorite = async () => {
+    let previousFavs: string[] = [];
     try {
       const stored = localStorage.getItem('99_favorites');
-      let favs: string[] = stored ? JSON.parse(stored) : [];
-      if (favs.includes(game.slug)) {
-        favs = favs.filter((s) => s !== game.slug);
-      } else {
-        favs.push(game.slug);
-      }
-      localStorage.setItem('99_favorites', JSON.stringify(favs));
+      previousFavs = stored ? JSON.parse(stored) : [];
+      const isAdding = !previousFavs.includes(game.slug);
+      const nextFavs = isAdding
+        ? [...previousFavs, game.slug]
+        : previousFavs.filter((s) => s !== game.slug);
+
+      // Optimistic UI update
+      localStorage.setItem('99_favorites', JSON.stringify(nextFavs));
       window.dispatchEvent(new Event('favorites-changed'));
-      fetch('/api/favorites', {
+
+      const res = await fetch('/api/favorites', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ slug: game.slug }),
-      }).catch(() => null);
+      });
+      if (!res.ok) {
+        throw new Error('Failed to sync favorite');
+      }
+      toast.success(isAdding ? `Added ${game.title} to favorites` : `Removed ${game.title} from favorites`);
     } catch {
-      // Ignore local storage error
+      // Roll back optimistic update on failure
+      try {
+        localStorage.setItem('99_favorites', JSON.stringify(previousFavs));
+        window.dispatchEvent(new Event('favorites-changed'));
+      } catch {
+        // ignore
+      }
+      toast.error('Could not update favorites. Changes reverted.');
     }
   };
 
