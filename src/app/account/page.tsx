@@ -10,6 +10,7 @@ import { GameCard } from '@/components/game/game-card';
 import { useAuth } from '@/lib/auth-client';
 import { gamesCatalogue } from '@/content/games-data';
 import { toast } from '@/components/ui/toast-provider';
+import { useSwrFetch } from '@/lib/swr-cache';
 import {
   requestRedemption,
   WalletState,
@@ -148,25 +149,37 @@ export default function AccountPage() {
     }
   }, [user?.id]);
 
-  useEffect(() => {
-    fetch('/api/uapi/payments/methods')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((res) => {
-        if (typeof res?.creditsPerUsd === 'number') setCreditsPerUsd(res.creditsPerUsd);
-        if (Array.isArray(res?.methods) && res.methods.length > 0) {
-          setPaymentMethods(res.methods);
-          setDepositMethod(res.methods[0].code);
-        }
-      })
-      .catch(() => null);
+  const { data: methodsRes } = useSwrFetch<{
+    creditsPerUsd?: number;
+    methods?: Array<{ code: string; label: string; preset_amounts?: number[]; min_amount?: number; max_amount?: number }>;
+  }>('/api/uapi/payments/methods', { dedupingIntervalMs: 60_000 });
 
-    fetch('/api/uapi/transactions?per_page=25')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((res) => {
-        if (Array.isArray(res?.data)) setUapiTransactions(res.data);
-      })
-      .catch(() => null);
-  }, []);
+  const { data: txRes } = useSwrFetch<{
+    data?: Array<{
+      transaction_id?: string;
+      action?: string;
+      type?: string;
+      amount?: number;
+      credits?: number;
+      balance_before?: number;
+      balance_after?: number;
+      game_code?: string;
+      game_username?: string;
+      created_at?: string;
+    }>;
+  }>('/api/uapi/transactions?per_page=25', { dedupingIntervalMs: 30_000 });
+
+  useEffect(() => {
+    if (typeof methodsRes?.creditsPerUsd === 'number') setCreditsPerUsd(methodsRes.creditsPerUsd);
+    if (Array.isArray(methodsRes?.methods) && methodsRes.methods.length > 0) {
+      setPaymentMethods(methodsRes.methods);
+      setDepositMethod((prev) => prev || methodsRes.methods![0].code);
+    }
+  }, [methodsRes]);
+
+  useEffect(() => {
+    if (Array.isArray(txRes?.data)) setUapiTransactions(txRes.data);
+  }, [txRes]);
 
   // Verify TapTapUp return token or ?tab=... query param
   useEffect(() => {

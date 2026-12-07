@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { SearchInput } from '@/components/ui/search-input';
 import { GameCard, GameItem } from '@/components/game/game-card';
 import { searchGames } from '@/lib/games';
+import { useSwrFetch } from '@/lib/swr-cache';
 
 interface UapiCatalogueEntry {
   code: string;
@@ -13,37 +14,31 @@ interface UapiCatalogueEntry {
   logo_url?: string;
 }
 
+interface GamesApiResponse {
+  success?: boolean;
+  source?: 'uapi' | 'local_fallback';
+  data?: UapiCatalogueEntry[];
+  message?: string;
+  error?: string;
+}
+
 export const GamesCatalogueView: React.FC = () => {
   const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<'loading' | 'uapi' | 'local_fallback' | 'error'>('loading');
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [uapiGames, setUapiGames] = useState<UapiCatalogueEntry[]>([]);
+  const { data: res, error, isLoading } = useSwrFetch<GamesApiResponse>('/api/uapi/games', {
+    dedupingIntervalMs: 60_000,
+  });
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/uapi/games')
-      .then(async (r) => {
-        const res = await r.json().catch(() => null);
-        if (!active) return;
-        if (r.ok && res?.success && res.source === 'uapi' && Array.isArray(res.data)) {
-          setUapiGames(res.data);
-          setStatus('uapi');
-        } else if (r.ok && res?.success && res.source === 'local_fallback') {
-          setStatus('local_fallback');
-        } else {
-          setErrorMsg(res?.message || res?.error || `Unable to load games (HTTP ${r.status})`);
-          setStatus('error');
-        }
-      })
-      .catch((err) => {
-        if (!active) return;
-        setErrorMsg((err as Error)?.message || 'Failed to load games.');
-        setStatus('error');
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const status: 'loading' | 'uapi' | 'local_fallback' | 'error' = isLoading
+    ? 'loading'
+    : error || (res && !res.success)
+      ? 'error'
+      : res?.source === 'local_fallback'
+        ? 'local_fallback'
+        : res?.source === 'uapi'
+          ? 'uapi'
+          : 'loading';
+
+  const errorMsg = error || res?.message || res?.error || null;
 
   const games = useMemo(() => {
     if (status === 'loading' || status === 'error') return [];
@@ -52,7 +47,7 @@ export const GamesCatalogueView: React.FC = () => {
     const localBySlug = new Map(searchGames('').map((g) => [g.slug, g]));
     const q = query.toLowerCase().trim();
 
-    return uapiGames
+    return (res?.data ?? [])
       .filter((ug) => !q || ug.name.toLowerCase().includes(q) || ug.code.toLowerCase().includes(q))
       .map((ug): GameItem => {
         const local = localBySlug.get(ug.slug);
@@ -64,14 +59,14 @@ export const GamesCatalogueView: React.FC = () => {
           tileBg: local?.tileBg ?? '#f7f7f7',
         };
       });
-  }, [query, status, uapiGames]);
+  }, [query, status, res?.data]);
 
   return (
     <>
       <div className="glass-card mb-10 flex flex-col items-center justify-between gap-4 rounded-[24px] p-6 sm:flex-row">
         <p className="font-['Inter'] text-[15px] text-[var(--text-body)]" aria-live="polite">
           {status === 'loading'
-            ? 'Loading active games...'
+            ? 'Loading games...'
             : query
               ? `${games.length} matching games`
               : 'Pick a game to see its details and rules'}

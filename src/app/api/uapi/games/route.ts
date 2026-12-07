@@ -34,13 +34,20 @@ export async function GET() {
       ...g,
       slug: UAPI_CODE_TO_SLUG[g.code] ?? g.code.toLowerCase().replace(/_/g, '-'),
     }));
-    return NextResponse.json({
-      success: true,
-      source: 'uapi',
-      data: enriched,
-      total: res.total ?? enriched.length,
-      timestamp: res.timestamp,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        source: 'uapi',
+        data: enriched,
+        total: res.total ?? enriched.length,
+        timestamp: res.timestamp,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      },
+    );
   } catch (err) {
     return uapiErrorResponse(err);
   }

@@ -1,12 +1,18 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { Outfit, Inter } from 'next/font/google';
 import './globals.css';
 import { pageSeo } from '@/content/seo';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
-import { ToastContainer } from '@/components/ui/toast-provider';
+
+const CookieConsentBanner = dynamic(() =>
+  import('@/components/compliance/cookie-consent-banner').then((m) => m.CookieConsentBanner),
+);
+const ToastContainer = dynamic(() =>
+  import('@/components/ui/toast-provider').then((m) => m.ToastContainer),
+);
 
 const outfit = Outfit({
   subsets: ['latin'],

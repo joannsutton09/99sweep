@@ -23,7 +23,15 @@ export const GameLogo: React.FC<GameLogoProps> = ({
     className={`game-tile-art relative aspect-square overflow-hidden ${className}`}
     style={{ borderRadius: '12.5%' }}
   >
-    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={90}
-        className="object-cover" />
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      loading={priority ? undefined : 'lazy'}
+      quality={90}
+      className="object-cover"
+    />
   </div>
 );

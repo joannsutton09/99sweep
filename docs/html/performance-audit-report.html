@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance &amp; Optimization Audit Report — 99sweepstakes.com</title>
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .sum-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .sum-val { font-size: 28px; font-weight: 900; color: #fff; }
+    .sum-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--magenta));
+      border-color: transparent;
+      color: #fff;
+    }
+    .audit-list { display: flex; flex-direction: column; gap: 14px; }
+    .audit-item {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s;
+    }
+    .audit-item:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .audit-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .b-applied { background: rgba(62,240,168,0.16); color: var(--success); border: 1px solid rgba(62,240,168,0.4); }
+    .b-already { background: rgba(161,115,255,0.2); color: var(--primary-light); border: 1px solid rgba(161,115,255,0.4); }
+    .b-pending { background: rgba(255,210,63,0.16); color: var(--gold); border: 1px solid rgba(255,210,63,0.4); }
+    .audit-desc { font-size: 13.5px; color: var(--text-body); line-height: 1.6; }
+    .audit-files { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="../project-documentation.html">
+      <div class="brand-mark">99</div>
+      <span>99sweepstakes.com Docs</span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="topbar-link" href="../project-documentation.html">Overview</a>
+      <a class="topbar-link" href="./file-explorer.html">File &amp; Canvas Map</a>
+      <a class="topbar-link" href="./database-schema.html">Database &amp; FKs</a>
+      <a class="topbar-link" href="./pdr.html">PDR Plan</a>
+      <a class="topbar-link active" href="./performance-audit-report.html">Performance Audit</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner reveal">
+      <div class="pill">Bundle, Lazy Loading &amp; CSS Audit</div>
+      <h1>Performance Optimization Report</h1>
+      <p>
+        Complete audit of code splitting (<code>next/dynamic</code>), image lazy loading (<code>next/image</code>),
+        third-party script deferral, dependency bloat removal, and font/CSS optimization across <strong>99sweepstakes.com</strong>.
+      </p>
+    </section>
+
+    <div class="summary-grid reveal">
+      <div class="sum-card">
+        <div class="sum-val" style="color:var(--success)">5</div>
+        <div class="sum-lbl">Applied Optimizations</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val" style="color:var(--primary-light)">6</div>
+        <div class="sum-lbl">Already Optimized in Codebase</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val" style="color:var(--gold)">2</div>
+        <div class="sum-lbl">External / DB Pending</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val">7</div>
+        <div class="sum-lbl">Total Runtime Dependencies</div>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal" id="filters">
+      <button class="filter-btn active" data-f="all">All Items (13)</button>
+      <button class="filter-btn" data-f="applied">Applied (5)</button>
+      <button class="filter-btn" data-f="already">Already Optimized (6)</button>
+      <button class="filter-btn" data-f="pending">External / Pending (2)</button>
+    </div>
+
+    <div class="audit-list reveal" id="audit-list">
+      <div class="audit-item" data-status="applied">
+        <div class="audit-top">
+          <div class="audit-title">1a. Aggressive Code Splitting via <code>next/dynamic</code></div>
+          <span class="badge b-applied">Applied</span>
+        </div>
+        <p class="audit-desc">
+          Converted heavy/interactive client components (<code>PlayModal</code>, <code>Calculator</code>,
+          <code>AffiliateLeadModal</code>, <code>AffiliateDashboard</code>, <code>SpinWheel</code>,
+          <code>CookieConsentBanner</code>, and <code>ToastContainer</code>) from static top-level imports to
+          lazy-loaded chunks using <code>next/dynamic</code>.
+        </p>
+        <div class="audit-files">
+          <code>src/components/game/game-detail-actions.tsx</code>
+          <code>src/components/affiliate/affiliates-view.tsx</code>
+          <code>src/app/free-spin/page.tsx</code>
+          <code>src/app/layout.tsx</code>
+        </div>
+      </div>
+
+      <div class="audit-item" data-status="applied">
+        <div class="audit-top">
+          <div class="audit-title">1b. Lazy Load Images via <code>next/image</code> (<code>loading="lazy"</code>)</div>
+          <span class="badge b-applied">Applied</span>
+        </div>
+        <p class="audit-desc">
+          Added explicit <code>loading={priority ? undefined : 'lazy'}</code> on <code>&lt;Image /&gt;</code> inside
+          <code>GameLogo</code> and <code>GameTile</code> so below-the-fold game artwork is deferred while hero tiles with
+          <code>priority</code> preload immediately. Zero <code>&lt;iframe&gt;</code> embeds exist in the app.
+        </p>
+        <div class="audit-files">
+          <code>src/components/game/game-art.tsx</code>
+          <code>src/components/home/royale/game-tile.tsx</code>
+        </div>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">1c. Defer Third-Party Scripts (<code>next/script</code>)</div>
+          <span class="badge b-already">Already Clean (N/A)</span>
+        </div>
+        <p class="audit-desc">
+          Audited all layouts and pages: there are zero third-party analytics or chat widget <code>&lt;script&gt;</code> tags
+          blocking render (only inline <code>application/ld+json</code> SEO structured data). Any future external widget
+          should use <code>next/script</code> with <code>strategy="lazyOnload"</code>.
+        </p>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">2b. Zero Heavy UI Libraries (Tailwind CSS v4 Only)</div>
+          <span class="badge b-already">Already Optimized</span>
+        </div>
+        <p class="audit-desc">
+          Verified <code>package.json</code>: zero Material-UI, Chakra UI, Ant Design, or Emotion runtime overhead.
+          All UI primitives in <code>src/components/ui/</code> use pure Tailwind CSS v4 + CSS custom properties.
+        </p>
+        <div class="audit-files"><code>package.json</code><code>src/styles/tokens.css</code></div>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">2c. Zero Heavy Utilities (No Moment.js or Lodash)</div>
+          <span class="badge b-already">Already Optimized</span>
+        </div>
+        <p class="audit-desc">
+          Verified <code>package.json</code>: neither <code>moment</code> nor <code>lodash</code> is installed.
+          Date formatting and array operations use native JavaScript APIs.
+        </p>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">2d. Tree-Shakeable Icon Imports (<code>lucide-react</code>)</div>
+          <span class="badge b-already">Already Optimized</span>
+        </div>
+        <p class="audit-desc">
+          All icons across the codebase use named imports from <code>lucide-react</code> (e.g. <code>import { Play, Wallet } from 'lucide-react'</code>),
+          which Next.js tree-shakes automatically.
+        </p>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">3a. Self-Hosted Fonts via <code>next/font/google</code></div>
+          <span class="badge b-already">Already Optimized</span>
+        </div>
+        <p class="audit-desc">
+          <code>Outfit</code> and <code>Inter</code> are loaded via <code>next/font/google</code> with <code>display: 'swap'</code>
+          in <code>src/app/layout.tsx</code>, self-hosting font files and eliminating external Google Fonts requests &amp; CLS.
+        </p>
+        <div class="audit-files"><code>src/app/layout.tsx</code></div>
+      </div>
+
+      <div class="audit-item" data-status="already">
+        <div class="audit-top">
+          <div class="audit-title">3b. CSS Purging via Tailwind CSS v4</div>
+          <span class="badge b-already">Already Optimized</span>
+        </div>
+        <p class="audit-desc">
+          Uses Tailwind CSS v4 (<code>@import 'tailwindcss';</code> + <code>@tailwindcss/postcss</code>), which automatically
+          scans <code>src/</code> and emits only used utility classes in production builds with zero <code>tailwind.config.js</code> needed.
+        </p>
+        <div class="audit-files"><code>src/app/globals.css</code><code>postcss.config.mjs</code></div>
+      </div>
+
+      <div class="audit-item" data-status="applied">
+        <div class="audit-top">
+          <div class="audit-title">2a. Visual Bundle Treemap (<code>@next/bundle-analyzer</code>)</div>
+          <span class="badge b-applied">Installed</span>
+        </div>
+        <p class="audit-desc">
+          <code>@next/bundle-analyzer</code> is installed in the project. Runtime dependencies remain minimal (7 core packages).
+        </p>
+      </div>
+
+      <div class="audit-item" data-status="applied">
+        <div class="audit-top">
+          <div class="audit-title">4a. Next.js App Router Caching &amp; On-Demand Revalidation</div>
+          <span class="badge b-applied">Applied</span>
+        </div>
+        <p class="audit-desc">
+          Added <code>dynamic = 'force-static'</code> + <code>revalidate = 3600</code> to static pages (<code>/about</code>, <code>/rules</code>, <code>/free-spin</code>),
+          <code>revalidate = 60</code> + <code>next: { revalidate: 60, tags }</code> for gateway fetches, <code>Cache-Control: s-maxage=60, stale-while-revalidate=300</code>
+          on API routes, and <code>POST /api/revalidate</code> using <code>revalidateTag()</code> / <code>revalidatePath()</code>.
+        </p>
+        <div class="audit-files">
+          <code>src/lib/uapi.ts</code>
+          <code>src/app/page.tsx</code>
+          <code>src/app/api/revalidate/route.ts</code>
+        </div>
+      </div>
+
+      <div class="audit-item" data-status="applied">
+        <div class="audit-top">
+          <div class="audit-title">4b. Client-Side Stale-While-Revalidate Cache (<code>useSwrFetch</code>)</div>
+          <span class="badge b-applied">Applied</span>
+        </div>
+        <p class="audit-desc">
+          Created zero-dependency <code>useSwrFetch</code> hook (in-memory + <code>sessionStorage</code>) serving cached data immediately
+          while revalidating in the background on <code>/games</code> and <code>/account</code>.
+        </p>
+        <div class="audit-files">
+          <code>src/lib/swr-cache.ts</code>
+          <code>src/components/game/games-catalogue-view.tsx</code>
+          <code>src/app/account/page.tsx</code>
+        </div>
+      </div>
+
+      <div class="audit-item" data-status="pending">
+        <div class="audit-top">
+          <div class="audit-title">4c. Supabase Edge Functions &amp; Postgres Materialized Views</div>
+          <span class="badge b-pending">Optional / DB</span>
+        </div>
+        <p class="audit-desc">
+          Current Supabase queries are direct single-table lookups by primary/indexed keys. If heavy multi-table analytics joins are added later,
+          move them into Postgres Materialized Views or Supabase Deno Edge Functions.
+        </p>
+      </div>
+
+      <div class="audit-item" data-status="pending">
+        <div class="audit-top">
+          <div class="audit-title">4d. External Laravel UApi Server Caching (Redis, ETag, Octane)</div>
+          <span class="badge b-pending">External Server</span>
+        </div>
+        <p class="audit-desc">
+          The upstream UApi gateway runs externally outside this Next.js repository. On that Laravel server, enable Redis <code>Cache::remember()</code>,
+          HTTP <code>Cache-Control</code> / <code>ETag</code> headers, and Laravel Octane (Swoole/RoadRunner) for 5x–10x faster upstream responses.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+    const btns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.audit-item');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.f;
+        items.forEach((it) => {
+          it.style.display = f === 'all' || it.dataset.status === f ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

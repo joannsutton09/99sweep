@@ -31,7 +31,7 @@ interface GameDetailPageProps {
 }
 
 export const dynamicParams = true;
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   return getAllGameSlugs().map((slug) => ({ slug }));

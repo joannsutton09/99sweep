@@ -7,7 +7,7 @@ import { homeFaqs } from '@/content/faqs';
 import { homeGames, type HomeGame } from '@/content/home-games';
 import { isUapiConfigured, listUapiGames, UAPI_CODE_TO_SLUG } from '@/lib/uapi';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 export const metadata: Metadata = buildMetadata({ ...pageSeo.home });
 
 export default async function HomePage() {

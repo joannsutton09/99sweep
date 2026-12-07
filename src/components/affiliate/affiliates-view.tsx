@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   Infinity as InfinityIcon,
   LineChart,
@@ -13,12 +14,22 @@ import {
 import { Pill } from '@/components/ui/pill';
 import { Button } from '@/components/ui/button';
 import { StepCard } from '@/components/ui/step-card';
-import { Calculator } from '@/components/ui/calculator';
 import { GlassCard } from '@/components/ui/glass-card';
 import { StarRating } from '@/components/ui/star-rating';
 import { Accordion } from '@/components/ui/accordion';
-import { AffiliateLeadModal } from '@/components/affiliate/affiliate-lead-modal';
-import { AffiliateDashboard } from '@/components/affiliate/affiliate-dashboard';
+
+const Calculator = dynamic(
+  () => import('@/components/ui/calculator').then((m) => m.Calculator),
+  { ssr: false },
+);
+const AffiliateLeadModal = dynamic(
+  () => import('@/components/affiliate/affiliate-lead-modal').then((m) => m.AffiliateLeadModal),
+  { ssr: false },
+);
+const AffiliateDashboard = dynamic(
+  () => import('@/components/affiliate/affiliate-dashboard').then((m) => m.AffiliateDashboard),
+  { ssr: false },
+);
 import {
   affiliateHero,
   affiliateSteps,

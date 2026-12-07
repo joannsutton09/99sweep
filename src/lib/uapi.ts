@@ -87,6 +87,7 @@ export async function uapiRequest<T = Record<string, unknown>>(
     body?: unknown;
     idempotencyKey?: string;
     cache?: RequestCache;
+    next?: { revalidate?: number | false; tags?: string[] };
   },
 ): Promise<T> {
   if (!env.UAPI_BASE_URL || !env.UAPI_API_KEY) {
@@ -128,11 +129,18 @@ export async function uapiRequest<T = Record<string, unknown>>(
     );
   }
 
-  const res = await fetch(`${baseUrl}${normalizedPath}`, {
+  const fetchInit: RequestInit & { next?: { revalidate?: number | false; tags?: string[] } } = {
     method,
     headers,
     body: rawBody || undefined,
-    cache: options?.cache ?? 'no-store',
+  };
+  if (options?.next) {
+    fetchInit.next = options.next;
+  } else {
+    fetchInit.cache = options?.cache ?? 'no-store';
+  }
+
+  const res = await fetch(`${baseUrl}${normalizedPath}`, fetchInit);
   });
 
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
@@ -153,6 +161,7 @@ export async function listUapiGames() {
   return uapiRequest<{ success: boolean; data: UapiGame[]; total?: number; timestamp?: number }>(
     'GET',
     '/api/v1/games',
+    { next: { revalidate: 60, tags: ['uapi-games'] } },
   );
 }
 
@@ -160,6 +169,7 @@ export async function getUapiGameCatalog(gameCode: string) {
   return uapiRequest<{ success: boolean; game_code: string; data: Array<Record<string, unknown>>; message?: string }>(
     'GET',
     `/api/v1/games/${encodeURIComponent(gameCode)}/catalog`,
+    { next: { revalidate: 60, tags: ['uapi-games'] } },
   );
 }
 
@@ -168,7 +178,9 @@ export async function getUapiGameUrls(gameCode: string) {
     success: boolean;
     game: { name: string; code: string; status: string };
     urls: { player_game_url?: string };
-  }>('GET', `/api/v1/games/${encodeURIComponent(gameCode)}/urls`);
+  }>('GET', `/api/v1/games/${encodeURIComponent(gameCode)}/urls`, {
+    next: { revalidate: 60, tags: ['uapi-games'] },
+  });
 }
 
 export async function getUapiPlayerUrl(gameCode: string) {
@@ -177,7 +189,9 @@ export async function getUapiPlayerUrl(gameCode: string) {
     game_code: string;
     game_name: string;
     player_game_url: string;
-  }>('GET', `/api/v1/games/${encodeURIComponent(gameCode)}/player-url`);
+  }>('GET', `/api/v1/games/${encodeURIComponent(gameCode)}/player-url`, {
+    next: { revalidate: 60, tags: ['uapi-games'] },
+  });
 }
 
 export async function getUapiDownloadCode(gameCode: string) {
@@ -330,7 +344,9 @@ export async function listUapiPaymentMethods() {
     provider: string;
     enabled: boolean;
     methods: UapiPaymentMethod[];
-  }>('GET', '/api/v1/payments/methods');
+  }>('GET', '/api/v1/payments/methods', {
+    next: { revalidate: 60, tags: ['uapi-payments'] },
+  });
 }
 
 export async function initiateUapiPayment(payload: {

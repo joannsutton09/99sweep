@@ -19,10 +19,17 @@ export async function GET() {
 
   try {
     const res = await listUapiPaymentMethods();
-    return NextResponse.json({
-      ...res,
-      creditsPerUsd,
-    });
+    return NextResponse.json(
+      {
+        ...res,
+        creditsPerUsd,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      },
+    );
   } catch (err) {
     return uapiErrorResponse(err);
   }

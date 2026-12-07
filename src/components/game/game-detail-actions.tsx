@@ -1,10 +1,15 @@
 'use client';
 
 import React, { useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PlayModal } from '@/components/game/play-modal';
 import { GameDetailItem } from '@/content/games-data';
+
+const PlayModal = dynamic(
+  () => import('@/components/game/play-modal').then((m) => m.PlayModal),
+  { ssr: false },
+);
 
 export interface GameDetailActionsProps {
   game: GameDetailItem;

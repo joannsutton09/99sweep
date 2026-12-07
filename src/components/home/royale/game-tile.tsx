@@ -26,6 +26,7 @@ export function GameTile({
         fill
         sizes={sizes}
         priority={priority}
+        loading={priority ? undefined : 'lazy'}
         quality={90}
         className="object-cover"
       />

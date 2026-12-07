@@ -1,3 +1,6 @@
+export const dynamic = 'force-static';
+export const revalidate = 3600;
+
 import React from 'react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
@@ -5,10 +8,14 @@ import { pageSeo } from '@/content/seo';
 import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { breadcrumbItems } from '@/lib/seo';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
 import { PromoCard } from '@/components/ui/promo-card';
-import { SpinWheel } from '@/components/ui/spin-wheel';
+
+const SpinWheel = dynamic(() =>
+  import('@/components/ui/spin-wheel').then((m) => m.SpinWheel),
+);
 import {
   freeSpinHero,
   freeSpinSteps,
