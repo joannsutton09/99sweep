@@ -47,3 +47,6 @@ next-env.d.ts
 
 # media kit zips (built by scripts/build-media-kit-zip.mjs during build)
 /public/media-kit/*.zip
+
+# docs
+/docs/
