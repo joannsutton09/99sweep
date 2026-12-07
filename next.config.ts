@@ -56,6 +56,7 @@ const nextConfig: NextConfig = {
       { protocol: 'http', hostname: '**' },
     ],
   },
+  compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {

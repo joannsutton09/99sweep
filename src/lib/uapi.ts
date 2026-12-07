@@ -104,6 +104,7 @@ export async function uapiRequest<T = Record<string, unknown>>(
     Origin: origin,
     Referer: origin,
     Accept: 'application/json',
+    'Accept-Encoding': 'br, gzip, deflate',
   };
 
   if (method === 'POST' || method === 'PUT') {

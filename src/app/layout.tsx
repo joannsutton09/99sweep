@@ -1,3 +1,4 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { Outfit, Inter } from 'next/font/google';
@@ -6,6 +7,7 @@ import { pageSeo } from '@/content/seo';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
+import { env } from '@/config/env';
 
 const CookieConsentBanner = dynamic(() =>
   import('@/components/compliance/cookie-consent-banner').then((m) => m.CookieConsentBanner),
@@ -42,8 +44,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const preconnectOrigins = [env.UAPI_BASE_URL, env.NEXT_PUBLIC_SUPABASE_URL]
+    .map((u) => {
+      try {
+        return u ? new URL(u).origin : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter((u): u is string => Boolean(u));
+
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
+      <head>
+        {preconnectOrigins.map((origin) => (
+          <React.Fragment key={origin}>
+            <link rel="preconnect" href={origin} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={origin} />
+          </React.Fragment>
+        ))}
+      </head>
       <body className="min-h-screen bg-[var(--bg-base)] text-[var(--text-body)] antialiased selection:bg-[var(--primary)] selection:text-white">
         <OrganizationJsonLd />
         <WebSiteJsonLd />
