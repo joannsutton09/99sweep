@@ -2,8 +2,12 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { getAuthenticatedSupabaseUser, supabaseAdminRest } from '@/lib/supabase';
 import { loadPlayerState } from '@/lib/player-db';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 export async function GET() {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   const auth = await getAuthenticatedSupabaseUser();
   if (!auth) {
     return NextResponse.json({ success: true, source: 'local_fallback', favoriteSlugs: [] });
@@ -21,6 +25,9 @@ const toggleSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   const auth = await getAuthenticatedSupabaseUser();
   if (!auth) {
     return NextResponse.json({ success: true, source: 'local_fallback' });

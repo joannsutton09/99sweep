@@ -1,8 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { COIN_PACKAGES } from '@/lib/wallet-ledger';
 import { initiateUapiPayment, isUapiConfigured } from '@/lib/uapi';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   try {
     const body = await request.json();
     const { packageId, email, returnUrl, paymentMethod, playerId } = body;

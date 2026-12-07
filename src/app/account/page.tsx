@@ -81,6 +81,14 @@ export default function AccountPage() {
   const router = useRouter();
   const { user, isLoggedIn, logout } = useAuth();
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const raw = localStorage.getItem('99_current_user');
+    if (!raw && !isLoggedIn) {
+      router.replace('/login?next=/account');
+    }
+  }, [isLoggedIn, router]);
+
   const walletRaw = useSyncExternalStore(
     subscribeStore,
     getWalletSnapshot,

@@ -6,8 +6,11 @@ import {
   listUapiTransactions,
 } from '@/lib/uapi';
 import { uapiErrorResponse } from '@/lib/uapi-route';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 export async function GET(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
   const { searchParams } = request.nextUrl;
   const account = searchParams.get('account') || undefined;
   const type = searchParams.get('type') || 'transactions';

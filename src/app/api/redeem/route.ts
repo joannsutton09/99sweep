@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   try {
     const body = await request.json();
     const { amountSC, method, destinationAccount } = body;

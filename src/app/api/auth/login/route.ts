@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
   const { email, password } = parsed.data;
 
   if (!isSupabaseConfigured()) {
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       source: 'local_fallback',
       user: {
@@ -54,25 +54,33 @@ export async function POST(request: NextRequest) {
         createdAt: new Date().toISOString(),
       },
     });
+    res.cookies.set(SB_ACCESS_COOKIE, 'local_session', cookieOptions());
+    return res;
   }
 
   const authRes = await supabaseAuthFetch<
-    SupabaseSession & { error_description?: string; msg?: string }
+    SupabaseSession & { error_description?: string; msg?: string; error_code?: string }
   >('/token?grant_type=password', {
     method: 'POST',
     body: { email, password },
   });
 
   if (!authRes.ok || !authRes.data.access_token || !authRes.data.user?.id) {
+    const rawMsg =
+      authRes.data?.error_description || authRes.data?.msg || 'Invalid email or password.';
+    const isUnconfirmed =
+      authRes.data?.error_code === 'email_not_confirmed' ||
+      /not confirmed|unconfirmed/i.test(rawMsg);
+
     return NextResponse.json(
       {
         success: false,
-        error:
-          authRes.data?.error_description ||
-          authRes.data?.msg ||
-          'Invalid email or password.',
+        code: isUnconfirmed ? 'EMAIL_NOT_CONFIRMED' : 'INVALID_CREDENTIALS',
+        error: isUnconfirmed
+          ? 'Your email address is not verified yet. Please confirm your email or resend the confirmation link below.'
+          : rawMsg,
       },
-      { status: 401 },
+      { status: isUnconfirmed ? 403 : 401 },
     );
   }
 

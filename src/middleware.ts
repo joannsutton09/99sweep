@@ -38,6 +38,20 @@ export async function middleware(request: NextRequest) {
     return res;
   }
 
+  // Protect player-only pages (/account) from unauthenticated direct URL access
+  if (pathname === '/account' || pathname.startsWith('/account/')) {
+    const hasSession = Boolean(request.cookies.get('99_sb_access')?.value);
+    if (!hasSession) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      url.search = '';
+      url.searchParams.set('next', pathname);
+      const res = NextResponse.redirect(url, 307);
+      res.headers.set('Cache-Control', 'no-store');
+      return res;
+    }
+  }
+
   // Skip static assets, internal paths, and the blocked page itself
   if (
     pathname.startsWith('/_next') ||

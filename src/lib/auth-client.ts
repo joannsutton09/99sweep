@@ -151,7 +151,7 @@ export function useAuth() {
   const loginWithApi = async (
     email: string,
     password: string,
-  ): Promise<{ ok: boolean; error?: string; user?: AuthUser }> => {
+  ): Promise<{ ok: boolean; code?: string; error?: string; user?: AuthUser }> => {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -159,7 +159,7 @@ export function useAuth() {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data?.success || !data?.user) {
-      return { ok: false, error: data?.error || 'Invalid email or password.' };
+      return { ok: false, code: data?.code, error: data?.error || 'Invalid email or password.' };
     }
     persistSessionLocally(data.user, data.wallet, data.favoriteSlugs, data.ledger);
     return { ok: true, user: data.user };

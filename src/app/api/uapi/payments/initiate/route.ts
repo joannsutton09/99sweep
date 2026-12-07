@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { initiateUapiPayment, isUapiConfigured } from '@/lib/uapi';
 import { uapiErrorResponse } from '@/lib/uapi-route';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 const initiateSchema = z.object({
   amount: z.number().min(1).max(100_000),
@@ -14,6 +15,9 @@ const initiateSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   let body: unknown;
   try {
     body = await request.json();

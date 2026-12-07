@@ -12,6 +12,7 @@ import {
 } from '@/lib/uapi';
 import { uapiErrorResponse } from '@/lib/uapi-route';
 import { getAuthenticatedSupabaseUser, isSupabaseConfigured, supabaseAdminRest } from '@/lib/supabase';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 interface DbGameAccount {
   id: string;
@@ -71,6 +72,9 @@ const createSchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   const rawCode = request.nextUrl.searchParams.get('game_code') || '';
   const username = request.nextUrl.searchParams.get('username') || '';
   const firstName = request.nextUrl.searchParams.get('first_name') || '';
@@ -155,6 +159,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   let body: unknown;
   try {
     body = await request.json();

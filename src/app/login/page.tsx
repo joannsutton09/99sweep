@@ -22,10 +22,41 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [needsVerification, setNeedsVerification] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
+
+  const handleResendConfirmation = async () => {
+    if (!email.trim() || isResending) return;
+    setIsResending(true);
+    setResendMessage(null);
+    try {
+      const res = await fetch('/api/auth/resend-confirmation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json?.success) {
+        const msg = json.message || 'Confirmation email sent! Please check your inbox.';
+        setResendMessage(msg);
+        toast.success(msg);
+      } else {
+        const msg = json?.error || 'Could not resend confirmation email.';
+        toast.error(msg);
+      }
+    } catch {
+      toast.error('Network error resending confirmation email.');
+    } finally {
+      setIsResending(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+    setNeedsVerification(false);
+    setResendMessage(null);
 
     const result = loginSchema.safeParse({ email, password });
     if (!result.success) {
@@ -45,11 +76,18 @@ export default function LoginPage() {
     if (!authRes.ok) {
       const msg = authRes.error || 'Sign in failed.';
       setErrors({ form: msg });
+      if (authRes.code === 'EMAIL_NOT_CONFIRMED') {
+        setNeedsVerification(true);
+      }
       toast.error(msg);
       return;
     }
     toast.success('Signed in successfully!');
-    router.push('/account');
+    const nextPath =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('next') || '/account'
+        : '/account';
+    router.push(nextPath.startsWith('/') ? nextPath : '/account');
   };
 
   return (
@@ -62,7 +100,22 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {errors.form && (
               <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-sm font-semibold text-[var(--danger-text)]">
-                {errors.form}
+                <p>{errors.form}</p>
+                {needsVerification && (
+                  <button
+                    type="button"
+                    disabled={isResending}
+                    onClick={handleResendConfirmation}
+                    className="mt-2.5 inline-flex items-center justify-center rounded-full border border-[var(--accent)]/50 bg-[var(--accent)]/15 px-4 py-1.5 text-xs font-extrabold text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/25 disabled:opacity-50"
+                  >
+                    {isResending ? 'Sending Confirmation...' : 'Resend Confirmation Email'}
+                  </button>
+                )}
+              </div>
+            )}
+            {resendMessage && (
+              <div className="rounded-xl border border-[var(--success)]/30 bg-[var(--success)]/10 p-3 text-center text-xs font-semibold text-[var(--success)]">
+                {resendMessage}
               </div>
             )}
 

@@ -2,8 +2,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getUapiAccountBalance, getUapiWalletBalance, isUapiConfigured } from '@/lib/uapi';
 import { getAuthenticatedSupabaseUser } from '@/lib/supabase';
 import { loadPlayerState } from '@/lib/player-db';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 export async function GET(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
   let baseWallet = {
     goldCoins: 500,
     sweepsCoins: 5,

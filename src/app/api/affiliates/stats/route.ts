@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAuthenticatedSupabaseUser, isSupabaseConfigured, supabaseAdminRest } from '@/lib/supabase';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 interface AffiliateReferralRow {
   id: string;
@@ -11,6 +12,9 @@ interface AffiliateReferralRow {
 }
 
 export async function GET() {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   const auth = await getAuthenticatedSupabaseUser();
   if (!auth) {
     return NextResponse.json({
@@ -86,6 +90,9 @@ export async function GET() {
 }
 
 export async function POST() {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   const auth = await getAuthenticatedSupabaseUser();
   if (!auth) {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });

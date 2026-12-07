@@ -5,12 +5,16 @@ import { isUapiConfigured, verifyUapiPaymentToken } from '@/lib/uapi';
 import { uapiErrorResponse } from '@/lib/uapi-route';
 import { getAuthenticatedSupabaseUser, isSupabaseConfigured, supabaseAdminRest } from '@/lib/supabase';
 import { DbWallet, ensurePlayerRecords } from '@/lib/player-db';
+import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
 
 const schema = z.object({
   token: z.string().trim().min(1),
 });
 
 export async function POST(request: NextRequest) {
+  const playerAuth = await requirePlayerAuth();
+  if (!playerAuth) return unauthorizedResponse();
+
   let body: unknown;
   try {
     body = await request.json();
