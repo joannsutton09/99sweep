@@ -1,7 +1,8 @@
 -- 99sweepstakes.com - UApi Game Accounts & Affiliate Referrals Migration
 
 ALTER TABLE public.profiles
-  ADD COLUMN IF NOT EXISTS referral_code TEXT UNIQUE;
+  ADD COLUMN IF NOT EXISTS referral_code TEXT UNIQUE,
+  ADD COLUMN IF NOT EXISTS signup_ip TEXT;
 
 -- 1. game_accounts table (1 account per user per game)
 CREATE TABLE IF NOT EXISTS public.game_accounts (
@@ -27,9 +28,10 @@ CREATE TABLE IF NOT EXISTS public.affiliate_referrals (
     referrer_code TEXT NOT NULL,
     referred_user_id UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
     referred_name TEXT,
+    signup_ip TEXT,
     reward_sc NUMERIC(10, 2) NOT NULL DEFAULT 5.00,
     total_win_sc NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
-    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'claimed')),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'claimed', 'hold')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

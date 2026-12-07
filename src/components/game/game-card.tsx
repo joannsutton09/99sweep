@@ -1,8 +1,24 @@
-import React from 'react';
+'use client';
+
+import React, { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Heart, Play } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { GameLogo } from '@/components/game/game-art';
+import { toast } from '@/components/ui/toast-provider';
+
+const subscribeFavs = (cb: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', cb);
+  window.addEventListener('favorites-changed', cb);
+  return () => {
+    window.removeEventListener('storage', cb);
+    window.removeEventListener('favorites-changed', cb);
+  };
+};
+const getFavsSnap = () =>
+  typeof window === 'undefined' ? '[]' : localStorage.getItem('99_favorites') || '[]';
+const getFavsServerSnap = () => '[]';
 
 export interface GameItem {
   slug: string;
@@ -69,10 +85,61 @@ export const GameCard: React.FC<GameCardProps> = ({
     );
   }
 
+  const favsRaw = useSyncExternalStore(subscribeFavs, getFavsSnap, getFavsServerSnap);
+  let isFavorite = false;
+  try {
+    const arr = JSON.parse(favsRaw);
+    isFavorite = Array.isArray(arr) && arr.includes(game.slug);
+  } catch {
+    isFavorite = false;
+  }
+
+  const toggleFav = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    let prev: string[] = [];
+    try {
+      const stored = localStorage.getItem('99_favorites');
+      prev = stored ? JSON.parse(stored) : [];
+      const adding = !prev.includes(game.slug);
+      const next = adding ? [...prev, game.slug] : prev.filter((s) => s !== game.slug);
+      localStorage.setItem('99_favorites', JSON.stringify(next));
+      window.dispatchEvent(new Event('favorites-changed'));
+
+      const res = await fetch('/api/favorites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: game.slug }),
+      });
+      if (!res.ok && res.status !== 401) throw new Error('sync failed');
+      toast.success(adding ? `Added ${game.title} to Favorites` : `Removed ${game.title} from Favorites`);
+    } catch {
+      try {
+        localStorage.setItem('99_favorites', JSON.stringify(prev));
+        window.dispatchEvent(new Event('favorites-changed'));
+      } catch {
+        // ignore
+      }
+      toast.error('Could not update favorites.');
+    }
+  };
+
   return (
     <div
-      className={`royale-card group flex flex-col justify-between rounded-2xl p-3 ${className}`}
+      className={`royale-card group relative flex flex-col justify-between rounded-2xl p-3 ${className}`}
     >
+      <button
+        type="button"
+        onClick={toggleFav}
+        aria-label={isFavorite ? `Remove ${game.title} from favorites` : `Add ${game.title} to favorites`}
+        className={`absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
+          isFavorite
+            ? 'border-red-400/60 bg-red-500/25 text-red-400'
+            : 'border-white/20 bg-black/45 text-white/75 hover:text-white'
+        }`}
+      >
+        <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
+      </button>
       <Link href={`/games/${game.slug}`} className="block">
         <GameLogo
           bg={game.tileBg}

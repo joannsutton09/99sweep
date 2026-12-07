@@ -7,7 +7,7 @@ interface AffiliateReferralRow {
   referred_name: string | null;
   reward_sc: number;
   total_win_sc: number;
-  status: 'pending' | 'claimed';
+  status: 'pending' | 'claimed' | 'hold';
   created_at: string;
 }
 
@@ -65,6 +65,7 @@ export async function GET() {
   let totalWinSc = 0;
   let claimedSc = 0;
   let pendingSc = 0;
+  let heldSc = 0;
 
   for (const r of rows) {
     const rew = Number(r.reward_sc ?? 0);
@@ -72,6 +73,7 @@ export async function GET() {
     totalRewardSc += rew;
     totalWinSc += win;
     if (r.status === 'claimed') claimedSc += rew;
+    else if (r.status === 'hold') heldSc += rew;
     else pendingSc += rew;
   }
 
@@ -84,6 +86,7 @@ export async function GET() {
     totalWinSc,
     claimedSc,
     pendingSc,
+    heldSc,
     remainingSc: pendingSc,
     referrals: rows,
   });

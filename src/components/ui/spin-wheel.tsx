@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
+import {
+  commitSpinReward,
+  getSpinStatus,
+  pickSpinPrize,
+  SPIN_PRIZES,
+  SpinPrize,
+} from '@/lib/spin-engine';
 import { track } from '@/lib/analytics';
 import { toast } from '@/components/ui/toast-provider';
 import { useAuth } from '@/lib/auth-client';
@@ -58,14 +64,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
     setPrize(null);
     track('free_spin_interaction', { action: 'spin_start' });
 
-    const result = executeSpin(userKey);
-    if (!result.success || !result.prize) {
-      setIsSpinning(false);
-      if (result.error) toast.error(result.error);
-      return;
-    }
-
-    const wonPrize = result.prize;
+    const wonPrize = pickSpinPrize();
     const prizeIndex = SPIN_PRIZES.findIndex((p) => p.id === wonPrize.id);
     const segmentAngle = 360 / SPIN_PRIZES.length;
     // Align selected segment's midpoint with the top pointer (0 deg)
@@ -77,6 +76,8 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
     setRotation(totalRotation);
 
     setTimeout(() => {
+      // Credit wallet & start 24h cooldown ONLY after the wheel stops
+      commitSpinReward(wonPrize, userKey);
       setIsSpinning(false);
       setPrize(wonPrize);
       if (wonPrize.scAmount === 0 && wonPrize.gcAmount === 0) {

@@ -393,7 +393,7 @@ export default function AccountPage() {
             <div className="flex items-center gap-2">
               <Pill tint="purple">PLAYER ACCOUNT</Pill>
               <Pill tint="green" hasDot dotColor="green">
-                Phase 9 Active
+                Verified Player
               </Pill>
             </div>
             <h1 className="mt-2 font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
@@ -1092,8 +1092,7 @@ export default function AccountPage() {
                     <table className="w-full text-left text-xs">
                       <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
                         <tr>
-                          <th className="px-4 py-3 font-semibold">Transaction ID</th>
-                          <th className="px-4 py-3 font-semibold">Date</th>
+                          <th className="px-4 py-3 font-semibold">Date &amp; Time</th>
                           <th className="px-4 py-3 font-semibold">Action</th>
                           <th className="px-4 py-3 font-semibold">Amount / Credits</th>
                           <th className="px-4 py-3 font-semibold">Balance After</th>
@@ -1104,9 +1103,6 @@ export default function AccountPage() {
                           const amt = Number(tx.amount ?? tx.credits ?? 0);
                           return (
                             <tr key={tx.transaction_id || idx} className="hover:bg-white/[0.02]">
-                              <td className="px-4 py-3 text-[var(--text-muted)]">
-                                {tx.transaction_id || '—'}
-                              </td>
                               <td className="px-4 py-3 text-[var(--text-body)]">
                                 {formatLocalDateTime(tx.created_at)}
                               </td>
@@ -1207,8 +1203,7 @@ export default function AccountPage() {
                     <table className="w-full text-left text-xs">
                       <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
                         <tr>
-                          <th className="px-4 py-3 font-semibold">ID</th>
-                          <th className="px-4 py-3 font-semibold">Date</th>
+                          <th className="px-4 py-3 font-semibold">Date &amp; Time</th>
                           <th className="px-4 py-3 font-semibold">Reason</th>
                           <th className="px-4 py-3 font-semibold">Currency</th>
                           <th className="px-4 py-3 font-semibold">Amount</th>
@@ -1218,7 +1213,6 @@ export default function AccountPage() {
                       <tbody className="divide-y divide-[var(--border)] font-mono">
                         {pagedLedger.map((entry) => (
                           <tr key={entry.id} className="hover:bg-white/[0.02]">
-                            <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
                             <td className="px-4 py-3 text-[var(--text-body)]">
                               {formatLocalDateTime(entry.createdAt)}
                             </td>

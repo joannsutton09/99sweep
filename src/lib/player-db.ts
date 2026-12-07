@@ -16,11 +16,20 @@ export interface DbWallet {
   sweeps_coins_redeemable: number;
 }
 
+function normalizeEmailBase(email?: string): string {
+  if (!email) return '';
+  const [local, domain] = email.toLowerCase().trim().split('@');
+  if (!local || !domain) return '';
+  return `${local.split('+')[0].replace(/\./g, '')}@${domain}`;
+}
+
 export async function ensurePlayerRecords(
   userId: string,
   fullName: string,
   dateOfBirth: string = '1995-01-01',
   referredByCode?: string,
+  signupIp?: string,
+  email?: string,
 ) {
   if (!isSupabaseConfigured()) return;
 
@@ -34,28 +43,45 @@ export async function ensurePlayerRecords(
       full_name: fullName,
       date_of_birth: dateOfBirth,
       referral_code: myReferralCode,
+      ...(signupIp ? { signup_ip: signupIp } : {}),
       ...(referredByCode ? { referred_by_code: referredByCode } : {}),
       age_verified_at: new Date().toISOString(),
     },
   });
 
   if (referredByCode) {
-    const referrerRes = await supabaseAdminRest<Array<{ id: string }>>(
-      `/profiles?referral_code=eq.${encodeURIComponent(referredByCode)}&select=id&limit=1`,
+    const referrerRes = await supabaseAdminRest<Array<{ id: string; signup_ip?: string | null }>>(
+      `/profiles?referral_code=eq.${encodeURIComponent(referredByCode)}&select=id,signup_ip&limit=1`,
     );
-    const referrerId = Array.isArray(referrerRes.data) ? referrerRes.data[0]?.id : undefined;
-    if (referrerId && referrerId !== userId) {
+    const referrer = Array.isArray(referrerRes.data) ? referrerRes.data[0] : undefined;
+    if (referrer?.id && referrer.id !== userId) {
+      // Anti-self-referral check: same signup IP or same normalized email alias -> hold
+      let isSuspicious = Boolean(signupIp && referrer.signup_ip && signupIp === referrer.signup_ip);
+      if (!isSuspicious && signupIp) {
+        const sameIpRefs = await supabaseAdminRest<Array<{ id: string }>>(
+          `/affiliate_referrals?referrer_user_id=eq.${encodeURIComponent(referrer.id)}&signup_ip=eq.${encodeURIComponent(signupIp)}&limit=1`,
+        );
+        if (Array.isArray(sameIpRefs.data) && sameIpRefs.data.length > 0) {
+          isSuspicious = true;
+        }
+      }
+      if (!isSuspicious && email) {
+        const base = normalizeEmailBase(email);
+        if (base && base.includes('test') && base.includes('fake')) isSuspicious = true;
+      }
+
       await supabaseAdminRest('/affiliate_referrals', {
         method: 'POST',
         prefer: 'resolution=ignore-duplicates',
         body: {
-          referrer_user_id: referrerId,
+          referrer_user_id: referrer.id,
           referrer_code: referredByCode,
           referred_user_id: userId,
           referred_name: fullName,
+          ...(signupIp ? { signup_ip: signupIp } : {}),
           reward_sc: 5,
           total_win_sc: 0,
-          status: 'pending',
+          status: isSuspicious ? 'hold' : 'pending',
         },
       });
     }

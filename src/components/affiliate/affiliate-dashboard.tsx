@@ -11,7 +11,7 @@ interface ReferralRow {
   referred_name: string | null;
   reward_sc: number;
   total_win_sc: number;
-  status: 'pending' | 'claimed';
+  status: 'pending' | 'claimed' | 'hold';
   created_at: string;
 }
 
@@ -22,6 +22,7 @@ interface AffiliateStatsResponse {
   totalWinSc: number;
   claimedSc: number;
   pendingSc: number;
+  heldSc?: number;
   remainingSc: number;
   referrals: ReferralRow[];
 }
@@ -33,7 +34,7 @@ export const AffiliateDashboard: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'claimed'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'claimed' | 'hold'>('all');
   const [perPage, setPerPage] = useState(10);
   const [page, setPage] = useState(1);
 
@@ -167,6 +168,12 @@ export const AffiliateDashboard: React.FC = () => {
                 Pending / Remaining:{' '}
                 <span className="text-[var(--accent)]">{(stats?.remainingSc ?? 0).toFixed(2)} SC</span>
               </div>
+              {(stats?.heldSc ?? 0) > 0 && (
+                <div className="mt-1">
+                  On Hold (Review):{' '}
+                  <span className="text-[var(--danger-text)]">{(stats?.heldSc ?? 0).toFixed(2)} SC</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -190,7 +197,7 @@ export const AffiliateDashboard: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => {
-                setStatusFilter(e.target.value as 'all' | 'pending' | 'claimed');
+                setStatusFilter(e.target.value as 'all' | 'pending' | 'claimed' | 'hold');
                 setPage(1);
               }}
               className="rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-2 text-xs font-semibold text-white focus:outline-none"
@@ -198,6 +205,7 @@ export const AffiliateDashboard: React.FC = () => {
               <option value="all" className="bg-[#2a1059] text-white">All Status</option>
               <option value="pending" className="bg-[#2a1059] text-white">Pending</option>
               <option value="claimed" className="bg-[#2a1059] text-white">Claimed</option>
+              <option value="hold" className="bg-[#2a1059] text-white">Hold</option>
             </select>
             <select
               value={perPage}
@@ -245,7 +253,9 @@ export const AffiliateDashboard: React.FC = () => {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
                             row.status === 'claimed'
                               ? 'bg-[var(--success)]/20 text-[var(--success)]'
-                              : 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                              : row.status === 'hold'
+                                ? 'bg-red-500/20 text-[var(--danger-text)]'
+                                : 'bg-[var(--accent)]/20 text-[var(--accent)]'
                           }`}
                         >
                           {row.status}

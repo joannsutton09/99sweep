@@ -135,8 +135,55 @@ export function getSpinStatus(userKey?: string): SpinStatus {
   }
 }
 
+export function pickSpinPrize(): SpinPrize {
+  const totalWeight = SPIN_PRIZES.reduce((sum, p) => sum + p.weight, 0);
+  let randomVal = Math.random() * totalWeight;
+  let selectedPrize = SPIN_PRIZES[0];
+
+  for (const prize of SPIN_PRIZES) {
+    if (randomVal < prize.weight) {
+      selectedPrize = prize;
+      break;
+    }
+    randomVal -= prize.weight;
+  }
+  return selectedPrize;
+}
+
+export function commitSpinReward(
+  selectedPrize: SpinPrize,
+  userKey?: string,
+): { streak: number } {
+  const status = getSpinStatus(userKey);
+  const newStreak = (status.currentStreak % 7) + 1;
+
+  if (selectedPrize.gcAmount > 0) {
+    creditWallet('GC', selectedPrize.gcAmount, 'daily_spin');
+  }
+  if (selectedPrize.scAmount > 0) {
+    creditWallet('SC', selectedPrize.scAmount, 'daily_spin', false);
+  }
+
+  const cooldownDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  if (typeof window !== 'undefined') {
+    try {
+      const stateToSave: StoredSpinState = {
+        cooldownUntil: cooldownDate,
+        streak: newStreak,
+        lastPrizeId: selectedPrize.id,
+      };
+      localStorage.setItem(getSpinStorageKey(userKey), JSON.stringify(stateToSave));
+      window.dispatchEvent(new Event('99s_spin_updated'));
+    } catch {
+      // ignore
+    }
+  }
+
+  return { streak: newStreak };
+}
+
 /**
- * Execute daily spin, pick prize based on cryptographic randomness, credit wallet, set 24h cooldown
+ * Execute daily spin, pick prize based on randomness, credit wallet, set 24h cooldown
  */
 export function executeSpin(userKey?: string): {
   success: boolean;
@@ -154,45 +201,7 @@ export function executeSpin(userKey?: string): {
     };
   }
 
-  // Weighted random selection
-  const totalWeight = SPIN_PRIZES.reduce((sum, p) => sum + p.weight, 0);
-  let randomVal = Math.random() * totalWeight;
-  let selectedPrize = SPIN_PRIZES[0];
-
-  for (const prize of SPIN_PRIZES) {
-    if (randomVal < prize.weight) {
-      selectedPrize = prize;
-      break;
-    }
-    randomVal -= prize.weight;
-  }
-
-  // Calculate new streak
-  const newStreak = (status.currentStreak % 7) + 1;
-
-  // Credit player wallet
-  if (selectedPrize.gcAmount > 0) {
-    creditWallet('GC', selectedPrize.gcAmount, 'daily_spin');
-  }
-  if (selectedPrize.scAmount > 0) {
-    creditWallet('SC', selectedPrize.scAmount, 'daily_spin', false);
-  }
-
-  // Set 24-hour cooldown
-  const cooldownDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-  if (typeof window !== 'undefined') {
-    try {
-      const stateToSave: StoredSpinState = {
-        cooldownUntil: cooldownDate,
-        streak: newStreak,
-        lastPrizeId: selectedPrize.id,
-      };
-      localStorage.setItem(getSpinStorageKey(userKey), JSON.stringify(stateToSave));
-      window.dispatchEvent(new Event('99s_spin_updated'));
-    } catch {
-      // ignore
-    }
-  }
-
+  const selectedPrize = pickSpinPrize();
+  const { streak: newStreak } = commitSpinReward(selectedPrize, userKey);
   return { success: true, prize: selectedPrize, streak: newStreak };
 }

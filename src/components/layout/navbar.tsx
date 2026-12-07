@@ -32,10 +32,12 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
   const { user, isLoggedIn, logout } = useAuth();
   const walletRaw = useSyncExternalStore(subscribeWallet, getWalletSnap, getWalletServerSnap);
   let walletSc = user?.sweepsCoins ?? 0;
+  let freeSpinSc = 0;
   if (walletRaw) {
     try {
       const parsed = JSON.parse(walletRaw);
       if (typeof parsed?.sweepsCoins === 'number') walletSc = parsed.sweepsCoins;
+      if (typeof parsed?.sweepsCoinsUnplayed === 'number') freeSpinSc = parsed.sweepsCoinsUnplayed;
     } catch {
       // ignore
     }
@@ -111,11 +113,15 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
             <div className="flex items-center gap-2">
               <Link
                 href="/account?tab=store"
-                title="Deposit & Wallet"
+                title="Vault & Free Spin Balance"
                 className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--royale-gold)]/45 bg-[var(--tint-amber-bg)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--accent)] transition-colors hover:bg-[var(--tint-amber-bg-promo)]"
               >
                 <Wallet className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>${walletSc.toFixed(2)}</span>
+                <span className="hidden text-white/50 sm:inline">|</span>
+                <span className="hidden text-[var(--success)] sm:inline" title="Free Spin / Freeplay">
+                  {freeSpinSc.toFixed(2)} Free
+                </span>
               </Link>
               <div className="relative" ref={profileRef}>
               <button

@@ -42,7 +42,8 @@ export default function LoginPage() {
         setResendMessage(msg);
         toast.success(msg);
       } else {
-        const msg = json?.error || 'Could not resend confirmation email.';
+        const msg = json?.error || json?.message || 'Could not resend confirmation email.';
+        setErrors((prev) => ({ ...prev, form: msg }));
         toast.error(msg);
       }
     } catch {

@@ -248,6 +248,43 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
 
       const newAccBal = json?.data?.account_balance;
       if (typeof newAccBal === 'number') setGameBalance(newAccBal);
+
+      // Sync player's local vault balance & ledger immediately
+      try {
+        const walletRaw = localStorage.getItem('99s_user_wallet');
+        const w = walletRaw
+          ? JSON.parse(walletRaw)
+          : { goldCoins: 500, sweepsCoins: 5, sweepsCoinsUnplayed: 5, sweepsCoinsRedeemable: 0 };
+        const delta = direction === 'in' ? -credits : credits;
+        const nextSc = Math.max(0, Number((Number(w.sweepsCoins ?? 0) + delta).toFixed(2)));
+        const nextRedeemable =
+          direction === 'out'
+            ? Number((Number(w.sweepsCoinsRedeemable ?? 0) + credits).toFixed(2))
+            : Math.min(nextSc, Number(w.sweepsCoinsRedeemable ?? 0));
+        localStorage.setItem(
+          '99s_user_wallet',
+          JSON.stringify({
+            ...w,
+            sweepsCoins: nextSc,
+            sweepsCoinsRedeemable: nextRedeemable,
+          }),
+        );
+        const ledgerRaw = localStorage.getItem('99s_user_ledger');
+        const ledger = ledgerRaw ? JSON.parse(ledgerRaw) : [];
+        ledger.unshift({
+          id: `tx_${Date.now()}`,
+          currency: 'SC',
+          amount: delta,
+          balanceAfter: nextSc,
+          reason: direction === 'in' ? 'game_play_bet' : 'game_win',
+          createdAt: new Date().toISOString(),
+        });
+        localStorage.setItem('99s_user_ledger', JSON.stringify(ledger.slice(0, 100)));
+        window.dispatchEvent(new Event('99s_wallet_updated'));
+      } catch {
+        // ignore
+      }
+
       const okMsg =
         direction === 'in'
           ? `Loaded ${credits} credits into ${gameTitle}!`

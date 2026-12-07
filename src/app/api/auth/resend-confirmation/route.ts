@@ -35,37 +35,56 @@ export async function POST(request: NextRequest) {
   const redirectTo = `${siteUrl}/verify-email`;
 
   if (isMailgunConfigured() && isSupabaseAdminConfigured()) {
-    const baseUrl = env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/+$/, '');
-    const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY!;
-    const res = await fetch(`${baseUrl}/auth/v1/admin/generate_link`, {
-      method: 'POST',
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        type: 'magiclink',
-        email,
-        redirect_to: redirectTo,
-      }),
-      cache: 'no-store',
-    });
-    const json = (await res.json().catch(() => ({}))) as {
-      action_link?: string;
-      properties?: { action_link?: string };
-    };
-    const link = json.action_link || json.properties?.action_link;
-    if (res.ok && link) {
-      const parsedLink = new URL(link);
-      parsedLink.searchParams.set('redirect_to', redirectTo);
-      const emailTpl = renderConfirmEmail({
-        confirmUrl: parsedLink.toString(),
-        siteUrl,
+    try {
+      const baseUrl = env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/+$/, '');
+      const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY!;
+      const res = await fetch(`${baseUrl}/auth/v1/admin/generate_link`, {
+        method: 'POST',
+        headers: {
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          type: 'magiclink',
+          email,
+          redirect_to: redirectTo,
+        }),
+        cache: 'no-store',
       });
-      await sendEmail({ to: email, subject: emailTpl.subject, html: emailTpl.html });
-      return NextResponse.json({ success: true, message: 'Confirmation email sent! Check your inbox.' });
+      const json = (await res.json().catch(() => ({}))) as {
+        action_link?: string;
+        properties?: { action_link?: string };
+        msg?: string;
+        error_description?: string;
+      };
+      const link = json.action_link || json.properties?.action_link;
+      if (res.ok && link) {
+        const parsedLink = new URL(link);
+        parsedLink.searchParams.set('redirect_to', redirectTo);
+        const emailTpl = renderConfirmEmail({
+          confirmUrl: parsedLink.toString(),
+          siteUrl,
+        });
+        await sendEmail({ to: email, subject: emailTpl.subject, html: emailTpl.html });
+        return NextResponse.json({
+          success: true,
+          message: 'Confirmation email sent! Please check your inbox and spam folder.',
+        });
+      }
+      return NextResponse.json(
+        {
+          success: false,
+          error: json.msg || json.error_description || 'Could not generate confirmation link.',
+        },
+        { status: res.status || 400 },
+      );
+    } catch (err) {
+      return NextResponse.json(
+        { success: false, error: (err as Error)?.message || 'Mailgun failed to send email.' },
+        { status: 500 },
+      );
     }
   }
 

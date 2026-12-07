@@ -126,7 +126,18 @@ export async function POST(request: NextRequest) {
   }
 
   if (user?.id) {
-    await ensurePlayerRecords(user.id, fullName, dateOfBirth, referralCode || undefined);
+    const signupIp =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      request.headers.get('x-real-ip') ||
+      undefined;
+    await ensurePlayerRecords(
+      user.id,
+      fullName,
+      dateOfBirth,
+      referralCode || undefined,
+      signupIp,
+      email,
+    );
     await supabaseAdminRest('/consents', {
       method: 'POST',
       body: ['terms', 'privacy', 'sweepstakes-rules'].map((slug) => ({
