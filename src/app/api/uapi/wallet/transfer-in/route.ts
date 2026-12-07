@@ -43,6 +43,24 @@ export async function POST(request: NextRequest) {
     const res = await uapiTransferIn({ ...parsed.data, game_code }, idempotencyKey);
     return NextResponse.json(res);
   } catch (err) {
+    const e = err as { status?: number; code?: string };
+    const maintenanceCodes = new Set([
+      'INSUFFICIENT_CREDITS',
+      'DOMAIN_CREDIT_LIMIT_EXCEEDED',
+      'GAME_CREDIT_LIMIT_EXCEEDED',
+      'GAME_ALLOCATION_EXCEEDED',
+      'MAINTENANCE_MODE',
+    ]);
+    if (e?.status === 402 || e?.status === 503 || (e?.code && maintenanceCodes.has(e.code))) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'SERVER_MAINTENANCE',
+          message: 'Recharge server is temporarily under maintenance. Please try again shortly.',
+        },
+        { status: 503 },
+      );
+    }
     return uapiErrorResponse(err);
   }
 }

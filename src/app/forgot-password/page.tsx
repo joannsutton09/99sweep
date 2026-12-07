@@ -7,6 +7,7 @@ import { TextField } from '@/components/auth/text-field';
 import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { forgotPasswordSchema } from '@/lib/auth-schemas';
+import { toast } from '@/components/ui/toast-provider';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -20,7 +21,9 @@ export default function ForgotPasswordPage() {
 
     const result = forgotPasswordSchema.safeParse({ email });
     if (!result.success) {
-      setError(result.error.issues[0]?.message);
+      const msg = result.error.issues[0]?.message;
+      setError(msg);
+      if (msg) toast.error(msg);
       return;
     }
 
@@ -28,6 +31,7 @@ export default function ForgotPasswordPage() {
     setTimeout(() => {
       setIsLoading(false);
       setIsSent(true);
+      toast.success('Password reset instructions sent!');
     }, 600);
   };
 

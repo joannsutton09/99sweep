@@ -77,13 +77,17 @@ export interface SpinStatus {
 
 const SPIN_STATE_KEY = '99s_spin_state';
 
+function getSpinStorageKey(userKey?: string): string {
+  return userKey ? `${SPIN_STATE_KEY}_${userKey}` : SPIN_STATE_KEY;
+}
+
 interface StoredSpinState {
   cooldownUntil: string;
   streak: number;
   lastPrizeId: string;
 }
 
-export function getSpinStatus(): SpinStatus {
+export function getSpinStatus(userKey?: string): SpinStatus {
   if (typeof window === 'undefined') {
     return {
       canSpin: true,
@@ -95,7 +99,7 @@ export function getSpinStatus(): SpinStatus {
   }
 
   try {
-    const raw = localStorage.getItem(SPIN_STATE_KEY);
+    const raw = localStorage.getItem(getSpinStorageKey(userKey));
     if (!raw) {
       return {
         canSpin: true,
@@ -134,13 +138,13 @@ export function getSpinStatus(): SpinStatus {
 /**
  * Execute daily spin, pick prize based on cryptographic randomness, credit wallet, set 24h cooldown
  */
-export function executeSpin(): {
+export function executeSpin(userKey?: string): {
   success: boolean;
   prize?: SpinPrize;
   error?: string;
   streak?: number;
 } {
-  const status = getSpinStatus();
+  const status = getSpinStatus(userKey);
   if (!status.canSpin) {
     const hours = Math.floor(status.cooldownSecondsRemaining / 3600);
     const mins = Math.floor((status.cooldownSecondsRemaining % 3600) / 60);
@@ -183,7 +187,7 @@ export function executeSpin(): {
         streak: newStreak,
         lastPrizeId: selectedPrize.id,
       };
-      localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(stateToSave));
+      localStorage.setItem(getSpinStorageKey(userKey), JSON.stringify(stateToSave));
       window.dispatchEvent(new Event('99s_spin_updated'));
     } catch {
       // ignore

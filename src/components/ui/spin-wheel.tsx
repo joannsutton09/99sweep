@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
 import { track } from '@/lib/analytics';
 import { toast } from '@/components/ui/toast-provider';
+import { useAuth } from '@/lib/auth-client';
 
 export interface SpinWheelProps {
   onSpinComplete?: (prize: string) => void;
@@ -12,16 +14,24 @@ export interface SpinWheelProps {
 }
 
 export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className = '' }) => {
+  const { user, isLoggedIn } = useAuth();
+  const userKey = user?.id || user?.email;
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [prize, setPrize] = useState<SpinPrize | null>(null);
   const [cooldownRemaining, setCooldownRemaining] = useState<number>(0);
   const [streak, setStreak] = useState<number>(1);
 
-  // Sync with spin engine
+  // Sync with per-player spin engine
   useEffect(() => {
+    if (!isLoggedIn || !userKey) {
+      setCooldownRemaining(0);
+      setPrize(null);
+      return;
+    }
+
     const update = () => {
-      const status = getSpinStatus();
+      const status = getSpinStatus(userKey);
       setCooldownRemaining(status.cooldownSecondsRemaining);
       setStreak(status.currentStreak);
     };
@@ -33,20 +43,25 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
       clearInterval(interval);
       window.removeEventListener('99s_spin_updated', update);
     };
-  }, []);
+  }, [isLoggedIn, userKey]);
 
-  const isCooldown = cooldownRemaining > 0;
+  const isCooldown = isLoggedIn && cooldownRemaining > 0;
 
   const spin = () => {
+    if (!isLoggedIn || !userKey) {
+      toast.info('Please sign in to spin the daily wheel.');
+      return;
+    }
     if (isSpinning || isCooldown) return;
 
     setIsSpinning(true);
     setPrize(null);
     track('free_spin_interaction', { action: 'spin_start' });
 
-    const result = executeSpin();
+    const result = executeSpin(userKey);
     if (!result.success || !result.prize) {
       setIsSpinning(false);
+      if (result.error) toast.error(result.error);
       return;
     }
 
@@ -71,7 +86,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
       }
       onSpinComplete?.(wonPrize.label);
       track('free_spin_interaction', { action: 'spin_complete', prize: wonPrize.label });
-      const status = getSpinStatus();
+      const status = getSpinStatus(userKey);
       setCooldownRemaining(status.cooldownSecondsRemaining);
       setStreak(status.currentStreak);
     }, 4000);
@@ -172,8 +187,20 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
         </div>
       </div>
 
+      {/* Login Prompt when Logged Out */}
+      {!isLoggedIn && (
+        <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <p className="font-['Inter'] text-sm font-semibold text-[var(--text-body)]">
+            Sign in to your player account to spin the daily wheel and claim rewards.
+          </p>
+          <Link href="/login" className="royale-btn-gold px-7 py-3 text-base">
+            Sign In to Spin
+          </Link>
+        </div>
+      )}
+
       {/* Result Display */}
-      {prize && (
+      {isLoggedIn && prize && (
         <div className="shadow-green-glow mt-8 rounded-full border-2 border-[var(--success)] bg-[var(--tint-green-bg-result)] px-6 py-3 text-center">
           <span className="font-['Outfit'] text-lg font-black text-[var(--success)]">
             {prize.scAmount === 0 && prize.gcAmount === 0
@@ -183,8 +210,8 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
         </div>
       )}
 
-      {/* Cooldown Counter */}
-      {isCooldown && !prize && (
+      {/* Cooldown Counter (after spin completes for this player) */}
+      {isLoggedIn && isCooldown && !isSpinning && !prize && (
         <div className="mt-6 flex flex-col items-center gap-1 text-center font-mono text-sm font-bold text-[var(--text-body)]">
           <span>NEXT FREE SPIN IN</span>
           <span className="text-lg font-black text-[var(--accent)]">

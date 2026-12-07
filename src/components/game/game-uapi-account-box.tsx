@@ -202,6 +202,26 @@ export const GameUapiAccountBox: React.FC<GameUapiAccountBoxProps> = ({
       return;
     }
 
+    // Check player's own wallet balance before attempting recharge (Credit In)
+    if (direction === 'in') {
+      try {
+        const walletRaw = localStorage.getItem('99s_user_wallet');
+        const walletObj = walletRaw ? JSON.parse(walletRaw) : null;
+        const playerBalance =
+          typeof walletObj?.sweepsCoins === 'number'
+            ? walletObj.sweepsCoins
+            : user?.sweepsCoins ?? 0;
+        if (credits > playerBalance) {
+          const msg = 'Insufficient balance in your wallet. Please deposit funds first.';
+          setTransferMsg({ ok: false, text: msg });
+          toast.error(msg);
+          return;
+        }
+      } catch {
+        // ignore parse errors
+      }
+    }
+
     setIsTransferring(true);
     setTransferMsg(null);
 

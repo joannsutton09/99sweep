@@ -99,6 +99,12 @@ export default function SignupPage() {
           width="signup"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errors.form && (
+              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-sm font-semibold text-[var(--danger-text)]">
+                {errors.form}
+              </div>
+            )}
+
             <TextField
               label="Full Name"
               type="text"
