@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { GlassCard } from '@/components/ui/glass-card';
 import { useAuth } from '@/lib/auth-client';
 import { toast } from '@/components/ui/toast-provider';
+import { generateReferralCode } from '@/lib/referral-code';
 
 export interface AffiliateLeadModalProps {
   isOpen: boolean;
@@ -39,7 +40,7 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
       toast.error('Please sign in first to activate your affiliate link.');
       return;
     }
-    let refCode = `ref_${userKey.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10) || 'partner'}`;
+    let refCode = generateReferralCode(userKey);
     try {
       const res = await fetch('/api/affiliates/stats', { method: 'POST' });
       const json = await res.json().catch(() => null);

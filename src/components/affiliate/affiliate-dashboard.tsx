@@ -55,9 +55,14 @@ export const AffiliateDashboard: React.FC = () => {
       .then((res) => {
         if (!res?.success) return;
         setStats(res);
-        if (res.referralCode && saved) {
+        if (res.referralCode) {
           const updatedLink = `${window.location.origin}/signup?ref=${res.referralCode}`;
           setAffiliateLink(updatedLink);
+          try {
+            localStorage.setItem(`99_affiliate_link_${userKey}`, updatedLink);
+          } catch {
+            // ignore
+          }
         }
       })
       .catch(() => null);
@@ -102,7 +107,14 @@ export const AffiliateDashboard: React.FC = () => {
               Affiliate Partner Dashboard
             </h2>
             <p className="mt-1 text-sm text-[var(--text-muted)]">
-              Track players who registered with your link, rewards, and earnings.
+              Track players who registered with your code
+              {stats?.referralCode ? (
+                <>
+                  {' '}
+                  (<span className="font-mono font-bold text-[var(--accent)]">{stats.referralCode}</span>)
+                </>
+              ) : null}
+              , deposit bonuses, and security holds.
             </p>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-[var(--bg-input)] px-3 py-2">
@@ -258,7 +270,11 @@ export const AffiliateDashboard: React.FC = () => {
                                 : 'bg-[var(--accent)]/20 text-[var(--accent)]'
                           }`}
                         >
-                          {row.status}
+                          {row.status === 'claimed'
+                            ? 'Claimed'
+                            : row.status === 'hold'
+                              ? 'Hold (Security Review)'
+                              : 'Pending Deposit'}
                         </span>
                       </td>
                     </tr>

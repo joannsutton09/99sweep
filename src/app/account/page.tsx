@@ -235,7 +235,11 @@ export default function AccountPage() {
             localStorage.setItem('99s_user_wallet', JSON.stringify(nextWallet));
             window.dispatchEvent(new Event('99s_wallet_updated'));
           }
-          const msg = `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits added to your Vault!`;
+          const bonusPart =
+            res.referralBonusCredited > 0
+              ? ` + ${res.referralBonusCredited} SC referral bonus`
+              : '';
+          const msg = `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits${bonusPart} added to your Vault!`;
           setDepositNotice({ ok: true, text: msg });
           toast.success(msg);
         } else {

@@ -1,4 +1,5 @@
 import { supabaseAdminRest, isSupabaseConfigured } from '@/lib/supabase';
+import { generateReferralCode } from '@/lib/referral-code';
 
 export interface DbProfile {
   id: string;
@@ -33,7 +34,8 @@ export async function ensurePlayerRecords(
 ) {
   if (!isSupabaseConfigured()) return;
 
-  const myReferralCode = `ref_${userId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)}`;
+  const myReferralCode = generateReferralCode(userId);
+  const cleanRefCode = referredByCode?.trim();
 
   await supabaseAdminRest('/profiles', {
     method: 'POST',
@@ -44,14 +46,16 @@ export async function ensurePlayerRecords(
       date_of_birth: dateOfBirth,
       referral_code: myReferralCode,
       ...(signupIp ? { signup_ip: signupIp } : {}),
-      ...(referredByCode ? { referred_by_code: referredByCode } : {}),
+      ...(cleanRefCode ? { referred_by_code: cleanRefCode.toUpperCase() } : {}),
       age_verified_at: new Date().toISOString(),
     },
   });
 
-  if (referredByCode) {
-    const referrerRes = await supabaseAdminRest<Array<{ id: string; signup_ip?: string | null }>>(
-      `/profiles?referral_code=eq.${encodeURIComponent(referredByCode)}&select=id,signup_ip&limit=1`,
+  if (cleanRefCode) {
+    const referrerRes = await supabaseAdminRest<
+      Array<{ id: string; signup_ip?: string | null; referral_code?: string | null }>
+    >(
+      `/profiles?referral_code=ilike.${encodeURIComponent(cleanRefCode)}&select=id,signup_ip,referral_code&limit=1`,
     );
     const referrer = Array.isArray(referrerRes.data) ? referrerRes.data[0] : undefined;
     if (referrer?.id && referrer.id !== userId) {
@@ -75,7 +79,7 @@ export async function ensurePlayerRecords(
         prefer: 'resolution=ignore-duplicates',
         body: {
           referrer_user_id: referrer.id,
-          referrer_code: referredByCode,
+          referrer_code: referrer.referral_code || cleanRefCode.toUpperCase(),
           referred_user_id: userId,
           referred_name: fullName,
           ...(signupIp ? { signup_ip: signupIp } : {}),

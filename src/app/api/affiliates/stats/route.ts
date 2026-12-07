@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAuthenticatedSupabaseUser, isSupabaseConfigured, supabaseAdminRest } from '@/lib/supabase';
 import { requirePlayerAuth, unauthorizedResponse } from '@/lib/auth-guard';
+import { generateReferralCode, isLegacyReferralCode } from '@/lib/referral-code';
 
 interface AffiliateReferralRow {
   id: string;
@@ -31,7 +32,7 @@ export async function GET() {
     });
   }
 
-  const fallbackCode = `ref_${auth.user.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)}`;
+  const fallbackCode = generateReferralCode(auth.user.id);
 
   if (!isSupabaseConfigured()) {
     return NextResponse.json({
@@ -43,6 +44,7 @@ export async function GET() {
       totalWinSc: 0,
       claimedSc: 0,
       pendingSc: 0,
+      heldSc: 0,
       remainingSc: 0,
       referrals: [],
     });
@@ -57,8 +59,15 @@ export async function GET() {
     ),
   ]);
 
-  const referralCode =
-    (Array.isArray(profRes.data) && profRes.data[0]?.referral_code) || fallbackCode;
+  const existingCode = Array.isArray(profRes.data) ? profRes.data[0]?.referral_code : null;
+  let referralCode = existingCode || fallbackCode;
+  if (isLegacyReferralCode(existingCode)) {
+    referralCode = fallbackCode;
+    await supabaseAdminRest(`/profiles?id=eq.${encodeURIComponent(auth.user.id)}`, {
+      method: 'PATCH',
+      body: { referral_code: referralCode },
+    }).catch(() => null);
+  }
   const rows = Array.isArray(refRes.data) ? refRes.data : [];
 
   let totalRewardSc = 0;
@@ -101,12 +110,20 @@ export async function POST() {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
   }
 
-  const referralCode = `ref_${auth.user.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)}`;
+  let referralCode = generateReferralCode(auth.user.id);
   if (isSupabaseConfigured()) {
-    await supabaseAdminRest(`/profiles?id=eq.${encodeURIComponent(auth.user.id)}`, {
-      method: 'PATCH',
-      body: { referral_code: referralCode },
-    });
+    const profRes = await supabaseAdminRest<Array<{ referral_code?: string | null }>>(
+      `/profiles?id=eq.${encodeURIComponent(auth.user.id)}&select=referral_code&limit=1`,
+    );
+    const existingCode = Array.isArray(profRes.data) ? profRes.data[0]?.referral_code : null;
+    if (existingCode && !isLegacyReferralCode(existingCode)) {
+      referralCode = existingCode;
+    } else {
+      await supabaseAdminRest(`/profiles?id=eq.${encodeURIComponent(auth.user.id)}`, {
+        method: 'PATCH',
+        body: { referral_code: referralCode },
+      });
+    }
   }
 
   return NextResponse.json({ success: true, referralCode });

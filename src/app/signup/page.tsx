@@ -70,7 +70,7 @@ export default function SignupPage() {
       email,
       password,
       dateOfBirth,
-      referralCode.trim() || undefined,
+      referralCode.trim().toUpperCase() || undefined,
     );
     setIsLoading(false);
     if (!authRes.ok) {
