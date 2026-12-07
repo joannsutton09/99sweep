@@ -2,7 +2,19 @@
 
 import React, { useEffect, useState, useSyncExternalStore, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Coins, Sparkles, Heart, LogOut, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Coins,
+  Sparkles,
+  Heart,
+  LogOut,
+  CheckCircle2,
+  AlertCircle,
+  ShieldCheck,
+  CreditCard,
+  ArrowRight,
+  Zap,
+  Clock,
+} from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 import { Pill } from '@/components/ui/pill';
@@ -95,6 +107,18 @@ export default function AccountPage() {
     'favorites',
   );
 
+  const formatLocalDateTime = (iso?: string) => {
+    if (!iso) return '—';
+    try {
+      return new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(iso));
+    } catch {
+      return new Date(iso).toLocaleString();
+    }
+  };
+
   // Deposit & Transaction History state
   const [creditsPerUsd, setCreditsPerUsd] = useState(1);
   const [paymentMethods, setPaymentMethods] = useState<
@@ -102,7 +126,6 @@ export default function AccountPage() {
   >([]);
   const [depositAmount, setDepositAmount] = useState('25');
   const [depositMethod, setDepositMethod] = useState('');
-  const [selectedGameAccount, setSelectedGameAccount] = useState('');
   const [isDepositing, setIsDepositing] = useState(false);
   const [depositNotice, setDepositNotice] = useState<{ ok?: boolean; text?: string }>({});
   const [uapiTransactions, setUapiTransactions] = useState<
@@ -131,23 +154,6 @@ export default function AccountPage() {
   const [ledgerCurrencyFilter, setLedgerCurrencyFilter] = useState('all');
   const [ledgerPerPage, setLedgerPerPage] = useState(10);
   const [ledgerPage, setLedgerPage] = useState(1);
-
-  const playerGameAccounts = useMemo(() => {
-    if (typeof window === 'undefined' || !user?.id) return [];
-    try {
-      const raw = localStorage.getItem(`99_uapi_accounts_${user.id}`);
-      const map: Record<string, { game_code: string; game_username: string }> = raw
-        ? JSON.parse(raw)
-        : {};
-      return Object.entries(map).map(([slug, acc]) => ({
-        slug,
-        game_code: acc.game_code,
-        game_username: acc.game_username,
-      }));
-    } catch {
-      return [];
-    }
-  }, [user?.id]);
 
   const { data: methodsRes } = useSwrFetch<{
     creditsPerUsd?: number;
@@ -181,7 +187,7 @@ export default function AccountPage() {
     if (Array.isArray(txRes?.data)) setUapiTransactions(txRes.data);
   }, [txRes]);
 
-  // Verify TapTapUp return token or ?tab=... query param
+  // Verify return token or ?tab=... query param (Vault Deposit)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -190,20 +196,38 @@ export default function AccountPage() {
       setActiveTab(tabParam);
     }
     const token = params.get('token');
-    const gameCode = params.get('game_code') || undefined;
-    const account = params.get('account') || undefined;
     if (!token) return;
 
     setActiveTab('store');
     fetch('/api/uapi/payments/verify-and-credit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token, game_code: gameCode, account }),
+      body: JSON.stringify({ token }),
     })
       .then((r) => r.json())
       .then((res) => {
         if (res?.success) {
-          const msg = `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits processed!`;
+          if (res.wallet) {
+            localStorage.setItem(
+              '99s_user_wallet',
+              JSON.stringify({
+                goldCoins: Number(res.wallet.gold_coins ?? wallet.goldCoins),
+                sweepsCoins: Number(res.wallet.sweeps_coins ?? wallet.sweepsCoins),
+                sweepsCoinsUnplayed: Number(res.wallet.sweeps_coins_unplayed ?? wallet.sweepsCoinsUnplayed),
+                sweepsCoinsRedeemable: Number(res.wallet.sweeps_coins_redeemable ?? wallet.sweepsCoinsRedeemable),
+              }),
+            );
+            window.dispatchEvent(new Event('99s_wallet_updated'));
+          } else if (res.creditsLoaded > 0) {
+            const nextWallet = {
+              ...wallet,
+              sweepsCoins: Number((wallet.sweepsCoins + res.creditsLoaded).toFixed(2)),
+              sweepsCoinsUnplayed: Number((wallet.sweepsCoinsUnplayed + res.creditsLoaded).toFixed(2)),
+            };
+            localStorage.setItem('99s_user_wallet', JSON.stringify(nextWallet));
+            window.dispatchEvent(new Event('99s_wallet_updated'));
+          }
+          const msg = `Deposit verified ($${res.amountUsd}). ${res.creditsLoaded} credits added to your Vault!`;
           setDepositNotice({ ok: true, text: msg });
           toast.success(msg);
         } else {
@@ -211,9 +235,10 @@ export default function AccountPage() {
           setDepositNotice({ ok: false, text: msg });
           toast.error(msg);
         }
-        window.history.replaceState({}, '', '/account');
+        window.history.replaceState({}, '', '/account?tab=store');
       })
       .catch(() => null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleUapiDeposit = async (e: React.FormEvent) => {
@@ -236,12 +261,8 @@ export default function AccountPage() {
     setDepositNotice({});
 
     try {
-      const chosen = playerGameAccounts.find((a) => a.game_username === selectedGameAccount);
       const returnUrl = new URL('/account', window.location.origin);
-      if (chosen) {
-        returnUrl.searchParams.set('game_code', chosen.game_code);
-        returnUrl.searchParams.set('account', chosen.game_username);
-      }
+      returnUrl.searchParams.set('tab', 'store');
 
       const res = await fetch('/api/uapi/payments/initiate', {
         method: 'POST',
@@ -583,210 +604,429 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 2: Deposit & Load Game Credits */}
+        {/* Tab 2: Deposit to Player Vault */}
         {activeTab === 'store' && (
-          <section className="mt-8 space-y-8">
-            <GlassCard radius={24} className="border border-[var(--border-strong)] p-6 sm:p-8">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <div>
-                  <h3 className="font-['Outfit'] text-2xl font-black text-white">
-                    Deposit &amp; Load Game Credits
-                  </h3>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    Rate: <strong className="text-[var(--accent)]">$1.00 = {creditsPerUsd} Credit{creditsPerUsd === 1 ? '' : 's'}</strong>. Pay securely and load credits straight into your game account.
-                  </p>
+          <section className="mt-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {/* Left: Main Deposit Form */}
+              <GlassCard
+                radius={24}
+                className="border border-[var(--border-strong)] p-6 sm:p-8 lg:col-span-8"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--royale-gold)]/40 bg-[var(--tint-amber-bg)] px-3 py-1 text-[11px] font-extrabold tracking-wider text-[var(--accent)] uppercase">
+                      <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                      Instant Vault Funding
+                    </div>
+                    <h3 className="mt-2 font-['Outfit'] text-2xl font-black text-white sm:text-3xl">
+                      Deposit to Your Vault
+                    </h3>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
+                      Funds are added to your Player Vault first—transfer into any game anytime.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/15 bg-[var(--bg-input)] px-4 py-2.5 text-right">
+                    <div className="text-[11px] font-bold text-[var(--text-muted)] uppercase">
+                      Exchange Rate
+                    </div>
+                    <div className="font-mono text-sm font-black text-[var(--accent)]">
+                      $1.00 = {creditsPerUsd} Credit{creditsPerUsd === 1 ? '' : 's'}
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              {depositNotice.text && (
-                <div
-                  className={`mt-4 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
-                    depositNotice.ok
-                      ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
-                      : 'border border-red-500/20 bg-red-500/10 text-red-400'
-                  }`}
-                >
-                  <span>{depositNotice.text}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleUapiDeposit} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-4 sm:items-end">
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Game Account
-                  </label>
-                  <select
-                    value={selectedGameAccount}
-                    onChange={(e) => setSelectedGameAccount(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                {depositNotice.text && (
+                  <div
+                    className={`mt-5 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
+                      depositNotice.ok
+                        ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                        : 'border border-red-500/25 bg-red-500/10 text-[var(--danger-text)]'
+                    }`}
                   >
-                    <option value="" className="bg-[#2a1059] text-white">
-                      General Deposit
-                    </option>
-                    {playerGameAccounts.map((acc) => (
-                      <option
-                        key={acc.game_username}
-                        value={acc.game_username}
-                        className="bg-[#2a1059] text-white"
-                      >
-                        {acc.game_code} ({acc.game_username})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Amount ($ USD)
-                  </label>
-                  <input
-                    type="number"
-                    min="1"
-                    step="1"
-                    value={depositAmount}
-                    onChange={(e) => setDepositAmount(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 font-mono text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Payment Method
-                  </label>
-                  <select
-                    value={depositMethod}
-                    onChange={(e) => setDepositMethod(e.target.value)}
-                    disabled={paymentMethods.length === 0}
-                    className="w-full rounded-xl border border-[var(--border-input)] bg-[var(--bg-input)] px-3 py-3 text-sm font-semibold text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none disabled:opacity-60"
-                  >
-                    {paymentMethods.length > 0 ? (
-                      paymentMethods.map((m) => (
-                        <option key={m.code} value={m.code} className="bg-[#2a1059] text-white">
-                          {m.label}
-                        </option>
-                      ))
+                    {depositNotice.ok ? (
+                      <CheckCircle2 className="h-5 w-5 shrink-0" />
                     ) : (
-                      <option value="" className="bg-[#2a1059] text-white">
-                        No payment methods enabled
-                      </option>
+                      <AlertCircle className="h-5 w-5 shrink-0" />
                     )}
-                  </select>
+                    <span>{depositNotice.text}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleUapiDeposit} className="mt-6 space-y-6">
+                  {/* Amount + Preset Chips */}
+                  <div>
+                    <div className="mb-2 flex items-center justify-between">
+                      <label className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                        1. Enter Deposit Amount (USD)
+                      </label>
+                      <span className="font-mono text-xs font-semibold text-[var(--success)]">
+                        You receive {(Number(depositAmount || 0) * creditsPerUsd).toFixed(2)} Vault Credits
+                      </span>
+                    </div>
+
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      {[10, 25, 50, 100, 250].map((preset) => {
+                        const isSelected = Number(depositAmount) === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setDepositAmount(String(preset))}
+                            className={`rounded-xl border px-4 py-2 font-mono text-sm font-extrabold transition-all ${
+                              isSelected
+                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[#1b0d00] shadow-[0_0_16px_rgba(255,210,63,0.35)]'
+                                : 'border-white/15 bg-[var(--bg-input)] text-white hover:border-[var(--border-strong)] hover:bg-white/10'
+                            }`}
+                          >
+                            ${preset}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="relative flex items-center rounded-2xl border border-[var(--border-input)] bg-[var(--bg-input)] px-4 py-3 focus-within:ring-2 focus-within:ring-[var(--primary)]">
+                      <span className="mr-2 font-mono text-xl font-black text-[var(--accent)]">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={depositAmount}
+                        onChange={(e) => setDepositAmount(e.target.value)}
+                        placeholder="25"
+                        className="w-full bg-transparent font-mono text-xl font-black text-white outline-none placeholder:text-white/30"
+                      />
+                      <span className="ml-2 rounded-lg bg-white/10 px-2.5 py-1 font-mono text-xs font-bold text-[var(--text-muted)]">
+                        USD
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Payment Method Cards */}
+                  <div>
+                    <label className="mb-2.5 block text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                      2. Select Payment Method
+                    </label>
+                    {paymentMethods.length > 0 ? (
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {paymentMethods.map((m) => {
+                          const active = depositMethod === m.code;
+                          return (
+                            <button
+                              key={m.code}
+                              type="button"
+                              onClick={() => setDepositMethod(m.code)}
+                              className={`flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
+                                active
+                                  ? 'border-[var(--accent)] bg-[var(--primary)]/20 shadow-[0_0_20px_rgba(123,47,247,0.3)]'
+                                  : 'border-white/15 bg-[var(--bg-input)] hover:border-white/30'
+                              }`}
+                            >
+                              <div className="flex items-center gap-3">
+                                <span
+                                  className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                                    active
+                                      ? 'bg-[var(--accent)] text-[#1b0d00]'
+                                      : 'bg-white/10 text-white'
+                                  }`}
+                                >
+                                  <CreditCard className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div>
+                                  <div className="font-['Outfit'] text-sm font-extrabold text-white">
+                                    {m.label}
+                                  </div>
+                                  <div className="font-mono text-[11px] text-[var(--text-muted)]">
+                                    Min ${m.min_amount ?? 5} • Instant
+                                  </div>
+                                </div>
+                              </div>
+                              <span
+                                className={`h-4 w-4 rounded-full border-2 ${
+                                  active
+                                    ? 'border-[var(--accent)] bg-[var(--accent)]'
+                                    : 'border-white/30'
+                                }`}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl border border-white/15 bg-[var(--bg-input)] p-4 text-sm text-[var(--text-muted)]">
+                        No payment methods are currently enabled.
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isDepositing || paymentMethods.length === 0}
+                    className="royale-btn-gold w-full justify-center py-4 text-base font-black disabled:opacity-50"
+                  >
+                    {isDepositing
+                      ? 'Redirecting to Checkout...'
+                      : `Deposit $${Number(depositAmount || 0).toFixed(2)} to Vault`}
+                    {!isDepositing && <ArrowRight className="h-5 w-5" aria-hidden="true" />}
+                  </button>
+                </form>
+              </GlassCard>
+
+              {/* Right: Live Vault Summary */}
+              <GlassCard
+                radius={24}
+                className="flex flex-col justify-between border border-[var(--border)] p-6 sm:p-7 lg:col-span-4"
+              >
+                <div>
+                  <h4 className="font-['Outfit'] text-lg font-extrabold text-white">
+                    Vault Deposit Summary
+                  </h4>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    Review your transaction before proceeding.
+                  </p>
+
+                  <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-[var(--bg-input)] p-4 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Deposit Amount</span>
+                      <span className="font-mono font-bold text-white">
+                        ${Number(depositAmount || 0).toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Vault Credits</span>
+                      <span className="font-mono font-extrabold text-[var(--success)]">
+                        +{(Number(depositAmount || 0) * creditsPerUsd).toFixed(2)} SC
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Destination</span>
+                      <span className="font-semibold text-white">Player Vault</span>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
+                      <span className="text-[var(--text-muted)]">Processing</span>
+                      <span className="font-semibold text-[var(--accent)]">Instant</span>
+                    </div>
+                  </div>
                 </div>
 
-                <Button
-                  type="submit"
-                  variant="primary-gradient"
-                  size="md"
-                  disabled={isDepositing || paymentMethods.length === 0}
-                  className="w-full justify-center py-3"
-                >
-                  {isDepositing
-                    ? 'Redirecting...'
-                    : `Deposit $${Number(depositAmount || 0).toFixed(0)} (${(Number(depositAmount || 0) * creditsPerUsd).toFixed(0)} Cr)`}
-                </Button>
-              </form>
-            </GlassCard>
+                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[var(--success)]/25 bg-[var(--success)]/10 p-4 text-xs text-[var(--text-body)]">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--success)]" />
+                  <div>
+                    <strong className="text-white">256-Bit Encrypted Checkout</strong>
+                    <p className="mt-0.5 text-[var(--text-muted)]">
+                      After depositing to your Vault, open any game page to Credit In or Credit Out.
+                    </p>
+                  </div>
+                </div>
+              </GlassCard>
+            </div>
           </section>
         )}
 
         {/* Tab 3: Redeem Cash Prizes */}
         {activeTab === 'redeem' && (
           <section className="mt-8">
-            <div className="max-w-xl">
-              <h3 className="font-['Outfit'] text-2xl font-black text-white">
-                Redeem Sweeps Coins
-              </h3>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
-                1 SC = $1.00 USD. Minimum redemption is 20.00 SC. All redeemed coins require 1x
-                playthrough.
-              </p>
-
-              {redeemStatus.message && (
-                <div
-                  className={`mt-4 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
-                    redeemStatus.success
-                      ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
-                      : 'border border-red-500/20 bg-red-500/10 text-red-400'
-                  }`}
-                >
-                  {redeemStatus.success ? (
-                    <CheckCircle2 className="h-5 w-5 shrink-0" />
-                  ) : (
-                    <AlertCircle className="h-5 w-5 shrink-0" />
-                  )}
-                  <span>{redeemStatus.message}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleRedemptionSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Redemption Amount (SC)
-                  </label>
-                  <input
-                    type="number"
-                    min="20"
-                    step="1"
-                    value={redeemAmount}
-                    onChange={(e) => setRedeemAmount(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 font-mono text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
-                  />
-                  <span className="mt-1 block text-xs text-[var(--text-muted)]">
-                    Available redeemable balance:{' '}
-                    <strong>{wallet.sweepsCoinsRedeemable.toFixed(2)} SC</strong>
-                  </span>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {/* Left: Redemption Form */}
+              <GlassCard
+                radius={24}
+                className="border border-[var(--border-strong)] p-6 sm:p-8 lg:col-span-8"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--success)]/40 bg-[var(--success)]/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-[var(--success)] uppercase">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      Under 24h Processing
+                    </div>
+                    <h3 className="mt-2 font-['Outfit'] text-2xl font-black text-white sm:text-3xl">
+                      Redeem Sweeps Coins
+                    </h3>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
+                      1.00 SC = $1.00 USD • Minimum 20.00 SC • 1x playthrough required.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/15 bg-[var(--bg-input)] px-4 py-2.5 text-right">
+                    <div className="text-[11px] font-bold text-[var(--text-muted)] uppercase">
+                      Redeemable
+                    </div>
+                    <div className="font-mono text-sm font-black text-[var(--success)]">
+                      {wallet.sweepsCoinsRedeemable.toFixed(2)} SC
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Redemption Method
-                  </label>
-                  <select
-                    value={redeemMethod}
-                    onChange={(e) =>
-                      setRedeemMethod(
-                        e.target.value as
-                          'cash_app' | 'crypto_usdt' | 'crypto_btc' | 'bank_transfer',
-                      )
-                    }
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                {redeemStatus.message && (
+                  <div
+                    className={`mt-5 flex items-center gap-3 rounded-2xl p-4 text-sm font-bold ${
+                      redeemStatus.success
+                        ? 'border border-[var(--tint-green-border)] bg-[var(--tint-green-bg)] text-[var(--success)]'
+                        : 'border border-red-500/25 bg-red-500/10 text-[var(--danger-text)]'
+                    }`}
                   >
-                    <option value="cash_app">Cash App ($Cashtag)</option>
-                    <option value="crypto_usdt">USDT (TRC-20 / ERC-20)</option>
-                    <option value="crypto_btc">Bitcoin (BTC)</option>
-                    <option value="bank_transfer">ACH Direct Bank Transfer</option>
-                  </select>
-                </div>
+                    {redeemStatus.success ? (
+                      <CheckCircle2 className="h-5 w-5 shrink-0" />
+                    ) : (
+                      <AlertCircle className="h-5 w-5 shrink-0" />
+                    )}
+                    <span>{redeemStatus.message}</span>
+                  </div>
+                )}
 
+                <form onSubmit={handleRedemptionSubmit} className="mt-6 space-y-6">
+                  <div>
+                    <div className="mb-2 flex items-center justify-between">
+                      <label className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                        1. Redemption Amount (SC)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRedeemAmount(String(Math.max(20, Math.floor(wallet.sweepsCoinsRedeemable))))
+                        }
+                        className="font-mono text-xs font-bold text-[var(--accent)] hover:underline"
+                      >
+                        Use Max ({wallet.sweepsCoinsRedeemable.toFixed(2)} SC)
+                      </button>
+                    </div>
+                    <div className="relative flex items-center rounded-2xl border border-[var(--border-input)] bg-[var(--bg-input)] px-4 py-3 focus-within:ring-2 focus-within:ring-[var(--primary)]">
+                      <input
+                        type="number"
+                        min="20"
+                        step="1"
+                        value={redeemAmount}
+                        onChange={(e) => setRedeemAmount(e.target.value)}
+                        className="w-full bg-transparent font-mono text-xl font-black text-white outline-none"
+                      />
+                      <span className="ml-2 rounded-lg bg-[var(--success)]/20 px-2.5 py-1 font-mono text-xs font-bold text-[var(--success)]">
+                        = ${Number(redeemAmount || 0).toFixed(2)} USD
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-2.5 block text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                      2. Payout Method
+                    </label>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {(
+                        [
+                          { id: 'cash_app', label: 'Cash App', sub: '$Cashtag instant' },
+                          { id: 'crypto_usdt', label: 'USDT (TRC-20 / ERC-20)', sub: 'Stablecoin' },
+                          { id: 'crypto_btc', label: 'Bitcoin (BTC)', sub: 'On-chain payout' },
+                          { id: 'bank_transfer', label: 'ACH Bank Transfer', sub: 'Direct deposit' },
+                        ] as const
+                      ).map((opt) => {
+                        const active = redeemMethod === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setRedeemMethod(opt.id)}
+                            className={`flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
+                              active
+                                ? 'border-[var(--success)] bg-[var(--success)]/15 shadow-[0_0_20px_rgba(62,240,168,0.2)]'
+                                : 'border-white/15 bg-[var(--bg-input)] hover:border-white/30'
+                            }`}
+                          >
+                            <div>
+                              <div className="font-['Outfit'] text-sm font-extrabold text-white">
+                                {opt.label}
+                              </div>
+                              <div className="text-[11px] text-[var(--text-muted)]">{opt.sub}</div>
+                            </div>
+                            <span
+                              className={`h-4 w-4 rounded-full border-2 ${
+                                active
+                                  ? 'border-[var(--success)] bg-[var(--success)]'
+                                  : 'border-white/30'
+                              }`}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                      3. Destination Account / Address
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder={
+                        redeemMethod === 'cash_app'
+                          ? '$YourCashtag'
+                          : redeemMethod.startsWith('crypto')
+                            ? 'Paste your wallet address'
+                            : 'Routing & Account Number'
+                      }
+                      value={redeemDestination}
+                      onChange={(e) => setRedeemDestination(e.target.value)}
+                      className="w-full rounded-2xl border border-[var(--border-input)] bg-[var(--bg-input)] px-4 py-3.5 font-mono text-sm font-semibold text-white placeholder:text-white/40 focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    variant="success-green"
+                    size="lg"
+                    className="w-full justify-center py-4 text-base font-black"
+                  >
+                    Submit Redemption Request
+                  </Button>
+                </form>
+              </GlassCard>
+
+              {/* Right: Payout Summary */}
+              <GlassCard
+                radius={24}
+                className="flex flex-col justify-between border border-[var(--border)] p-6 sm:p-7 lg:col-span-4"
+              >
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[var(--text-muted)] uppercase">
-                    Destination Account / Address
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder={
-                      redeemMethod === 'cash_app'
-                        ? '$YourCashtag'
-                        : redeemMethod.startsWith('crypto')
-                          ? 'Your Crypto Wallet Address'
-                          : 'Routing & Account Number'
-                    }
-                    value={redeemDestination}
-                    onChange={(e) => setRedeemDestination(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 text-white focus:ring-2 focus:ring-[var(--primary)] focus:outline-none"
-                  />
+                  <h4 className="font-['Outfit'] text-lg font-extrabold text-white">
+                    Redemption Summary
+                  </h4>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    Zero platform fees on verified prize redemptions.
+                  </p>
+
+                  <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-[var(--bg-input)] p-4 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Redeeming</span>
+                      <span className="font-mono font-bold text-white">
+                        {Number(redeemAmount || 0).toFixed(2)} SC
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Payout Value</span>
+                      <span className="font-mono font-extrabold text-[var(--success)]">
+                        ${Number(redeemAmount || 0).toFixed(2)} USD
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[var(--text-muted)]">Platform Fee</span>
+                      <span className="font-mono font-bold text-white">$0.00</span>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
+                      <span className="text-[var(--text-muted)]">Estimated Arrival</span>
+                      <span className="font-semibold text-[var(--accent)]">Under 24h</span>
+                    </div>
+                  </div>
                 </div>
 
-                <Button
-                  type="submit"
-                  variant="success-green"
-                  size="lg"
-                  className="w-full justify-center"
-                >
-                  Submit Redemption Request
-                </Button>
-              </form>
+                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/15 bg-white/[0.04] p-4 text-xs text-[var(--text-body)]">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
+                  <div>
+                    <strong className="text-white">1x Playthrough Policy</strong>
+                    <p className="mt-0.5 text-[var(--text-muted)]">
+                      Only Sweeps Coins won through gameplay are eligible for prize redemption.
+                    </p>
+                  </div>
+                </div>
+              </GlassCard>
             </div>
           </section>
         )}
@@ -860,7 +1100,7 @@ export default function AccountPage() {
                                 {tx.transaction_id || '—'}
                               </td>
                               <td className="px-4 py-3 text-[var(--text-body)]">
-                                {tx.created_at ? new Date(tx.created_at).toLocaleString() : '—'}
+                                {formatLocalDateTime(tx.created_at)}
                               </td>
                               <td className="px-4 py-3 text-white capitalize">
                                 {(tx.action || tx.type || 'deposit').replace(/_/g, ' ')}
@@ -972,7 +1212,7 @@ export default function AccountPage() {
                           <tr key={entry.id} className="hover:bg-white/[0.02]">
                             <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
                             <td className="px-4 py-3 text-[var(--text-body)]">
-                              {new Date(entry.createdAt).toLocaleDateString()}
+                              {formatLocalDateTime(entry.createdAt)}
                             </td>
                             <td className="px-4 py-3 text-white capitalize">
                               {entry.reason.replace(/_/g, ' ')}
