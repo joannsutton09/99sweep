@@ -8,12 +8,12 @@ import { pageSeo } from '@/content/seo';
 import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { breadcrumbItems } from '@/lib/seo';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
+import nextDynamic from 'next/dynamic';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
 import { PromoCard } from '@/components/ui/promo-card';
 
-const SpinWheel = dynamic(() =>
+const SpinWheel = nextDynamic(() =>
   import('@/components/ui/spin-wheel').then((m) => m.SpinWheel),
 );
 import {

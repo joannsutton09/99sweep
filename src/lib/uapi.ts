@@ -141,7 +141,6 @@ export async function uapiRequest<T = Record<string, unknown>>(
   }
 
   const res = await fetch(`${baseUrl}${normalizedPath}`, fetchInit);
-  });
 
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
