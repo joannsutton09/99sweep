@@ -62,6 +62,7 @@ export default function GamesCataloguePage() {
 
       {/* Catalogue Controls & Grid Section (Figma 34:1245 & 34:1264) */}
       <section className="mx-auto max-w-[1140px] px-6">
+        <h2 className="sr-only">Game catalogue</h2>
         <GamesCatalogueView />
       </section>
 
