@@ -102,6 +102,9 @@ const nextConfig: NextConfig = {
       // Press kit alias
       ['/press', '/media-kit'],
       ['/press-kit', '/media-kit'],
+      // Old WordPress-style tag archives (spam/old backlinks) -> homepage
+      ['/tag', '/'],
+      ['/tag/:path*', '/'],
     ];
     return [
       // Force HTTPS on every edge IP (one Vercel IP served plain http with 200).
