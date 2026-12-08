@@ -36,6 +36,18 @@ export const aboutOffers = [
     href: '/affiliates',
     linkLabel: 'See the affiliate program',
   },
+  {
+    title: 'Player guides',
+    text: 'Plain-English guides to what a sweepstakes casino is and how fish table games work, plus platform guides for Fire Kirin, Juwa, Game Vault and Ultra Thunder.',
+    href: '/guides',
+    linkLabel: 'Read our player guides',
+  },
+  {
+    title: 'Blog',
+    text: 'A step-by-step start guide, how redemptions work, tips for managing your balance and what RTP does and does not tell you.',
+    href: '/blog',
+    linkLabel: 'Read the 99Sweepstakes blog',
+  },
 ];
 
 export const aboutContact = {

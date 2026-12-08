@@ -43,3 +43,25 @@ export const gameFaqs = (title: string): FaqItem[] => [
     answer: `No. ${title} follows the same house rules as every game on 99Sweepstakes. Read the full game rules before you play.`,
   },
 ];
+
+/**
+ * Guides block for game pages that still use the shared template (no entry in
+ * game-extras.ts). Pages with their own copy set `guides` in game-extras.ts.
+ * Fish-table guide only where the game lists fish games; the rename guide only for
+ * renamed games (it covers the other renamed games and their redirects).
+ */
+export const templateGameGuides: Record<string, string[]> = {
+  'vegas-sweeps': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  'game-room': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  'royal-treasure': [
+    'ultra-panda-now-ultra-thunder',
+    'how-fish-table-games-work',
+    'what-is-a-sweepstakes-casino',
+  ],
+  estar: [
+    'ultra-panda-now-ultra-thunder',
+    'how-fish-table-games-work',
+    'what-is-a-sweepstakes-casino',
+  ],
+  'cash-machine': ['what-is-a-sweepstakes-casino'],
+};

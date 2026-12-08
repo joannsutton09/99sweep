@@ -140,6 +140,7 @@ export const featuredBlogPost: BlogPost = post({
     'what-is-a-sweepstakes-casino',
     'fire-kirin-how-to-add-money',
     'how-fish-table-games-work',
+    'juwa-777-vs-juwa-2',
   ],
   relatedPosts: [
     'top-5-strategies-for-maximizing-sweeps-coins',
@@ -201,9 +202,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money'],
+    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money', 'game-vault-999-guide'],
     relatedPosts: ['complete-guide-to-sweepstakes-casinos', 'how-cash-app-withdrawals-work'],
-    relatedGames: [],
+    relatedGames: ['royal-treasure', 'estar'],
   }),
   post({
     slug: 'new-game-alert-fire-kirin-now-live',
@@ -326,7 +327,7 @@ export const blogPosts: BlogPost[] = [
       'complete-guide-to-sweepstakes-casinos',
       'top-5-strategies-for-maximizing-sweeps-coins',
     ],
-    relatedGames: [],
+    relatedGames: ['cash-machine', 'vegas-sweeps', 'game-room'],
   }),
   post({
     slug: 'referral-program-tips-for-affiliates',

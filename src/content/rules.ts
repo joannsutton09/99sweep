@@ -90,3 +90,16 @@ export const rulesSummary: string[] = [
   'Free plays, jackpots and free spins redeem at 10%. Points over the maximum limit are paid at 10%.',
   'Refer a friend: they deposit $10, you earn $10 (referral bonus is 10% redeemable).',
 ];
+
+/**
+ * "These rules in practice" links on /rules (each sentence only restates what the
+ * linked guide or post already says). [label](/path) links render via <GuideText />.
+ */
+export const rulesInPractice: string[] = [
+  'Making a first deposit? [How to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) walks through getting your account, the $10 minimum and the first-deposit bonus.',
+  'Ready to redeem? [How redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work) summarises the system rules and redemption limits above, and [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins) shows how to plan around them.',
+  'Choosing between Juwa and Juwa 2.0? [Our Juwa comparison](/guides/juwa-777-vs-juwa-2) shows what is identical on 99Sweepstakes, including these rules.',
+  'Planning a first Game Vault session? [The Game Vault 999 guide](/guides/game-vault-999-guide) explains which house rules apply.',
+  'Inviting friends? [Referral program tips](/blog/referral-program-tips-for-affiliates) covers Refer & Earn and where the affiliate program details live.',
+  'New to sweepstakes games? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino), or see [every player guide](/guides).',
+];

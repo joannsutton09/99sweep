@@ -5,7 +5,8 @@ import { pageSeo } from '@/content/seo';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Pill } from '@/components/ui/pill';
-import { rulesSections } from '@/content/rules';
+import { rulesInPractice, rulesSections } from '@/content/rules';
+import { GuideText } from '@/components/guides/guide-text';
 import { gamesCatalogue } from '@/content/games-data';
 
 const SITE = 'https://99sweepstakes.com';
@@ -84,6 +85,16 @@ export default function RulesPage() {
             </ul>
           </article>
         ))}
+        <div className="glass-card rounded-[24px] p-7 sm:p-9">
+          <h2 className="font-['Outfit'] text-xl font-black text-white">These rules in practice</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 font-['Inter'] text-[16px] leading-relaxed text-[var(--text-body)] marker:text-[var(--accent)]">
+            {rulesInPractice.map((line) => (
+              <li key={line}>
+                <GuideText text={line} linkClassName="font-bold text-[var(--accent)] underline" />
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="glass-card rounded-[24px] p-7 sm:p-9">
           <h2 className="font-['Outfit'] text-xl font-black text-white">
             Sweepstakes games covered by these rules

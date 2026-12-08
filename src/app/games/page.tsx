@@ -11,6 +11,7 @@ import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { breadcrumbItems } from '@/lib/seo';
 
 import { RULES_PATH } from '@/content/rules';
+import { GuidesStrip } from '@/components/guides/guides-strip';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.games });
 
@@ -63,6 +64,11 @@ export default function GamesCataloguePage() {
       <section className="mx-auto max-w-[1140px] px-6">
         <GamesCatalogueView />
       </section>
+
+      <GuidesStrip
+        heading="Guides before you pick a game"
+        intro="Not sure which platform to choose? Our [player guides](/guides) explain how fish table games work and what a sweepstakes casino is, and cover single platforms such as Fire Kirin, Juwa, Game Vault and Ultra Thunder."
+      />
 
       {/* SEO Text Block (Figma 85:1535 - Clean copy from 8.6) */}
       <section className="mx-auto mt-20 max-w-[1140px] px-6">
