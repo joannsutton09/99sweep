@@ -58,6 +58,17 @@ describe('internal links to guides and posts', () => {
     }
   });
 
+  it('links the Fire Kirin official-download guide from the Fire Kirin page, deposit guide and Fire Kirin post', () => {
+    const slug = 'fire-kirin-official-download';
+    expect(gamePageGuides('fire-kirin')).toContain(slug);
+    expect(linksIn(JSON.stringify(gameExtras['fire-kirin'].sections))).toContain(`/guides/${slug}`);
+    expect(getGuideBySlug('fire-kirin-how-to-add-money')!.relatedGuides).toContain(slug);
+    expect(getBlogPostBySlug('new-game-alert-fire-kirin-now-live')!.relatedGuides).toContain(slug);
+    for (const g of gamesCatalogue.filter((x) => x.slug !== 'fire-kirin')) {
+      expect(gamePageGuides(g.slug), g.slug).not.toContain(slug);
+    }
+  });
+
   it('rules-in-practice and about links point at live pages, each linked once', () => {
     for (const href of rulesLinks) {
       if (href.startsWith('/guides/')) expect(getGuideBySlug(href.slice(8)), href).toBeDefined();

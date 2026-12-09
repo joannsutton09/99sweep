@@ -239,7 +239,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money'],
+    relatedGuides: [
+      'how-fish-table-games-work',
+      'fire-kirin-how-to-add-money',
+      'fire-kirin-official-download',
+    ],
     relatedPosts: ['complete-guide-to-sweepstakes-casinos'],
     relatedGames: ['fire-kirin'],
   }),

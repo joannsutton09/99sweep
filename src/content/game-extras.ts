@@ -26,7 +26,7 @@ export interface GameExtras {
 
 export const gameExtras: Record<string, GameExtras> = {
   'fire-kirin': {
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-09',
     ogImage: '/images/feature/game-fire-kirin-og.jpg',
     ogImageAlt:
       'Official Fire Kirin logo in a gold frame on a purple background, with the title Fire Kirin 777 Login on 99sweepstakes',
@@ -73,6 +73,7 @@ export const gameExtras: Record<string, GameExtras> = {
         paragraphs: [
           'Searches for a Fire Kirin 777 login, or for a way to play Fire Kirin 777 online, often turn up unofficial pages and files. None of them can give you an account on 99Sweepstakes, and we cannot vouch for what they ask you to install or where they tell you to send money.',
           'One habit keeps you safe: only follow access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a link, or a payment instruction looks unusual, stop and contact support before you install or send anything.',
+          'Searching for the Fire Kirin APK or a Fire Kirin 777 download for Android? Our [official Fire Kirin download guide](/guides/fire-kirin-official-download) explains how to get the app or link safely through our team and how to spot unofficial APK sites.',
         ],
       },
       {
@@ -128,6 +129,7 @@ export const gameExtras: Record<string, GameExtras> = {
       },
     ],
     guides: [
+      'fire-kirin-official-download',
       'fire-kirin-how-to-add-money',
       'how-fish-table-games-work',
       'what-is-a-sweepstakes-casino',

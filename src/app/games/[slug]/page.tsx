@@ -255,7 +255,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             Guides for {game.title} players
           </h2>
           <ul
-            className={`mt-6 grid gap-3 ${gameGuides.length === 1 ? 'mx-auto max-w-[420px]' : gameGuides.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}
+            className={`mt-6 grid items-start gap-3 ${gameGuides.length === 1 ? 'mx-auto max-w-[420px]' : gameGuides.length === 2 || gameGuides.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}
           >
             {gameGuides.map((g) => (
               <li key={g.slug} className="royale-card rounded-2xl p-4">

@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   path: GUIDES_PATH,
   title: 'Sweepstakes Game Guides | 99Sweepstakes',
   description:
-    'Plain-English sweepstakes game guides: fish tables, sweepstakes casinos, Fire Kirin deposits, Juwa 777 vs Juwa 2.0, Game Vault and the Ultra Thunder rename.',
+    'Sweepstakes game guides: fish tables, sweepstakes casinos, Fire Kirin deposits and safe downloads, Juwa 777 vs Juwa 2.0, Game Vault and Ultra Thunder.',
 });
 
 export default function GuidesIndexPage() {

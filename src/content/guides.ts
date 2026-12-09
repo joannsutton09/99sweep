@@ -449,7 +449,11 @@ export const guides: Guide[] = [
           'You need a minimum $10 deposit per redemption, at least 20–25 minutes of gameplay and no back-to-back redemptions. See the game rules for the full limits.',
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    relatedGuides: [
+      'fire-kirin-official-download',
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+    ],
     onlyGame: 'fire-kirin',
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
     relatedPosts: [
@@ -972,6 +976,178 @@ export const guides: Guide[] = [
     ...feature('ultra-panda-now-ultra-thunder'),
     imageAlt:
       'Official Ultra Panda logo artwork used for Ultra Thunder, in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title Ultra Panda Is Now Ultra Thunder',
+  },
+  {
+    slug: 'fire-kirin-official-download',
+    title: 'Fire Kirin APK: How to Get Fire Kirin the Official Way',
+    seoTitle: 'Fire Kirin APK: Official Download Guide | 99Sweepstakes',
+    metaDescription:
+      'Looking for the Fire Kirin APK or a Fire Kirin 777 download for Android? How to get Fire Kirin safely through the 99Sweepstakes team, and what to avoid.',
+    summary:
+      'Why you do not need a random Fire Kirin APK, how the 99Sweepstakes team gives you official access, and how to spot unofficial download sites.',
+    datePublished: '2026-12-09',
+    dateModified: '2026-12-09',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'in-short',
+        heading: 'The Fire Kirin APK in short',
+        paragraphs: [
+          'If you searched for the Fire Kirin APK, you probably want one thing: a working way to open Fire Kirin on your phone. On 99Sweepstakes you do not need to find a file yourself. Our team sets up your Fire Kirin login and tells you the current, official way to access the game, so the only download decision you make is one the team has confirmed for you.',
+          'Below: what the APK is, the official steps, playing on Android and how to spot unofficial download sites. We do not host any Fire Kirin files on this site, and we do not link to download pages run by anyone else.',
+        ],
+      },
+      {
+        id: 'what-the-apk-is',
+        heading: 'What people mean by the Fire Kirin APK',
+        paragraphs: [
+          'APK stands for Android Package, the file type Android phones use to install apps. When an app is installed from a file instead of an app store, the phone trusts whoever made that file, so the source matters far more than the name: two files can both be called "Fire Kirin" and come from completely different people.',
+          'Players also search for a "Fire Kirin 777 download". Fire Kirin 777 is simply the name many people use for Fire Kirin, the fish table game platform with shooting-style fish games and slots in one lobby. It is not a separate game with its own installer on 99Sweepstakes; it is the same platform described on our [Fire Kirin game page](/games/fire-kirin).',
+        ],
+      },
+      {
+        id: 'official-path',
+        heading: 'How to get Fire Kirin through 99Sweepstakes',
+        paragraphs: [
+          'The official route is short, and it starts with a person on our team rather than with a download button:',
+        ],
+        list: {
+          ordered: true,
+          items: [
+            'Open the [Fire Kirin page](/games/fire-kirin) and tap Play Now, or leave your WhatsApp number in the form there.',
+            'Our team contacts you, sets up your Fire Kirin login and tells you the current way to open the game on the device you use.',
+            'If the team gives you an app or link, use exactly that one. Do not swap it for a file you found elsewhere because it looks newer.',
+            'Sign in with the details the team gave you and keep them private.',
+            'Before you add money, confirm the deposit and the bonus rule with support. The minimum deposit is $10.',
+          ],
+        },
+        after: [
+          'If any step is unclear, support is available 24/7 through the form on the game page or at support@99sweepstakes.com.',
+        ],
+      },
+      {
+        id: 'android',
+        heading: 'Playing Fire Kirin online on Android',
+        paragraphs: [
+          'Many players want to play Fire Kirin online on an Android phone, which is exactly why "Fire Kirin 777 download for Android" is such a common search. The safe answer is the same as for any device: tell the team you are on Android when you ask for your login, and they will tell you the current way to open Fire Kirin on it.',
+          'Access instructions can change, so we do not print install steps or version numbers that could go out of date. The rule behind them stays the same: instructions should reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes, never through a comment, a group or a stranger’s message. If your phone shows a warning before installing something, stop and check with support.',
+        ],
+      },
+      {
+        id: 'unofficial-sites',
+        heading: 'Why we warn against unofficial APK sites',
+        paragraphs: [
+          'Search results for a Fire Kirin APK are often full of third-party download pages. None of them can set up a Fire Kirin account for you on 99Sweepstakes, and we cannot vouch for what their files contain or where they ask you to send money. Some typical warning signs:',
+        ],
+        list: {
+          items: [
+            'The page promises free credits, guaranteed wins or a "hack" if you install its version.',
+            'It asks for your login details, or offers to sell you a ready-made account.',
+            'The file name or version changes every time you visit, or the page pushes you to install more apps first.',
+            'Payment instructions come from the download page or from someone you have never dealt with before.',
+            'It uses the Fire Kirin logo but has no link back to the team that actually set up your account.',
+          ],
+        },
+        after: [
+          'You do not need to judge which unofficial site is least risky. Skip them all and get access only from the team that manages your account.',
+        ],
+      },
+      {
+        id: 'before-you-install',
+        heading: 'A short checklist before you install anything',
+        paragraphs: [
+          'Run through these questions whenever an app or link for Fire Kirin reaches you:',
+        ],
+        list: {
+          items: [
+            'Did it come from the 99Sweepstakes team, through a contact you started from this site?',
+            'Does it match what support told you to expect for your device?',
+            'Is anyone asking for your password, or for a payment, as part of the install?',
+          ],
+        },
+        after: [
+          'If the answer to the first two is not a clear yes, or the third is yes, do not install it. Message support, name Fire Kirin and describe what you received.',
+        ],
+      },
+      {
+        id: 'once-you-are-in',
+        heading: 'Once you have access: login, deposits and house rules',
+        paragraphs: [
+          'Getting the app or link is only the first part. Day-to-day sign-in questions, such as a login that stops working, are covered on the [Fire Kirin 777 login page](/games/fire-kirin). When you are ready to fund your account, our [step-by-step deposit guide](/guides/fire-kirin-how-to-add-money) explains the $10 minimum, the 100% first-deposit bonus and what to confirm with support before you pay.',
+          'Fire Kirin has no separate rule set here. The same [house rules](/rules) cover every game on the site, including the 100-50 Rule, the No Bonus Rule and the redemption conditions: a minimum $10 deposit for each redemption request, at least 20–25 minutes of gameplay and no back-to-back redemptions. [How redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work) walks through that side in more detail.',
+          'New to fish tables? [How fish table games work](/guides/how-fish-table-games-work) explains why every shot uses credits, and [Fire Kirin on 99Sweepstakes: what to know](/blog/new-game-alert-fire-kirin-now-live) gives a quick overview of the platform.',
+        ],
+      },
+      {
+        id: 'if-something-looks-wrong',
+        heading: 'If you already installed an unofficial file',
+        paragraphs: [
+          'If you installed a Fire Kirin file from somewhere else, do not enter your 99Sweepstakes login into it and do not send any payment it asks for. Contact support, explain what you installed and where it came from, and ask for the current official access path. If you think someone may have your login details, tell support straight away so the account can be checked.',
+        ],
+      },
+      {
+        id: 'other-platforms',
+        heading: 'Other platforms, same approach',
+        paragraphs: [
+          'The same official-access habit works for every platform on the site. Our [Game Vault 999 guide](/guides/game-vault-999-guide) covers getting started there, and [Juwa 2.0](/games/juwa2) and [Orion Stars](/games/orion-stars) also offer fish games alongside slots. Every option is on the [full games list](/games), and if the whole model is new to you, [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'Fire Kirin is entertainment, not a way to make money, and there is no guarantee of winning. 99Sweepstakes is for players aged 18 and over, and availability varies by state. Set a budget before you start, take breaks and use our [responsible gaming](/responsible-gaming) tools if you need them.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'apk-link',
+        question: 'Does 99Sweepstakes have a Fire Kirin APK download link?',
+        answer:
+          'We do not host Fire Kirin files on this website. Tap Play Now on the Fire Kirin page or leave your WhatsApp number, and our team sets up your login and tells you the current official way to open the game.',
+      },
+      {
+        id: 'android',
+        question: 'Can I play Fire Kirin online on an Android phone?',
+        answer:
+          'Tell our team you use Android when you ask for your login. They will tell you the current way to access Fire Kirin on your device. Only follow instructions that reach you through the contact details on 99Sweepstakes.',
+      },
+      {
+        id: 'fk-777-download',
+        question: 'Is a Fire Kirin 777 download different from Fire Kirin?',
+        answer:
+          'No. Fire Kirin 777 is a common search name for Fire Kirin. On 99Sweepstakes it is the same fish table game platform, and access comes from our team rather than from a separate download.',
+      },
+      {
+        id: 'third-party-apk',
+        question: 'Is it safe to get the Fire Kirin APK from another website?',
+        answer:
+          'We cannot vouch for files from other websites, and they cannot set up a 99Sweepstakes account for you. Use only the access the 99Sweepstakes team gives you.',
+      },
+      {
+        id: 'sent-a-file',
+        question: 'Someone sent me a Fire Kirin file. Should I install it?',
+        answer:
+          'Not unless it came from the 99Sweepstakes team through a contact you started from this site. If you are unsure, message support and describe what you received before you open it.',
+      },
+    ],
+    relatedGuides: [
+      'fire-kirin-how-to-add-money',
+      'how-fish-table-games-work',
+      'game-vault-999-guide',
+      'what-is-a-sweepstakes-casino',
+    ],
+    onlyGame: 'fire-kirin',
+    relatedGames: ['fire-kirin', 'juwa2', 'orion-stars'],
+    relatedPosts: [
+      'new-game-alert-fire-kirin-now-live',
+      'how-cash-app-withdrawals-work',
+      'complete-guide-to-sweepstakes-casinos',
+    ],
+    ...feature('fire-kirin-official-download'),
+    imageAlt:
+      'Official Fire Kirin logo in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title Fire Kirin APK: The Official Way',
   },
 ];
 

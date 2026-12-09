@@ -18,6 +18,7 @@ describe('Guides content', () => {
       'juwa-777-vs-juwa-2',
       'game-vault-999-guide',
       'ultra-panda-now-ultra-thunder',
+      'fire-kirin-official-download',
     ]);
   });
 
@@ -86,12 +87,13 @@ describe('Guides content', () => {
     const fk = gameExtras['fire-kirin'];
     expect(words(fk)).toBeGreaterThanOrEqual(600);
     expect(words(fk)).toBeLessThanOrEqual(1100);
-    expect(fk.dateModified).toBe('2026-12-04');
+    expect(fk.dateModified).toBe('2026-12-09');
     expect(fk.faqs && fk.faqs.length).toBeGreaterThanOrEqual(5);
     expect(fk.ogImage).toBe('/images/feature/game-fire-kirin-og.jpg');
     const blob = JSON.stringify(fk);
     expect(blob).toContain('Fire Kirin 777 login');
     expect(JSON.stringify(fk.sections)).toContain('(/guides/fire-kirin-how-to-add-money)');
+    expect(JSON.stringify(fk.sections)).toContain('(/guides/fire-kirin-official-download)');
     expect(JSON.stringify(fk.sections)).toContain('(/guides/how-fish-table-games-work)');
     expect(JSON.stringify(fk.sections)).toContain('(/rules)');
     expect(fk.faqs!.some((f) => /fire kirin 777 login/i.test(f.question))).toBe(true);
@@ -295,5 +297,50 @@ describe('Guides content', () => {
       ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
     ];
     expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+  });
+
+  it('publishes the Fire Kirin official-download safety guide without linking any file or unofficial domain', () => {
+    const g = getGuideBySlug('fire-kirin-official-download')!;
+    expect(g).toBeDefined();
+    expect(g.datePublished).toBe('2026-12-09');
+    expect(g.dateModified).toBe('2026-12-09');
+    expect(g.ogImage).toBe(
+      'https://99sweepstakes.com/images/feature/fire-kirin-official-download-og.jpg',
+    );
+    expect(g.image).toMatch(/\/images\/feature\/fire-kirin-official-download\.webp$/);
+    const text = allText(g);
+    expect(g.seoTitle).toMatch(/^Fire Kirin APK/);
+    expect(text).toMatch(/play fire kirin online on an android/i);
+    expect(text).toMatch(/fire kirin 777 download/i);
+    for (const l of [
+      '/games/fire-kirin',
+      '/guides/fire-kirin-how-to-add-money',
+      '/guides/how-fish-table-games-work',
+      '/blog/new-game-alert-fire-kirin-now-live',
+      '/rules',
+      '/responsible-gaming',
+    ]) {
+      expect(text).toContain(`(${l})`);
+    }
+    // Internal links only: no external URLs, no file links, no unofficial domains or backend terms.
+    expect(text).not.toMatch(/https?:\/\/|\.apk\b|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|fire kirin 2|backend|admin|agent panel|distributor|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|rtp|payout rate|\d+% payout|limited time|act now|hurry/i,
+    );
+    // Distinct from the login page and the deposit guide: no shared FAQ questions.
+    const otherQs = [
+      ...(gameExtras['fire-kirin'].faqs ?? []).map((f) => f.question),
+      ...gameFaqs('Fire Kirin').map((f) => f.question),
+      ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+    // Linked from the Fire Kirin page (body + guides block), the deposit guide and the Fire Kirin post.
+    expect(guidesForGame('fire-kirin').map((x) => x.slug)).toContain(g.slug);
+    expect(guidesForGame('juwa2').map((x) => x.slug)).not.toContain(g.slug);
+    expect(gameExtras['fire-kirin'].guides).toContain(g.slug);
+    expect(getGuideBySlug('fire-kirin-how-to-add-money')!.relatedGuides).toContain(g.slug);
+    expect(getBlogPostBySlug('new-game-alert-fire-kirin-now-live')!.relatedGuides).toContain(
+      g.slug,
+    );
   });
 });
