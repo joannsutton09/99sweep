@@ -8,6 +8,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
 import { env } from '@/config/env';
+import { Analytics } from '@vercel/analytics/next';
 
 const CookieConsentBanner = dynamic(() =>
   import('@/components/compliance/cookie-consent-banner').then((m) => m.CookieConsentBanner),
@@ -77,6 +78,7 @@ export default function RootLayout({
         <Footer />
         <CookieConsentBanner />
         <ToastContainer />
+        <Analytics />
       </body>
     </html>
   );
