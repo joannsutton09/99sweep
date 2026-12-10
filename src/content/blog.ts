@@ -304,6 +304,8 @@ export const blogPosts: BlogPost[] = [
     slug: 'understanding-rtp-what-every-player-should-know',
     title: 'Understanding RTP: What Every Player Should Know',
     seoTitle: 'Understanding RTP: A Player Guide',
+    metaDescription:
+      'What Return to Player (RTP) percentages mean, why no RTP figure guarantees a win in any single session, and why 99Sweepstakes publishes no payout percentages.',
     category: 'EDUCATION',
     categoryTint: 'purple',
     excerpt:
@@ -336,6 +338,8 @@ export const blogPosts: BlogPost[] = [
   post({
     slug: 'referral-program-tips-for-affiliates',
     title: 'Referral Program Tips for Affiliates',
+    metaDescription:
+      'Referral program tips for 99Sweepstakes affiliates: honest promotion, clear disclosure, which pages to send your audience to and how Refer & Earn works.',
     category: 'AFFILIATE',
     categoryTint: 'green',
     excerpt: 'Practical promotion, social media, and disclosure tips for 99Sweepstakes affiliates.',

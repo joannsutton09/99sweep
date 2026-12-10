@@ -807,7 +807,7 @@ export const guides: Guide[] = [
   {
     slug: 'ultra-panda-now-ultra-thunder',
     title: 'Ultra Panda Is Now Ultra Thunder',
-    seoTitle: 'Ultra Panda Is Now Ultra Thunder: What Changed | 99Sweepstakes',
+    seoTitle: 'Ultra Panda Now Ultra Thunder: What Changed | 99Sweepstakes',
     metaDescription:
       'Ultra Panda is now called Ultra Thunder on 99Sweepstakes. What the rename changed, what stayed the same, and how to get access and play safely.',
     summary:

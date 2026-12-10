@@ -13,7 +13,7 @@ import { indexableBlogPosts } from '@/content/blog';
 
 const TITLE = 'Olivia Jane Parker – Author & Editor | 99Sweepstakes';
 const DESCRIPTION =
-  'Olivia Jane Parker is the person behind 99Sweepstakes. Her background in online gaming, the guides and posts she writes and reviews, and how she keeps them accurate.';
+  'Meet Olivia Jane Parker, the person behind 99Sweepstakes: her online gaming background, the guides she writes and reviews, and how she keeps them accurate.';
 
 export const metadata: Metadata = buildMetadata({
   path: AUTHOR_PATH,
