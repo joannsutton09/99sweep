@@ -174,6 +174,65 @@ describe('Guides content', () => {
       .flatMap(([, v]) => (v.faqs ?? []).map((f) => f.question));
     df.faqs!.forEach((f) => expect(otherFaqs).not.toContain(f.question));
   });
+  it('gives Royal Treasure dated unique copy built around the Royal Treasure 777 login', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const rt = gameExtras['royal-treasure'];
+    expect(words(rt)).toBeGreaterThanOrEqual(750);
+    expect(words(rt)).toBeLessThanOrEqual(950);
+    expect(rt.dateModified).toBe('2026-12-10');
+    expect(rt.faqs && rt.faqs.length).toBe(5);
+    expect(rt.ogImage).toBe('/images/feature/game-royal-treasure-og.jpg');
+    expect(rt.sections!.length).toBeGreaterThanOrEqual(6);
+    expect(rt.sections!.length).toBeLessThanOrEqual(8);
+    const game = gamesCatalogue.find((g) => g.slug === 'royal-treasure')!;
+    expect(game.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(game.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(game.metaDescription.length).toBeLessThanOrEqual(160);
+    const blob = JSON.stringify(rt);
+    expect(blob).toContain('Royal Treasure 777');
+    expect(blob).toContain('Royal Treasure online');
+    expect(blob).toContain('formerly known as Golden Treasure');
+    const secs = JSON.stringify(rt.sections);
+    for (const href of [
+      '/guides/ultra-panda-now-ultra-thunder',
+      '/guides/how-fish-table-games-work',
+      '/guides/what-is-a-sweepstakes-casino',
+      '/rules',
+      '/responsible-gaming',
+      '/blog/how-cash-app-withdrawals-work',
+      '/blog/top-5-strategies-for-maximizing-sweeps-coins',
+      '/games/dragon-fury',
+      '/games/ultra-thunder',
+      '/games',
+    ]) {
+      expect(secs, href).toContain(`(${href})`);
+    }
+    expect(rt.faqs!.some((f) => /royal treasure 777 login/i.test(f.question))).toBe(true);
+    // No volumes (no keyword export for this game), no invented numbers or off-site addresses.
+    expect(blob).not.toMatch(
+      /\(\/games\/golden-treasure\)|\(\/games\/ultra-panda\)|https?:|www\./i,
+    );
+    expect(blob).not.toMatch(
+      /panda master|panda-master|\.com\/|\.club|mobi|xyz|13 games|sweeps coins|gold coins|no.deposit|backend|admin|agent|near me|you will win|earn \$|rtp of|payout rate|\d+% payout|searches|monthly/i,
+    );
+    (rt.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+    const otherFaqs = [
+      ...Object.entries(gameExtras)
+        .filter(([k]) => k !== 'royal-treasure')
+        .flatMap(([, v]) => (v.faqs ?? []).map((f) => f.question)),
+      ...gameFaqs('Royal Treasure').map((f) => f.question),
+    ];
+    rt.faqs!.forEach((f) => expect(otherFaqs).not.toContain(f.question));
+  });
   it('gives Ultra Thunder dated unique copy built around the Ultra Panda login', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [

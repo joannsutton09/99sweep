@@ -862,4 +862,116 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
+  'royal-treasure': {
+    dateModified: '2026-12-10',
+    ogImage: '/images/feature/game-royal-treasure-og.jpg',
+    ogImageAlt:
+      'Official Royal Treasure game logo, still shown with the Golden Treasure artwork, in a white card with a gold border on a purple background with coin icons, and the title Royal Treasure 777 Login and Online Play on 99sweepstakes',
+    intro:
+      'Royal Treasure 777 on 99Sweepstakes is the treasure-themed sweepstakes platform many players still remember as Golden Treasure 777. The name changed, but the mix of slots and fish games did not. To play Royal Treasure online, you ask our team for a login, deposit from $10 and play under the same published house rules as every other game on the site.',
+    steps: [
+      {
+        title: 'Request a Royal Treasure login',
+        text: 'Tap Play Now on this page or leave your WhatsApp number. Mention Golden Treasure if that is the name you know; it is the same game.',
+      },
+      {
+        title: 'Get your details from our team',
+        text: 'The 99Sweepstakes team sets up your Royal Treasure account and sends your login with the current way to open the game.',
+      },
+      {
+        title: 'Top up from $10 and start',
+        text: 'Your first deposit gets a 100% bonus. Before you pay, ask support whether you are on the 100-50 Rule or the No Bonus Rule.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Golden Treasure 777 is now Royal Treasure',
+        paragraphs: [
+          'Royal Treasure is the current name of the game formerly known as Golden Treasure, often written Golden Treasure 777. We list it under Royal Treasure and show the former name once. The game artwork shown here still carries the Golden Treasure logo, and the old Golden Treasure page addresses on this site now redirect here.',
+          'Name changes like this happen on more than one platform. Our guide to [the Ultra Panda to Ultra Thunder rename](/guides/ultra-panda-now-ultra-thunder) uses another game on the site to show what a new name does and does not change for players.',
+        ],
+      },
+      {
+        heading: 'Getting your Royal Treasure login',
+        paragraphs: [
+          'There is no public sign-up form that creates a Royal Treasure account on its own. You ask for access through Play Now or your WhatsApp number, a member of our team sets up your login, and you receive your details with instructions for opening the game. Support is available 24/7, and you can also email support@99sweepstakes.com.',
+          'One login opens the whole Royal Treasure lobby, so the slots and the fish games sit behind the same account. Want a second platform too? Ask the same team.',
+        ],
+      },
+      {
+        heading: 'Royal Treasure online: slots and fish games',
+        paragraphs: [
+          'The lobby mixes two styles of play. Slots are the calm option: pick a stake, spin and let the reels settle the result. Fish games are hands-on: targets move across the screen, you aim and fire, and every shot uses credits whether it lands or not, so a balance can move faster on a fish table than on a slot.',
+          'New to fish shooting games? [Our fish table explainer](/guides/how-fish-table-games-work) covers aiming, bullets and fish values, and it is worth reading before your first Royal Treasure session.',
+        ],
+      },
+      {
+        heading: 'When your Royal Treasure login does not work',
+        paragraphs: [
+          'If the game will not let you in, contact support through the form on this page or by email, say that you play Royal Treasure (or Golden Treasure, if that is how you first knew it) and describe what you see on screen. Only the team that set up your account can check it or issue new details.',
+          'Keep your login to yourself. The [system rules](/rules) say an account flagged as "at risk" needs a mandatory update and a good activity record keeps processing smooth, so an account that only you use is the easiest one to keep in good standing.',
+        ],
+      },
+      {
+        heading: 'Old Golden Treasure links, files and lookalike pages',
+        paragraphs: [
+          'Search for the old name and you will find sites, app files and social accounts that have nothing to do with 99Sweepstakes. They cannot create a Royal Treasure account on this site, and we cannot vouch for what they ask you to install or where they ask you to send money.',
+          'The safe habit is simple: only follow access or payment instructions that come through the Play Now form, the WhatsApp contact or the support email listed on this page. If someone you do not know sends you a link, check with support before you open it.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonus and redemptions',
+        paragraphs: [
+          'Royal Treasure follows the same house rules as every game here. Your first deposit gets a 100% bonus, and after that you play under either the 100-50 Rule or the No Bonus Rule, which allows cash-outs of up to 3x your deposit. Free plays, jackpots and free spins won inside the game redeem at 10%. Each redemption needs at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed; the [full bonus and redemption rules](/rules) list every limit with examples.',
+          'For the redemption side in plain steps, read [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work), and [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins) shows how to plan a session around those limits.',
+        ],
+      },
+      {
+        heading: 'Play within your limits',
+        paragraphs: [
+          'Royal Treasure is entertainment, not a way to make money. It is for players aged 18 and over, and availability varies by state. Decide your budget before you top up, take breaks between sessions, and use our [responsible gaming tools](/responsible-gaming) if you want help setting limits. If playing stops being fun, stop.',
+        ],
+      },
+      {
+        heading: 'Other renamed games and similar lobbies',
+        paragraphs: [
+          '[Dragon Fury](/games/dragon-fury) was formerly V-Blink, [Ultra Thunder](/games/ultra-thunder) was formerly Ultra Panda, and [Estar](/games/estar) was formerly E-Game. Prefer a lobby that kept its name? [Fire Kirin](/games/fire-kirin) and [Milky Way](/games/milky-way) are set up through the same team.',
+          'New to this kind of site? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the model in plain English, or [browse every game on 99Sweepstakes](/games).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'rt-login',
+        question: 'How do I get a Royal Treasure 777 login?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Royal Treasure login and tells you the current way to open the game. You can also email support@99sweepstakes.com; support is available 24/7.',
+      },
+      {
+        id: 'rt-same-game',
+        question: 'Is Royal Treasure the same game as Golden Treasure?',
+        answer:
+          'Yes. Royal Treasure is the new name of the game formerly known as Golden Treasure, or Golden Treasure 777. Its treasure-themed slots and fish games are still here, and the old Golden Treasure page addresses on this site redirect to this page.',
+      },
+      {
+        id: 'rt-source',
+        question: 'Where should I get Royal Treasure from?',
+        answer:
+          'Only from the 99Sweepstakes team. Your login and the current way to open the game come through the Play Now form, WhatsApp or the support email. Do not install files or follow links from sites that use the old Golden Treasure name.',
+      },
+      {
+        id: 'rt-games',
+        question: 'What games are in the Royal Treasure lobby?',
+        answer:
+          'Royal Treasure has a mix of treasure-themed slots and fish games. Fish games use credits on every shot, so read how fish table games work before you try one.',
+      },
+      {
+        id: 'rt-deposit',
+        question: 'How much do I need to start playing Royal Treasure online?',
+        answer:
+          'The minimum deposit is $10, and your first deposit gets a 100% bonus. Ask support which bonus rule applies before you pay; the full rules are on the rules page.',
+      },
+    ],
+    guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  },
 };

@@ -53,11 +53,6 @@ export const gameFaqs = (title: string): FaqItem[] => [
 export const templateGameGuides: Record<string, string[]> = {
   'vegas-sweeps': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   'game-room': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
-  'royal-treasure': [
-    'ultra-panda-now-ultra-thunder',
-    'how-fish-table-games-work',
-    'what-is-a-sweepstakes-casino',
-  ],
   estar: [
     'ultra-panda-now-ultra-thunder',
     'how-fish-table-games-work',

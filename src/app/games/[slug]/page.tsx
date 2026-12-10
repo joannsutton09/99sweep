@@ -159,7 +159,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         <h2 className="royale-section-title text-center text-2xl sm:text-3xl">
           How to play {game.title}
         </h2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        <ol className="mt-6 grid items-start gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="royale-card rounded-2xl p-5">
               <span className="royale-text-gradient font-['Outfit'] text-4xl font-black">
@@ -274,7 +274,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
       {gamePosts.length > 0 && (
         <section className="mx-auto mt-12 max-w-[860px] px-4 sm:px-6">
           <h2 className="royale-section-title text-center text-2xl sm:text-3xl">From the blog</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-6 grid items-start gap-3 sm:grid-cols-2">
             {gamePosts.map((p) => (
               <li key={p.slug} className="royale-card rounded-2xl p-4">
                 <Link href={`/blog/${p.slug}`} className="block">

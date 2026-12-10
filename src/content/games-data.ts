@@ -240,15 +240,15 @@ export const gamesCatalogue: GameDetailItem[] = [
     formerly: 'Golden Treasure',
     logoFile: 'royal-treasure',
     primaryKeyword: 'royal treasure 777',
-    secondaryKeywords: ['royal treasure 777 download', 'golden treasure 777'],
-    seoTitle: 'Golden Treasure (Royal Treasure) – Play Now | 99Sweepstakes',
+    secondaryKeywords: ['royal treasure 777 login', 'royal treasure online', 'royal treasure login', 'golden treasure 777', 'royal treasure 777 download'],
+    seoTitle: 'Royal Treasure 777 Login – Play Online | 99Sweepstakes',
     metaDescription:
-      'Royal Treasure 777, formerly Golden Treasure 777: treasure-themed slots and fish games. Play on 99Sweepstakes with a 100% first deposit bonus.',
+      'Royal Treasure 777, formerly Golden Treasure: get a login from our team, play Royal Treasure online slots and fish games, plus a 100% first deposit bonus.',
     description:
       'Play Royal Treasure on 99Sweepstakes: treasure-themed sweepstakes slots and fish games.',
     intro:
       'Royal Treasure 777, also called Golden Treasure, is the new name of the game formerly known as Golden Treasure 777, the treasure-themed sweepstakes platform with a mix of slots and fish games. Players looking for a Royal Treasure 777 download can ask our team for the current way to access the game, then deposit from $10 and play.',
-    aboutHeading: 'Golden Treasure 777 is now Royal Treasure',
+    aboutHeading: 'How the Royal Treasure 777 login works',
     about:
       'Royal Treasure is a treasure-themed sweepstakes platform with a mix of slots and fish games.',
   }),
