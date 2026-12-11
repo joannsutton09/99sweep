@@ -69,6 +69,18 @@ describe('internal links to guides and posts', () => {
     }
   });
 
+  it('links the cash-out guide from /rules, the deposit guide, the redemptions post and fish-table game pages', () => {
+    const slug = 'how-to-cash-out-sweepstakes-games';
+    expect(rulesLinks).toContain(`/guides/${slug}`);
+    expect(getGuideBySlug('fire-kirin-how-to-add-money')!.relatedGuides).toContain(slug);
+    expect(getBlogPostBySlug('how-cash-app-withdrawals-work')!.relatedGuides).toContain(slug);
+    for (const s of ['fire-kirin', 'orion-stars', 'juwa2'])
+      expect(gamePageGuides(s), s).toContain(slug);
+    expect(linksIn(JSON.stringify(gameExtras['ultra-thunder'].sections))).toContain(
+      `/guides/${slug}`,
+    );
+  });
+
   it('rules-in-practice and about links point at live pages, each linked once', () => {
     for (const href of rulesLinks) {
       if (href.startsWith('/guides/')) expect(getGuideBySlug(href.slice(8)), href).toBeDefined();

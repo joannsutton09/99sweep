@@ -236,7 +236,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         {relatedGuides.length > 0 && (
           <section className="mt-12">
             <h2 className="font-['Outfit'] text-2xl font-extrabold text-white">More guides</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-4 grid items-start gap-3 sm:grid-cols-2">
               {relatedGuides.map((g) => (
                 <li key={g.slug} className="royale-card rounded-2xl p-4">
                   <Link href={`${GUIDES_PATH}/${g.slug}`} className="block">
@@ -254,7 +254,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         {relatedPosts.length > 0 && (
           <section className="mt-12">
             <h2 className="font-['Outfit'] text-2xl font-extrabold text-white">Related posts</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-4 grid items-start gap-3 sm:grid-cols-2">
               {relatedPosts.map((p) => (
                 <li key={p.slug} className="royale-card rounded-2xl p-4">
                   <Link href={`/blog/${p.slug}`} className="block">

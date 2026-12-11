@@ -19,6 +19,7 @@ describe('Guides content', () => {
       'game-vault-999-guide',
       'ultra-panda-now-ultra-thunder',
       'fire-kirin-official-download',
+      'how-to-cash-out-sweepstakes-games',
     ]);
   });
 
@@ -129,7 +130,8 @@ describe('Guides content', () => {
     expect(blob).not.toMatch(
       /panda master|panda-master|\/games\/ultra-panda|game ?vault ?999\.|\.com\/|mobi|13 games|sweeps coins|gold coins|no.deposit bonus|backend|admin|rtp of|payout rate|\d+% payout/i,
     );
-    expect(secs).toContain('(/blog/how-cash-app-withdrawals-work)');
+    // The cash-out link moved from the redemptions post to the cash-out guide on 2026-12-11.
+    expect(secs).toContain('(/guides/how-to-cash-out-sweepstakes-games)');
     expect(secs).toContain('(/responsible-gaming)');
     expect((secs.match(/\(\/guides\/game-vault-999-guide\)/g) ?? []).length).toBe(1);
     (gv.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
@@ -401,5 +403,82 @@ describe('Guides content', () => {
     expect(getBlogPostBySlug('new-game-alert-fire-kirin-now-live')!.relatedGuides).toContain(
       g.slug,
     );
+  });
+
+  it('publishes the cash-out guide from /rules facts only and consolidates the redemptions post into it', () => {
+    const g = getGuideBySlug('how-to-cash-out-sweepstakes-games')!;
+    expect(g).toBeDefined();
+    expect(g.datePublished).toBe('2026-12-11');
+    expect(g.dateModified).toBe('2026-12-11');
+    expect(g.ogImage).toBe(
+      'https://99sweepstakes.com/images/feature/how-to-cash-out-sweepstakes-games-og.jpg',
+    );
+    expect(g.image).toMatch(/\/images\/feature\/how-to-cash-out-sweepstakes-games\.webp$/);
+    expect(g.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(g.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(g.metaDescription.length).toBeLessThanOrEqual(160);
+    expect(g.faqs.length).toBeGreaterThanOrEqual(5);
+    const text = allText(g);
+    expect(text).toMatch(/fish table game online with real money/i);
+    expect(text).toMatch(/cash app/i);
+    expect(text).toMatch(/fire kirin cash out/i);
+    // Every number restates /rules.
+    for (const fact of [
+      'minimum $10 deposit is required for each redemption request',
+      '20–25 minutes of gameplay',
+      'Back-to-back redemptions are not allowed',
+      'minimum of $30 up to a maximum of $300 within 24 hours',
+      '$300/$150 within 24 hours',
+      'up to 3x your current deposit',
+      'paid at 10%',
+    ]) {
+      expect(text).toContain(fact);
+    }
+    // Cash App is never promised: the rules do not list payout methods.
+    expect(text).toContain('do not list payout methods');
+    expect(text).not.toMatch(
+      /cash out (to|via|with) cash app\b(?! \?)|instant cash app|guaranteed/i,
+    );
+    for (const l of [
+      '/rules',
+      '/games/fire-kirin',
+      '/games/orion-stars',
+      '/games/juwa2',
+      '/guides/fire-kirin-how-to-add-money',
+      '/guides/how-fish-table-games-work',
+      '/guides/fire-kirin-official-download',
+      '/guides/what-is-a-sweepstakes-casino',
+      '/blog/how-cash-app-withdrawals-work',
+      '/blog/top-5-strategies-for-maximizing-sweeps-coins',
+      '/responsible-gaming',
+    ]) {
+      expect(text).toContain(`(${l})`);
+    }
+    expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|fire kirin 2|river sweeps|near me|no.deposit|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|rtp|payout rate|\d+% payout|searches|monthly|limited time|act now|hurry/i,
+    );
+    const otherQs = [
+      ...Object.values(gameExtras).flatMap((x) => (x.faqs ?? []).map((f) => f.question)),
+      ...gameFaqs('Fire Kirin').map((f) => f.question),
+      ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+    // Linked from the deposit guide, the fish-table game pages and the narrowed redemptions post.
+    expect(getGuideBySlug('fire-kirin-how-to-add-money')!.relatedGuides).toContain(g.slug);
+    for (const s of ['fire-kirin', 'orion-stars', 'juwa2']) {
+      expect(
+        guidesForGame(s).map((x) => x.slug),
+        s,
+      ).toContain(g.slug);
+    }
+    const post = getBlogPostBySlug('how-cash-app-withdrawals-work')!;
+    expect(post.title).toBe('Redemption Limits at 99Sweepstakes: Quick Reference');
+    expect(post.datePublished).toBe('2026-11-04');
+    expect(post.dateModified).toBe('2026-12-11');
+    expect(post.relatedGuides[0]).toBe(g.slug);
+    expect(JSON.stringify(post.sections[0])).toContain(`(/guides/${g.slug})`);
+    expect(post.metaDescription!.length).toBeGreaterThanOrEqual(120);
+    expect(post.metaDescription!.length).toBeLessThanOrEqual(160);
   });
 });

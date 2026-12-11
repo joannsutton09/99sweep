@@ -450,6 +450,7 @@ export const guides: Guide[] = [
       },
     ],
     relatedGuides: [
+      'how-to-cash-out-sweepstakes-games',
       'fire-kirin-official-download',
       'how-fish-table-games-work',
       'what-is-a-sweepstakes-casino',
@@ -1148,6 +1149,195 @@ export const guides: Guide[] = [
     ...feature('fire-kirin-official-download'),
     imageAlt:
       'Official Fire Kirin logo in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title Fire Kirin APK: The Official Way',
+  },
+  {
+    slug: 'how-to-cash-out-sweepstakes-games',
+    title: 'How to Cash Out Sweepstakes Games',
+    seoTitle: 'How to Cash Out Fish Table Games Online | 99Sweepstakes',
+    metaDescription:
+      'How cashing out works on 99Sweepstakes fish table and sweepstakes games: what to check first, the published limits, payout methods and how a request goes.',
+    summary:
+      'What to check before you ask, how much the house rules let you redeem and how a cash-out request goes, step by step, on every game.',
+    datePublished: '2026-12-11',
+    dateModified: '2026-12-11',
+    readingMinutes: 7,
+    sections: [
+      {
+        id: 'in-short',
+        heading: 'Cashing out in short',
+        paragraphs: [
+          'Cashing out on 99Sweepstakes follows one set of published [house rules](/rules), whichever game you play. Before a request you need a $10 deposit behind it and at least 20–25 minutes of gameplay, you cannot send requests back to back, and the amount you can redeem depends on the rule your deposit was made under. You ask the 99Sweepstakes team for the cash-out, and the team confirms which payout options are available to you.',
+          'This guide walks through each of those points in the order you meet them. If anything here ever differs from the rules page, the rules page is the one to trust.',
+        ],
+      },
+      {
+        id: 'real-money-and-cash-app',
+        heading: 'What "real money" and "Cash App" mean here',
+        paragraphs: [
+          'Many players look for a fish table game online with real money cash-outs, often with Cash App in mind. Here is the honest version for 99Sweepstakes. The games are sweepstakes-style games for entertainment, and the house rules let you redeem eligible winnings within set limits. There is no guarantee of winning, and nothing on the site promises that you will come out ahead.',
+          'Cash App is a payment app, not a game. Our house rules do not list payout methods, so we do not promise Cash App or any other single method here. Before your first deposit, ask the team which options are available to you, and only use a method confirmed through the contact details on 99Sweepstakes.',
+          'There is also no separate "cash-out app" to download. If a website offers a fish table game with a Cash App download, it is not something 99Sweepstakes provides. Our [guide to getting Fire Kirin the official way](/guides/fire-kirin-official-download) explains how access really works and how to spot unofficial download pages.',
+        ],
+      },
+      {
+        id: 'before-you-ask',
+        heading: 'Before you ask for a cash-out',
+        paragraphs: [
+          'The system rules apply to every redemption request on every game. Check these first and most requests go through without back-and-forth:',
+        ],
+        list: {
+          items: [
+            'A minimum $10 deposit is required for each redemption request.',
+            'At least 20–25 minutes of gameplay is required before redemption.',
+            'Back-to-back redemptions are not allowed.',
+            'If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
+            'If an account is flagged as "at risk", an update is mandatory.',
+          ],
+        },
+        after: [
+          'The rules also note that a good activity record keeps processing smooth. In practice that means using a login only you use and keeping to the conditions above, such as never sending back-to-back requests.',
+        ],
+      },
+      {
+        id: 'how-much',
+        heading: 'How much you can cash out',
+        paragraphs: [
+          'The amount depends on which rule applies to your deposit, so confirm the rule with support before you pay. Our [Fire Kirin deposit guide](/guides/fire-kirin-how-to-add-money) shows how to ask, and the same approach works on every platform.',
+        ],
+        list: {
+          items: [
+            'After a first deposit (which gets a 100% bonus), you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours.',
+            '100-50 Rule: every deposit receives a 100% bonus and winnings are shared 50/50 between you and the game. The cash-out limit is $300/$150 within 24 hours. In the rules example, a $10 deposit becomes $20 to play with, and a $100 win pays you $50.',
+            'No Bonus Rule: no bonus is added, and you can cash out up to 3x your current deposit, so up to $30 on $10 or up to $60 on $20.',
+            'Under both rules, points over the maximum limit are wiped out and paid at 10%.',
+            'Free plays, jackpots and free spins won inside a game redeem at 10%, so $100 won with free play cashes out as $10, with no minimum withdrawal for those amounts.',
+            'Refer & Earn: the referral bonus is 10% redeemable.',
+          ],
+        },
+        after: [
+          'The rules add that your redemption limit rises as your level increases with continued play. For the numbers on one screen, keep our [redemption limits quick reference](/blog/how-cash-app-withdrawals-work) handy.',
+        ],
+      },
+      {
+        id: 'step-by-step',
+        heading: 'How to request a cash-out, step by step',
+        paragraphs: ['A typical request goes like this:'],
+        list: {
+          ordered: true,
+          items: [
+            'Check which rule your deposit was made under: the 100-50 Rule or the No Bonus Rule.',
+            'Make sure you have played for at least 20–25 minutes since that deposit, and that your last request was not the one just before this one.',
+            'Work out a realistic amount using the limits above, remembering the 24-hour windows.',
+            'Contact the 99Sweepstakes team through the Play Now form or WhatsApp contact on your game page, or email support@99sweepstakes.com. Say which game you played and how much you want to redeem.',
+            'Confirm the payout method the team offers you, and check the details before you reply.',
+          ],
+        },
+        after: [
+          'The rules say redemptions are processed instantly, and support is available 24/7 if something does not look right.',
+        ],
+      },
+      {
+        id: 'fish-tables-and-fire-kirin',
+        heading: 'Cashing out from Fire Kirin and other fish tables',
+        paragraphs: [
+          'Players often search for a Fire Kirin cash out as if each platform had its own system. On 99Sweepstakes it does not: [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars), [Juwa 2.0](/games/juwa2) and every other title on the [games list](/games) use the same house rules, so the steps above are the same wherever you play.',
+          'What does differ is how quickly a balance moves. In a fish game every shot uses credits whether it hits or misses, which our explainer on [how fish table games work](/guides/how-fish-table-games-work) covers in detail. Deciding on a cash-out target before you start makes it easier to stop at the right time.',
+        ],
+      },
+      {
+        id: 'if-it-waits',
+        heading: 'Why a request might have to wait',
+        paragraphs: [
+          'Most delays come straight from the system rules, so check these before you chase support:',
+        ],
+        list: {
+          items: [
+            'Your session was shorter than 20–25 minutes.',
+            'You asked again straight after your last redemption.',
+            'You already reached the maximum limit, so the next request opens after 24 hours.',
+            'There was no $10 deposit behind the request.',
+            'Your account was flagged and needs the mandatory update.',
+          ],
+        },
+        after: [
+          'If none of these fit, message support with your game name and the time of your request.',
+        ],
+      },
+      {
+        id: 'stay-safe',
+        heading: 'Keep your cash-out safe',
+        paragraphs: [
+          'Only the 99Sweepstakes team can process a cash-out on your account. Be wary of anyone in a comment, group or private message who offers to cash out for you, asks for your login, or says you must send a fee before you can redeem. Keep your login private, and if a payment instruction looks unusual, stop and contact support through the details on this site first.',
+        ],
+      },
+      {
+        id: 'related-reading',
+        heading: 'Related reading',
+        paragraphs: [
+          'New to the model? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background. To plan sessions around the 24-hour windows, see [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins), and if you invite friends, the [referral program tips](/blog/referral-program-tips-for-affiliates) cover Refer & Earn.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'Treat every game as entertainment, not a way to make money. 99Sweepstakes is for players aged 18 and over, and availability varies by state. Set a budget before you deposit, take breaks and use our [responsible gaming](/responsible-gaming) tools if play stops being fun.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'cash-app',
+        question: 'Can I cash out fish table games to Cash App?',
+        answer:
+          'Our house rules do not list payout methods, so we cannot promise Cash App. Ask the 99Sweepstakes team which payout options are available to you before you deposit, and only use a method confirmed through the contact details on this site.',
+      },
+      {
+        id: 'how-soon',
+        question: 'How soon after a deposit can I ask for a cash-out?',
+        answer:
+          'The rules require at least 20–25 minutes of gameplay before a redemption, and each redemption request needs a minimum $10 deposit behind it.',
+      },
+      {
+        id: 'smallest-amount',
+        question: 'What is the smallest amount I can cash out?',
+        answer:
+          'After a first deposit you can redeem from a minimum of $30 up to a maximum of $300 within 24 hours. Winnings from free plays, jackpots and free spins redeem at 10% with no minimum withdrawal.',
+      },
+      {
+        id: 'over-limit',
+        question: 'What happens to points over the cash-out limit?',
+        answer:
+          'Under both the 100-50 Rule and the No Bonus Rule, points over the maximum limit are wiped out and paid at 10%. Planning a realistic amount before you play helps you avoid this.',
+      },
+      {
+        id: 'second-request',
+        question: 'Can I send two cash-out requests in a row?',
+        answer:
+          'No. Back-to-back redemptions are not allowed, and once you reach the maximum redemption limit your next redemption is allowed after 24 hours.',
+      },
+      {
+        id: 'fire-kirin-different',
+        question: 'Are Fire Kirin cash-out rules different from other games?',
+        answer:
+          'No. Fire Kirin follows the same published house rules as every game on 99Sweepstakes, so the conditions and limits are the same whichever platform you play.',
+      },
+    ],
+    relatedGuides: [
+      'fire-kirin-how-to-add-money',
+      'how-fish-table-games-work',
+      'fire-kirin-official-download',
+      'what-is-a-sweepstakes-casino',
+    ],
+    relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'how-cash-app-withdrawals-work',
+      'top-5-strategies-for-maximizing-sweeps-coins',
+      'complete-guide-to-sweepstakes-casinos',
+    ],
+    ...feature('how-to-cash-out-sweepstakes-games'),
+    imageAlt:
+      'Pink and gold cartoon fish above gold dollar and star coins on a purple background, next to the 99Sweepstakes logo and the title How to Cash Out Sweepstakes Games',
   },
 ];
 

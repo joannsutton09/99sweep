@@ -53,7 +53,11 @@ const LAST_EDIT = '2026-11-10';
 type PostInput = Omit<
   BlogPost,
   'date' | 'readTime' | 'image' | 'ogImage' | 'datePublished' | 'dateModified' | 'author'
-> & { imageAlt: string };
+> & {
+  imageAlt: string;
+  /** ISO date of a later real edit (defaults to LAST_EDIT). datePublished never changes. */
+  dateModified?: string;
+};
 
 function post(input: PostInput): BlogPost {
   const img = featureImage(input.slug);
@@ -61,7 +65,7 @@ function post(input: PostInput): BlogPost {
     ...input,
     author: author.name,
     datePublished: WENT_LIVE,
-    dateModified: LAST_EDIT,
+    dateModified: input.dateModified ?? LAST_EDIT,
     date: formatDate(WENT_LIVE),
     readTime: `${input.readMinutes} Min Read`,
     image: img.hero,
@@ -139,6 +143,7 @@ export const featuredBlogPost: BlogPost = post({
   relatedGuides: [
     'what-is-a-sweepstakes-casino',
     'fire-kirin-how-to-add-money',
+    'how-to-cash-out-sweepstakes-games',
     'how-fish-table-games-work',
     'juwa-777-vs-juwa-2',
   ],
@@ -202,7 +207,12 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
-    relatedGuides: ['how-fish-table-games-work', 'fire-kirin-how-to-add-money', 'game-vault-999-guide'],
+    relatedGuides: [
+      'how-to-cash-out-sweepstakes-games',
+      'how-fish-table-games-work',
+      'fire-kirin-how-to-add-money',
+      'game-vault-999-guide',
+    ],
     relatedPosts: ['complete-guide-to-sweepstakes-casinos', 'how-cash-app-withdrawals-work'],
     relatedGames: ['royal-treasure', 'estar'],
   }),
@@ -249,51 +259,63 @@ export const blogPosts: BlogPost[] = [
   }),
   post({
     slug: 'how-cash-app-withdrawals-work',
-    title: 'How Redemptions Work at 99Sweepstakes',
-    seoTitle: 'How Redemptions Work: Limits and Rules',
+    title: 'Redemption Limits at 99Sweepstakes: Quick Reference',
+    seoTitle: 'Redemption Limits: Quick Reference',
     metaDescription:
-      'What the published rules say about redeeming: the $10 deposit requirement, $30–$300 limits, timing rules, the 3x No Bonus cap and free plays at 10%.',
-    category: 'GUIDE',
+      'The redemption limits from the house rules on one screen: $30–$300 after a first deposit, the $300/$150 cap, the 3x No Bonus cap and free plays at 10%.',
+    category: 'QUICK REFERENCE',
     categoryTint: 'purple',
     excerpt:
-      'What the published rules say about redeeming winnings: the $10 deposit requirement, the $30–$300 limits, timing rules and free plays at 10%.',
-    readMinutes: 4,
+      'The redemption numbers from the house rules on one screen: limits, caps, 24-hour windows and the 10% rates, for a quick check before you play.',
+    readMinutes: 2,
+    dateModified: '2026-12-11',
     imageAlt:
-      'Large gold coin with a star surrounded by smaller dollar coins on a purple background, with the title How Redemptions Work at 99Sweepstakes',
+      'Large gold star coin surrounded by smaller dollar and star coins on a purple background, with the title Redemption Limits at 99Sweepstakes',
     sections: [
       {
         paragraphs: [
-          'Redeeming winnings follows the same published [game rules](/rules) on every game. This post summarises the parts that matter most so you know the conditions before you play. If the rules page and this post ever differ, the rules page is the one to trust.',
+          'This page is a quick reference: the redemption numbers from the published [game rules](/rules), on one screen. For the full walkthrough, including what to check before you ask, how a request goes and which payout methods to confirm, read our guide on [how to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games).',
         ],
       },
       {
-        heading: 'Before you can redeem',
-        paragraphs: ['The system rules apply to every redemption request:'],
+        heading: 'Limits at a glance',
+        paragraphs: ['The same numbers apply to every game on 99Sweepstakes:'],
         list: {
           items: [
-            'A minimum $10 deposit is required for each redemption request.',
-            'At least 20–25 minutes of gameplay is required before redemption.',
-            'Back-to-back redemptions are not allowed.',
-            'If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
+            'After a first deposit: redeem from a minimum of $30 up to a maximum of $300 within 24 hours.',
+            '100-50 Rule: cash-out limit of $300/$150 within 24 hours.',
+            'No Bonus Rule: cash out up to 3x your current deposit ($10 → up to $30, $20 → up to $60).',
+            'Points over the maximum limit: wiped out and paid at 10%.',
+            'Free plays, jackpots and free spins: redeem at 10% ($100 → $10), with no minimum withdrawal.',
+            'Refer & Earn: the referral bonus is 10% redeemable.',
+            'Your redemption limit rises as your level increases.',
           ],
         },
       },
       {
-        heading: 'How much you can redeem',
-        paragraphs: [
-          'After a first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. Under the 100-50 Rule the rules list the cash-out limit as $300/$150 within 24 hours, and points over the maximum limit are paid at 10%. Under the No Bonus Rule you can cash out up to 3x your deposit, for example up to $30 on a $10 deposit.',
-          'Free plays, jackpots and free spins won inside a game redeem at 10%. For example, if you win $100 using free play, you can cash out $10.',
-        ],
+        heading: 'Conditions at a glance',
+        paragraphs: ['Every redemption request also has to meet the system rules:'],
+        list: {
+          items: [
+            'A minimum $10 deposit for each redemption request.',
+            'At least 20–25 minutes of gameplay before redemption.',
+            'No back-to-back redemptions.',
+            'After reaching the maximum redemption limit, the next redemption is allowed after 24 hours.',
+          ],
+        },
       },
       {
-        heading: 'Which payout method?',
+        heading: 'Before you rely on these numbers',
         paragraphs: [
-          'The rules do not list payout methods, so ask support which options are available to you. Use the Play Now form on a game page or email support@99sweepstakes.com, and support is available 24/7. Only follow payment instructions you can trace back to 99Sweepstakes.',
-          'A deposit comes first: [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) shows how deposits work on one platform, and our [start-to-finish walkthrough](/blog/complete-guide-to-sweepstakes-casinos) covers the whole path for new players.',
+          'If this page and the rules page ever differ, the rules page is the one to trust. Questions about payout methods are answered in the [cash-out guide](/guides/how-to-cash-out-sweepstakes-games): the rules do not list methods, so confirm the options with support first. A deposit comes before any redemption, and [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) shows how that works on one platform.',
         ],
       },
     ],
-    relatedGuides: ['fire-kirin-how-to-add-money', 'what-is-a-sweepstakes-casino'],
+    relatedGuides: [
+      'how-to-cash-out-sweepstakes-games',
+      'fire-kirin-how-to-add-money',
+      'what-is-a-sweepstakes-casino',
+    ],
     relatedPosts: [
       'complete-guide-to-sweepstakes-casinos',
       'top-5-strategies-for-maximizing-sweeps-coins',

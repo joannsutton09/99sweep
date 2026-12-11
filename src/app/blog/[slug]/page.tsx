@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           >
             Related guides &amp; posts
           </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 grid items-start gap-3 sm:grid-cols-2">
             {relatedGuides.map((g) => (
               <li key={g.slug}>
                 <Link

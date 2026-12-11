@@ -41,8 +41,8 @@ export const IMAGES = [
   ],
   [
     'how-cash-app-withdrawals-work',
-    'BLOG · GUIDE',
-    'How Redemptions Work at 99sweepstakes',
+    'BLOG · QUICK REFERENCE',
+    'Redemption Limits at 99sweepstakes',
     'coins',
   ],
   [
@@ -93,6 +93,12 @@ export const IMAGES = [
     'Fire Kirin APK: The Official Way',
     'single',
     ['fire-kirin'],
+  ],
+  [
+    'how-to-cash-out-sweepstakes-games',
+    'GUIDE · CASHING OUT',
+    'How to Cash Out Sweepstakes Games',
+    'fishcoins',
   ],
   // Game pages (Open Graph card for /games/<slug>; the page hero keeps the plain official logo).
   ['game-milky-way', 'GAME · LOGIN & ACCESS', 'Milky Way 777 on 99sweepstakes', 'single', ['milky-way']],

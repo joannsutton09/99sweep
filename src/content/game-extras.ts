@@ -600,7 +600,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Deposits, bonus and redemptions',
         paragraphs: [
           'Ultra Thunder uses the same house rules as every game on 99Sweepstakes: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, at least 20-25 minutes of gameplay before a redemption, and no back-to-back redemptions. The full details, including cash-out limits, are on the [game rules page](/rules).',
-          'For a plain explanation of how cash-outs reach you, see [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work). Ultra Thunder is for players aged 18 and over, availability varies by state, and our [responsible gaming](/responsible-gaming) page lists tools for keeping play in check.',
+          'For a plain explanation of how a cash-out request works, see [our guide to cashing out](/guides/how-to-cash-out-sweepstakes-games). Ultra Thunder is for players aged 18 and over, availability varies by state, and our [responsible gaming](/responsible-gaming) page lists tools for keeping play in check.',
         ],
       },
       {
@@ -706,7 +706,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Deposits, bonus and redemptions',
         paragraphs: [
           'Game Vault has no separate rule set on 99Sweepstakes. Your first deposit gets a 100% bonus, you then play under the 100-50 Rule or the No Bonus Rule, each redemption needs at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. Cash-out limits and examples are on our [house rules page](/rules).',
-          'To see how a redemption reaches you, read [how Cash App withdrawals work](/blog/how-cash-app-withdrawals-work). Game Vault is for players aged 18 and over, availability varies by state, and the [responsible gaming](/responsible-gaming) page has tools for setting limits before you play.',
+          'To see how a redemption request goes, step by step, read [how cashing out works](/guides/how-to-cash-out-sweepstakes-games). Game Vault is for players aged 18 and over, availability varies by state, and the [responsible gaming](/responsible-gaming) page has tools for setting limits before you play.',
         ],
       },
       {

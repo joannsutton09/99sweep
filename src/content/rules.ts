@@ -97,7 +97,7 @@ export const rulesSummary: string[] = [
  */
 export const rulesInPractice: string[] = [
   'Making a first deposit? [How to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) walks through getting your account, the $10 minimum and the first-deposit bonus.',
-  'Ready to redeem? [How redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work) summarises the system rules and redemption limits above, and [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins) shows how to plan around them.',
+  'Ready to redeem? [How to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games) walks through a cash-out request step by step using the rules above, [the redemption limits quick reference](/blog/how-cash-app-withdrawals-work) puts the numbers on one screen, and [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins) shows how to plan around them.',
   'Choosing between Juwa and Juwa 2.0? [Our Juwa comparison](/guides/juwa-777-vs-juwa-2) shows what is identical on 99Sweepstakes, including these rules.',
   'Planning a first Game Vault session? [The Game Vault 999 guide](/guides/game-vault-999-guide) explains which house rules apply.',
   'Inviting friends? [Referral program tips](/blog/referral-program-tips-for-affiliates) covers Refer & Earn and where the affiliate program details live.',
