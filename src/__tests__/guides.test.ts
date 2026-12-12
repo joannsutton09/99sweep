@@ -176,6 +176,68 @@ describe('Guides content', () => {
       .flatMap(([, v]) => (v.faqs ?? []).map((f) => f.question));
     df.faqs!.forEach((f) => expect(otherFaqs).not.toContain(f.question));
   });
+  it('gives Estar dated unique copy built around the Estar 777 login', () => {
+    const words = (x: (typeof gameExtras)[string]) =>
+      [
+        x.intro,
+        ...(x.steps ?? []).flatMap((s) => [s.title, s.text]),
+        ...(x.sections ?? []).flatMap((s) => [s.heading, ...s.paragraphs]),
+      ]
+        .join(' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    const es = gameExtras.estar;
+    expect(words(es)).toBeGreaterThanOrEqual(850);
+    expect(words(es)).toBeLessThanOrEqual(950);
+    expect(es.dateModified).toBe('2026-12-12');
+    expect(es.faqs && es.faqs.length).toBe(5);
+    expect(es.ogImage).toBe('/images/feature/game-estar-og.jpg');
+    expect(es.sections!.length).toBeGreaterThanOrEqual(6);
+    expect(es.sections!.length).toBeLessThanOrEqual(8);
+    const game = gamesCatalogue.find((g) => g.slug === 'estar')!;
+    expect(game.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(game.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(game.metaDescription.length).toBeLessThanOrEqual(160);
+    const blob = JSON.stringify(es);
+    expect(blob).toContain('Estar 777');
+    expect(blob).toContain('Estar online');
+    expect(blob).toContain('formerly known as E-Game');
+    const secs = JSON.stringify(es.sections);
+    for (const href of [
+      '/guides/ultra-panda-now-ultra-thunder',
+      '/guides/how-fish-table-games-work',
+      '/guides/how-to-cash-out-sweepstakes-games',
+      '/guides/what-is-a-sweepstakes-casino',
+      '/rules',
+      '/responsible-gaming',
+      '/blog/how-cash-app-withdrawals-work',
+      '/blog/top-5-strategies-for-maximizing-sweeps-coins',
+      '/games/royal-treasure',
+      '/games/dragon-fury',
+      '/games/ultra-thunder',
+      '/games',
+    ]) {
+      expect(secs, href).toContain(`(${href})`);
+    }
+    expect(secs.match(/\(\/rules\)/g)!.length).toBeGreaterThanOrEqual(2);
+    expect(es.faqs!.some((f) => /estar 777 login/i.test(f.question))).toBe(true);
+    // No volumes (no keyword export for this game), no invented numbers or off-site addresses.
+    expect(blob).not.toMatch(
+      /\(\/games\/e-?game\)|\(\/games\/ultra-panda\)|https?:|www\./i,
+    );
+    expect(blob).not.toMatch(
+      /panda master|panda-master|\.com\/|\.club|mobi|xyz|13 games|sweeps coins|gold coins|no.deposit|backend|admin|agent|near me|you will win|earn \$|rtp of|payout rate|\d+% payout|searches|monthly|river sweeps|fire kirin 2/i,
+    );
+    (es.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
+    const otherFaqs = [
+      ...Object.entries(gameExtras)
+        .filter(([k]) => k !== 'estar')
+        .flatMap(([, v]) => (v.faqs ?? []).map((f) => f.question)),
+      ...gameFaqs('Estar').map((f) => f.question),
+    ];
+    es.faqs!.forEach((f) => expect(otherFaqs).not.toContain(f.question));
+  });
   it('gives Royal Treasure dated unique copy built around the Royal Treasure 777 login', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [

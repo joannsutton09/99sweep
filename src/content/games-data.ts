@@ -260,14 +260,14 @@ export const gamesCatalogue: GameDetailItem[] = [
     formerly: 'E-Game',
     logoFile: 'estar',
     primaryKeyword: 'estar 777',
-    secondaryKeywords: [],
-    seoTitle: 'E-Game (Estar 777) – Play Online | 99Sweepstakes',
+    secondaryKeywords: ['estar 777 login', 'estar online', 'estar login', 'e-game', 'egame'],
+    seoTitle: 'Estar 777 Login – Play Estar Online | 99Sweepstakes',
     metaDescription:
-      'Estar 777, formerly EGame: sweepstakes slots and fish games with a sleek gold-and-black style. Play on 99Sweepstakes. 100% first deposit bonus.',
+      'Estar 777, formerly E-Game: get your Estar login from our team and play Estar online slots and fish games, with a 100% bonus on your first deposit.',
     description: 'Play Estar on 99Sweepstakes: a sweepstakes lineup of slots and fish games.',
     intro:
       'Estar 777 is the new name of the game formerly called E-Game (also called EGame), a sweepstakes lineup of slots and fish games with a sleek gold-and-black style. Play Estar online through 99Sweepstakes: get your login from our team, deposit from $10 and follow one simple set of house rules.',
-    aboutHeading: 'Estar sweepstakes slots and fish games',
+    aboutHeading: 'How the Estar 777 login works',
     about:
       'Estar offers a sweepstakes lineup of slots and fish games with a sleek gold-and-black style.',
   }),

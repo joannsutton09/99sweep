@@ -109,6 +109,7 @@ export const IMAGES = [
   ['game-game-vault', 'GAME · LOGIN & ACCESS', 'Game Vault 999 Login and Online Play', 'single', ['game-vault']],
   ['game-dragon-fury', 'GAME · LOGIN & ACCESS', 'VBlink 777 Login, Now Dragon Fury', 'single', ['dragon-fury']],
   ['game-royal-treasure', 'GAME · LOGIN & ACCESS', 'Royal Treasure 777 Login and Online Play', 'single', ['royal-treasure']],
+  ['game-estar', 'GAME · LOGIN & ACCESS', 'Estar 777 Login and Online Play', 'single', ['estar']],
 ];
 
 /** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */

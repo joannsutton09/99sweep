@@ -974,4 +974,121 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
     guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
   },
+  estar: {
+    dateModified: '2026-12-12',
+    ogImage: '/images/feature/game-estar-og.jpg',
+    ogImageAlt:
+      'Official Estar game logo, still shown with the E-Game artwork, in a white card with a gold border on a purple background with coin icons, and the title Estar 777 Login and Online Play on 99sweepstakes',
+    intro:
+      'Estar 777 on 99Sweepstakes is the gold-and-black sweepstakes lobby that many players first met as E-Game, or EGame. Only the name moved on: the slots and fish games are still the heart of it. To play Estar online, ask our team for an Estar login, add from $10 and play under the same published house rules that cover every game on the site.',
+    steps: [
+      {
+        title: 'Ask for your Estar login',
+        text: 'Tap Play Now on this page or leave your WhatsApp number. If you know the game as E-Game or EGame, say so; it is the same lobby.',
+      },
+      {
+        title: 'Receive your account details',
+        text: 'A member of the 99Sweepstakes team creates your Estar account and sends your login together with the current way to open the game.',
+      },
+      {
+        title: 'Add from $10 and play',
+        text: 'Your first deposit gets a 100% bonus. Check with support whether the 100-50 Rule or the No Bonus Rule applies to you before you top up.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'E-Game is now Estar 777',
+        paragraphs: [
+          'Estar is the current name of the game formerly known as E-Game, a name you will also see written as EGame. On this site the game is listed as Estar, and the former name appears once so returning players can find it. The logo artwork on this page still shows the E-Game design, and the old E-Game and EGame page addresses here now redirect to this page.',
+          'Estar is one of several games on 99Sweepstakes that changed names. To see what a rename means for your account and your bookmarks, read [how a game rename works, using Ultra Panda as the example](/guides/ultra-panda-now-ultra-thunder).',
+        ],
+      },
+      {
+        heading: 'How the Estar login works',
+        paragraphs: [
+          'You cannot create an Estar account on your own through a public sign-up page. Instead, you request access with Play Now or your WhatsApp number, our team sets up the account, and you get your login details along with instructions for opening the game. Support runs 24/7, and support@99sweepstakes.com is there if you prefer email.',
+          'A single Estar login covers the whole lobby, slots and fish games alike. If you would like an account on another platform as well, the same team can arrange it.',
+        ],
+      },
+      {
+        heading: 'Estar online: slots and fish games in gold and black',
+        paragraphs: [
+          'The look is sleek gold on black, and the lobby offers two ways to play. Slots are simple: choose your stake, spin and wait for the reels to stop. Fish games ask more of you, because you aim at moving targets and each shot spends credits whether it hits or misses. That is why a fish session can use up a balance quicker than a slot session.',
+          'If you have not tried a fish shooter yet, [this walkthrough of fish table basics](/guides/how-fish-table-games-work) explains bullets, aiming and fish values before you play your first Estar round.',
+        ],
+      },
+      {
+        heading: 'Trouble signing in to Estar',
+        paragraphs: [
+          'When your Estar login stops working, reach support through the form on this page or by email. Tell them you play Estar, or E-Game if that is the name on your notes, and describe what the screen shows. Only the team that created your account can check it or send new details, so do not try a login from anywhere else.',
+          'It also helps to keep the account to yourself. Our [house rules for accounts and redemptions](/rules) explain that an account flagged as "at risk" must be updated and that a good activity record keeps processing smooth.',
+        ],
+      },
+      {
+        heading: 'Copycat Estar and E-Game pages',
+        paragraphs: [
+          'Searching for Estar 777 or the old E-Game name turns up sites, files and social profiles that are not connected to 99Sweepstakes. None of them can set up an Estar account on this site, and we cannot vouch for anything they ask you to install or pay.',
+          'Stick to the contact routes shown on this page: the Play Now form, WhatsApp and the support email. If a stranger sends you an Estar link or payment request, ask support about it before you open it.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonus and cashing out',
+        paragraphs: [
+          'Estar uses the same house rules as every other game here. Your first deposit gets a 100% bonus; after that you play under the 100-50 Rule or the No Bonus Rule, which lets you cash out up to 3x your deposit. Free plays, jackpots and free spins won in the game redeem at 10%. A redemption needs at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. Every limit is written out with examples in [the full rules](/rules).',
+          'For the request itself, [our step-by-step cash-out guide](/guides/how-to-cash-out-sweepstakes-games) walks through it in order, [the redemption limits quick reference](/blog/how-cash-app-withdrawals-work) keeps the numbers on one screen, and [these five balance habits](/blog/top-5-strategies-for-maximizing-sweeps-coins) help you plan a session around them.',
+        ],
+      },
+      {
+        heading: 'Keep Estar fun',
+        paragraphs: [
+          'Estar is a form of entertainment, not a source of income. Play is for adults aged 18 and over, and availability varies by state. Set your budget before you deposit, take regular breaks and use our [responsible gaming tools](/responsible-gaming) if you want help with limits. When it stops feeling like fun, take a step back.',
+        ],
+      },
+      {
+        heading: 'More renamed games and other lobbies',
+        paragraphs: [
+          'Estar is not the only new name in the catalogue: [Royal Treasure](/games/royal-treasure) was formerly Golden Treasure, [Dragon Fury](/games/dragon-fury) was formerly V-Blink and [Ultra Thunder](/games/ultra-thunder) was formerly Ultra Panda. If you prefer a lobby that kept its name, [Fire Kirin](/games/fire-kirin) and [Game Vault](/games/game-vault) are set up by the same team.',
+          'First time on a site like this? [Our sweepstakes casino explainer](/guides/what-is-a-sweepstakes-casino) covers how the model works, or you can [see the full list of games](/games).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'es-login',
+        question: 'How do I get an Estar 777 login?',
+        answer:
+          'Tap Play Now on this page or leave your WhatsApp number. Our team creates your Estar account and sends your login with the current way to open the game. You can also email support@99sweepstakes.com; support is available 24/7.',
+      },
+      {
+        id: 'es-same-game',
+        question: 'Is Estar the same game as E-Game or EGame?',
+        answer:
+          'Yes. Estar is the new name of the game formerly known as E-Game, also written EGame. Its slots and fish games are still here, and the old E-Game and EGame page addresses on this site redirect to this page.',
+      },
+      {
+        id: 'es-where-login',
+        question: 'Can I use an Estar login page from another website?',
+        answer:
+          'No. Use only the login our team sends you through the Play Now form, WhatsApp or the support email. Other sites using the Estar or E-Game name cannot create or check an account on 99Sweepstakes.',
+      },
+      {
+        id: 'es-games',
+        question: 'What can I play on Estar online?',
+        answer:
+          'Estar has slots and fish games with a sleek gold-and-black style. In fish games every shot uses credits, so read how fish table games work before you try one.',
+      },
+      {
+        id: 'es-cash-out',
+        question: 'What do I need before I cash out on Estar?',
+        answer:
+          'Each redemption request needs a minimum $10 deposit and at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. Your limit depends on the bonus rule you play under; the rules page lists every limit.',
+      },
+    ],
+    guides: [
+      'ultra-panda-now-ultra-thunder',
+      'how-fish-table-games-work',
+      'how-to-cash-out-sweepstakes-games',
+      'what-is-a-sweepstakes-casino',
+    ],
+  },
 };
