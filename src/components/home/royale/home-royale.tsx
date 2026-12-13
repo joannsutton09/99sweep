@@ -221,7 +221,7 @@ export function HomeRoyale() {
               Read the bonus rules →
             </Link>
           </div>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid items-start gap-4 md:grid-cols-3">
             {bonuses.map(({ icon: Icon, tag, title, text }) => (
               <li
                 key={title}
@@ -253,7 +253,7 @@ export function HomeRoyale() {
               Start on 99Sweepstakes in three steps
             </h2>
           </div>
-          <ol className="grid gap-4 md:grid-cols-3">
+          <ol className="grid items-start gap-4 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title} className="royale-card relative rounded-2xl p-6">
                 <span className="royale-text-gradient font-['Outfit'] text-5xl font-black">
@@ -283,7 +283,7 @@ export function HomeRoyale() {
             Sweepstakes game guides
           </h2>
         </div>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((g) => (
             <li key={g.slug} className="royale-card rounded-2xl p-5">
               <Link href={`${GUIDES_PATH}/${g.slug}`} className="block">

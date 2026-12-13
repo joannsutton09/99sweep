@@ -11,6 +11,7 @@ import { gameExtras } from '@/content/game-extras';
 import { templateGameGuides } from '@/content/game-page';
 import { rulesInPractice } from '@/content/rules';
 import { aboutOffers } from '@/content/about';
+import { allSitemapEntries, SITE_URL } from '@/lib/sitemap-data';
 
 const MIN_GUIDE_INBOUND = 4;
 const MIN_POST_INBOUND = 2;
@@ -86,12 +87,76 @@ describe('internal links to guides and posts', () => {
       if (href.startsWith('/guides/')) expect(getGuideBySlug(href.slice(8)), href).toBeDefined();
       else if (href.startsWith('/blog/'))
         expect(getBlogPostBySlug(href.slice(6)), href).toBeDefined();
-      else expect(href).toBe('/guides');
+      else expect(['/guides', '/free-spin', '/affiliates'], href).toContain(href);
     }
     expect(new Set(rulesLinks).size).toBe(rulesLinks.length);
     expect(aboutOffers.map((o) => o.href)).toEqual(expect.arrayContaining(['/guides', '/blog']));
     expect(rulesInPractice.join(' ')).not.toMatch(
       /ultra-panda\b(?!-now)|panda master|13 games|sweeps coins|gold coins/i,
+    );
+  });
+
+  // 2026-12-13 sitewide QA: every inline link in content data must point at a final 200 URL
+  // (no redirect sources, retired slugs or unknown paths), and the newest pages need
+  // in-body links from several other pages, not only cards and strips.
+  const indexable = allSitemapEntries().map((e) => e.url.replace(SITE_URL, '') || '/');
+  const liveNoindex = [
+    '/responsible-gaming',
+    '/terms',
+    '/privacy',
+    '/sweepstakes-rules',
+    '/game-fairness',
+    '/rng-certification',
+  ];
+  const bodySources: Record<string, string> = {
+    ...Object.fromEntries(guides.map((g) => [`/guides/${g.slug}`, JSON.stringify(g.sections)])),
+    ...Object.fromEntries(
+      indexableBlogPosts.map((p) => [`/blog/${p.slug}`, JSON.stringify(p.sections)]),
+    ),
+    ...Object.fromEntries(
+      Object.entries(gameExtras).map(([s, x]) => [`/games/${s}`, JSON.stringify(x.sections)]),
+    ),
+    '/rules': rulesInPractice.join(' '),
+  };
+  const bodyInbound = (path: string) =>
+    Object.entries(bodySources)
+      .filter(([src, text]) => src !== path && linksIn(text).includes(path))
+      .map(([src]) => src);
+
+  it('inline content links only point at final live URLs (no redirects or unknown paths)', () => {
+    for (const [src, text] of Object.entries(bodySources)) {
+      for (const href of linksIn(text)) {
+        const path = href.split('#')[0];
+        expect(indexable.includes(path) || liveNoindex.includes(path), `${src} -> ${href}`).toBe(
+          true,
+        );
+        expect(path, `${src} -> ${href}`).not.toMatch(
+          /\/$|\/games\/(ultra-panda|panda-master|e-game|egame|golden-treasure|v-blink|vblink)$/,
+        );
+      }
+    }
+  });
+
+  it('newest pages have in-body links from at least 4 other pages', () => {
+    for (const path of [
+      '/guides/how-to-cash-out-sweepstakes-games',
+      '/guides/fire-kirin-official-download',
+      '/games/estar',
+      '/games/royal-treasure',
+    ]) {
+      expect(
+        bodyInbound(path).length,
+        `${path}: ${bodyInbound(path).join(', ')}`,
+      ).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it('/free-spin and /affiliates are linked in body copy, not only from nav, footer and /about', () => {
+    expect(bodyInbound('/free-spin')).toEqual(
+      expect.arrayContaining(['/rules', '/guides/how-to-cash-out-sweepstakes-games']),
+    );
+    expect(bodyInbound('/affiliates')).toEqual(
+      expect.arrayContaining(['/rules', '/blog/referral-program-tips-for-affiliates']),
     );
   });
 });

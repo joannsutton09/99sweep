@@ -28,7 +28,7 @@ export const Accordion: React.FC<AccordionProps> = ({
   };
 
   const containerClasses =
-    layout === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'flex flex-col gap-3';
+    layout === 'grid' ? 'grid grid-cols-1 items-start md:grid-cols-2 gap-4' : 'flex flex-col gap-3';
 
   return (
     <div className={`${containerClasses} mx-auto w-full max-w-[1140px] ${className}`}>

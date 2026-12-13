@@ -165,12 +165,12 @@ export default function AuthorPage() {
 
         <section className="mt-10">
           <h2 className={H2}>Guides and posts by Olivia</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-4 grid items-start gap-3 sm:grid-cols-2">
             {articles.map((a) => (
               <li key={a.href}>
                 <Link
                   href={a.href}
-                  className="block h-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-4 transition-colors hover:border-[var(--accent)]"
+                  className="block rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-4 transition-colors hover:border-[var(--accent)]"
                 >
                   <span className="font-['Inter'] text-xs font-bold tracking-wide text-[var(--accent)] uppercase">
                     {a.kind}

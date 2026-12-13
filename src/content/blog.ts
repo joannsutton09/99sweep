@@ -239,7 +239,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Where to start with Fire Kirin',
         paragraphs: [
           'Everything about the platform is on the [Fire Kirin game page](/games/fire-kirin), where you can tap Play Now to get your login. If fish games are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
-          'When you are ready for your first deposit, [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) covers the $10 minimum, the first-deposit bonus and what to confirm with support.',
+          'When you are ready for your first deposit, [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) covers the $10 minimum, the first-deposit bonus and what to confirm with support. Looking for the app itself? [The Fire Kirin APK guide](/guides/fire-kirin-official-download) explains how to get it through our team and avoid unofficial download sites, and [our cash-out guide](/guides/how-to-cash-out-sweepstakes-games) covers redeeming when you are done.',
         ],
       },
       {

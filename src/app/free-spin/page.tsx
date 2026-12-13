@@ -64,7 +64,7 @@ export default function FreeSpinPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3">
           {freeSpinSteps.map((step) => (
             <StepCard
               key={step.number}
@@ -87,7 +87,7 @@ export default function FreeSpinPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3">
           {promotionsList.map((promo) => (
             <PromoCard
               key={promo.id}

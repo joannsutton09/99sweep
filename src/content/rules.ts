@@ -100,6 +100,7 @@ export const rulesInPractice: string[] = [
   'Ready to redeem? [How to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games) walks through a cash-out request step by step using the rules above, [the redemption limits quick reference](/blog/how-cash-app-withdrawals-work) puts the numbers on one screen, and [five habits for making your balance last](/blog/top-5-strategies-for-maximizing-sweeps-coins) shows how to plan around them.',
   'Choosing between Juwa and Juwa 2.0? [Our Juwa comparison](/guides/juwa-777-vs-juwa-2) shows what is identical on 99Sweepstakes, including these rules.',
   'Planning a first Game Vault session? [The Game Vault 999 guide](/guides/game-vault-999-guide) explains which house rules apply.',
-  'Inviting friends? [Referral program tips](/blog/referral-program-tips-for-affiliates) covers Refer & Earn and where the affiliate program details live.',
+  'Inviting friends? [Referral program tips](/blog/referral-program-tips-for-affiliates) covers Refer & Earn, and the [affiliate program page](/affiliates) has the partner details.',
+  'Want the bonus terms in one place? [Free spins and bonuses](/free-spin) lists the first-deposit bonus, the 10% rate on free plays, jackpots and free spins, and Refer & Earn.',
   'New to sweepstakes games? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino), or see [every player guide](/guides).',
 ];

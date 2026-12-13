@@ -140,8 +140,8 @@ export const guides: Guide[] = [
         id: 'on-99sweepstakes',
         heading: 'How it works on 99Sweepstakes',
         paragraphs: [
-          'On 99Sweepstakes you do not set up a fish game on your own. When you tap Play Now on a game page, or leave your WhatsApp number there, our team sets up your login for the game you chose. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
-          'Every game on the site follows the same published house rules: the 100-50 Rule or the No Bonus Rule, plus system rules such as at least 20–25 minutes of gameplay before a redemption and no back-to-back redemptions. Read the full [game rules](/rules) before you deposit so there are no surprises. If you want to see how a deposit works on one specific platform, the guide on [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) walks through it step by step.',
+          'On 99Sweepstakes you do not set up a fish game on your own. When you tap Play Now on a game page, or leave your WhatsApp number there, our team sets up your login for the game you chose. Fish games sit alongside slots on platforms such as [Fire Kirin](/games/fire-kirin), [Estar](/games/estar) and [Royal Treasure](/games/royal-treasure). The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
+          'Every game on the site follows the same published house rules: the 100-50 Rule or the No Bonus Rule, plus system rules such as at least 20–25 minutes of gameplay before a redemption and no back-to-back redemptions. Read the full [game rules](/rules) before you deposit so there are no surprises. If you want to see how a deposit works on one specific platform, the guide on [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money) walks through it step by step. When it is time to redeem, [our cash-out walkthrough](/guides/how-to-cash-out-sweepstakes-games) applies the same rules to a real request.',
           'New to the whole idea of sweepstakes games? Start with [what is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) to understand the model behind them.',
         ],
       },
@@ -275,8 +275,8 @@ export const guides: Guide[] = [
         id: 'on-99sweepstakes',
         heading: 'How 99Sweepstakes fits in',
         paragraphs: [
-          '99Sweepstakes lets you play popular sweepstakes games, including [Fire Kirin](/games/fire-kirin), [Juwa 2.0](/games/juwa2), [Orion Stars](/games/orion-stars), [Milky Way](/games/milky-way) and others listed on the [all games](/games) page. Our team sets up your login for the game you choose, the minimum deposit is $10, and the same house rules apply to every game.',
-          'Those house rules are published on the [game rules](/rules) page: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and system rules such as at least 20–25 minutes of gameplay before a redemption. Free plays, jackpots and free spins won inside a game redeem at 10%. Reading that page first is the single best thing you can do before your first deposit.',
+          '99Sweepstakes lets you play popular sweepstakes games, including [Fire Kirin](/games/fire-kirin), [Juwa 2.0](/games/juwa2), [Orion Stars](/games/orion-stars), [Milky Way](/games/milky-way), renamed titles such as [Estar](/games/estar) (formerly E-Game) and [Royal Treasure](/games/royal-treasure) (formerly Golden Treasure), and others listed on the [all games](/games) page. Our team sets up your login for the game you choose, the minimum deposit is $10, and the same house rules apply to every game.',
+          'Those house rules are published on the [game rules](/rules) page: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, and system rules such as at least 20–25 minutes of gameplay before a redemption. Free plays, jackpots and free spins won inside a game redeem at 10%. Reading that page first is the single best thing you can do before your first deposit, and [how to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games) shows how those rules play out when you redeem.',
           'If you play fish games, the guide to [how fish table games work](/guides/how-fish-table-games-work) explains the basics. Support is available through the Play Now form on any game page or at support@99sweepstakes.com. When you are ready to play, our [step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, the first deposit and redemption in order.',
         ],
       },
@@ -570,7 +570,7 @@ export const guides: Guide[] = [
         heading: 'Downloads, APKs and staying safe',
         paragraphs: [
           'Searches for "Juwa 777 download" and "Juwa APK" lead to a lot of unofficial pages. On 99Sweepstakes you do not need any of them: the team gives you your login and the current access instructions for the version you chose.',
-          'A few habits protect you: only follow instructions you received through the Play Now form, WhatsApp contact or support email listed on 99Sweepstakes; do not share your login with anyone; and if a payment instruction looks unusual, stop and contact support before you send anything.',
+          'A few habits protect you: only follow instructions you received through the Play Now form, WhatsApp contact or support email listed on 99Sweepstakes; do not share your login with anyone; and if a payment instruction looks unusual, stop and contact support before you send anything. The warning signs in our [Fire Kirin APK safety guide](/guides/fire-kirin-official-download) apply to Juwa download pages too.',
           'New to sweepstakes games in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the login, first deposit and redemption in order.',
         ],
       },
@@ -736,7 +736,7 @@ export const guides: Guide[] = [
         heading: 'Downloads, logins and staying safe',
         paragraphs: [
           'Searches for Game Vault 999 turn up a lot of unofficial download pages and people offering logins. On 99Sweepstakes you do not need any of them: the team gives you your login and the current access instructions.',
-          'Only follow instructions you received through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. Do not share your login with anyone, and if a payment instruction ever looks unusual, stop and contact support before you send anything.',
+          'Only follow instructions you received through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. Do not share your login with anyone, and if a payment instruction ever looks unusual, stop and contact support before you send anything. For a quick list of red flags on download sites, see [how to tell an official APK route from an unofficial one](/guides/fire-kirin-official-download).',
           'New to this kind of site in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the first login, deposit and redemption in order.',
         ],
       },
@@ -1090,7 +1090,7 @@ export const guides: Guide[] = [
         id: 'other-platforms',
         heading: 'Other platforms, same approach',
         paragraphs: [
-          'The same official-access habit works for every platform on the site. Our [Game Vault 999 guide](/guides/game-vault-999-guide) covers getting started there, and [Juwa 2.0](/games/juwa2) and [Orion Stars](/games/orion-stars) also offer fish games alongside slots. Every option is on the [full games list](/games), and if the whole model is new to you, [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background.',
+          'The same official-access habit works for every platform on the site. Our [Game Vault 999 guide](/guides/game-vault-999-guide) covers getting started there, and [Juwa 2.0](/games/juwa2), [Orion Stars](/games/orion-stars), [Estar](/games/estar) and [Royal Treasure](/games/royal-treasure) also offer fish games alongside slots. Ready to redeem on any of them? [Our cash-out guide](/guides/how-to-cash-out-sweepstakes-games) covers the steps. Every option is on the [full games list](/games), and if the whole model is new to you, [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains the background.',
         ],
       },
       {
@@ -1215,7 +1215,7 @@ export const guides: Guide[] = [
           ],
         },
         after: [
-          'The rules add that your redemption limit rises as your level increases with continued play. For the numbers on one screen, keep our [redemption limits quick reference](/blog/how-cash-app-withdrawals-work) handy.',
+          'The rules add that your redemption limit rises as your level increases with continued play. The [free spins and bonuses page](/free-spin) sums up the bonus and free-play terms, and for the numbers on one screen, keep our [redemption limits quick reference](/blog/how-cash-app-withdrawals-work) handy.',
         ],
       },
       {
@@ -1240,7 +1240,7 @@ export const guides: Guide[] = [
         id: 'fish-tables-and-fire-kirin',
         heading: 'Cashing out from Fire Kirin and other fish tables',
         paragraphs: [
-          'Players often search for a Fire Kirin cash out as if each platform had its own system. On 99Sweepstakes it does not: [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars), [Juwa 2.0](/games/juwa2) and every other title on the [games list](/games) use the same house rules, so the steps above are the same wherever you play.',
+          'Players often search for a Fire Kirin cash out as if each platform had its own system. On 99Sweepstakes it does not: [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars), [Juwa 2.0](/games/juwa2), [Estar](/games/estar), [Royal Treasure](/games/royal-treasure) and every other title on the [games list](/games) use the same house rules, so the steps above are the same wherever you play.',
           'What does differ is how quickly a balance moves. In a fish game every shot uses credits whether it hits or misses, which our explainer on [how fish table games work](/guides/how-fish-table-games-work) covers in detail. Deciding on a cash-out target before you start makes it easier to stop at the right time.',
         ],
       },

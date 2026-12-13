@@ -475,7 +475,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Downloads, APKs and unofficial sites',
         paragraphs: [
           'Searches for a Milky Way 777 APK or a Milky Way 777 download often turn up unofficial pages and files. None of them can give you an account on 99Sweepstakes, and we cannot vouch for what they ask you to install or where they tell you to send money.',
-          'One habit keeps you safe: only follow access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a link, or a payment instruction looks unusual, stop and contact support before you install or send anything.',
+          'One habit keeps you safe: only follow access or payment instructions that reach you through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. If a stranger sends you a link, or a payment instruction looks unusual, stop and contact support before you install or send anything. Our [Fire Kirin download safety guide](/guides/fire-kirin-official-download) shows the same warning signs for fish game APKs in general.',
         ],
       },
       {
@@ -642,7 +642,11 @@ export const gameExtras: Record<string, GameExtras> = {
           'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay; the full rules are on the game rules page.',
       },
     ],
-    guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'ultra-panda-now-ultra-thunder',
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
 
   'game-vault': {
@@ -860,7 +864,11 @@ export const gameExtras: Record<string, GameExtras> = {
           'The minimum deposit is $10, and your first deposit gets a 100% bonus. Ask support which bonus rule applies before you pay; the full rules are on the rules page.',
       },
     ],
-    guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'ultra-panda-now-ultra-thunder',
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
   'royal-treasure': {
     dateModified: '2026-12-10',
@@ -916,7 +924,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Old Golden Treasure links, files and lookalike pages',
         paragraphs: [
           'Search for the old name and you will find sites, app files and social accounts that have nothing to do with 99Sweepstakes. They cannot create a Royal Treasure account on this site, and we cannot vouch for what they ask you to install or where they ask you to send money.',
-          'The safe habit is simple: only follow access or payment instructions that come through the Play Now form, the WhatsApp contact or the support email listed on this page. If someone you do not know sends you a link, check with support before you open it.',
+          'The safe habit is simple: only follow access or payment instructions that come through the Play Now form, the WhatsApp contact or the support email listed on this page. If someone you do not know sends you a link, check with support before you open it. Our [guide to spotting unofficial APK sites](/guides/fire-kirin-official-download) lists the usual warning signs.',
         ],
       },
       {
@@ -972,7 +980,11 @@ export const gameExtras: Record<string, GameExtras> = {
           'The minimum deposit is $10, and your first deposit gets a 100% bonus. Ask support which bonus rule applies before you pay; the full rules are on the rules page.',
       },
     ],
-    guides: ['ultra-panda-now-ultra-thunder', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'ultra-panda-now-ultra-thunder',
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
   estar: {
     dateModified: '2026-12-12',
@@ -1028,7 +1040,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Copycat Estar and E-Game pages',
         paragraphs: [
           'Searching for Estar 777 or the old E-Game name turns up sites, files and social profiles that are not connected to 99Sweepstakes. None of them can set up an Estar account on this site, and we cannot vouch for anything they ask you to install or pay.',
-          'Stick to the contact routes shown on this page: the Play Now form, WhatsApp and the support email. If a stranger sends you an Estar link or payment request, ask support about it before you open it.',
+          'Stick to the contact routes shown on this page: the Play Now form, WhatsApp and the support email. If a stranger sends you an Estar link or payment request, ask support about it before you open it. The red flags in [our APK safety checklist](/guides/fire-kirin-official-download) apply here as well.',
         ],
       },
       {

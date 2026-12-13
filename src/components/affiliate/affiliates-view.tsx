@@ -79,7 +79,7 @@ export const AffiliatesView: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3">
           {affiliateSteps.map((step) => (
             <StepCard
               key={step.number}
@@ -102,7 +102,7 @@ export const AffiliatesView: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {affiliateBenefits.map((benefit) => (
             <GlassCard
               key={benefit.id}
@@ -168,7 +168,7 @@ export const AffiliatesView: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
           {publishedAffiliateFaqs().map((faq) => (
             <Accordion
               key={faq.id}

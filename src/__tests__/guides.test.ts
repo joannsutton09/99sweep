@@ -43,7 +43,7 @@ describe('Guides content', () => {
   it('only links to live internal pages and never to retired slugs', () => {
     const gameSlugs = gamesCatalogue.map((g) => g.slug);
     const guideSlugs = guides.map((g) => g.slug);
-    const fixed = ['/games', '/rules', '/responsible-gaming', '/guides'];
+    const fixed = ['/games', '/rules', '/responsible-gaming', '/guides', '/free-spin'];
     for (const g of guides) {
       const links = [...allText(g).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
       for (const l of links) {

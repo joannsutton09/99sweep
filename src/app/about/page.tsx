@@ -75,7 +75,7 @@ export default function AboutPage() {
         <h2 className="text-center font-['Outfit'] text-3xl font-black text-[var(--text-heading)] sm:text-4xl">
           What 99Sweepstakes Offers
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-2">
           {aboutOffers.map((offer) => (
             <GlassCard
               key={offer.title}
@@ -269,7 +269,7 @@ export default function AboutPage() {
             <p key={idx}>{p}</p>
           ))}
         </div>
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 items-start gap-6 md:grid-cols-3">
           {seoSectionContent.highlightCards.map((card) => (
             <GlassCard
               key={card.id}

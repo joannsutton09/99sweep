@@ -74,7 +74,7 @@ export default function ContactPage() {
           .
         </p>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid items-start gap-4 sm:grid-cols-2">
           {contacts.map((c) => (
             <li
               key={c.email}
