@@ -145,16 +145,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
           className="royale-card mt-6 rounded-2xl p-4 text-[15px] sm:p-5"
         >
           <p className="font-['Outfit'] font-bold text-white">In this guide</p>
-          <ol className="text-royale-muted mt-2 list-decimal space-y-1 pl-5">
+          <ol className="text-royale-muted mt-2 list-decimal pl-5">
             {guide.sections.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="hover:text-white">
+                <a href={`#${s.id}`} className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-white">
                   {s.heading}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#faq" className="hover:text-white">
+              <a href="#faq" className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-white">
                 FAQ
               </a>
             </li>

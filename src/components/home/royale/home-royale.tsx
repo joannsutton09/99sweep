@@ -253,7 +253,7 @@ export function HomeRoyale() {
             </div>
             <Link
               href="/rules"
-              className="text-royale-gold text-sm font-bold underline-offset-4 hover:underline"
+              className="text-royale-gold inline-flex min-h-[44px] items-center text-sm font-bold underline-offset-4 hover:underline"
             >
               Read the bonus rules →
             </Link>

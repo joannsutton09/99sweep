@@ -30,7 +30,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-transparent font-['Inter'] text-[15px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
+        className="min-h-[44px] w-full bg-transparent font-['Inter'] text-[15px] text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
         {...props}
       />
       {value && (

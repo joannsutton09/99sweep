@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-[44px] items-center font-['Inter'] text-[15px] text-[var(--text-body)] transition-colors hover:text-white"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center font-['Inter'] text-[15px] text-[var(--text-body)] transition-colors hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -125,7 +125,7 @@ export const Footer: React.FC = () => {
               <React.Fragment key={link.label}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>

@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <AuthorAvatar size={28} lazy={false} />
             <span>
               By{' '}
-              <Link href={AUTHOR_PATH} rel="author" className="font-semibold hover:underline">
+              <Link href={AUTHOR_PATH} rel="author" className="inline-flex min-h-[44px] items-center font-semibold hover:underline">
                 {post.author}
               </Link>
             </span>
@@ -283,7 +283,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-[var(--border)] pt-8 sm:flex-row">
           <Link
             href="/blog"
-            className="flex items-center gap-2 font-['Inter'] text-sm font-bold text-[var(--primary-text)] transition-colors hover:text-white"
+            className="flex min-h-[44px] items-center gap-2 font-['Inter'] text-sm font-bold text-[var(--primary-text)] transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to All Articles

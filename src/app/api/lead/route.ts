@@ -12,6 +12,67 @@ const leadSchema = z.object({
   game: z.enum(gameIds).optional(),
 });
 
+const WEBHOOK_TIMEOUT_MS = 8000;
+
+/** Referer path only (no query string), so the sheet shows which page the lead came from. */
+function refererPath(req: Request): string {
+  const ref = req.headers.get('referer');
+  if (!ref) return '';
+  try {
+    return new URL(ref).pathname;
+  } catch {
+    return '';
+  }
+}
+
+/** Last 2 digits only, so logs never hold the full number. */
+function maskPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  return `***${digits.slice(-2)} (${digits.length} digits)`;
+}
+
+/**
+ * Forwards the lead to the Google Apps Script web app that appends it to the leads sheet.
+ * Never throws: the visitor still gets success if the sheet is unreachable.
+ * Failures are logged without the phone number, the token or the webhook URL.
+ */
+async function forwardLead(
+  url: string,
+  token: string,
+  lead: { phone: string; game: string; page: string; ua: string },
+): Promise<boolean> {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      // Apps Script /exec answers with a 302 to script.googleusercontent.com; follow it.
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token, ...lead, source: 'website' }),
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+      cache: 'no-store',
+    });
+    const text = await res.text();
+    let data: { ok?: unknown; error?: unknown } | null = null;
+    try {
+      data = JSON.parse(text) as { ok?: unknown; error?: unknown };
+    } catch {
+      data = null;
+    }
+    if (!res.ok || !data || data.ok !== true) {
+      // Only a short known error code is logged (e.g. 'unauthorized'), never the raw body.
+      const code =
+        data && typeof data.error === 'string' ? data.error.slice(0, 40) : 'non_json_response';
+      console.error('[lead] webhook did not confirm save', { status: res.status, code });
+      return false;
+    }
+    return true;
+  } catch (err) {
+    const name = err instanceof Error ? err.name : 'Error';
+    console.error('[lead] webhook request failed', { reason: name });
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
   let body: unknown;
   try {
@@ -28,9 +89,28 @@ export async function POST(req: Request) {
     );
   }
 
-  // TODO(lead-destination): forward this lead to the real destination
-  // (Google Sheet, CRM or notification email). For now it is only logged server-side.
-  console.info('[lead]', JSON.stringify({ ...parsed.data, receivedAt: new Date().toISOString() }));
+  const url = process.env.LEADS_WEBHOOK_URL;
+  const token = process.env.LEADS_WEBHOOK_TOKEN;
+  let saved: boolean | null = null;
+  if (url && token) {
+    saved = await forwardLead(url, token, {
+      phone: parsed.data.whatsapp,
+      game: parsed.data.game ?? '',
+      page: refererPath(req),
+      ua: (req.headers.get('user-agent') ?? '').slice(0, 200),
+    });
+  }
+  // Without LEADS_WEBHOOK_URL / LEADS_WEBHOOK_TOKEN the lead is only logged server-side (saved=null).
+
+  console.info(
+    '[lead]',
+    JSON.stringify({
+      phone: maskPhone(parsed.data.whatsapp),
+      game: parsed.data.game ?? null,
+      saved,
+      receivedAt: new Date().toISOString(),
+    }),
+  );
 
   return NextResponse.json({ ok: true });
 }

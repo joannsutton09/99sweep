@@ -20,7 +20,7 @@ export const Logo: React.FC<LogoProps> = ({ size = 40, showWordmark = true, clas
   return (
     <Link
       href="/"
-      className={`inline-flex items-center transition-opacity duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] focus-visible:outline-none ${className}`}
+      className={`inline-flex min-h-[44px] min-w-[44px] items-center transition-opacity duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)] focus-visible:outline-none ${className}`}
       aria-label="99Sweepstakes home"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -55,7 +55,7 @@ export default function RulesPage() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="shrink-0 rounded-full border border-[var(--border-strong)] px-4 py-2 font-['Inter'] text-[14px] font-bold whitespace-nowrap text-[var(--text-heading)] hover:text-white"
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[var(--border-strong)] px-4 font-['Inter'] text-[14px] font-bold whitespace-nowrap text-[var(--text-heading)] hover:text-white"
             >
               {s.title}
             </a>
@@ -104,7 +104,7 @@ export default function RulesPage() {
               <li key={g.slug}>
                 <Link
                   href={`/games/${g.slug}`}
-                  className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border-strong)] px-4 font-['Inter'] text-[14px] font-bold text-[var(--text-heading)] hover:text-white"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--border-strong)] px-4 font-['Inter'] text-[14px] font-bold text-[var(--text-heading)] hover:text-white"
                 >
                   {g.title}
                 </Link>

@@ -47,7 +47,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     // Sizes: md / lg are 48px / 52px tall touch-friendly CTAs
     const sizeClasses = {
-      sm: 'text-[14px] px-5 min-h-[40px] gap-1.5',
+      sm: 'text-[14px] px-5 min-h-[44px] gap-1.5',
       md: 'text-[15px] px-7 min-h-[48px] gap-2',
       lg: 'text-[16px] px-9 min-h-[52px] gap-2.5',
     }[size];
