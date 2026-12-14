@@ -304,9 +304,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             isSolid
           >
             <div>
-              <h4 className="font-['Outfit'] text-xl font-bold text-white">
+              <h3 className="font-['Outfit'] text-xl font-bold text-white">
                 Get the Latest Sweepstakes News
-              </h4>
+              </h3>
               <p className="mt-1 font-['Inter'] text-sm text-[var(--text-body)] sm:text-base">
                 Subscribe to weekly promotion alerts, new game drops, and bonus codes.
               </p>
