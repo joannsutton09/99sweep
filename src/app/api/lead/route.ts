@@ -1,14 +1,17 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { homeGames } from '@/content/home-games';
+import { checkLead } from '@/lib/lead-validation';
 
 const gameIds = homeGames.map((g) => g.id) as [string, ...string[]];
 
+// Field shapes only; the real rules (country code, libphonenumber validity, fake
+// patterns, name/email/message) live in checkLead, shared with the form.
 const leadSchema = z.object({
-  whatsapp: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9 ()-]{7,20}$/, 'Please enter a valid WhatsApp number'),
+  name: z.string().optional(),
+  whatsapp: z.string().optional(),
+  email: z.string().optional(),
+  message: z.string().optional(),
   game: z.enum(gameIds).optional(),
 });
 
@@ -31,16 +34,22 @@ function maskPhone(phone: string): string {
   return `***${digits.slice(-2)} (${digits.length} digits)`;
 }
 
+type ForwardLead = {
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+  game: string;
+  page: string;
+  ua: string;
+};
+
 /**
  * Forwards the lead to the Google Apps Script web app that appends it to the leads sheet.
  * Never throws: the visitor still gets success if the sheet is unreachable.
  * Failures are logged without the phone number, the token or the webhook URL.
  */
-async function forwardLead(
-  url: string,
-  token: string,
-  lead: { phone: string; game: string; page: string; ua: string },
-): Promise<boolean> {
+async function forwardLead(url: string, token: string, lead: ForwardLead): Promise<boolean> {
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -83,18 +92,28 @@ export async function POST(req: Request) {
 
   const parsed = leadSchema.safeParse(body);
   if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: 'Invalid input' }, { status: 400 });
+  }
+
+  // Invalid leads are rejected here and never forwarded to the sheet.
+  const checked = checkLead(parsed.data);
+  if (!checked.ok) {
     return NextResponse.json(
-      { ok: false, error: parsed.error.issues[0]?.message ?? 'Invalid input' },
+      { ok: false, field: checked.field, error: checked.error },
       { status: 400 },
     );
   }
+  const lead = checked.data;
 
   const url = process.env.LEADS_WEBHOOK_URL;
   const token = process.env.LEADS_WEBHOOK_TOKEN;
   let saved: boolean | null = null;
   if (url && token) {
     saved = await forwardLead(url, token, {
-      phone: parsed.data.whatsapp,
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email,
+      message: lead.message,
       game: parsed.data.game ?? '',
       page: refererPath(req),
       ua: (req.headers.get('user-agent') ?? '').slice(0, 200),
@@ -105,7 +124,7 @@ export async function POST(req: Request) {
   console.info(
     '[lead]',
     JSON.stringify({
-      phone: maskPhone(parsed.data.whatsapp),
+      phone: maskPhone(lead.phone),
       game: parsed.data.game ?? null,
       saved,
       receivedAt: new Date().toISOString(),
