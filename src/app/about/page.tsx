@@ -316,7 +316,7 @@ export default function AboutPage() {
           title="Ready to Play?"
           subtitle="Create your account, get a 100% first deposit bonus and pick your game."
           buttonText="Create Free Account"
-          buttonHref="/signup"
+          buttonHref="/games"
         />
       </section>
     </div>

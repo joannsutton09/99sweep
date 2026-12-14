@@ -13,7 +13,7 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
   title = 'Ready to Play?',
   subtitle = 'Join 50,000+ active players winning daily jackpots. No downloads required.',
   buttonText = 'Create Free Account',
-  buttonHref = '/signup',
+  buttonHref = '/games',
   className = '',
 }) => {
   return (

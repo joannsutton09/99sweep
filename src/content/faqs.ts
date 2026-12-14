@@ -16,7 +16,7 @@ export const homeFaqs: FaqItem[] = [
     id: 'create-account',
     question: 'How do I create an account?',
     answer:
-      'Click "Join" or "Create Free Account", enter your email and details, and verify your email to get started.',
+      'You do not create the game account yourself. Open a game page, tap Play Now or leave your WhatsApp number there, and the 99Sweepstakes team sets up your login for the game you picked. If anything is unclear, you can also email support@99sweepstakes.com, and support is available 24/7.',
   },
   {
     id: 'available-games',

@@ -69,7 +69,7 @@ export function HomeView() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button
-                href="/signup"
+                href="/games"
                 variant="primary-gradient"
                 size="lg"
                 onClick={() =>

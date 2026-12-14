@@ -290,7 +290,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
 
           <div className="flex items-center gap-3">
-            <Button href="/signup" variant="primary-gradient" size="md">
+            <Button href="/games" variant="primary-gradient" size="md">
               Start Playing Free
             </Button>
           </div>
@@ -312,7 +312,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </p>
             </div>
             <div className="mt-4 shrink-0 sm:mt-0">
-              <Button href="/signup" variant="secondary-outline" size="sm">
+              <Button href="/games" variant="secondary-outline" size="sm">
                 Join Free
               </Button>
             </div>

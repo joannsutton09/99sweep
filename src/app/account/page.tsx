@@ -193,7 +193,7 @@ export default function AccountPage() {
                 <Button href="/login" variant="secondary-outline" size="md">
                   Sign In
                 </Button>
-                <Button href="/signup" variant="primary-gradient" size="md">
+                <Button href="/games" variant="primary-gradient" size="md">
                   Create Account
                 </Button>
               </>

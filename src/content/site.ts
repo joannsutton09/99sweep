@@ -183,5 +183,5 @@ export const ctaBannerContent = {
   title: 'Ready to Play?',
   subtitle: 'Create your account, get a 100% first deposit bonus and pick your game.',
   ctaText: 'Create Free Account',
-  ctaHref: '/signup',
+  ctaHref: '/games',
 };

@@ -125,7 +125,7 @@ export default function LoginPage() {
           <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
             Don&apos;t have an account?{' '}
             <Link
-              href="/signup"
+              href="/games"
               className="ml-1 font-bold text-[var(--primary-text)] hover:underline"
             >
               Sign Up
