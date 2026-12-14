@@ -3,27 +3,53 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Gift, Play, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Gift, Play, CheckCircle2, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { homeGames, gamePageHref, type HomeGame } from '@/content/home-games';
 import { GameTile } from './game-tile';
 import { track } from '@/lib/analytics';
 import { playWinChime } from '@/lib/win-chime';
 
 const GREETING = 'Tap Any Game to get free credits and start playing';
+/** Same rule as the /api/lead schema, so the visitor sees the error before submitting. */
+const WHATSAPP_RE = /^\+?[0-9 ()-]{7,20}$/;
+const WHATSAPP_ERROR = 'Please enter a valid WhatsApp number, e.g. +1 555 123 4567';
+
 export function LeadRow({
   game,
   location = 'Hero Chat',
+  inputId = 'lead-wa',
 }: {
   game: Pick<HomeGame, 'id' | 'name'>;
   location?: string;
+  inputId?: string;
 }) {
   const [whatsapp, setWhatsapp] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [started, setStarted] = useState(false);
+  const errId = `${inputId}-err`;
+  const trustId = `${inputId}-trust`;
+
+  function markStarted() {
+    if (started) return;
+    setStarted(true);
+    track('lead_form', { step: 'start', game: game.id, location });
+  }
+
+  function validate(value: string) {
+    return WHATSAPP_RE.test(value.trim()) ? '' : WHATSAPP_ERROR;
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const clientError = validate(whatsapp);
+    if (clientError) {
+      setError(clientError);
+      track('lead_form', { step: 'error', game: game.id, location, error: 'invalid_number' });
+      document.getElementById(inputId)?.focus();
+      return;
+    }
     setError('');
     setBusy(true);
     try {
@@ -35,9 +61,11 @@ export function LeadRow({
       const data = (await res.json()) as { ok: boolean; error?: string };
       if (!data.ok) throw new Error(data.error || 'Something went wrong');
       track('cta_click', { cta: 'Lead Submit', location });
+      track('lead_form', { step: 'submit', game: game.id, location });
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
+      track('lead_form', { step: 'error', game: game.id, location, error: 'server' });
     } finally {
       setBusy(false);
     }
@@ -57,42 +85,53 @@ export function LeadRow({
   return (
     <form
       onSubmit={submit}
-      aria-label="Claim your free play bonus"
+      noValidate
+      aria-label={`Get your ${game.name} login`}
       className="flex flex-col gap-1.5"
     >
-      <label htmlFor="lead-wa" className="sr-only">
-        WhatsApp number to claim your free play bonus
+      <label htmlFor={inputId} className="sr-only">
+        Your WhatsApp number, so our team can set up your {game.name} login
       </label>
       <div className="flex items-center gap-2">
-        <Gift className="text-royale-gold h-5 w-5 shrink-0" aria-hidden />
+        <Gift className="text-royale-gold hidden h-5 w-5 shrink-0 sm:block" aria-hidden />
         <input type="hidden" name="game" value={game.id} />
         <input
-          id="lead-wa"
+          id={inputId}
           name="whatsapp"
           required
           type="tel"
           inputMode="tel"
           autoComplete="tel"
           value={whatsapp}
-          onChange={(e) => setWhatsapp(e.target.value)}
+          onFocus={markStarted}
+          onChange={(e) => {
+            setWhatsapp(e.target.value);
+            markStarted();
+            if (error) setError(validate(e.target.value));
+          }}
+          onBlur={() => whatsapp.trim() && setError(validate(whatsapp))}
           placeholder="WhatsApp number"
           aria-invalid={!!error}
-          aria-describedby={error ? 'lead-err' : undefined}
-          className="royale-input flex-1"
+          aria-describedby={error ? `${errId} ${trustId}` : trustId}
+          className="royale-input min-h-[44px] flex-1"
         />
         <button
           type="submit"
           disabled={busy}
-          className="royale-btn-gold shrink-0 px-4 py-2 text-sm"
+          className="royale-btn-gold min-h-[44px] shrink-0 px-4 py-2 text-sm"
         >
-          {busy ? 'Sending…' : 'Claim'}
+          {busy ? 'Sending…' : 'Get Login'}
         </button>
       </div>
       {error && (
-        <p id="lead-err" role="alert" className="text-xs font-semibold text-[#ffd0d6]">
+        <p id={errId} role="alert" className="text-xs font-semibold text-[#ffd0d6]">
           {error}
         </p>
       )}
+      <p id={trustId} className="text-royale-muted flex items-start gap-1.5 text-xs leading-snug">
+        <ShieldCheck className="text-royale-gold mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
+        No sign-up or password needed. Our team messages you on WhatsApp to set up your login.
+      </p>
     </form>
   );
 }
@@ -213,7 +252,7 @@ export function ChatHero() {
               className="flex w-full min-w-0 flex-col items-center gap-1 rounded-xl p-1 sm:w-[92px]"
             >
               <GameTile
-              hero
+                hero
                 game={g}
                 sizes="(min-width: 640px) 92px, 80px"
                 priority={i < 5}

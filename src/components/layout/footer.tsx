@@ -60,7 +60,10 @@ export const Footer: React.FC = () => {
             <p className="max-w-sm font-['Inter'] text-[15px] leading-[24px] text-[var(--text-body)]">
               {footerContent.description}
             </p>
-            <nav aria-label="99Sweepstakes on social media" className="mt-1 flex items-center gap-2">
+            <nav
+              aria-label="99Sweepstakes on social media"
+              className="mt-1 flex items-center gap-2"
+            >
               {socialLinks.map((link) => (
                 <a
                   key={link.name}
@@ -68,7 +71,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener me"
                   aria-label={link.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-body)] transition-colors hover:border-[var(--accent)] hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-body)] transition-colors hover:border-[var(--accent)] hover:text-white"
                 >
                   {link.icon}
                 </a>
@@ -82,18 +85,18 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Columns 2-4: Games, Company, Legal */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-7">
             {footerContent.columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-4">
                 <span className="font-['Outfit'] text-[13px] font-extrabold tracking-widest text-[var(--accent)] uppercase">
                   {column.title}
                 </span>
-                <ul className="flex flex-col gap-2.5">
+                <ul className="flex flex-col">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="font-['Inter'] text-[15px] text-[var(--text-body)] transition-colors hover:text-white"
+                        className="inline-flex min-h-[44px] items-center font-['Inter'] text-[15px] text-[var(--text-body)] transition-colors hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -117,10 +120,13 @@ export const Footer: React.FC = () => {
           <p className="font-['Inter'] text-[13px] text-[var(--text-muted)]">
             {footerContent.bottomBar.copyright}
           </p>
-          <div className="flex flex-wrap items-center gap-4 text-[13px] text-[var(--text-body)]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0 text-[13px] text-[var(--text-body)]">
             {footerContent.bottomBar.links.map((link, idx) => (
               <React.Fragment key={link.label}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
+                >
                   {link.label}
                 </Link>
                 {idx < footerContent.bottomBar.links.length - 1 && (
@@ -132,7 +138,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenCookieSettings}
-              className="text-[var(--text-body)] underline transition-colors hover:text-white"
+              className="min-h-[44px] text-[var(--text-body)] underline transition-colors hover:text-white"
             >
               Cookie Settings
             </button>

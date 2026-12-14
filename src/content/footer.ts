@@ -32,15 +32,20 @@ export const footerContent = {
       ],
     },
     {
+      title: 'HELP & GUIDES',
+      links: [
+        { label: 'Guides', href: '/guides' },
+        { label: 'Blog', href: '/blog' },
+        { label: 'Free Spin', href: '/free-spin' },
+        { label: 'Contact', href: '/contact' },
+      ],
+    },
+    {
       title: 'COMPANY',
       links: [
         { label: 'About 99Sweepstakes', href: '/about' },
         { label: 'Our Author', href: '/author/olivia-jane-parker' },
-        { label: 'Free Spin', href: '/free-spin' },
         { label: 'Affiliate', href: '/affiliates' },
-        { label: 'Guides', href: '/guides' },
-        { label: 'Blog', href: '/blog' },
-        { label: 'Contact', href: '/contact' },
       ],
     },
     {

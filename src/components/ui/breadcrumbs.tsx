@@ -14,8 +14,8 @@ export interface BreadcrumbsProps {
 
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
   return (
-    <nav aria-label="Breadcrumb" className={`flex items-center py-4 ${className}`}>
-      <ol className="flex items-center gap-2 font-['Inter'] text-[14px]">
+    <nav aria-label="Breadcrumb" className={`flex items-center py-2 ${className}`}>
+      <ol className="flex flex-wrap items-center gap-x-2 font-['Inter'] text-[14px]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
@@ -30,7 +30,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
               ) : (
                 <Link
                   href={item.href}
-                  className="text-[var(--text-body)] transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center text-[var(--text-body)] transition-colors hover:text-white"
                 >
                   {item.label}
                 </Link>

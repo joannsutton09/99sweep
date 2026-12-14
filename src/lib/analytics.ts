@@ -23,6 +23,32 @@ export type AnalyticsEvent =
       };
     }
   | {
+      /** WhatsApp lead form on game pages: first interaction, client-side error, successful submit. */
+      name: 'lead_form';
+      properties: {
+        step: 'start' | 'submit' | 'error';
+        game?: string;
+        location: string;
+        error?: string;
+      };
+    }
+  | {
+      /** Taps on direct contact links (mailto:, wa.me, tel:). */
+      name: 'contact_click';
+      properties: {
+        channel: 'email' | 'whatsapp' | 'phone';
+        location: string;
+        targetUrl?: string;
+      };
+    }
+  | {
+      name: 'scroll_depth';
+      properties: {
+        percent: 25 | 50 | 75 | 90;
+        path: string;
+      };
+    }
+  | {
       name: 'search_query';
       properties: {
         query: string;
@@ -64,7 +90,10 @@ export function hasAnalyticsConsent(): boolean {
   if (typeof window === 'undefined') return false;
 
   try {
-    const rawConsent = localStorage.getItem('99s_cookie_consent');
+    // The consent banner stores its choice under '99_cookie_consent'; '99s_cookie_consent' is the
+    // legacy key, still honoured so older stored choices keep working.
+    const rawConsent =
+      localStorage.getItem('99_cookie_consent') ?? localStorage.getItem('99s_cookie_consent');
     if (!rawConsent) return false;
 
     const parsed = JSON.parse(rawConsent);
@@ -95,9 +124,8 @@ export function track<E extends AnalyticsEvent>(
 
     // Push to dataLayer if available
     const win = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
-    if (Array.isArray(win.dataLayer)) {
-      win.dataLayer.push(eventPayload);
-    }
+    if (!Array.isArray(win.dataLayer)) win.dataLayer = [];
+    win.dataLayer.push(eventPayload);
 
     // In development mode, log track event for easy verification
     if (process.env.NODE_ENV === 'development') {

@@ -2,22 +2,24 @@
 
 import React, { useState } from 'react';
 import { SearchInput } from '@/components/ui/search-input';
-import { GameCard, GameItem } from '@/components/game/game-card';
-import { PlayModal } from '@/components/game/play-modal';
+import { GameCard } from '@/components/game/game-card';
 import { searchGames } from '@/lib/games';
 
+/**
+ * Searchable game grid. Play Now goes straight to the game page, where the visitor taps Play Now
+ * or leaves a WhatsApp number and our team sets up the login (no demo modal in between).
+ */
 export const GamesCatalogueView: React.FC = () => {
   const [query, setQuery] = useState('');
-  const [selectedGame, setSelectedGame] = useState<GameItem | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   const games = searchGames(query);
 
   return (
     <>
-      <div className="glass-card mb-10 flex flex-col items-center justify-between gap-4 rounded-[24px] p-6 sm:flex-row">
+      <div className="glass-card mb-8 flex flex-col items-center justify-between gap-3 rounded-[24px] p-4 sm:mb-10 sm:flex-row sm:gap-4 sm:p-6">
         <p className="font-['Inter'] text-[15px] text-[var(--text-body)]" aria-live="polite">
-          {query ? `${games.length} matching games` : 'Pick a game to see its details and rules'}
+          {query
+            ? `${games.length} matching games`
+            : 'Pick a game: our team sets up your login on the game page'}
         </p>
         <div className="w-full sm:w-72">
           <SearchInput
@@ -32,16 +34,8 @@ export const GamesCatalogueView: React.FC = () => {
 
       {games.length > 0 ? (
         <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {games.map((game) => (
-            <GameCard
-              key={game.slug}
-              game={game}
-              variant="catalogue"
-              onPlay={(g) => {
-                setSelectedGame(g);
-                setIsModalOpen(true);
-              }}
-            />
+          {games.map((game, i) => (
+            <GameCard key={game.slug} game={game} variant="catalogue" priority={!query && i < 2} />
           ))}
         </div>
       ) : (
@@ -57,13 +51,6 @@ export const GamesCatalogueView: React.FC = () => {
           </button>
         </div>
       )}
-
-      <PlayModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        gameTitle={selectedGame?.title}
-        isLoggedIn={false}
-      />
     </>
   );
 };

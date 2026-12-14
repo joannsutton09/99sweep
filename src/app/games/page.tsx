@@ -38,17 +38,17 @@ export default function GamesCataloguePage() {
       <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.games])} />
 
       {/* Hero Section (Figma 34:1239 / 34:1240, 244h) */}
-      <section className="relative overflow-hidden pt-8 pb-10 text-center sm:pt-12 sm:pb-12">
-        <div className="relative mx-auto max-w-[1140px] px-6">
+      <section className="relative overflow-hidden pt-2 pb-6 text-center sm:pt-12 sm:pb-12">
+        <div className="relative mx-auto max-w-[1140px] px-5 sm:px-6">
           <div className="flex justify-center">
             <Pill tint="purple">Game Catalogue</Pill>
           </div>
 
-          <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
+          <h1 className="mt-3 font-['Outfit'] text-[36px] leading-[1.08] font-black tracking-tight text-[var(--text-strong)] sm:mt-4 sm:text-6xl lg:text-[64px]">
             All Sweepstakes Games
           </h1>
 
-          <p className="mx-auto mt-4 max-w-[640px] font-['Inter'] text-base text-[var(--text-body)] sm:text-lg">
+          <p className="mx-auto mt-3 max-w-[640px] font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)] sm:mt-4 sm:text-lg">
             Browse all sweepstakes games on 99Sweepstakes, from Fire Kirin play online and the Juwa
             login to Milky Way casino, Orion Stars, Cash Machine 777 and the Game Vault login. Every
             game shares one simple set of{' '}
@@ -61,7 +61,7 @@ export default function GamesCataloguePage() {
       </section>
 
       {/* Catalogue Controls & Grid Section (Figma 34:1245 & 34:1264) */}
-      <section className="mx-auto max-w-[1140px] px-6">
+      <section className="mx-auto max-w-[1140px] px-4 sm:px-6">
         <h2 className="sr-only">Game catalogue</h2>
         <GamesCatalogueView />
       </section>

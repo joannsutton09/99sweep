@@ -71,18 +71,23 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
 
         {/* Right: Auth Action Buttons */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Muted secondary on larger screens only; on phones the one header action is the CTA. */}
           <Link
             href={navAuthButtons.signIn.href}
-            className="flex min-h-[44px] items-center rounded-full px-4 py-2.5 font-['Inter'] text-[15px] font-semibold text-[var(--text-heading)] transition-colors hover:text-[var(--accent)]"
+            className="hidden min-h-[44px] items-center rounded-full px-3 py-2.5 font-['Inter'] text-[14px] font-medium text-[var(--text-body)] transition-colors hover:text-white sm:flex"
           >
             {navAuthButtons.signIn.label}
           </Link>
-          <Link
-            href={navAuthButtons.join.href}
-            className="royale-btn-gold hidden min-h-[44px] py-2 text-[15px] sm:inline-flex"
-          >
-            {navAuthButtons.join.label}
-          </Link>
+          {!isAuthVariant && (
+            <Link
+              href={navAuthButtons.join.href}
+              data-track-cta={navAuthButtons.join.label}
+              data-track-location="Header"
+              className="royale-btn-gold inline-flex min-h-[44px] px-4 py-2 text-[14px] whitespace-nowrap sm:px-5 sm:text-[15px]"
+            >
+              {navAuthButtons.join.label}
+            </Link>
+          )}
 
           {/* Mobile Menu Hamburger */}
           {!isAuthVariant && (
@@ -144,9 +149,18 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
                 <Link
                   href={navAuthButtons.join.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="royale-btn-gold w-full justify-center py-3 text-base"
+                  data-track-cta={navAuthButtons.join.label}
+                  data-track-location="Mobile Menu"
+                  className="royale-btn-gold min-h-[48px] w-full justify-center py-3 text-base"
                 >
                   {navAuthButtons.join.label}
+                </Link>
+                <Link
+                  href={navAuthButtons.signIn.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-[44px] items-center justify-center rounded-xl px-4 font-['Inter'] text-sm text-[var(--text-body)] hover:text-white sm:hidden"
+                >
+                  {navAuthButtons.signIn.label}
                 </Link>
               </div>
             </div>

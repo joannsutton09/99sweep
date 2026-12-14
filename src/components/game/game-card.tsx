@@ -22,6 +22,8 @@ export interface GameCardProps {
   variant?: GameCardVariant;
   className?: string;
   onPlay?: (game: GameItem) => void;
+  /** Load the logo eagerly with high priority (first cards in the first screen). */
+  priority?: boolean;
 }
 
 const logoOf = (game: GameItem) => game.logo || `/games/${game.slug}.webp`;
@@ -32,6 +34,7 @@ export const GameCard: React.FC<GameCardProps> = ({
   variant = 'catalogue',
   className = '',
   onPlay,
+  priority = false,
 }) => {
   if (variant === 'mini' || variant === 'similar') {
     const small = variant === 'similar';
@@ -81,13 +84,19 @@ export const GameCard: React.FC<GameCardProps> = ({
           bg={game.tileBg}
           src={logoOf(game)}
           alt={altOf(game)}
+          priority={priority}
+          sizes="(max-width: 768px) 45vw, (max-width: 1024px) 30vw, 260px"
           className="w-full rounded-xl border border-white/20 transition-transform duration-300 group-hover:scale-[1.02]"
         />
         <h3 className="mt-3.5 font-['Outfit'] text-lg font-extrabold text-white group-hover:text-[var(--accent)]">
           {game.title}
         </h3>
       </Link>
-      <div className="mt-4 flex flex-col gap-2">
+      <div
+        className="mt-4 flex flex-col gap-2"
+        data-track-cta="Play Now"
+        data-track-location={`Games Catalogue: ${game.title}`}
+      >
         <Button
           href={`/games/${game.slug}`}
           variant="card-play"
@@ -104,7 +113,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         </Button>
         <Link
           href={`/games/${game.slug}`}
-          className="flex min-h-[40px] items-center justify-center rounded-xl font-['Inter'] text-[14px] font-bold text-[var(--text-body)] underline-offset-4 hover:text-white hover:underline"
+          className="flex min-h-[44px] items-center justify-center rounded-xl font-['Inter'] text-[14px] font-bold text-[var(--text-body)] underline-offset-4 hover:text-white hover:underline"
           aria-label={`${game.title} details and rules`}
         >
           Details

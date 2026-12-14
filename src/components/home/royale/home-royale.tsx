@@ -14,7 +14,7 @@ import {
 import { homeGames, gamePageHref } from '@/content/home-games';
 import { guides, GUIDES_PATH } from '@/content/guides';
 import { homeFaqs } from '@/content/faqs';
-import { MobileStickyBar } from './mobile-sticky-bar';
+import { StickyCtaBar } from '@/components/layout/sticky-cta-bar';
 import { GameTile, GameBadge } from './game-tile';
 
 // Hero points: only claims the site already makes (see trust/bonuses below and src/content/rules.ts).
@@ -22,8 +22,11 @@ const heroPoints = [
   { icon: Gift, label: '100% first deposit bonus' },
   { icon: Zap, label: 'Fast cash-outs' },
   { icon: Headphones, label: '24/7 support' },
-  { icon: BadgeCheck, label: 'Official agent' },
+  { icon: UserPlus, label: 'We set up your login' },
 ];
+
+// Official logos shown in the first screen so visitors instantly see which games they can get.
+const heroLogos = homeGames.slice(0, 6);
 
 const trust = [
   {
@@ -96,20 +99,43 @@ export function HomeRoyale() {
           <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
         </span>
         <h1 className="font-['Outfit'] text-[34px] leading-[1.08] font-black tracking-tight text-white sm:text-5xl lg:text-[60px]">
-          99Sweepstakes: play <span className="royale-text-gradient">sweepstakes games</span>{' '}
-          online
+          99Sweepstakes: play <span className="royale-text-gradient">sweepstakes games</span> online
         </h1>
         <p className="text-royale-muted mt-3 max-w-[600px] text-[16px] leading-relaxed sm:mt-4 sm:text-lg">
-          At 99Sweepstakes you get Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place,
-          with a 100% bonus on your first deposit.
+          At 99Sweepstakes you get Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place.
+          Pick a game and our team sets up your login, with a 100% bonus on your first deposit.
         </p>
-        <ul className="mt-6 grid w-full max-w-[720px] grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-4 sm:gap-3">
+        <ul
+          aria-label="Popular games"
+          className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3"
+        >
+          {heroLogos.map((g) => (
+            <li key={g.id}>
+              <Link
+                href={gamePageHref(g)}
+                data-track-cta={`Hero logo: ${g.name}`}
+                data-track-location="Home Hero"
+                className="block rounded-xl"
+                title={g.name}
+              >
+                <GameTile
+                  game={g}
+                  sizes="64px"
+                  priority
+                  className="w-[44px] rounded-xl sm:w-[64px]"
+                />
+                <span className="sr-only">{g.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-4 grid w-full max-w-[720px] grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-4 sm:gap-3">
           {heroPoints.map(({ icon: Icon, label }) => (
             <li
               key={label}
-              className="simple-hero-point flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left sm:flex-col sm:gap-2 sm:py-4 sm:text-center"
+              className="simple-hero-point flex items-center gap-2 rounded-2xl px-2.5 py-2 text-left sm:flex-col sm:gap-2 sm:py-4 sm:text-center"
             >
-              <span className="simple-hero-ic grid h-9 w-9 shrink-0 place-items-center rounded-xl">
+              <span className="simple-hero-ic grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-9 sm:w-9">
                 <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
               </span>
               <span className="font-['Outfit'] text-[14px] leading-tight font-bold text-white sm:text-[15px]">
@@ -118,18 +144,24 @@ export function HomeRoyale() {
             </li>
           ))}
         </ul>
-        <a
-          href="#games"
-          className="royale-btn-gold mt-7 w-full max-w-[360px] justify-center py-4 text-xl sm:mt-9 sm:w-auto sm:px-12"
-        >
-          <Play className="h-5 w-5 fill-current" aria-hidden /> Start Playing
-        </a>
-        <Link
-          href="/games"
-          className="simple-hero-link mt-4 text-[15px] font-bold underline-offset-4 hover:underline"
-        >
-          Browse games →
-        </Link>
+        <div id="home-hero-cta" className="flex w-full flex-col items-center">
+          <a
+            href="#games"
+            data-track-cta="Get My Game Login"
+            data-track-location="Home Hero"
+            className="royale-btn-gold mt-6 min-h-[52px] w-full max-w-[360px] justify-center py-4 text-xl sm:mt-8 sm:w-auto sm:px-12"
+          >
+            <Play className="h-5 w-5 fill-current" aria-hidden /> Get My Game Login
+          </a>
+          <Link
+            href="/games"
+            data-track-cta="Browse games"
+            data-track-location="Home Hero"
+            className="simple-hero-link mt-2 inline-flex min-h-[44px] items-center text-[15px] font-bold underline-offset-4 hover:underline"
+          >
+            Browse games →
+          </Link>
+        </div>
       </section>
 
       {/* 2. TRUST BAR */}
@@ -188,12 +220,17 @@ export function HomeRoyale() {
                 {g.formerly ? `formerly ${g.formerly}` : ' '}
               </p>
               <div className="mt-3 flex flex-col gap-2">
-                <Link href={gamePageHref(g)} className="royale-btn-gold justify-center py-2.5">
+                <Link
+                  href={gamePageHref(g)}
+                  data-track-cta="Play Now"
+                  data-track-location={`Home Games Grid: ${g.name}`}
+                  className="royale-btn-gold min-h-[44px] justify-center py-2.5"
+                >
                   <Play className="h-4 w-4 fill-current" aria-hidden /> Play Now
                 </Link>
                 <Link
                   href={gamePageHref(g)}
-                  className="royale-btn-ghost justify-center py-2 text-sm"
+                  className="royale-btn-ghost min-h-[44px] justify-center py-2 text-sm"
                   aria-label={`${g.name} details`}
                 >
                   Details
@@ -269,7 +306,12 @@ export function HomeRoyale() {
             ))}
           </ol>
           <div className="mt-8 flex justify-center">
-            <a href="#games" className="royale-btn-gold px-8 py-3.5 text-lg">
+            <a
+              href="#games"
+              data-track-cta="Pick your game"
+              data-track-location="Home How It Works"
+              className="royale-btn-gold min-h-[48px] px-8 py-3.5 text-lg"
+            >
               <Play className="h-5 w-5 fill-current" aria-hidden /> Pick your game
             </a>
           </div>
@@ -330,7 +372,13 @@ export function HomeRoyale() {
         </div>
       </section>
 
-      <MobileStickyBar />
+      <StickyCtaBar
+        primaryHref="#games"
+        primaryLabel="Pick a Game"
+        watchId="home-hero-cta"
+        secondary="contact"
+        location="Home"
+      />
     </div>
   );
 }

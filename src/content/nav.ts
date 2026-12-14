@@ -8,14 +8,16 @@ export interface NavItem {
   href: string;
 }
 
+/**
+ * Header = task doors only, highest-intent first (CRO audit, Dec 14 2026).
+ * Home is the logo link. Free Spin, Blog, About, Affiliates, Author and the legal pages stay
+ * crawlable in the grouped footer (src/content/footer.ts) and in body links, so nothing is orphaned.
+ */
 export const navLinks: NavItem[] = [
-  { label: 'Home', href: '/' },
   { label: 'All Games', href: '/games' },
   { label: 'Game Rules', href: '/rules' },
-  { label: 'Free Spin', href: '/free-spin' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About 99Sweepstakes', href: '/about' },
-  { label: 'Affiliates', href: '/affiliates' },
+  { label: 'Guides', href: '/guides' },
+  { label: 'Help', href: '/contact' },
 ];
 
 export const navAuthButtons = {
@@ -24,7 +26,7 @@ export const navAuthButtons = {
     href: '/login',
   },
   join: {
-    label: 'Join',
+    label: 'Get a Login',
     href: '/games',
   },
 };

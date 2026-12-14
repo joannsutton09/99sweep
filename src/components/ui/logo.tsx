@@ -13,11 +13,7 @@ const LOCKUP = { src: '/brand/99-logo-horizontal-560.webp', w: 1594, h: 282 };
 const MARK = { src: '/brand/99-mark-small-168.webp', w: 398, h: 282 };
 
 /** 99Sweepstakes brand logo: approved horizontal lockup; mark-only below sm. */
-export const Logo: React.FC<LogoProps> = ({
-  size = 40,
-  showWordmark = true,
-  className = '',
-}) => {
+export const Logo: React.FC<LogoProps> = ({ size = 40, showWordmark = true, className = '' }) => {
   const markW = Math.round((size * MARK.w) / MARK.h);
   const lockW = Math.round((size * LOCKUP.w) / LOCKUP.h);
 
@@ -45,7 +41,7 @@ export const Logo: React.FC<LogoProps> = ({
           height={size}
           style={{ width: lockW, height: size }}
           className="hidden sm:block"
-          loading="lazy"
+          decoding="async"
         />
       )}
     </Link>
