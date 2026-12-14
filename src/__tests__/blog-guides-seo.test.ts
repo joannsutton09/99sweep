@@ -174,3 +174,93 @@ describe('Accuracy: nothing contradicts the site rules', () => {
     }
   });
 });
+
+describe('Dec 14 refresh: start post (login), RTP post, referral post', () => {
+  const words = (p: (typeof allBlogPosts)[number]) =>
+    [
+      p.title,
+      ...p.sections.flatMap((s) => [s.heading ?? '', ...s.paragraphs, ...(s.list?.items ?? [])]),
+    ]
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+  const start = getBlogPostBySlug('complete-guide-to-sweepstakes-casinos')!;
+  const rtp = getBlogPostBySlug('understanding-rtp-what-every-player-should-know')!;
+  const ref = getBlogPostBySlug('referral-program-tips-for-affiliates')!;
+  const anchorsTo = (target: string) => {
+    const texts = [...allBlogPosts.map(blogText), ...guides.map(guideText)].join(' ');
+    return [...texts.matchAll(/\[([^\[\]]+)\]\((\/[^)]*)\)/g)]
+      .filter((m) => m[2] === target)
+      .map((m) => m[1]);
+  };
+
+  it('dates the three edited posts honestly (2026-12-14) and keeps datePublished', () => {
+    for (const p of [start, rtp, ref]) {
+      expect(p.dateModified).toBe('2026-12-14');
+      expect(p.datePublished).toBe('2026-11-04');
+    }
+  });
+
+  it('start post absorbs the sign-up / login intent instead of a new guide', () => {
+    expect(words(start)).toBeGreaterThanOrEqual(1000);
+    expect(`${start.seoTitle} | 99Sweepstakes`).toMatch(/login/i);
+    const headings = start.sections.map((s) => s.heading ?? '');
+    expect(headings).toEqual(
+      expect.arrayContaining([
+        'Step 2: Ask our team for your game login',
+        'Step 3: Sign in and keep your login private',
+        'If your login does not work',
+      ]),
+    );
+    expect(linksIn(blogText(start))).toEqual(
+      expect.arrayContaining([
+        '/games/ultra-thunder',
+        '/guides/fire-kirin-official-download',
+        '/guides/game-vault-999-guide',
+        '/guides/how-to-cash-out-sweepstakes-games',
+        '/rules',
+      ]),
+    );
+    expect(getGuideBySlug('how-to-sign-up-for-sweepstakes-games')).toBeUndefined();
+  });
+
+  it('start post gets varied in-body anchors from guides and posts', () => {
+    const anchors = anchorsTo('/blog/complete-guide-to-sweepstakes-casinos');
+    expect(new Set(anchors).size).toBeGreaterThanOrEqual(6);
+    expect(anchors).toEqual(
+      expect.arrayContaining([
+        'what to do if your login does not work',
+        'how to get a game login from our team',
+        'getting your login and making a first deposit',
+        'how to get a login and start playing',
+      ]),
+    );
+  });
+
+  it('RTP and referral posts are substantive and stay within site facts', () => {
+    expect(words(rtp)).toBeGreaterThanOrEqual(550);
+    expect(words(ref)).toBeGreaterThanOrEqual(450);
+    for (const p of [start, rtp, ref]) {
+      const text = JSON.stringify([p.title, p.excerpt, p.metaDescription, p.sections]);
+      const pct = [...text.matchAll(/\d+(?:\.\d+)?%/g)].map((m) => m[0]);
+      for (const x of pct) expect(['10%', '100%', '5%'], `${p.slug}: ${x}`).toContain(x);
+      const dollars = [...text.matchAll(/\$\d+(?:,\d{3})*/g)].map((m) => m[0]);
+      for (const d of dollars)
+        expect(['$10', '$20', '$30', '$300'], `${p.slug}: ${d}`).toContain(d);
+      expect(text, p.slug).not.toMatch(/https?:\/\/|panda master|\b13 games|guaranteed win|4k/i);
+    }
+    for (const p of [start, rtp]) {
+      expect(JSON.stringify(p.sections)).not.toMatch(/no[- ]deposit/i);
+    }
+    expect(linksIn(blogText(ref))).toEqual(
+      expect.arrayContaining([
+        '/affiliates',
+        '/rules',
+        '/free-spin',
+        '/blog/complete-guide-to-sweepstakes-casinos',
+        '/blog/understanding-rtp-what-every-player-should-know',
+      ]),
+    );
+    expect(linksIn(blogText(rtp))).toContain('/guides/how-to-cash-out-sweepstakes-games');
+  });
+});

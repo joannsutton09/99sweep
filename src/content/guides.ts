@@ -414,6 +414,7 @@ export const guides: Guide[] = [
         heading: 'If something goes wrong',
         paragraphs: [
           'If your balance does not look right, or you are unsure about a payment instruction, stop and contact support before doing anything else. Use the form on the game page or email support@99sweepstakes.com, and keep a record of what you were told and when. Support is available 24/7.',
+          'Trouble signing in before you can even deposit? The checklist in [what to do if your login does not work](/blog/complete-guide-to-sweepstakes-casinos) covers the usual causes, from a mistyped login to an account update.',
         ],
       },
     ],
@@ -737,7 +738,7 @@ export const guides: Guide[] = [
         paragraphs: [
           'Searches for Game Vault 999 turn up a lot of unofficial download pages and people offering logins. On 99Sweepstakes you do not need any of them: the team gives you your login and the current access instructions.',
           'Only follow instructions you received through the Play Now form, the WhatsApp contact or the support email listed on 99Sweepstakes. Do not share your login with anyone, and if a payment instruction ever looks unusual, stop and contact support before you send anything. For a quick list of red flags on download sites, see [how to tell an official APK route from an unofficial one](/guides/fire-kirin-official-download).',
-          'New to this kind of site in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) covers the first login, deposit and redemption in order.',
+          'New to this kind of site in general? [What is a sweepstakes casino](/guides/what-is-a-sweepstakes-casino) explains the model, and our walkthrough on [getting your login and making a first deposit](/blog/complete-guide-to-sweepstakes-casinos) covers the first login, deposit and redemption in order.',
         ],
       },
       {
@@ -881,7 +882,7 @@ export const guides: Guide[] = [
           ],
         },
         after: [
-          'If this is your first time on a site like ours, our [step-by-step guide for new players](/blog/complete-guide-to-sweepstakes-casinos) walks through the first login, deposit and redemption in order.',
+          'If this is your first time on a site like ours, our guide on [how to get a game login from our team](/blog/complete-guide-to-sweepstakes-casinos) walks through the first login, deposit and redemption in order.',
         ],
       },
       {

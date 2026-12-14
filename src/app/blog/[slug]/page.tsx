@@ -181,15 +181,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <GuideText text={para} linkClassName={LINK_CLASS} />
                   </p>
                 ))}
-                {section.list && (
-                  <ul className="list-disc space-y-3 pl-6">
-                    {section.list.items.map((item) => (
-                      <li key={item}>
-                        <GuideText text={item} linkClassName={LINK_CLASS} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {section.list &&
+                  (section.list.ordered ? (
+                    <ol className="list-decimal space-y-3 pl-6">
+                      {section.list.items.map((item) => (
+                        <li key={item}>
+                          <GuideText text={item} linkClassName={LINK_CLASS} />
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <ul className="list-disc space-y-3 pl-6">
+                      {section.list.items.map((item) => (
+                        <li key={item}>
+                          <GuideText text={item} linkClassName={LINK_CLASS} />
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
               </div>
             </section>
           ))}
