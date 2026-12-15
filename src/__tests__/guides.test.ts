@@ -136,7 +136,7 @@ describe('Guides content', () => {
     expect((secs.match(/\(\/guides\/game-vault-999-guide\)/g) ?? []).length).toBe(1);
     (gv.guides ?? []).forEach((s) => expect(getGuideBySlug(s)).toBeDefined());
   });
-  it('gives Dragon Fury dated unique copy built around the VBlink 777 login', () => {
+  it('gives Dragon Fury dated unique copy built around the Dragon Fury / VBlink 777 login', () => {
     const words = (x: (typeof gameExtras)[string]) =>
       [
         x.intro,
@@ -149,9 +149,14 @@ describe('Guides content', () => {
         .filter(Boolean).length;
     const df = gameExtras['dragon-fury'];
     expect(words(df)).toBeGreaterThanOrEqual(700);
-    expect(words(df)).toBeLessThanOrEqual(1000);
-    expect(df.dateModified).toBe('2026-12-07');
-    expect(df.faqs && df.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(words(df)).toBeLessThanOrEqual(1100);
+    expect(df.dateModified).toBe('2026-12-15');
+    expect(df.faqs && df.faqs.length).toBe(5);
+    const dfGame = gamesCatalogue.find((g) => g.slug === 'dragon-fury')!;
+    expect(dfGame.seoTitle).toMatch(/^Dragon Fury .*VBlink 777 Login/);
+    expect(dfGame.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(dfGame.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(dfGame.metaDescription.length).toBeLessThanOrEqual(160);
     expect(df.ogImage).toBe('/images/feature/game-dragon-fury-og.jpg');
     const blob = JSON.stringify(df);
     expect(blob).toContain('VBlink 777 login');
@@ -162,9 +167,14 @@ describe('Guides content', () => {
     expect(secs).toContain('(/guides/ultra-panda-now-ultra-thunder)');
     expect(secs).toContain('(/rules)');
     expect(secs).toContain('(/blog/how-cash-app-withdrawals-work)');
+    expect(secs).toContain('(/guides/how-to-cash-out-sweepstakes-games)');
     expect(secs).toContain('(/responsible-gaming)');
     expect(secs).toContain('(/games/ultra-thunder)');
-    expect(df.faqs!.some((f) => /vblink 777 login/i.test(f.question))).toBe(true);
+    expect(secs).toContain('(/games/game-vault)');
+    expect(df.guides).toContain('how-to-cash-out-sweepstakes-games');
+    expect(blob).toContain('$10');
+    expect(df.faqs!.some((f) => /dragon fury login/i.test(f.question))).toBe(true);
+    expect(df.faqs!.some((f) => /vblink 777/i.test(f.question))).toBe(true);
     // "vblink download" / APK intent is reserved for the planned /guides/vblink-now-dragon-fury guide.
     expect(blob).not.toMatch(/download|\bapk\b|\(\/games\/v-blink\)/i);
     expect(blob).not.toMatch(

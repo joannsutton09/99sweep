@@ -107,7 +107,7 @@ export const IMAGES = [
   ['game-juwa2', 'GAME · APP ACCESS', 'Juwa 2.0 and the Juwa APK', 'single', ['juwa-2']],
   ['game-ultra-thunder', 'GAME · LOGIN & ACCESS', 'Ultra Panda Login: Ultra Thunder', 'single', ['ultra-thunder']],
   ['game-game-vault', 'GAME · LOGIN & ACCESS', 'Game Vault 999 Login and Online Play', 'single', ['game-vault']],
-  ['game-dragon-fury', 'GAME · LOGIN & ACCESS', 'VBlink 777 Login, Now Dragon Fury', 'single', ['dragon-fury']],
+  ['game-dragon-fury', 'GAME · LOGIN & ACCESS', 'Dragon Fury Login, Formerly VBlink 777', 'single', ['dragon-fury']],
   ['game-royal-treasure', 'GAME · LOGIN & ACCESS', 'Royal Treasure 777 Login and Online Play', 'single', ['royal-treasure']],
   ['game-estar', 'GAME · LOGIN & ACCESS', 'Estar 777 Login and Online Play', 'single', ['estar']],
 ];

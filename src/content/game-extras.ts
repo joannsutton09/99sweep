@@ -756,12 +756,12 @@ export const gameExtras: Record<string, GameExtras> = {
   },
 
   'dragon-fury': {
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-15',
     ogImage: '/images/feature/game-dragon-fury-og.jpg',
     ogImageAlt:
-      'Official Dragon Fury game logo, still shown with the VBlink artwork, in a white card with a gold border on a purple background with coin icons, and the title VBlink 777 Login, Now Dragon Fury, on 99sweepstakes',
+      'Official Dragon Fury game logo, still shown with the VBlink artwork, in a white card with a gold border on a purple background with coin icons, and the title Dragon Fury Login, Formerly VBlink 777, on 99sweepstakes',
     intro:
-      'A VBlink 777 login on 99Sweepstakes now means a Dragon Fury login. Dragon Fury is the new name of the game formerly called V-Blink (often typed as VBlink), the fast, colourful sweepstakes platform with slots and fish games. Our team sets up your access, you deposit from $10, and you play under the same published house rules as every other game on the site.',
+      'A Dragon Fury login on 99Sweepstakes is what a VBlink 777 login used to be. Dragon Fury is the new name of the game formerly called V-Blink (often typed as VBlink), the fast, colourful sweepstakes platform with slots and fish games. Our team sets up your access, you deposit from $10, and you play under the same published house rules as every other game on the site.',
     steps: [
       {
         title: 'Ask for your Dragon Fury login',
@@ -784,9 +784,9 @@ export const gameExtras: Record<string, GameExtras> = {
         ],
       },
       {
-        heading: 'How the VBlink 777 login works on Dragon Fury',
+        heading: 'How the Dragon Fury login works',
         paragraphs: [
-          'You cannot create a Dragon Fury account by yourself on this site. You request access with Play Now or your WhatsApp number, our team sets up your login, and you receive your details along with instructions for opening the game. Support is available 24/7, and you can also write to support@99sweepstakes.com.',
+          'You cannot create a Dragon Fury account by yourself on this site, and the same applies if you came here looking for a VBlink 777 login or typed Dragon Fury 777: all three point to this one game. You request access with Play Now or your WhatsApp number, our team sets up your login, and you receive your details along with instructions for opening the game. Support is available 24/7, and you can also write to support@99sweepstakes.com.',
           'Your login covers the whole Dragon Fury lobby, so slots and fish games sit behind one account. If you want to try another platform as well, ask the same team; each game is set up through the same contact.',
         ],
       },
@@ -818,24 +818,25 @@ export const gameExtras: Record<string, GameExtras> = {
         ],
       },
       {
-        heading: 'Deposits, bonus and redemptions',
+        heading: 'Deposits, bonus and Dragon Fury cash-outs',
         paragraphs: [
           'Dragon Fury uses the same rules as every other game here. Your first deposit gets a 100% bonus, then you play under the 100-50 Rule or the No Bonus Rule, which allows cash-outs of up to 3x your deposit. Each redemption needs at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. Limits and worked examples are on the [bonus and cash-out rules page](/rules).',
-          'For the redemption side in plain steps, read [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work), and our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos) walks through a first visit. Dragon Fury is for players aged 18 and over, availability varies by state, and the [responsible gaming tools](/responsible-gaming) help you set limits before you play.',
+          'Before you ask for a Dragon Fury cash-out, check three things the rules require: a minimum $10 deposit for that redemption request, enough play time on the account, and no redemption made just before. Free plays, jackpots and free spins won inside the game redeem at 10%, and points over your maximum limit are paid at 10%, so knowing your rule first avoids surprises.',
+          'Our walkthrough on [how to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games) explains the request step by step, the [redemption limits quick reference](/blog/how-cash-app-withdrawals-work) lists the numbers in one place, and our [step-by-step start guide](/blog/complete-guide-to-sweepstakes-casinos) walks through a first visit. Dragon Fury is for players aged 18 and over, availability varies by state, and the [responsible gaming tools](/responsible-gaming) help you set limits before you play.',
         ],
       },
       {
         heading: 'Other renamed games on the site',
         paragraphs: [
           'Dragon Fury is one of several platforms listed under a new name. [Ultra Thunder](/games/ultra-thunder) was formerly Ultra Panda, and our guide to [the Ultra Panda name change](/guides/ultra-panda-now-ultra-thunder) explains how a rename works on this site. [Royal Treasure](/games/royal-treasure) was formerly Golden Treasure and [Estar](/games/estar) was formerly E-Game.',
-          'Prefer a lobby that never changed its name? [Fire Kirin](/games/fire-kirin) and [Orion Stars](/games/orion-stars) are set up the same way. New to the model? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains it in plain English, or [see every game we offer](/games).',
+          'Prefer a lobby that never changed its name? [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and the [Game Vault 999 lobby](/games/game-vault) are set up the same way. New to the model? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains it in plain English, or [see every game we offer](/games).',
         ],
       },
     ],
     faqs: [
       {
         id: 'df-login',
-        question: 'How do I get a VBlink 777 login now that the game is Dragon Fury?',
+        question: 'How do I get a Dragon Fury login if I knew the game as VBlink 777?',
         answer:
           'Tap Play Now on this page or leave your WhatsApp number and mention VBlink or Dragon Fury. Our team sets up your Dragon Fury login and tells you the current way to open the game. You can also email support@99sweepstakes.com; support is available 24/7.',
       },
@@ -852,10 +853,10 @@ export const gameExtras: Record<string, GameExtras> = {
           'Do not rely on it. Tell support the name you knew the game by; they will confirm what you need and set up a Dragon Fury login on 99Sweepstakes if you do not have one.',
       },
       {
-        id: 'df-games',
-        question: 'What can I play on Dragon Fury?',
+        id: 'df-cash-out',
+        question: 'Can I cash out from Dragon Fury the same way as other games?',
         answer:
-          'Dragon Fury has slots and fish games in one lobby. Fish games use credits for every shot, so read how fish table games work before you try one.',
+          'Yes. Dragon Fury follows the same house rules as every game on 99Sweepstakes: a minimum $10 deposit for each redemption request, at least 20-25 minutes of gameplay first, and no back-to-back redemptions. Your limit depends on whether you play under the 100-50 Rule or the No Bonus Rule.',
       },
       {
         id: 'df-deposit',
@@ -867,6 +868,7 @@ export const gameExtras: Record<string, GameExtras> = {
     guides: [
       'ultra-panda-now-ultra-thunder',
       'how-fish-table-games-work',
+      'how-to-cash-out-sweepstakes-games',
       'what-is-a-sweepstakes-casino',
     ],
   },
