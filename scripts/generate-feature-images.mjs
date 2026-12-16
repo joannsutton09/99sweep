@@ -100,6 +100,12 @@ export const IMAGES = [
     'How to Cash Out Sweepstakes Games',
     'fishcoins',
   ],
+  [
+    'sweepstakes-fish-games',
+    'GUIDE · FISH GAMES',
+    'Sweepstakes Fish Games',
+    'fish',
+  ],
   // Game pages (Open Graph card for /games/<slug>; the page hero keeps the plain official logo).
   ['game-milky-way', 'GAME · LOGIN & ACCESS', 'Milky Way 777 on 99sweepstakes', 'single', ['milky-way']],
   ['game-fire-kirin', 'GAME · LOGIN & ACCESS', 'Fire Kirin 777 Login on 99sweepstakes', 'single', ['fire-kirin']],

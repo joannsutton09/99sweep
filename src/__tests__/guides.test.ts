@@ -20,6 +20,7 @@ describe('Guides content', () => {
       'ultra-panda-now-ultra-thunder',
       'fire-kirin-official-download',
       'how-to-cash-out-sweepstakes-games',
+      'sweepstakes-fish-games',
     ]);
   });
 
@@ -552,5 +553,78 @@ describe('Guides content', () => {
     expect(JSON.stringify(post.sections[0])).toContain(`(/guides/${g.slug})`);
     expect(post.metaDescription!.length).toBeGreaterThanOrEqual(120);
     expect(post.metaDescription!.length).toBeLessThanOrEqual(160);
+  });
+  it('publishes the sweepstakes fish games category guide that links to the how-it-works guide', () => {
+    const g = getGuideBySlug('sweepstakes-fish-games')!;
+    expect(g).toBeDefined();
+    expect(g.datePublished).toBe('2026-12-16');
+    expect(g.dateModified).toBe('2026-12-16');
+    expect(g.ogImage).toBe(
+      'https://99sweepstakes.com/images/feature/sweepstakes-fish-games-og.jpg',
+    );
+    expect(g.image).toMatch(/\/images\/feature\/sweepstakes-fish-games\.webp$/);
+    expect(g.imageAlt.length).toBeGreaterThan(40);
+    expect(g.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(g.seoTitle).toMatch(/sweepstakes fish games/i);
+    expect(g.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(g.metaDescription.length).toBeLessThanOrEqual(160);
+    expect(g.faqs.length).toBeGreaterThanOrEqual(5);
+    const n = guideWordCount(g);
+    expect(n).toBeGreaterThanOrEqual(900);
+    expect(n).toBeLessThanOrEqual(1400);
+    const text = allText(g);
+    expect(text).toMatch(/sweepstakes fish game arcade room/i);
+    expect(text).toMatch(/online fish games/i);
+    expect(text).toMatch(/physical arcade/i);
+    // Category overview: links to the how-it-works guide instead of duplicating it.
+    expect(g.relatedGuides[0]).toBe('how-fish-table-games-work');
+    for (const l of [
+      '/guides/how-fish-table-games-work',
+      '/guides/what-is-a-sweepstakes-casino',
+      '/guides/how-to-cash-out-sweepstakes-games',
+      '/rules',
+      '/games',
+      '/games/fire-kirin',
+      '/games/orion-stars',
+      '/games/juwa',
+      '/games/juwa2',
+      '/games/milky-way',
+      '/games/game-vault',
+      '/games/ultra-thunder',
+      '/games/dragon-fury',
+      '/games/royal-treasure',
+      '/games/estar',
+      '/games/vegas-sweeps',
+      '/games/game-room',
+      '/blog/complete-guide-to-sweepstakes-casinos',
+      '/responsible-gaming',
+    ]) {
+      expect(text, l).toContain(`(${l})`);
+    }
+    expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|backend|admin|fire kirin 2|river sweeps|near me|sweepstakes game rooms?|no.deposit|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|rtp|payout rate|\d+% payout|searches|monthly|limited time|act now|hurry/i,
+    );
+    const otherQs = [
+      ...Object.values(gameExtras).flatMap((x) => (x.faqs ?? []).map((f) => f.question)),
+      ...gameFaqs('Fire Kirin').map((f) => f.question),
+      ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+    // Linked back from the fish-table guide (body + related block), the cash-out guide, fish-table game pages and blog posts.
+    const fish = getGuideBySlug('how-fish-table-games-work')!;
+    expect(fish.relatedGuides).toContain(g.slug);
+    expect(JSON.stringify(fish.sections)).toContain(`(/guides/${g.slug})`);
+    expect(fish.dateModified).toBe('2026-11-10');
+    expect(JSON.stringify(getGuideBySlug('how-to-cash-out-sweepstakes-games')!.sections)).toContain(
+      `(/guides/${g.slug})`,
+    );
+    for (const s of ['fire-kirin', 'orion-stars', 'juwa2']) {
+      expect(guidesForGame(s).map((x) => x.slug), s).toContain(g.slug);
+    }
+    expect(guidesForGame('cash-machine').map((x) => x.slug)).not.toContain(g.slug);
+    for (const s of ['complete-guide-to-sweepstakes-casinos', 'new-game-alert-fire-kirin-now-live']) {
+      expect(getBlogPostBySlug(s)!.relatedGuides, s).toContain(g.slug);
+    }
   });
 });

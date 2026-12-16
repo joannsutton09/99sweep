@@ -51,7 +51,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'What Fire Kirin is',
         paragraphs: [
           'Fire Kirin is one of the best-known fish table game platforms. Its lobby pairs an online fish game, where you aim and fire at fish on screen, with slots, so you can switch between a hands-on game and a spin-and-watch game. Many players also look for it as Fire Kirin 777; on 99Sweepstakes that is the same Fire Kirin platform this page is about.',
-          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
+          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything. To see which platforms offer fish tables, browse our [sweepstakes fish games overview](/guides/sweepstakes-fish-games).',
         ],
       },
       {
@@ -157,7 +157,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Orion Stars play online: what is in the lobby',
         paragraphs: [
           'Orion Stars is built around a space theme and mixes three kinds of games: fish games, where you aim and fire at targets on screen, slots, where each spin is decided for you, and arcade-style titles. Having all three in one place means you can change pace without asking for a new login.',
-          'If you have never played a fish game, [our fish table guide](/guides/how-fish-table-games-work) covers aiming, shot strength and why every shot uses credits, hit or miss.',
+          'If you have never played a fish game, [our fish table guide](/guides/how-fish-table-games-work) covers aiming, shot strength and why every shot uses credits, hit or miss. To compare Orion Stars with the other platforms that offer fish tables, see our [guide to sweepstakes fish games](/guides/sweepstakes-fish-games).',
         ],
       },
       {
@@ -271,7 +271,7 @@ export const gameExtras: Record<string, GameExtras> = {
       {
         heading: 'What you play once you are logged in',
         paragraphs: [
-          'Juwa is a long-time favourite for sweepstakes slots and fish games. Slots are spin-and-watch: you choose a stake and each result is decided for you. Fish games are hands-on: every shot uses credits whether it hits or not, so your balance moves with each decision. If you have never played one, read [our explainer on fish table games](/guides/how-fish-table-games-work) before your first session and start with small stakes.',
+          'Juwa is a long-time favourite for sweepstakes slots and fish games. Slots are spin-and-watch: you choose a stake and each result is decided for you. Fish games are hands-on: every shot uses credits whether it hits or not, so your balance moves with each decision. If you have never played one, read [our explainer on fish table games](/guides/how-fish-table-games-work) before your first session and start with small stakes. Our [overview of online fish games on 99Sweepstakes](/guides/sweepstakes-fish-games) lists the other platforms with fish tables.',
         ],
       },
       {
@@ -325,7 +325,12 @@ export const gameExtras: Record<string, GameExtras> = {
           'You make your first deposit, from a minimum of $10, and a 100% bonus applies. You then play under the 100-50 Rule or the No Bonus Rule, as explained on the rules page.',
       },
     ],
-    guides: ['juwa-777-vs-juwa-2', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'juwa-777-vs-juwa-2',
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
   juwa2: {
     dateModified: '2026-12-03',
@@ -432,7 +437,12 @@ export const gameExtras: Record<string, GameExtras> = {
           'Free plays, jackpots and free spins won inside a game are redeemable at a 10% rate, the same as on every game on 99Sweepstakes. For example, $100 won with free play can be cashed out as $10.',
       },
     ],
-    guides: ['juwa-777-vs-juwa-2', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'juwa-777-vs-juwa-2',
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
 
   'milky-way': {
@@ -461,7 +471,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'What Milky Way 777 is',
         paragraphs: [
           'Milky Way is a galaxy-themed sweepstakes platform. Its lobby pairs colourful slots, where each spin is decided for you, with fish games, where you aim and fire at targets on screen. Players often search for it as Milky Way 777, and some listings write the name as one word; on 99Sweepstakes those searches point to the same Milky Way platform this page is about.',
-          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything.',
+          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything. To see which platforms offer fish tables, browse our [sweepstakes fish games overview](/guides/sweepstakes-fish-games).',
         ],
       },
       {
@@ -537,7 +547,11 @@ export const gameExtras: Record<string, GameExtras> = {
           'Our team confirms how to add funds when your account is set up. The minimum deposit is $10 and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay.',
       },
     ],
-    guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
 
   'ultra-thunder': {
@@ -645,6 +659,7 @@ export const gameExtras: Record<string, GameExtras> = {
     guides: [
       'ultra-panda-now-ultra-thunder',
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'what-is-a-sweepstakes-casino',
     ],
   },
@@ -752,7 +767,12 @@ export const gameExtras: Record<string, GameExtras> = {
           'The minimum deposit is $10, and a 100% bonus applies on your first deposit. Ask support which bonus rule applies before you pay; the full rules are on the house rules page.',
       },
     ],
-    guides: ['game-vault-999-guide', 'how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'game-vault-999-guide',
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
 
   'dragon-fury': {
@@ -868,6 +888,7 @@ export const gameExtras: Record<string, GameExtras> = {
     guides: [
       'ultra-panda-now-ultra-thunder',
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'how-to-cash-out-sweepstakes-games',
       'what-is-a-sweepstakes-casino',
     ],
@@ -985,6 +1006,7 @@ export const gameExtras: Record<string, GameExtras> = {
     guides: [
       'ultra-panda-now-ultra-thunder',
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'what-is-a-sweepstakes-casino',
     ],
   },
@@ -1101,6 +1123,7 @@ export const gameExtras: Record<string, GameExtras> = {
     guides: [
       'ultra-panda-now-ultra-thunder',
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'how-to-cash-out-sweepstakes-games',
       'what-is-a-sweepstakes-casino',
     ],

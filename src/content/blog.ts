@@ -99,7 +99,7 @@ export const featuredBlogPost: BlogPost = post({
       heading: 'Step 1: Pick a game',
       paragraphs: [
         'Open the [full list of sweepstakes games](/games) and choose a platform that looks fun. [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) are good places to look if you like fish games alongside slots. The same house rules apply to every game on the site, so you can choose on look and feel rather than on terms.',
-        'If you have never played a fish game, spend five minutes on [how fish table games work](/guides/how-fish-table-games-work) first. It explains aiming, bullets and fish values, and why every shot uses credits from your balance.',
+        'If you have never played a fish game, spend five minutes on [how fish table games work](/guides/how-fish-table-games-work) first. It explains aiming, bullets and fish values, and why every shot uses credits from your balance. If you are still choosing a platform, our [guide to sweepstakes fish games](/guides/sweepstakes-fish-games) lists every game page with fish tables.',
       ],
     },
     {
@@ -182,6 +182,7 @@ export const featuredBlogPost: BlogPost = post({
     'fire-kirin-how-to-add-money',
     'how-to-cash-out-sweepstakes-games',
     'how-fish-table-games-work',
+    'sweepstakes-fish-games',
     'juwa-777-vs-juwa-2',
   ],
   relatedPosts: [
@@ -288,6 +289,7 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedGuides: [
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'fire-kirin-how-to-add-money',
       'fire-kirin-official-download',
     ],
@@ -396,7 +398,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Slots and fish games work differently',
         paragraphs: [
-          'On a slot, you start a spin and the game decides the outcome. In a fish game, you choose when and where to fire, and [every shot uses credits](/guides/how-fish-table-games-work) whether it hits or misses, with stronger shots usually costing more. That makes your own pace and shot choice part of how fast a balance moves, which is why starting with smaller shots is a sensible habit.',
+          'On a slot, you start a spin and the game decides the outcome. In a fish game, you choose when and where to fire, and [every shot uses credits](/guides/how-fish-table-games-work) whether it hits or misses, with stronger shots usually costing more. That makes your own pace and shot choice part of how fast a balance moves, which is why starting with smaller shots is a sensible habit. Our [overview of sweepstakes fish games](/guides/sweepstakes-fish-games) shows where to find fish tables on this site.',
         ],
       },
       {
@@ -427,6 +429,7 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedGuides: [
       'how-fish-table-games-work',
+      'sweepstakes-fish-games',
       'what-is-a-sweepstakes-casino',
       'how-to-cash-out-sweepstakes-games',
     ],

@@ -102,5 +102,6 @@ export const rulesInPractice: string[] = [
   'Planning a first Game Vault session? [The Game Vault 999 guide](/guides/game-vault-999-guide) explains which house rules apply.',
   'Inviting friends? [Referral program tips](/blog/referral-program-tips-for-affiliates) covers Refer & Earn, and the [affiliate program page](/affiliates) has the partner details.',
   'Want the bonus terms in one place? [Free spins and bonuses](/free-spin) lists the first-deposit bonus, the 10% rate on free plays, jackpots and free spins, and Refer & Earn.',
+  'Looking for fish tables? [Our guide to sweepstakes fish games](/guides/sweepstakes-fish-games) explains the arcade-style category and lists the game pages that offer fish tables.',
   'New to sweepstakes games? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino), or see [every player guide](/guides).',
 ];

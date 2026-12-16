@@ -80,7 +80,7 @@ export const guides: Guide[] = [
         paragraphs: [
           'A fish table game is an arcade-style shooting game. The screen shows an underwater scene, and fish of different sizes swim across it. You control a cannon or turret at the edge of the screen, aim it at a fish and fire. If your shot hits, the fish is caught and you are credited for it.',
           'The name comes from the physical arcade cabinets these games copy, where several players stand around one shared "table" screen and shoot at the same fish. Online versions keep the same idea: a lively screen, quick rounds and a balance that goes up and down as you play.',
-          'Fish games are a different kind of game from slots. In a slot you press spin and the result is decided for you. In a fish game you are actively aiming, choosing targets and deciding when to fire, which is why many players find them more hands-on. On 99Sweepstakes, platforms such as [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) put fish games and slots in the same lobby.',
+          'Fish games are a different kind of game from slots. In a slot you press spin and the result is decided for you. In a fish game you are actively aiming, choosing targets and deciding when to fire, which is why many players find them more hands-on. For a wider look at the category, including how online fish games differ from a physical arcade and which game pages offer fish tables, see our [overview of sweepstakes fish games](/guides/sweepstakes-fish-games). On 99Sweepstakes, platforms such as [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) put fish games and slots in the same lobby.',
         ],
       },
       {
@@ -196,10 +196,10 @@ export const guides: Guide[] = [
       },
     ],
     relatedGuides: [
+      'sweepstakes-fish-games',
       'what-is-a-sweepstakes-casino',
       'fire-kirin-how-to-add-money',
       'juwa-777-vs-juwa-2',
-      'game-vault-999-guide',
     ],
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
     relatedPosts: [
@@ -1242,7 +1242,7 @@ export const guides: Guide[] = [
         heading: 'Cashing out from Fire Kirin and other fish tables',
         paragraphs: [
           'Players often search for a Fire Kirin cash out as if each platform had its own system. On 99Sweepstakes it does not: [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars), [Juwa 2.0](/games/juwa2), [Estar](/games/estar), [Royal Treasure](/games/royal-treasure) and every other title on the [games list](/games) use the same house rules, so the steps above are the same wherever you play.',
-          'What does differ is how quickly a balance moves. In a fish game every shot uses credits whether it hits or misses, which our explainer on [how fish table games work](/guides/how-fish-table-games-work) covers in detail. Deciding on a cash-out target before you start makes it easier to stop at the right time.',
+          'What does differ is how quickly a balance moves. In a fish game every shot uses credits whether it hits or misses, which our explainer on [how fish table games work](/guides/how-fish-table-games-work) covers in detail, and our [guide to the sweepstakes fish game category](/guides/sweepstakes-fish-games) lists the platforms that offer fish tables. Deciding on a cash-out target before you start makes it easier to stop at the right time.',
         ],
       },
       {
@@ -1339,6 +1339,183 @@ export const guides: Guide[] = [
     ...feature('how-to-cash-out-sweepstakes-games'),
     imageAlt:
       'Pink and gold cartoon fish above gold dollar and star coins on a purple background, next to the 99Sweepstakes logo and the title How to Cash Out Sweepstakes Games',
+  },
+  {
+    slug: 'sweepstakes-fish-games',
+    title: 'Sweepstakes Fish Games: The Online Arcade-Style Category',
+    seoTitle: 'Sweepstakes Fish Games: Online Arcade Guide | 99Sweepstakes',
+    metaDescription:
+      'What sweepstakes fish games are, how online fish games differ from a physical arcade, and which 99Sweepstakes game pages have fish tables alongside slots.',
+    summary:
+      'What sweepstakes fish games are, how online arcade-style fish tables differ from a physical arcade, and where to find fish tables on 99Sweepstakes.',
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'in-short',
+        heading: 'Sweepstakes fish games in short',
+        paragraphs: [
+          'A sweepstakes fish game is an arcade-style shooting game played online on a sweepstakes platform. Fish swim across the screen, you aim a cannon and fire, and each catch adds credits to your balance. On 99Sweepstakes, fish games usually share a lobby with slots, so one login covers both.',
+          'This guide maps the category: what these games are, why they are called arcade-style, how playing online differs from a physical arcade, and which game pages here offer fish tables. For how a round actually plays, our guide to [how fish table games work](/guides/how-fish-table-games-work) covers aiming, bullets, fish values and balance.',
+        ],
+      },
+      {
+        id: 'what-are-sweepstakes-fish-games',
+        heading: 'What are sweepstakes fish games?',
+        paragraphs: [
+          'The "fish" part describes the game: an underwater shooter where you choose targets and decide when to fire. That hands-on style separates fish games from slots, where you pick a stake, press spin and let the reels decide.',
+          'The "sweepstakes" part describes how the games are offered. The games on 99Sweepstakes are sweepstakes-style games for entertainment, played under one set of published [house rules](/rules) covering deposits, bonuses and redemptions. If the model is new to you, [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains how it differs from a traditional real-money casino and a social casino.',
+          'Together, a sweepstakes fish game is an arcade-style fish shooter offered on a sweepstakes platform. The sweepstakes side adds the account, the bonus and the redemption rules around the game.',
+        ],
+      },
+      {
+        id: 'arcade-style',
+        heading: 'Why fish games are called arcade-style',
+        paragraphs: [
+          'Our fish table guide traces the name "fish table" back to the physical arcade cabinets these games copy, where several players stand around one shared screen and shoot at the same fish. Online versions keep that look and feel: bright underwater scenes, quick action and controls you work with a finger or cursor.',
+          'People searching for a sweepstakes fish game arcade room are often picturing that arcade style rather than a building. Here, the arcade-style part lives inside online lobbies. [Orion Stars](/games/orion-stars), for example, puts fish games, slots and arcade-style titles in one lobby.',
+        ],
+      },
+      {
+        id: 'online-vs-physical-arcade',
+        heading: 'Online fish games versus a physical arcade',
+        paragraphs: [
+          'A physical arcade is somewhere you travel to, with cabinets on the floor. Online fish games differ in a few practical ways:',
+        ],
+        list: {
+          items: [
+            'You play on your own phone or computer instead of standing at a cabinet.',
+            'You play through an account. On 99Sweepstakes our team sets up your login for the platform you choose.',
+            'Fish games usually sit next to slots in the same lobby, so changing style does not mean finding another machine.',
+            'Deposits, bonuses and redemptions follow written rules you can read before you play.',
+          ],
+        },
+        after: [
+          '99Sweepstakes is an online site only. It does not list physical locations, and this guide is not a directory of places to visit.',
+        ],
+      },
+      {
+        id: 'game-room-name',
+        heading: 'What "Game Room" means on 99Sweepstakes',
+        paragraphs: [
+          'The word "room" can confuse, because on this site [Game Room](/games/game-room) is the name of one platform. Its page describes casino-style sweepstakes slots and fish games in a gold, Vegas-inspired lobby. It is an online game you open on your device, not a place, and the fish games inside it are the same arcade-style shooters described here.',
+        ],
+      },
+      {
+        id: 'fish-games-and-slots',
+        heading: 'Fish games and slots in the same lobby',
+        paragraphs: [
+          'Most platforms on 99Sweepstakes mix fish games with slots, and a few add other styles. The difference that matters most for your balance is pace. On a slot, your balance changes when you spin. In a fish game, every shot uses credits whether it hits or misses, so a balance can move faster on a fish table than on a slot.',
+          'Neither type is better. A short first session on each, watching how quickly your balance changes, is a sensible way to find the style you enjoy.',
+        ],
+      },
+      {
+        id: 'where-to-find-fish-tables',
+        heading: 'Where to find fish tables on 99Sweepstakes',
+        paragraphs: [
+          'These game pages describe fish games or fish tables as part of their lobby:',
+        ],
+        list: {
+          items: [
+            '[Fire Kirin](/games/fire-kirin): one of the best-known fish table game platforms, with shooting-style fish games alongside slots.',
+            '[Orion Stars](/games/orion-stars): space-themed fish games, slots and arcade-style titles.',
+            '[Juwa](/games/juwa): the original "Fabulous Juwa City" platform, known for slots and fish games.',
+            '[Juwa 2.0](/games/juwa2): the refreshed Juwa, with an updated lobby and new slots and fish games.',
+            '[Milky Way](/games/milky-way): galaxy-themed slots and fish games.',
+            '[Game Vault](/games/game-vault): a large library of slots, fish games and keno-style titles.',
+            '[Ultra Thunder](/games/ultra-thunder): fish shooting games and slot titles in one lobby.',
+            '[Dragon Fury](/games/dragon-fury): fast, colourful slots and fish games.',
+            '[Royal Treasure](/games/royal-treasure): a treasure-themed mix of slots and fish games.',
+            '[Estar](/games/estar): slots and fish games with a gold-and-black style.',
+            '[Vegas Sweeps](/games/vegas-sweeps): Las Vegas-style slots and fish tables.',
+            '[Game Room](/games/game-room): casino-style sweepstakes slots and fish games.',
+          ],
+        },
+        after: [
+          '[Cash Machine](/games/cash-machine) is described as cash-themed slots and arcade games, without fish games, so it is not on this list. The [all games page](/games) shows every platform. The same house rules apply to every game, so you can choose a fish game platform on look and feel.',
+        ],
+      },
+      {
+        id: 'getting-started',
+        heading: 'Getting started with online fish games',
+        paragraphs: ['Starting a fish game here follows the same steps as any other game on the site:'],
+        list: {
+          ordered: true,
+          items: [
+            'Pick a platform from the list above and open its game page.',
+            'Tap Play Now or leave your WhatsApp number there. Our team sets up your login and tells you how to open the game.',
+            'Make your first deposit. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
+            'Try a fish table and a slot, start with small stakes and watch how quickly your balance changes.',
+            'If you decide to redeem, follow [our cash-out walkthrough](/guides/how-to-cash-out-sweepstakes-games).',
+          ],
+        },
+        after: [
+          'For every step, including what to do if your login does not work, see our [step-by-step guide to getting a login and starting to play](/blog/complete-guide-to-sweepstakes-casinos). Support is available 24/7, and you can also email support@99sweepstakes.com.',
+        ],
+      },
+      {
+        id: 'rules',
+        heading: 'The rules behind every fish game',
+        paragraphs: [
+          'Every platform above follows the same house rules: a 100% bonus on your first deposit, the 100-50 Rule or the No Bonus Rule, a minimum $10 deposit for each redemption request, at least 20–25 minutes of gameplay before a redemption, and no back-to-back redemptions. Read the full [game rules](/rules) before you deposit, and ask support which rule applies to your deposit.',
+          '99Sweepstakes is for players aged 18 and over, and availability varies by state. Treat fish games as entertainment, not a way to make money: they are fast, so set a budget and a time limit first, and see our [responsible gaming](/responsible-gaming) page if play stops being fun.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'what-is',
+        question: 'What is a sweepstakes fish game?',
+        answer:
+          'An arcade-style shooting game played online on a sweepstakes platform. You aim a cannon at fish swimming across the screen and fire, and catches add credits to your balance. On 99Sweepstakes, fish games usually share a lobby with slots and follow the same house rules as every other game.',
+      },
+      {
+        id: 'arcade-room',
+        question: 'Is a sweepstakes fish game arcade room a physical place?',
+        answer:
+          'Not on 99Sweepstakes. The arcade-style part refers to the kind of game, which copies the look and feel of arcade fish cabinets. You play online on your own phone or computer through a login our team sets up.',
+      },
+      {
+        id: 'which-games',
+        question: 'Which 99Sweepstakes games have fish tables?',
+        answer:
+          'Fish games or fish tables are part of the lobby on Fire Kirin, Orion Stars, Juwa, Juwa 2.0, Milky Way, Game Vault, Ultra Thunder, Dragon Fury, Royal Treasure, Estar, Vegas Sweeps and Game Room.',
+      },
+      {
+        id: 'game-room',
+        question: 'Is Game Room a physical venue?',
+        answer:
+          'No. On 99Sweepstakes, Game Room is the name of an online platform with casino-style sweepstakes slots and fish games.',
+      },
+      {
+        id: 'slots-difference',
+        question: 'How are online fish games different from slots?',
+        answer:
+          'In a slot you choose a stake and the reels decide the result. In a fish game you aim and fire yourself, and every shot uses credits whether it hits or misses, so your balance can move faster.',
+      },
+      {
+        id: 'learn-to-play',
+        question: 'Where can I learn how a fish table round works?',
+        answer:
+          'Our guide on how fish table games work explains the basic loop of a round, fish and bullet values, skill versus chance and managing your balance.',
+      },
+    ],
+    relatedGuides: [
+      'how-fish-table-games-work',
+      'what-is-a-sweepstakes-casino',
+      'how-to-cash-out-sweepstakes-games',
+      'fire-kirin-how-to-add-money',
+    ],
+    relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'understanding-rtp-what-every-player-should-know',
+      'new-game-alert-fire-kirin-now-live',
+    ],
+    ...feature('sweepstakes-fish-games'),
+    imageAlt:
+      'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, next to the 99Sweepstakes logo and the title Sweepstakes Fish Games',
   },
 ];
 

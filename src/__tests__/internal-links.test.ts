@@ -82,6 +82,31 @@ describe('internal links to guides and posts', () => {
     );
   });
 
+  it('links the sweepstakes fish games guide from /rules, the fish-table guide and fish-table game pages', () => {
+    const slug = 'sweepstakes-fish-games';
+    expect(rulesLinks).toContain(`/guides/${slug}`);
+    expect(linksIn(JSON.stringify(getGuideBySlug('how-fish-table-games-work')!.sections))).toContain(
+      `/guides/${slug}`,
+    );
+    for (const s of [
+      'fire-kirin',
+      'orion-stars',
+      'juwa',
+      'juwa2',
+      'milky-way',
+      'game-vault',
+      'ultra-thunder',
+      'dragon-fury',
+      'royal-treasure',
+      'estar',
+      'vegas-sweeps',
+      'game-room',
+    ])
+      expect(gamePageGuides(s), s).toContain(slug);
+    // Cash Machine lists slots and arcade games, not fish games.
+    expect(gamePageGuides('cash-machine')).not.toContain(slug);
+  });
+
   it('rules-in-practice and about links point at live pages, each linked once', () => {
     for (const href of rulesLinks) {
       if (href.startsWith('/guides/')) expect(getGuideBySlug(href.slice(8)), href).toBeDefined();
@@ -139,6 +164,7 @@ describe('internal links to guides and posts', () => {
 
   it('newest pages have in-body links from at least 4 other pages', () => {
     for (const path of [
+      '/guides/sweepstakes-fish-games',
       '/guides/how-to-cash-out-sweepstakes-games',
       '/guides/fire-kirin-official-download',
       '/games/estar',

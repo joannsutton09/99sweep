@@ -51,7 +51,7 @@ export const gameFaqs = (title: string): FaqItem[] => [
  * renamed games (it covers the other renamed games and their redirects).
  */
 export const templateGameGuides: Record<string, string[]> = {
-  'vegas-sweeps': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
-  'game-room': ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+  'vegas-sweeps': ['how-fish-table-games-work', 'sweepstakes-fish-games', 'what-is-a-sweepstakes-casino'],
+  'game-room': ['how-fish-table-games-work', 'sweepstakes-fish-games', 'what-is-a-sweepstakes-casino'],
   'cash-machine': ['what-is-a-sweepstakes-casino'],
 };
