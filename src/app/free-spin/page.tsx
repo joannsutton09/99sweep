@@ -2,7 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 import { pageSeo } from '@/content/seo';
-import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
+import { BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
+import { GuideText } from '@/components/guides/guide-text';
+import { ChevronDown } from 'lucide-react';
 import { breadcrumbItems } from '@/lib/seo';
 import Link from 'next/link';
 import { Pill } from '@/components/ui/pill';
@@ -13,6 +15,9 @@ import {
   freeSpinSteps,
   promotionsList,
   sweepstakesTermsText,
+  freeSpinGuideIntro,
+  freeSpinGuideSections,
+  freeSpinFaqs,
 } from '@/content/promotions';
 
 export const metadata: Metadata = buildMetadata({ ...pageSeo.freeSpin });
@@ -21,7 +26,7 @@ export default function FreeSpinPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Free Spins & Bonuses | 99Sweepstakes',
+    name: pageSeo.freeSpin.title,
     description: freeSpinHero.subtitle,
     url: 'https://99sweepstakes.com/free-spin',
   };
@@ -29,6 +34,7 @@ export default function FreeSpinPage() {
   return (
     <div className="pb-24">
       <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.freeSpin])} />
+      <FaqPageJsonLd faqs={freeSpinFaqs} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -97,6 +103,78 @@ export default function FreeSpinPage() {
               description={promo.description}
             />
           ))}
+        </div>
+      </section>
+
+      {/* Bonus & free-play guide (Dec 17, 2026: absorbs plan item W4 "Guide: Free Play and Bonuses") */}
+      <section className="mx-auto max-w-[860px] px-6 pt-4 pb-8">
+        <p className="font-['Inter'] text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]">
+          <GuideText
+            text={freeSpinGuideIntro}
+            linkClassName="font-bold text-[var(--primary-text)] underline hover:text-white"
+          />
+        </p>
+
+        {freeSpinGuideSections.map((sec) => (
+          <div key={sec.id} id={sec.id} className="mt-12 scroll-mt-32">
+            <h2 className="font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-3xl">
+              {sec.heading}
+            </h2>
+            {sec.paragraphs.map((para) => (
+              <p
+                key={para}
+                className="mt-4 font-['Inter'] text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]"
+              >
+                <GuideText
+                  text={para}
+                  linkClassName="font-bold text-[var(--primary-text)] underline hover:text-white"
+                />
+              </p>
+            ))}
+            {sec.list && (
+              <ul className="mt-4 flex flex-col gap-3">
+                {sec.list.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 font-['Inter'] text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]"
+                  >
+                    <span
+                      aria-hidden
+                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                    />
+                    <span>
+                      <GuideText
+                        text={item}
+                        linkClassName="font-bold text-[var(--primary-text)] underline hover:text-white"
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+
+        <div id="faq" className="mt-12 scroll-mt-32">
+          <h2 className="font-['Outfit'] text-2xl font-black text-[var(--text-heading)] sm:text-3xl">
+            Frequently asked questions
+          </h2>
+          <div className="mt-5 flex flex-col gap-3">
+            {freeSpinFaqs.map((f) => (
+              <details key={f.id} className="glass-card group rounded-2xl px-5">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-4 font-['Outfit'] font-bold text-[var(--text-heading)]">
+                  {f.question}
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <p className="pb-4 font-['Inter'] text-[15px] leading-relaxed text-[var(--text-body)]">
+                  {f.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

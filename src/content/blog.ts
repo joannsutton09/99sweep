@@ -165,7 +165,7 @@ export const featuredBlogPost: BlogPost = post({
     {
       heading: 'Step 6: Play, then redeem',
       paragraphs: [
-        'After your first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%.',
+        'After your first deposit you can redeem winnings from a minimum of $30 up to a maximum of $300 within 24 hours. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won inside a game redeem at 10%; our [guide to free plays and bonuses](/free-spin) explains how that rate works.',
         'When you are ready, [our cash-out walkthrough](/guides/how-to-cash-out-sweepstakes-games) takes you through a redemption request step by step, and the limits are summarised in [how redemptions work at 99Sweepstakes](/blog/how-cash-app-withdrawals-work).',
       ],
     },
@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: '3. Know which rule applies to your deposit',
         paragraphs: [
-          'Under the 100-50 Rule every deposit receives a 100% bonus and winnings are shared 50/50. Under the No Bonus Rule you can cash out up to 3x your deposit, with no bonuses or promotions. Ask support which rule applies before you pay, as explained in [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money).',
+          'Under the 100-50 Rule every deposit receives a 100% bonus and winnings are shared 50/50. Under the No Bonus Rule you can cash out up to 3x your deposit, with no bonuses or promotions. Ask support which rule applies before you pay, as explained in [how to add money to Fire Kirin](/guides/fire-kirin-how-to-add-money). The [free spins and bonuses page](/free-spin) explains how each bonus affects what you can redeem.',
         ],
       },
       {
