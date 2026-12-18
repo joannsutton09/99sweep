@@ -51,7 +51,7 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'What Fire Kirin is',
         paragraphs: [
           'Fire Kirin is one of the best-known fish table game platforms. Its lobby pairs an online fish game, where you aim and fire at fish on screen, with slots, so you can switch between a hands-on game and a spin-and-watch game. Many players also look for it as Fire Kirin 777; on 99Sweepstakes that is the same Fire Kirin platform this page is about.',
-          'If fish tables are new to you, [how fish table games work](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything. To see which platforms offer fish tables, browse our [sweepstakes fish games overview](/guides/sweepstakes-fish-games).',
+          'If fish tables are new to you, our guide to [fish table games online](/guides/how-fish-table-games-work) explains aiming, bullets and fish values before you spend anything. To see which platforms offer fish tables, browse our [sweepstakes fish games overview](/guides/sweepstakes-fish-games).',
         ],
       },
       {

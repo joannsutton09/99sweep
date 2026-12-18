@@ -65,21 +65,21 @@ export const guides: Guide[] = [
   {
     slug: 'how-fish-table-games-work',
     title: 'How Fish Table Games Work',
-    seoTitle: 'How Fish Table Games Work: Beginner Guide | 99Sweepstakes',
+    seoTitle: 'Fish Table Games Online: How They Work | 99Sweepstakes',
     metaDescription:
-      'Learn how fish table games work: aiming, bullets, fish values, skill versus chance and how to manage your balance. A plain-English beginner guide.',
+      'A plain-English guide to how fish table games online work: aiming and firing, bullets, fish values, skill versus chance and keeping your balance in check.',
     summary:
-      'Aiming, bullets, fish values and balance: a plain-English look at how fish table games work before you play one.',
+      'Fish table games online are arcade-style shooters where you aim a cannon, fire at fish and spend credits with every shot. This guide explains aiming, bullets, fish values, skill versus chance and balance.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-10',
-    readingMinutes: 6,
+    dateModified: '2026-12-18',
+    readingMinutes: 7,
     sections: [
       {
         id: 'what-is-a-fish-table-game',
         heading: 'What a fish table game is',
         paragraphs: [
           'A fish table game is an arcade-style shooting game. The screen shows an underwater scene, and fish of different sizes swim across it. You control a cannon or turret at the edge of the screen, aim it at a fish and fire. If your shot hits, the fish is caught and you are credited for it.',
-          'The name comes from the physical arcade cabinets these games copy, where several players stand around one shared "table" screen and shoot at the same fish. Online versions keep the same idea: a lively screen, quick rounds and a balance that goes up and down as you play.',
+          'The name comes from the physical arcade cabinets these games copy, where several players stand around one shared "table" screen and shoot at the same fish. Online versions keep the same idea: a lively screen and quick rounds.',
           'Fish games are a different kind of game from slots. In a slot you press spin and the result is decided for you. In a fish game you are actively aiming, choosing targets and deciding when to fire, which is why many players find them more hands-on. For a wider look at the category, including how online fish games differ from a physical arcade and which game pages offer fish tables, see our [overview of sweepstakes fish games](/guides/sweepstakes-fish-games). On 99Sweepstakes, platforms such as [Fire Kirin](/games/fire-kirin), [Orion Stars](/games/orion-stars) and [Juwa 2.0](/games/juwa2) put fish games and slots in the same lobby.',
         ],
       },
@@ -101,6 +101,15 @@ export const guides: Guide[] = [
         },
         after: [
           'This is the most important idea in the whole game: every bullet has a cost. Firing constantly at fast-moving targets uses your balance quickly, even when it feels like you are doing well.',
+        ],
+      },
+      {
+        id: 'online-version-and-controls',
+        heading: 'The online version: controls and pace',
+        paragraphs: [
+          'Played online, a fish table keeps the core of the arcade game: the underwater scene, fish swimming past and a cannon you aim yourself. You simply play on your own screen instead of at a shared cabinet.',
+          'The controls are aim and fire: move the cannon with your finger or cursor, line it up and shoot. On many tables you can also change your bullet size or power, so check the in-game help screen first.',
+          'Pace is where a fish session differs from slots. A slot spin is one decision followed by a result you watch. Fish table games online need steady attention: you choose when and where to fire, and every choice costs credits, so it is easy to fire more often than you planned. Players looking for a Fire Kirin online fish game will find fish tables in the [Fire Kirin lobby](/games/fire-kirin), beside slots.',
         ],
       },
       {
@@ -187,6 +196,12 @@ export const guides: Guide[] = [
         question: 'How do I start playing fish games on 99Sweepstakes?',
         answer:
           'Open a game page, tap Play Now or leave your WhatsApp number, and our team will set up your login. The minimum deposit is $10 and a 100% bonus applies on your first deposit.',
+      },
+      {
+        id: 'online',
+        question: 'How do fish table games online work?',
+        answer:
+          'You aim a cannon at fish swimming across the screen and fire. Every shot uses credits from your balance, and a fish that is caught adds credits. Small fish are easier to hit for smaller rewards, while larger or rarer fish are harder and usually give more.',
       },
       {
         id: 'rules',

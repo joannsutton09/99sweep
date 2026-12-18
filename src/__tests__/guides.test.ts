@@ -615,7 +615,7 @@ describe('Guides content', () => {
     const fish = getGuideBySlug('how-fish-table-games-work')!;
     expect(fish.relatedGuides).toContain(g.slug);
     expect(JSON.stringify(fish.sections)).toContain(`(/guides/${g.slug})`);
-    expect(fish.dateModified).toBe('2026-11-10');
+    expect(fish.dateModified).toBe('2026-12-18');
     expect(JSON.stringify(getGuideBySlug('how-to-cash-out-sweepstakes-games')!.sections)).toContain(
       `(/guides/${g.slug})`,
     );
@@ -626,5 +626,41 @@ describe('Guides content', () => {
     for (const s of ['complete-guide-to-sweepstakes-casinos', 'new-game-alert-fire-kirin-now-live']) {
       expect(getBlogPostBySlug(s)!.relatedGuides, s).toContain(g.slug);
     }
+  });
+
+  it('expands the fish table guide for "fish table games online" (keyword-plan item 6, Dec 18)', () => {
+    const fish = getGuideBySlug('how-fish-table-games-work')!;
+    expect(fish.seoTitle).toMatch(/fish table games online/i);
+    expect(fish.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(fish.metaDescription).toMatch(/fish table games online/i);
+    expect(fish.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(fish.metaDescription.length).toBeLessThanOrEqual(158);
+    expect(fish.summary).toMatch(/fish table games online/i);
+    const body = fish.sections.flatMap((x) => [x.heading, ...x.paragraphs, ...(x.list?.items ?? []), ...(x.after ?? [])]).join(' ');
+    expect(body).toMatch(/fish table games online/i);
+    expect(body).toMatch(/fire kirin online fish game/i);
+    expect(
+      fish.faqs.some((f) => /fish table games online/i.test(`${f.question} ${f.answer}`)),
+    ).toBe(true);
+    expect(fish.datePublished).toBe('2026-11-10');
+    expect(fish.dateModified).toBe('2026-12-18');
+    expect(fish.relatedGuides).toContain('sweepstakes-fish-games');
+    expect(JSON.stringify(fish.sections)).toContain('(/guides/sweepstakes-fish-games)');
+    const n = guideWordCount(fish);
+    expect(n).toBeGreaterThanOrEqual(1300);
+    expect(n).toBeLessThanOrEqual(1500);
+    for (const f of fish.faqs) expect(f.answer).not.toMatch(/\]\(|</);
+    const text = allText(fish);
+    expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|backend|admin|fire kirin 2|river sweeps|near me|sweepstakes game rooms?|no.deposit|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|searches|monthly|limited time|act now|hurry|real money|income/i,
+    );
+    const otherQs = [
+      ...Object.values(gameExtras).flatMap((x) => (x.faqs ?? []).map((f) => f.question)),
+      ...gamesCatalogue.flatMap((x) => gameFaqs(x.title).map((f) => f.question)),
+      ...guides.filter((x) => x.slug !== fish.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(fish.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+    expect(new Set(fish.faqs.map((f) => f.question)).size).toBe(fish.faqs.length);
   });
 });
