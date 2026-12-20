@@ -62,7 +62,7 @@ export const pageSeo = {
     secondaryKeywords: [],
     title: 'Sweepstakes Blog – News, Guides & Tips | 99Sweepstakes',
     description:
-      'The 99Sweepstakes blog: sweepstakes news, game guides and player tips for Fire Kirin, Juwa and more. Read the latest posts.',
+      'The 99Sweepstakes sweepstakes blog: articles on getting started, managing your balance, RTP, redemption limits and referrals, grouped by topic.',
   },
   about: {
     path: '/about',
