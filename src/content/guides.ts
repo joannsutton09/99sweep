@@ -354,20 +354,20 @@ export const guides: Guide[] = [
   {
     slug: 'fire-kirin-how-to-add-money',
     title: 'Fire Kirin: How to Add Money',
-    seoTitle: 'Fire Kirin: How to Add Money (Step by Step) | 99Sweepstakes',
+    seoTitle: 'Fire Kirin Agent: How to Add Money | 99Sweepstakes',
     metaDescription:
-      'How to add money to Fire Kirin on 99Sweepstakes: how your account is set up, the $10 minimum, the first deposit bonus and what to confirm with support.',
+      'Looking for a Fire Kirin agent? See how to add money to Fire Kirin through the 99Sweepstakes team: account setup, the $10 minimum and the first deposit bonus.',
     summary:
-      'How a Fire Kirin deposit works on 99Sweepstakes: getting your account, the $10 minimum, the bonus and what to confirm first.',
+      'How a Fire Kirin deposit works on 99Sweepstakes: what players mean by a Fire Kirin agent, getting your account, the $10 minimum, the bonus and what to confirm first.',
     datePublished: '2026-11-10',
-    dateModified: '2026-11-10',
-    readingMinutes: 5,
+    dateModified: '2026-12-21',
+    readingMinutes: 6,
     sections: [
       {
         id: 'overview',
         heading: 'The short version',
         paragraphs: [
-          'Adding money to Fire Kirin on 99Sweepstakes is handled with our team, not through a button inside a public app. You ask for your account on the [Fire Kirin page](/games/fire-kirin), the team sets up your login, and support confirms how to add your first deposit. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
+          'Adding money to Fire Kirin on 99Sweepstakes is handled with our team, not through a button inside a public app. If you searched for a Fire Kirin agent, this is the player side of that search: the people who set up your account and help you add a balance. You ask for your account on the [Fire Kirin page](/games/fire-kirin), the team sets up your login, and support confirms how to add your first deposit. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
           "This guide explains each step, what the house rules say about deposits and what to confirm before you send anything. Because the exact payment method can depend on the account and on what support offers at the time, we do not list amounts or methods here beyond what the site's rules already state.",
         ],
       },
@@ -388,6 +388,15 @@ export const guides: Guide[] = [
         },
         after: [
           'The payment details come from the support team during setup, so follow what they tell you for your account. Never act on payment instructions from a source you cannot trace back to 99Sweepstakes.',
+        ],
+      },
+      {
+        id: 'fire-kirin-agent',
+        heading: 'What players mean by a "Fire Kirin agent"',
+        paragraphs: [
+          'When players search for a Fire Kirin agent, they usually mean the person or team that sets up their Fire Kirin account, gives them a login and helps them add money to their balance. On 99Sweepstakes, our team does that, and the homepage describes 99Sweepstakes as an official game agent.',
+          'For you as a player, that follows one path: start on the [Fire Kirin game page](/games/fire-kirin) with Play Now or the WhatsApp form, the team sets up your login, and support confirms how to make your deposit. The login you receive is your own player login, the one you use to sign in and play, and nothing on this page asks you to sign in anywhere else.',
+          'The deposit follows the published house rules. The [game rules](/rules) set a $10 minimum deposit and give a 100% bonus on your first deposit. Support confirms which rule applies to your deposit and which payment options are available to you at the time. If someone you cannot trace back to 99Sweepstakes offers to add money to your Fire Kirin account, stop and check with support first.',
         ],
       },
       {
@@ -457,6 +466,18 @@ export const guides: Guide[] = [
         question: 'How do I get a Fire Kirin account first?',
         answer:
           'Tap Play Now on the Fire Kirin page or leave your WhatsApp number there. Our team sets up your login and tells you how to add funds.',
+      },
+      {
+        id: 'agent',
+        question: 'How do I find a Fire Kirin agent to set up my account?',
+        answer:
+          'On 99Sweepstakes, our team handles what players look for in a Fire Kirin agent: setting up your Fire Kirin login and helping you add a balance. Tap Play Now on the Fire Kirin page or leave your WhatsApp number there, and the team will contact you.',
+      },
+      {
+        id: 'add-money',
+        question: 'Fire Kirin: how to add money once my account is set up?',
+        answer:
+          'Ask support how to add funds and which payment options are available to you, confirm the amount and which bonus rule applies, then pay only by the method support confirmed. The minimum deposit is $10, and a 100% bonus applies on your first deposit.',
       },
       {
         id: 'cash-out',

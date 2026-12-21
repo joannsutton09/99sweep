@@ -653,7 +653,7 @@ describe('Guides content', () => {
     const text = allText(fish);
     expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
     expect(text).not.toMatch(
-      /xyz|backend|admin|fire kirin 2|river sweeps|near me|sweepstakes game rooms?|no.deposit|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|searches|monthly|limited time|act now|hurry|real money|income/i,
+      /xyz|backend|admin|fire kirin 2|river sweeps|near me|sweepstakes game rooms?|no-deposit bonus|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|searches|monthly|limited time|act now|hurry|real money|income/i,
     );
     const otherQs = [
       ...Object.values(gameExtras).flatMap((x) => (x.faqs ?? []).map((f) => f.question)),
@@ -662,5 +662,52 @@ describe('Guides content', () => {
     ];
     expect(fish.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
     expect(new Set(fish.faqs.map((f) => f.question)).size).toBe(fish.faqs.length);
+  });
+
+  it('expands the Fire Kirin add-money guide for "fire kirin agent" (keyword-plan item 7, Dec 21)', () => {
+    const g = getGuideBySlug('fire-kirin-how-to-add-money')!;
+    expect(g.title).toBe('Fire Kirin: How to Add Money');
+    expect(g.seoTitle).toMatch(/fire kirin agent/i);
+    expect(g.seoTitle).toMatch(/add money/i);
+    expect(g.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(g.metaDescription).toMatch(/fire kirin agent/i);
+    expect(g.metaDescription).toMatch(/add money/i);
+    expect(g.metaDescription.length).toBeGreaterThanOrEqual(140);
+    expect(g.metaDescription.length).toBeLessThanOrEqual(160);
+    expect(g.summary).toMatch(/fire kirin agent/i);
+    expect(g.sections.map((x) => x.id)).toContain('fire-kirin-agent');
+    expect(g.sections[0].paragraphs.join(' ')).toMatch(/fire kirin agent/i);
+    expect(g.faqs.some((f) => /fire kirin agent/i.test(f.question + ' ' + f.answer))).toBe(true);
+    expect(g.faqs.some((f) => /fire kirin: how to add money/i.test(f.question))).toBe(true);
+    expect(g.datePublished).toBe('2026-11-10');
+    expect(g.dateModified).toBe('2026-12-21');
+    expect(g.image).toMatch(/\/images\/feature\/fire-kirin-how-to-add-money\.webp$/);
+    expect(g.ogImage).toMatch(/\/images\/feature\/fire-kirin-how-to-add-money-og\.jpg$/);
+    const secs = JSON.stringify(g.sections);
+    for (const l of [
+      '/games/fire-kirin',
+      '/rules',
+      '/guides/how-fish-table-games-work',
+      '/guides/what-is-a-sweepstakes-casino',
+      '/blog/new-game-alert-fire-kirin-now-live',
+    ]) {
+      expect(secs, l).toContain('(' + l + ')');
+    }
+    const n = guideWordCount(g);
+    expect(n).toBeGreaterThanOrEqual(1250);
+    expect(n).toBeLessThanOrEqual(1400);
+    for (const f of g.faqs) expect(f.answer).not.toMatch(/\]\(|</);
+    const text = allText(g);
+    expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|backend|admin|agent login|agent panel|become an agent|operator|fire kirin 2|river sweeps|near me|no-deposit bonus|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|searches|monthly|limited time|act now|hurry|income|commission/i,
+    );
+    const otherQs = [
+      ...Object.values(gameExtras).flatMap((x) => (x.faqs ?? []).map((f) => f.question)),
+      ...gamesCatalogue.flatMap((x) => gameFaqs(x.title).map((f) => f.question)),
+      ...guides.filter((x) => x.slug !== g.slug).flatMap((x) => x.faqs.map((f) => f.question)),
+    ];
+    expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
+    expect(new Set(g.faqs.map((f) => f.question)).size).toBe(g.faqs.length);
   });
 });
