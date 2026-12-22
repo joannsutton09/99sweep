@@ -17,33 +17,45 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
   const [url, setUrl] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [website, setWebsite] = useState(''); // honeypot, left empty by real visitors
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
     setIsLoading(true);
+    setError(null);
 
-    // Save lead to local storage for interim prototype
     try {
-      const stored = localStorage.getItem('99_affiliate_leads');
-      const leads = stored ? JSON.parse(stored) : [];
-      leads.push({
-        fullName,
-        email,
-        channel,
-        url,
-        createdAt: new Date().toISOString(),
+      const res = await fetch('/api/affiliate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          channel,
+          url,
+          page: '/affiliates',
+          website,
+        }),
       });
-      localStorage.setItem('99_affiliate_leads', JSON.stringify(leads));
+      const data = (await res.json().catch(() => null)) as { ok?: unknown; error?: unknown } | null;
+      if (res.ok && data?.ok === true) {
+        setIsSubmitted(true);
+      } else {
+        setError(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Could not send your application right now.',
+        );
+      }
     } catch {
-      // Ignore
-    }
-
-    setTimeout(() => {
+      setError('Could not send your application right now.');
+    } finally {
       setIsLoading(false);
-      setIsSubmitted(true);
-    }, 600);
+    }
   };
 
   const handleReset = () => {
@@ -52,6 +64,8 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
     setEmail('');
     setChannel('');
     setUrl('');
+    setWebsite('');
+    setError(null);
     onClose();
   };
 
@@ -178,6 +192,50 @@ export const AffiliateLeadModal: React.FC<AffiliateLeadModalProps> = ({ isOpen, 
                   />
                 </div>
               </div>
+
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="affiliate-website">Website</label>
+                <input
+                  id="affiliate-website"
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              {error && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 font-['Inter'] text-[13px] leading-relaxed text-red-200"
+                >
+                  {error.includes('affiliates@') ? (
+                    <>
+                      {error.split('affiliates@99sweepstakes.com')[0]}
+                      <a
+                        href="mailto:affiliates@99sweepstakes.com"
+                        className="font-semibold text-white underline"
+                      >
+                        affiliates@99sweepstakes.com
+                      </a>
+                      {error.split('affiliates@99sweepstakes.com')[1]}
+                    </>
+                  ) : (
+                    <>
+                      {error} Please email your application to{' '}
+                      <a
+                        href="mailto:affiliates@99sweepstakes.com"
+                        className="font-semibold text-white underline"
+                      >
+                        affiliates@99sweepstakes.com
+                      </a>
+                      .
+                    </>
+                  )}
+                </p>
+              )}
 
               <div className="pt-2">
                 <Button

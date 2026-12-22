@@ -79,7 +79,20 @@ test.describe('E2E Flow 3: FAQ Accordion Expansion', () => {
 });
 
 test.describe('E2E Flow 4: Affiliate Lead Submission', () => {
-  test('opens lead modal on /affiliates and captures partner application', async ({ page }) => {
+  test('opens lead modal on /affiliates and sends the partner application to /api/affiliate', async ({
+    page,
+  }) => {
+    // Never send a real application email from e2e: mock the API response.
+    let posted: Record<string, unknown> | null = null;
+    await page.route('**/api/affiliate', async (route) => {
+      posted = route.request().postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    });
+
     await page.goto('/affiliates?bypass_geo=true');
 
     // Click Apply Now button
@@ -89,19 +102,49 @@ test.describe('E2E Flow 4: Affiliate Lead Submission', () => {
     // Modal dialog opens
     const modal = page.locator('[role="dialog"]');
     await expect(modal).toBeVisible();
-    await expect(modal).toContainText('Join the VIP Affiliate Program');
+    await expect(modal).toContainText('Apply to VIP Partners');
 
     // Fill application form
-    await page.fill('input#name', 'Jordan River');
-    await page.fill('input#leadEmail', 'jordan@creators.test');
-    await page.fill('input#channel', 'YouTube Gaming & Discord');
-    await page.fill('input#url', 'https://youtube.com/@jordangaming');
+    await modal.getByPlaceholder('e.g. Alex Morgan').fill('Jordan River');
+    await modal.getByPlaceholder('alex@example.com').fill('jordan@creators.test');
+    await modal.locator('select').selectOption('YouTube Creator');
+    await modal.getByPlaceholder('https://twitch.tv/...').fill('https://youtube.com/@jordangaming');
 
     // Submit application
-    await page.locator('button[type="submit"]:has-text("Submit Application")').click();
+    await modal.locator('button[type="submit"]').click();
 
-    // Confirm success state
+    // Confirm success state (only after the API confirms)
     await expect(page.locator('text=Application Received!')).toBeVisible();
+    expect(posted).toMatchObject({
+      name: 'Jordan River',
+      email: 'jordan@creators.test',
+      channel: 'YouTube Creator',
+      url: 'https://youtube.com/@jordangaming',
+      website: '',
+    });
+  });
+
+  test('shows an error with affiliates@ when /api/affiliate fails', async ({ page }) => {
+    await page.route('**/api/affiliate', (route) =>
+      route.fulfill({
+        status: 502,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ok: false,
+          error:
+            'Could not send your application right now. Please email affiliates@99sweepstakes.com.',
+        }),
+      }),
+    );
+    await page.goto('/affiliates?bypass_geo=true');
+    await page.locator('button:has-text("Apply Now")').first().click();
+    const modal = page.locator('[role="dialog"]');
+    await modal.getByPlaceholder('e.g. Alex Morgan').fill('Jordan River');
+    await modal.getByPlaceholder('alex@example.com').fill('jordan@creators.test');
+    await modal.getByPlaceholder('https://twitch.tv/...').fill('https://youtube.com/@jordangaming');
+    await modal.locator('button[type="submit"]').click();
+    await expect(modal.getByRole('alert')).toContainText('affiliates@99sweepstakes.com');
+    await expect(page.locator('text=Application Received!')).toHaveCount(0);
   });
 });
 
