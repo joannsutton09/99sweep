@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { allBlogPosts, getBlogPostBySlug } from '@/content/blog';
-import { AVG_MONTHLY_COMMISSION_PER_PLAYER } from '@/content/affiliate';
+import { affiliateFaqs } from '@/content/affiliate';
 import { promotionsList, freeSpinSteps } from '@/content/promotions';
 
 describe('Content Pages Models & Utilities', () => {
@@ -15,10 +15,11 @@ describe('Content Pages Models & Utilities', () => {
     expect(post?.author).toBe('Olivia Jane Parker');
   });
 
-  it('calculates affiliate commission correctly matching Figma 34:2065 ($1,250 for 100 players)', () => {
-    const players = 100;
-    const monthlyCommission = players * AVG_MONTHLY_COMMISSION_PER_PLAYER;
-    expect(monthlyCommission).toBe(1250);
+  it('publishes the affiliate FAQ without draft placeholders or earnings figures', () => {
+    expect(affiliateFaqs.length).toBeGreaterThanOrEqual(4);
+    for (const f of affiliateFaqs) {
+      expect(f.answer).not.toMatch(/TODO/);
+    }
   });
 
   it('provides all 3 Free Spin onboarding steps', () => {

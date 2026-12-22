@@ -1,34 +1,61 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, breadcrumbItems, absoluteUrl, featureImage } from '@/lib/seo';
 import { pageSeo } from '@/content/seo';
-import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
-import { breadcrumbItems } from '@/lib/seo';
+import { BreadcrumbJsonLd, FaqPageJsonLd, SITE_ORIGIN, WEBSITE_ID } from '@/components/seo/json-ld';
 import { AffiliatesView } from '@/components/affiliate/affiliates-view';
-import { FaqPageJsonLd } from '@/components/seo/json-ld';
-import { affiliateHero } from '@/content/affiliate';
-import { publishedAffiliateFaqs } from '@/content/faqs';
+import { GuidesStrip } from '@/components/guides/guides-strip';
+import {
+  AFFILIATE_IMAGE,
+  AFFILIATE_IMAGE_ALT,
+  affiliateFaqs,
+  affiliateHero,
+} from '@/content/affiliate';
 
-export const metadata: Metadata = buildMetadata({ ...pageSeo.affiliates });
+export const metadata: Metadata = buildMetadata({
+  ...pageSeo.affiliates,
+  image: featureImage('affiliates').og,
+  imageAlt: AFFILIATE_IMAGE_ALT,
+  imageWidth: 1200,
+  imageHeight: 630,
+});
 
-export default function AffiliatesPage() {
-  const jsonLd = {
+function AffiliateWebPageJsonLd() {
+  const url = absoluteUrl('/affiliates');
+  const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Affiliate Program | 99Sweepstakes',
+    '@id': url,
+    name: 'Sweepstakes Affiliate Program | 99Sweepstakes',
     description: affiliateHero.description,
-    url: 'https://99sweepstakes.com/affiliates',
+    url,
+    isPartOf: { '@id': WEBSITE_ID },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: SITE_ORIGIN + AFFILIATE_IMAGE,
+      width: 1200,
+      height: 630,
+    },
   };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
 
+export default function AffiliatesPage() {
   return (
     <div className="pb-24">
       <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.affiliates])} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <FaqPageJsonLd faqs={publishedAffiliateFaqs()} />
+      <AffiliateWebPageJsonLd />
+      <FaqPageJsonLd faqs={affiliateFaqs} />
       <AffiliatesView />
+      <GuidesStrip
+        heading="Player guides"
+        intro="Want to understand the site before you recommend it? [Browse all sweepstakes guides](/guides) or open one below: each explains a game type or a single platform in plain English."
+      />
     </div>
   );
 }
