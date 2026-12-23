@@ -15,14 +15,14 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, loginWithOAuth } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
 
@@ -38,12 +38,27 @@ export default function LoginPage() {
     }
 
     setIsLoading(true);
+    const res = await login(email, password);
+    setIsLoading(false);
 
-    setTimeout(() => {
-      login(email);
-      setIsLoading(false);
+    if (!res.ok) {
+      setErrors({ form: res.error || 'Unable to sign in. Please check your credentials.' });
+      return;
+    }
+
+    router.push('/account');
+  };
+
+  const handleOAuth = async (provider: 'google' | 'apple' | 'facebook') => {
+    setErrors({});
+    const res = await loginWithOAuth(provider);
+    if (!res.ok) {
+      setErrors({ form: res.error || `Unable to continue with ${provider}.` });
+      return;
+    }
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
       router.push('/account');
-    }, 600);
+    }
   };
 
   return (
@@ -53,7 +68,7 @@ export default function LoginPage() {
 
       <main className="z-10 flex flex-1 items-center justify-center px-4 py-8">
         <AuthCard title="Welcome Back" subtitle="Sign in to continue playing" width="login">
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {errors.form && (
               <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-sm font-semibold text-[var(--danger-text)]">
                 {errors.form}
@@ -98,34 +113,16 @@ export default function LoginPage() {
 
           {/* Social Auth Buttons */}
           <div className="flex items-center justify-center gap-4">
-            <SocialAuthButton
-              provider="google"
-              onClick={() => {
-                login('google.user@example.com', 'Google Player');
-                router.push('/account');
-              }}
-            />
-            <SocialAuthButton
-              provider="apple"
-              onClick={() => {
-                login('apple.user@example.com', 'Apple Player');
-                router.push('/account');
-              }}
-            />
-            <SocialAuthButton
-              provider="facebook"
-              onClick={() => {
-                login('facebook.user@example.com', 'Facebook Player');
-                router.push('/account');
-              }}
-            />
+            <SocialAuthButton provider="google" onClick={() => void handleOAuth('google')} />
+            <SocialAuthButton provider="apple" onClick={() => void handleOAuth('apple')} />
+            <SocialAuthButton provider="facebook" onClick={() => void handleOAuth('facebook')} />
           </div>
 
           {/* Footer Navigation */}
           <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
             Don&apos;t have an account?{' '}
             <Link
-              href="/games"
+              href="/signup"
               className="ml-1 font-bold text-[var(--primary-text)] hover:underline"
             >
               Sign Up

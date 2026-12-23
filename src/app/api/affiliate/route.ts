@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 /**
  * /affiliates "Apply Now" form -> existing leads Apps Script (type: 'affiliate'),
@@ -133,6 +134,20 @@ export async function POST(req: Request) {
   if (!hookUrl || !token) {
     console.error('[affiliate] LEADS_WEBHOOK_URL / LEADS_WEBHOOK_TOKEN not configured');
     return NextResponse.json({ ok: false, error: UNAVAILABLE }, { status: 503 });
+  }
+
+  // Persist to Tier A affiliate_leads table when Supabase is configured (non-blocking)
+  const supabase = await createSupabaseServerClient();
+  if (supabase) {
+    const { error: dbError } = await supabase.from('affiliate_leads').insert({
+      name: checked.data.name,
+      email: checked.data.email,
+      audience_channel: checked.data.channel || null,
+      website_url: checked.data.url,
+    });
+    if (dbError) {
+      console.error('[affiliate] supabase insert failed', dbError.message);
+    }
   }
 
   const sent = await forwardAffiliate(hookUrl, token, {

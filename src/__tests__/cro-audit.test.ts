@@ -8,10 +8,10 @@ import { track } from '@/lib/analytics';
 const footerHrefs = footerContent.columns.flatMap((c) => c.links.map((l) => l.href));
 
 describe('CRO audit (Dec 14 2026)', () => {
-  it('header keeps 3-5 task doors and one CTA that goes to /games', () => {
+  it('header keeps 3-5 task doors and one CTA that goes to /signup', () => {
     expect(navLinks.length).toBeGreaterThanOrEqual(3);
     expect(navLinks.length).toBeLessThanOrEqual(5);
-    expect(navAuthButtons.join.href).toBe('/games');
+    expect(navAuthButtons.join.href).toBe('/signup');
   });
 
   it('pages moved out of the header stay linked in the footer (no orphans)', () => {

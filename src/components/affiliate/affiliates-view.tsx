@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { FeatureImage } from '@/components/ui/feature-image';
 import { GuideText } from '@/components/guides/guide-text';
 import { AffiliateLeadModal } from '@/components/affiliate/affiliate-lead-modal';
+import { ReferralDashboard } from '@/components/affiliate/referral-dashboard';
 import {
   AFFILIATE_IMAGE,
   AFFILIATE_IMAGE_ALT,
@@ -72,6 +73,9 @@ export const AffiliatesView: React.FC = () => {
           />
         </div>
       </section>
+
+      {/* Logged-in player's 7-char referral code, URL & paginated history */}
+      <ReferralDashboard />
 
       {/* How It Works */}
       <section className="mx-auto max-w-[1140px] px-6 py-10">

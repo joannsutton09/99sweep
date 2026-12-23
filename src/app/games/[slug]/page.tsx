@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { ChevronDown, Play, UserCheck, Headphones, Wallet, Gift } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { GameLogo } from '@/components/game/game-art';
-import { LeadRow } from '@/components/home/royale/chat-hero';
 import { RulesSummary } from '@/components/rules/rules-summary';
 import { BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/seo/json-ld';
 import { getGameBySlug, getOtherGames, getAllGameSlugs } from '@/lib/games';
@@ -16,6 +15,7 @@ import { getGuideBySlug, guidesForGame } from '@/content/guides';
 import { blogPostsForGame } from '@/content/blog';
 import { GuideText } from '@/components/guides/guide-text';
 import { GamePlayNow } from '@/components/game/game-play-now';
+import { GameAccountPanel } from '@/components/game/game-account-panel';
 import { StickyCtaBar } from '@/components/layout/sticky-cta-bar';
 
 // Decision facts shown next to the CTA. Only true, site-wide facts (see src/content/rules.ts and
@@ -154,13 +154,8 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
               ))}
             </ul>
             <div id="hero-cta" className="mt-4 flex w-full max-w-[380px] flex-col items-stretch">
-              <GamePlayNow gameName={game.title} />
-              <div id="get-started" className="mt-3 w-full scroll-mt-32">
-                <p className="mb-2 text-sm font-semibold text-white">
-                  Leave your WhatsApp number and we&apos;ll set up {game.title} for you.
-                </p>
-                <LeadRow game={{ id: game.leadId, name: game.title }} location="Game Page" />
-              </div>
+              <GameAccountPanel gameSlug={game.slug} gameTitle={game.title} />
+              <GamePlayNow gameName={game.title} targetId="hero-cta" />
             </div>
             <p className="text-royale-muted mt-5 text-[16px] leading-relaxed sm:text-lg">
               {extras?.intro ?? game.intro}
@@ -174,10 +169,9 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
         </div>
       </section>
       <StickyCtaBar
-        primaryHref="#get-started"
+        primaryHref="#hero-cta"
         primaryLabel={`Play ${game.title}`.length > 18 ? 'Play Now' : `Play ${game.title}`}
         watchId="hero-cta"
-        focusId="lead-wa"
         location={`Game Page: ${game.title}`}
       />
 

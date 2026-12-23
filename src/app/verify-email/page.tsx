@@ -8,10 +8,13 @@ import { GlowBackground } from '@/components/ui/glow-background';
 import { useAuth } from '@/lib/auth-client';
 
 export default function VerifyEmailPage() {
-  const { user } = useAuth();
+  const { user, resendVerification } = useAuth();
   const [isResent, setIsResent] = useState(false);
 
-  const handleResend = () => {
+  const handleResend = async () => {
+    if (user?.email) {
+      await resendVerification(user.email);
+    }
     setIsResent(true);
     setTimeout(() => setIsResent(false), 4000);
   };

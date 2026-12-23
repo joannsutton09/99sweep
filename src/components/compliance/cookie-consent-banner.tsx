@@ -75,6 +75,11 @@ export const CookieConsentBanner: React.FC = () => {
     }
     setShowPreferences(false);
     window.dispatchEvent(new CustomEvent('cookie-consent-updated', { detail: prefs }));
+    void fetch('/api/consents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ documentSlug: 'cookie-consent', version: '1.0' }),
+    }).catch(() => {});
   };
 
   const handleAcceptAll = () => {

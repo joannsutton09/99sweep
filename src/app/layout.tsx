@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/footer';
 import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
 import { AnalyticsBootstrap } from '@/components/analytics/analytics-bootstrap';
+import { SupportChatWidget } from '@/components/support/support-chat-widget';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -50,6 +51,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CookieConsentBanner />
+        <SupportChatWidget />
         <AnalyticsBootstrap />
       </body>
     </html>

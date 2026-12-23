@@ -16,12 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ variant = 'default', className =
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isAuthVariant =
-    variant === 'auth' ||
-    pathname === '/login' ||
-    pathname === '/signup' ||
-    pathname === '/forgot-password' ||
-    pathname === '/verify-email';
+  const isAuthVariant = variant === 'auth';
 
   // Close mobile drawer on Escape key
   React.useEffect(() => {

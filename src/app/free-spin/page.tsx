@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { Pill } from '@/components/ui/pill';
 import { StepCard } from '@/components/ui/step-card';
 import { PromoCard } from '@/components/ui/promo-card';
+import { SpinWheel } from '@/components/ui/spin-wheel';
 import {
   freeSpinHero,
   freeSpinSteps,
@@ -56,6 +57,10 @@ export default function FreeSpinPage() {
           <p className="mx-auto mt-4 max-w-[720px] font-['Inter'] text-lg leading-relaxed text-[var(--text-body)] sm:text-xl">
             {freeSpinHero.subtitle}
           </p>
+
+          <div className="mt-10">
+            <SpinWheel />
+          </div>
         </div>
       </section>
 

@@ -18,19 +18,24 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signup } = useAuth();
+  const { signup, loginWithOAuth } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
+  const [referralCode, setReferralCode] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    const ref = new URLSearchParams(window.location.search).get('ref');
+    return ref ? ref.trim().toUpperCase().slice(0, 7) : '';
+  });
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
 
@@ -41,6 +46,7 @@ export default function SignupPage() {
       confirmPassword,
       dateOfBirth,
       agreeTerms,
+      referralCode: referralCode || undefined,
     });
 
     if (!result.success) {
@@ -56,12 +62,27 @@ export default function SignupPage() {
     }
 
     setIsLoading(true);
+    const res = await signup(fullName, email, dateOfBirth, password, referralCode || undefined);
+    setIsLoading(false);
 
-    setTimeout(() => {
-      signup(fullName, email, dateOfBirth);
-      setIsLoading(false);
-      router.push('/verify-email');
-    }, 600);
+    if (!res.ok) {
+      setErrors({ form: res.error || 'Could not create your account. Please try again.' });
+      return;
+    }
+
+    router.push(res.needsEmailVerification ? '/verify-email' : '/account');
+  };
+
+  const handleOAuth = async (provider: 'google' | 'apple' | 'facebook') => {
+    setErrors({});
+    const res = await loginWithOAuth(provider);
+    if (!res.ok) {
+      setErrors({ form: res.error || `Unable to sign up with ${provider}.` });
+      return;
+    }
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+      router.push('/account');
+    }
   };
 
   return (
@@ -75,7 +96,12 @@ export default function SignupPage() {
           subtitle="Join 50,000+ players winning daily"
           width="signup"
         >
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            {errors.form && (
+              <div className="rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 p-3 text-center text-sm font-semibold text-[var(--danger-text)]">
+                {errors.form}
+              </div>
+            )}
             <TextField
               label="Full Name"
               type="text"
@@ -116,7 +142,12 @@ export default function SignupPage() {
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              error={errors.confirmPassword}
+              error={
+                errors.confirmPassword ||
+                (confirmPassword && confirmPassword !== password
+                  ? 'Passwords do not match'
+                  : undefined)
+              }
               required
             />
 
@@ -125,6 +156,16 @@ export default function SignupPage() {
               value={dateOfBirth}
               onChange={(val) => setDateOfBirth(val)}
               error={errors.dateOfBirth}
+            />
+
+            <TextField
+              label="Referral Code (Optional)"
+              type="text"
+              placeholder="7-char code e.g. A9X4K2M"
+              value={referralCode}
+              maxLength={7}
+              onChange={(e) => setReferralCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+              error={errors.referralCode}
             />
 
             <div className="pt-1">
@@ -171,27 +212,9 @@ export default function SignupPage() {
 
           {/* Social Auth Buttons */}
           <div className="flex items-center justify-center gap-4">
-            <SocialAuthButton
-              provider="google"
-              onClick={() => {
-                signup('Google Player', 'google.user@example.com', '01 / 01 / 2000');
-                router.push('/account');
-              }}
-            />
-            <SocialAuthButton
-              provider="apple"
-              onClick={() => {
-                signup('Apple Player', 'apple.user@example.com', '01 / 01 / 2000');
-                router.push('/account');
-              }}
-            />
-            <SocialAuthButton
-              provider="facebook"
-              onClick={() => {
-                signup('Facebook Player', 'facebook.user@example.com', '01 / 01 / 2000');
-                router.push('/account');
-              }}
-            />
+            <SocialAuthButton provider="google" onClick={() => void handleOAuth('google')} />
+            <SocialAuthButton provider="apple" onClick={() => void handleOAuth('apple')} />
+            <SocialAuthButton provider="facebook" onClick={() => void handleOAuth('facebook')} />
           </div>
 
           {/* Footer Navigation */}

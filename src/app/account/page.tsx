@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useSyncExternalStore, useMemo } from 'react';
+import React, { useEffect, useState, useSyncExternalStore, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Coins, Sparkles, Heart, LogOut, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
@@ -67,14 +67,61 @@ const getServerWalletSnapshot = () =>
 
 export default function AccountPage() {
   const router = useRouter();
-  const { user, isLoggedIn, logout } = useAuth();
+  const { user, isLoggedIn, isSupabaseEnabled, logout } = useAuth();
+  const [dbFavoriteSlugs, setDbFavoriteSlugs] = useState<string[] | null>(null);
+  const [dbWallet, setDbWallet] = useState<WalletState | null>(null);
+  const [dbLedger, setDbLedger] = useState<LedgerEntry[] | null>(null);
+
+  useEffect(() => {
+    if (!isSupabaseEnabled || !isLoggedIn) return;
+    let cancelled = false;
+    fetch('/api/favorites')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean; slugs?: string[] } | null) => {
+        if (!cancelled && data?.configured && Array.isArray(data.slugs)) {
+          setDbFavoriteSlugs(data.slugs);
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/wallet')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            configured?: boolean;
+            goldCoins?: number;
+            sweepsCoins?: number;
+            sweepsCoinsUnplayed?: number;
+            sweepsCoinsRedeemable?: number;
+            ledger?: LedgerEntry[];
+          } | null,
+        ) => {
+          if (!cancelled && data?.configured) {
+            setDbWallet({
+              goldCoins: data.goldCoins ?? 500,
+              sweepsCoins: data.sweepsCoins ?? 5,
+              sweepsCoinsUnplayed: data.sweepsCoinsUnplayed ?? 5,
+              sweepsCoinsRedeemable: data.sweepsCoinsRedeemable ?? 0,
+            });
+            if (Array.isArray(data.ledger)) {
+              setDbLedger(data.ledger);
+            }
+          }
+        },
+      )
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isSupabaseEnabled, isLoggedIn]);
 
   const walletRaw = useSyncExternalStore(
     subscribeStore,
     getWalletSnapshot,
     getServerWalletSnapshot,
   );
-  const wallet: WalletState = useMemo(() => {
+  const localWallet: WalletState = useMemo(() => {
     try {
       return JSON.parse(walletRaw);
     } catch {
@@ -83,7 +130,7 @@ export default function AccountPage() {
   }, [walletRaw]);
 
   const ledgerRaw = useSyncExternalStore(subscribeStore, getLedgerSnapshot, getServerSnapshot);
-  const ledger: LedgerEntry[] = useMemo(() => {
+  const localLedger: LedgerEntry[] = useMemo(() => {
     try {
       return JSON.parse(ledgerRaw);
     } catch {
@@ -94,6 +141,9 @@ export default function AccountPage() {
   const [activeTab, setActiveTab] = useState<'favorites' | 'store' | 'redeem' | 'history'>(
     'favorites',
   );
+  const [historyFilter, setHistoryFilter] = useState<
+    'all' | 'deposits' | 'transfers' | 'withdrawals' | 'bonuses'
+  >('all');
 
   // Store modal state
   const [purchaseSuccess, setPurchaseSuccess] = useState<string | null>(null);
@@ -120,14 +170,35 @@ export default function AccountPage() {
     favoriteSlugs = [];
   }
 
-  const favoriteGames = gamesCatalogue.filter((game) => favoriteSlugs.includes(game.slug));
+  const wallet = isSupabaseEnabled && isLoggedIn && dbWallet ? dbWallet : localWallet;
+  const ledger = isSupabaseEnabled && isLoggedIn && dbLedger ? dbLedger : localLedger;
 
-  const handleLogout = () => {
-    logout();
+  const activeFavoriteSlugs =
+    isSupabaseEnabled && isLoggedIn && dbFavoriteSlugs ? dbFavoriteSlugs : favoriteSlugs;
+  const favoriteGames = gamesCatalogue.filter((game) => activeFavoriteSlugs.includes(game.slug));
+
+  const handleLogout = async () => {
+    await logout();
     router.push('/');
   };
 
-  const handlePurchase = (pkgId: string) => {
+  const handlePurchase = async (pkgId: string) => {
+    if (isSupabaseEnabled && isLoggedIn) {
+      const res = await fetch('/api/purchase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ packageId: pkgId }),
+      }).then((r) => r.json().catch(() => null));
+
+      if (res?.success && res.package) {
+        setPurchaseSuccess(
+          `Order created (${res.status}): ${res.package.goldCoins.toLocaleString()} GC + ${res.package.freeSweepsCoins} Free Promotional SC.`,
+        );
+        setTimeout(() => setPurchaseSuccess(null), 5000);
+      }
+      return;
+    }
+
     const res = purchasePackage(pkgId);
     if (res.success && res.pkg) {
       setPurchaseSuccess(
@@ -137,9 +208,36 @@ export default function AccountPage() {
     }
   };
 
-  const handleRedemptionSubmit = (e: React.FormEvent) => {
+  const handleRedemptionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setRedeemStatus({});
+
+    if (isSupabaseEnabled && isLoggedIn) {
+      const res = await fetch('/api/redeem', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amountSC: parseFloat(redeemAmount),
+          method: redeemMethod,
+          destinationAccount: redeemDestination,
+        }),
+      }).then((r) => r.json().catch(() => null));
+
+      if (res?.success) {
+        setRedeemStatus({
+          success: true,
+          message: `Redemption requested (ID: ${res.redemptionId}). Estimated processing: under 24 hours.`,
+        });
+        setRedeemDestination('');
+      } else {
+        setRedeemStatus({
+          success: false,
+          message: res?.error || 'Failed to submit redemption.',
+        });
+      }
+      return;
+    }
+
     const res = requestRedemption(parseFloat(redeemAmount), redeemMethod, redeemDestination);
     if (res.success) {
       setRedeemStatus({
@@ -556,65 +654,116 @@ export default function AccountPage() {
           </section>
         )}
 
-        {/* Tab 4: Ledger Audit */}
+        {/* Tab 4: Complete Transaction & Ledger History */}
         {activeTab === 'history' && (
           <section className="mt-8">
-            <h3 className="mb-4 font-['Outfit'] text-2xl font-black text-white">
-              Immutable Ledger History
-            </h3>
-            {ledger.length > 0 ? (
-              <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
-                    <tr>
-                      <th className="px-4 py-3 font-semibold">ID</th>
-                      <th className="px-4 py-3 font-semibold">Date</th>
-                      <th className="px-4 py-3 font-semibold">Reason</th>
-                      <th className="px-4 py-3 font-semibold">Currency</th>
-                      <th className="px-4 py-3 font-semibold">Amount</th>
-                      <th className="px-4 py-3 font-semibold">Balance After</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border)] font-mono">
-                    {ledger.map((entry) => (
-                      <tr key={entry.id} className="hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
-                        <td className="px-4 py-3 text-[var(--text-body)]">
-                          {new Date(entry.createdAt).toLocaleDateString()}
-                        </td>
-                        <td className="px-4 py-3 text-white capitalize">
-                          {entry.reason.replace(/_/g, ' ')}
-                        </td>
-                        <td className="px-4 py-3">
-                          <span
-                            className={`rounded px-1.5 py-0.5 font-bold ${
-                              entry.currency === 'SC'
-                                ? 'bg-[var(--success)]/20 text-[var(--success)]'
-                                : 'bg-[var(--accent)]/20 text-[var(--accent)]'
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-['Outfit'] text-2xl font-black text-white">
+                Complete Transaction History
+              </h3>
+              <div className="flex flex-wrap gap-2 text-xs">
+                {(
+                  [
+                    ['all', 'All'],
+                    ['deposits', 'Deposits'],
+                    ['transfers', 'Wallet ↔ Game'],
+                    ['withdrawals', 'Withdrawals'],
+                    ['bonuses', 'Bonuses & Spins'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setHistoryFilter(key)}
+                    className={`rounded-full border px-3 py-1 font-bold ${
+                      historyFilter === key
+                        ? 'border-[var(--primary)] bg-[var(--primary)]/20 text-white'
+                        : 'border-[var(--border)] bg-[var(--bg-input)] text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {(() => {
+              const filteredLedger = ledger.filter((entry) => {
+                if (historyFilter === 'all') return true;
+                if (historyFilter === 'deposits') {
+                  return entry.reason === 'payment_deposit' || entry.reason === 'coin_purchase';
+                }
+                if (historyFilter === 'transfers') {
+                  return entry.reason === 'wallet_to_game' || entry.reason === 'game_to_wallet';
+                }
+                if (historyFilter === 'withdrawals') {
+                  return (
+                    entry.reason === 'redemption_request' || entry.reason === 'redemption_refund'
+                  );
+                }
+                return (
+                  entry.reason === 'welcome_bonus' ||
+                  entry.reason === 'daily_spin' ||
+                  entry.reason === 'free_sc_bonus' ||
+                  entry.reason === 'referral_bonus'
+                );
+              });
+              return filteredLedger.length > 0 ? (
+                <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-input)]">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-[var(--border)] bg-black/40 text-[var(--text-muted)]">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">ID</th>
+                        <th className="px-4 py-3 font-semibold">Date</th>
+                        <th className="px-4 py-3 font-semibold">Type</th>
+                        <th className="px-4 py-3 font-semibold">Game / Reference</th>
+                        <th className="px-4 py-3 font-semibold">Currency</th>
+                        <th className="px-4 py-3 font-semibold">Amount</th>
+                        <th className="px-4 py-3 font-semibold">Balance After</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)] font-mono">
+                      {filteredLedger.map((entry) => (
+                        <tr key={entry.id} className="hover:bg-white/[0.02]">
+                          <td className="px-4 py-3 text-[var(--text-muted)]">{entry.id}</td>
+                          <td className="px-4 py-3 text-[var(--text-body)]">
+                            {new Date(entry.createdAt).toLocaleDateString()}
+                          </td>
+                          <td className="px-4 py-3 text-white capitalize">
+                            {entry.reason.replace(/_/g, ' ')}
+                          </td>
+                          <td className="px-4 py-3 text-[var(--text-muted)]">
+                            {entry.referenceId || '—'}
+                          </td>
+                          <td className="px-4 py-3">
+                            <span
+                              className={`rounded px-1.5 py-0.5 font-bold ${
+                                entry.currency === 'SC'
+                                  ? 'bg-[var(--success)]/20 text-[var(--success)]'
+                                  : 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                              }`}
+                            >
+                              {entry.currency}
+                            </span>
+                          </td>
+                          <td
+                            className={`px-4 py-3 font-bold ${
+                              entry.amount >= 0 ? 'text-[var(--success)]' : 'text-red-400'
                             }`}
                           >
-                            {entry.currency}
-                          </span>
-                        </td>
-                        <td
-                          className={`px-4 py-3 font-bold ${
-                            entry.amount >= 0 ? 'text-[var(--success)]' : 'text-red-400'
-                          }`}
-                        >
-                          {entry.amount >= 0 ? `+${entry.amount}` : entry.amount}
-                        </td>
-                        <td className="px-4 py-3 text-white">{entry.balanceAfter}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <GlassCard radius={20} className="p-8 text-center text-sm text-[var(--text-muted)]">
-                No ledger transactions recorded yet. Spin the wheel, purchase coins, or play games
-                to generate activity.
-              </GlassCard>
-            )}
+                            {entry.amount >= 0 ? `+${entry.amount}` : entry.amount}
+                          </td>
+                          <td className="px-4 py-3 text-white">{entry.balanceAfter}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <GlassCard radius={20} className="p-8 text-center text-sm text-[var(--text-muted)]">
+                  No matching transactions recorded yet.
+                </GlassCard>
+              );
+            })()}
           </section>
         )}
       </div>

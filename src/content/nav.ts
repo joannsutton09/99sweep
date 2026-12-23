@@ -26,7 +26,7 @@ export const navAuthButtons = {
     href: '/login',
   },
   join: {
-    label: 'Get a Login',
-    href: '/games',
+    label: 'Join Us',
+    href: '/signup',
   },
 };

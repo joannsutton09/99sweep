@@ -90,7 +90,7 @@ const nextConfig: NextConfig = {
       ['/contact-us', '/contact'],
       ['/privacy-policy', '/privacy'],
       ['/terms-of-service', '/terms'],
-      ['/register', '/games'],
+      ['/register', '/signup'],
       ['/logout', '/login'],
       ['/profile', '/login'],
       ['/cashout', '/login'],

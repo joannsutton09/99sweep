@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
 import { track } from '@/lib/analytics';
+import { useAuth } from '@/lib/auth-client';
 
 export interface SpinWheelProps {
   onSpinComplete?: (prize: string) => void;
@@ -11,48 +13,84 @@ export interface SpinWheelProps {
 }
 
 export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className = '' }) => {
+  const { isLoggedIn, isSupabaseEnabled } = useAuth();
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [prize, setPrize] = useState<SpinPrize | null>(null);
   const [cooldownRemaining, setCooldownRemaining] = useState<number>(0);
   const [streak, setStreak] = useState<number>(1);
+  const [guestPrompt, setGuestPrompt] = useState(false);
 
-  // Sync with spin engine
+  // Sync with spin engine or server /api/spin
   useEffect(() => {
+    if (isSupabaseEnabled && isLoggedIn) {
+      fetch('/api/spin')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { cooldownSecondsRemaining?: number; currentStreak?: number } | null) => {
+          if (data) {
+            setCooldownRemaining(data.cooldownSecondsRemaining ?? 0);
+            setStreak(data.currentStreak ?? 1);
+          }
+        })
+        .catch(() => {});
+    }
+
     const update = () => {
+      if (isSupabaseEnabled && isLoggedIn) {
+        setCooldownRemaining((prev) => Math.max(0, prev - 1));
+        return;
+      }
       const status = getSpinStatus();
       setCooldownRemaining(status.cooldownSecondsRemaining);
       setStreak(status.currentStreak);
     };
 
-    update();
+    if (!isSupabaseEnabled || !isLoggedIn) {
+      update();
+    }
     const interval = setInterval(update, 1000);
     window.addEventListener('99s_spin_updated', update);
     return () => {
       clearInterval(interval);
       window.removeEventListener('99s_spin_updated', update);
     };
-  }, []);
+  }, [isSupabaseEnabled, isLoggedIn]);
 
   const isCooldown = cooldownRemaining > 0;
 
-  const spin = () => {
+  const spin = async () => {
+    if (!isLoggedIn) {
+      setGuestPrompt(true);
+      return;
+    }
     if (isSpinning || isCooldown) return;
 
+    setGuestPrompt(false);
     setIsSpinning(true);
     setPrize(null);
     track('free_spin_interaction', { action: 'spin_start' });
 
-    const result = executeSpin();
-    if (!result.success || !result.prize) {
-      setIsSpinning(false);
-      return;
+    let wonPrize: SpinPrize | undefined;
+    if (isSupabaseEnabled) {
+      const res = await fetch('/api/spin', { method: 'POST' })
+        .then((r) => r.json().catch(() => null))
+        .catch(() => null);
+      if (!res?.success || !res.prize) {
+        setIsSpinning(false);
+        return;
+      }
+      wonPrize = res.prize as SpinPrize;
+    } else {
+      const result = executeSpin();
+      if (!result.success || !result.prize) {
+        setIsSpinning(false);
+        return;
+      }
+      wonPrize = result.prize;
     }
 
-    const wonPrize = result.prize;
     const prizeIndex = SPIN_PRIZES.findIndex((p) => p.id === wonPrize.id);
     const segmentAngle = 360 / SPIN_PRIZES.length;
-    // Calculate rotation to land pointer on selected segment
     const targetDegree = 1800 + prizeIndex * segmentAngle + segmentAngle / 2;
     const totalRotation = rotation + targetDegree;
 
@@ -60,12 +98,16 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
 
     setTimeout(() => {
       setIsSpinning(false);
-      setPrize(wonPrize);
-      onSpinComplete?.(wonPrize.label);
-      track('free_spin_interaction', { action: 'spin_complete', prize: wonPrize.label });
-      const status = getSpinStatus();
-      setCooldownRemaining(status.cooldownSecondsRemaining);
-      setStreak(status.currentStreak);
+      setPrize(wonPrize!);
+      onSpinComplete?.(wonPrize!.label);
+      track('free_spin_interaction', { action: 'spin_complete', prize: wonPrize!.label });
+      if (isSupabaseEnabled) {
+        setCooldownRemaining(24 * 3600);
+      } else {
+        const status = getSpinStatus();
+        setCooldownRemaining(status.cooldownSecondsRemaining);
+        setStreak(status.currentStreak);
+      }
     }, 4000);
   };
 
@@ -138,7 +180,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
                     y="18"
                     transform={`rotate(${startAngle + angle / 2}, 50, 50)`}
                     textAnchor="middle"
-                    style={{ fill: seg.id === 'p6' ? 'var(--gold)' : 'var(--text-strong)' }}
+                    style={{ fill: seg.id === 'fp5' ? 'var(--gold)' : 'var(--text-strong)' }}
                     fontSize="3.9"
                     fontWeight="bold"
                     fontFamily="var(--font-outfit)"
@@ -155,26 +197,53 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
         <div className="absolute z-10 flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-[var(--gold)] bg-[var(--bg-deep)] shadow-[0_0_28px_rgba(255,197,46,0.55)] sm:h-24 sm:w-24">
           <button
             type="button"
-            onClick={spin}
-            disabled={isSpinning || isCooldown}
+            onClick={() => void spin()}
+            disabled={isSpinning || (isLoggedIn && isCooldown)}
             className="bg-gradient-gold shadow-gold-glow flex h-16 w-16 items-center justify-center rounded-full font-['Outfit'] text-xs font-black text-[var(--on-gold)] transition-transform active:scale-95 disabled:opacity-50 sm:h-20 sm:w-20 sm:text-sm"
           >
-            {isSpinning ? '...' : isCooldown ? 'COOLDOWN' : 'SPIN'}
+            {!isLoggedIn ? 'LOGIN' : isSpinning ? '...' : isCooldown ? 'COOLDOWN' : 'SPIN'}
           </button>
         </div>
       </div>
 
+      {!isLoggedIn && (
+        <div
+          className={`mt-6 rounded-2xl border px-5 py-3 text-center text-sm ${
+            guestPrompt
+              ? 'border-[var(--accent)]/60 bg-[var(--accent)]/10 text-white'
+              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-body)]'
+          }`}
+        >
+          <span>Sign in or create a free account to spin the daily wheel. </span>
+          <Link href="/login?next=/free-spin" className="font-bold text-[var(--accent)] underline">
+            Sign In to Spin
+          </Link>
+        </div>
+      )}
+
       {/* Result Display */}
       {prize && (
-        <div className="shadow-green-glow mt-8 rounded-full border-2 border-[var(--success)] bg-[var(--tint-green-bg-result)] px-6 py-3 text-center">
-          <span className="font-['Outfit'] text-lg font-black text-[var(--success)]">
-            🎉 You Won: {prize.label}! Added to your wallet!
+        <div
+          className={`mt-8 rounded-full border-2 px-6 py-3 text-center ${
+            prize.scAmount > 0 || prize.gcAmount > 0
+              ? 'shadow-green-glow border-[var(--success)] bg-[var(--tint-green-bg-result)]'
+              : 'border-[var(--border)] bg-[var(--surface)]'
+          }`}
+        >
+          <span
+            className={`font-['Outfit'] text-lg font-black ${
+              prize.scAmount > 0 || prize.gcAmount > 0 ? 'text-[var(--success)]' : 'text-white'
+            }`}
+          >
+            {prize.scAmount > 0 || prize.gcAmount > 0
+              ? `🎉 You Won: ${prize.label}! Added to your wallet!`
+              : '🔄 Try Again! Better luck on your next spin.'}
           </span>
         </div>
       )}
 
-      {/* Cooldown Counter */}
-      {isCooldown && !prize && (
+      {/* Cooldown Counter (Always visible during 24h cooldown; button auto-reactivates at 0) */}
+      {isLoggedIn && isCooldown && (
         <div className="mt-6 flex flex-col items-center gap-1 text-center font-mono text-sm font-bold text-[var(--text-body)]">
           <span>NEXT FREE SPIN IN</span>
           <span className="text-lg font-black text-[var(--accent)]">

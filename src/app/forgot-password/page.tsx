@@ -7,14 +7,16 @@ import { TextField } from '@/components/auth/text-field';
 import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { forgotPasswordSchema } from '@/lib/auth-schemas';
+import { useAuth } from '@/lib/auth-client';
 
 export default function ForgotPasswordPage() {
+  const { resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | undefined>();
   const [isSent, setIsSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(undefined);
 
@@ -25,10 +27,13 @@ export default function ForgotPasswordPage() {
     }
 
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsSent(true);
-    }, 600);
+    const res = await resetPassword(email);
+    setIsLoading(false);
+    if (!res.ok) {
+      setError(res.error || 'Could not send reset email.');
+      return;
+    }
+    setIsSent(true);
   };
 
   return (
@@ -59,7 +64,7 @@ export default function ForgotPasswordPage() {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <TextField
                 label="Email Address"
                 type="email"
