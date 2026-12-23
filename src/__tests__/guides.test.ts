@@ -21,6 +21,7 @@ describe('Guides content', () => {
       'fire-kirin-official-download',
       'how-to-cash-out-sweepstakes-games',
       'sweepstakes-fish-games',
+      'vblink-now-dragon-fury',
     ]);
   });
 
@@ -151,7 +152,7 @@ describe('Guides content', () => {
     const df = gameExtras['dragon-fury'];
     expect(words(df)).toBeGreaterThanOrEqual(700);
     expect(words(df)).toBeLessThanOrEqual(1100);
-    expect(df.dateModified).toBe('2026-12-15');
+    expect(df.dateModified).toBe('2026-12-23');
     expect(df.faqs && df.faqs.length).toBe(5);
     const dfGame = gamesCatalogue.find((g) => g.slug === 'dragon-fury')!;
     expect(dfGame.seoTitle).toMatch(/^Dragon Fury .*VBlink 777 Login/);
@@ -234,9 +235,7 @@ describe('Guides content', () => {
     expect(secs.match(/\(\/rules\)/g)!.length).toBeGreaterThanOrEqual(2);
     expect(es.faqs!.some((f) => /estar 777 login/i.test(f.question))).toBe(true);
     // No volumes (no keyword export for this game), no invented numbers or off-site addresses.
-    expect(blob).not.toMatch(
-      /\(\/games\/e-?game\)|\(\/games\/ultra-panda\)|https?:|www\./i,
-    );
+    expect(blob).not.toMatch(/\(\/games\/e-?game\)|\(\/games\/ultra-panda\)|https?:|www\./i);
     expect(blob).not.toMatch(
       /panda master|panda-master|\.com\/|\.club|mobi|xyz|13 games|sweeps coins|gold coins|no.deposit|backend|admin|agent|near me|you will win|earn \$|rtp of|payout rate|\d+% payout|searches|monthly|river sweeps|fire kirin 2/i,
     );
@@ -620,10 +619,16 @@ describe('Guides content', () => {
       `(/guides/${g.slug})`,
     );
     for (const s of ['fire-kirin', 'orion-stars', 'juwa2']) {
-      expect(guidesForGame(s).map((x) => x.slug), s).toContain(g.slug);
+      expect(
+        guidesForGame(s).map((x) => x.slug),
+        s,
+      ).toContain(g.slug);
     }
     expect(guidesForGame('cash-machine').map((x) => x.slug)).not.toContain(g.slug);
-    for (const s of ['complete-guide-to-sweepstakes-casinos', 'new-game-alert-fire-kirin-now-live']) {
+    for (const s of [
+      'complete-guide-to-sweepstakes-casinos',
+      'new-game-alert-fire-kirin-now-live',
+    ]) {
       expect(getBlogPostBySlug(s)!.relatedGuides, s).toContain(g.slug);
     }
   });
@@ -636,7 +641,9 @@ describe('Guides content', () => {
     expect(fish.metaDescription.length).toBeGreaterThanOrEqual(120);
     expect(fish.metaDescription.length).toBeLessThanOrEqual(158);
     expect(fish.summary).toMatch(/fish table games online/i);
-    const body = fish.sections.flatMap((x) => [x.heading, ...x.paragraphs, ...(x.list?.items ?? []), ...(x.after ?? [])]).join(' ');
+    const body = fish.sections
+      .flatMap((x) => [x.heading, ...x.paragraphs, ...(x.list?.items ?? []), ...(x.after ?? [])])
+      .join(' ');
     expect(body).toMatch(/fish table games online/i);
     expect(body).toMatch(/fire kirin online fish game/i);
     expect(
@@ -709,5 +716,44 @@ describe('Guides content', () => {
     ];
     expect(g.faqs.filter((f) => otherQs.includes(f.question))).toEqual([]);
     expect(new Set(g.faqs.map((f) => f.question)).size).toBe(g.faqs.length);
+  });
+
+  it('publishes the VBlink is now Dragon Fury guide for "vblink download" without banned hosts or the old ultra-panda slug', () => {
+    const g = getGuideBySlug('vblink-now-dragon-fury')!;
+    expect(g).toBeDefined();
+    expect(g.seoTitle).toMatch(/^VBlink Download/);
+    expect(g.metaDescription).toMatch(/VBlink APK/);
+    expect(g.metaDescription).toMatch(/VBlink online/);
+    expect(g.datePublished).toBe('2026-12-23');
+    expect(g.dateModified).toBe('2026-12-23');
+    expect(g.image).toMatch(/\/images\/feature\/vblink-now-dragon-fury\.webp$/);
+    expect(g.ogImage).toMatch(/\/images\/feature\/vblink-now-dragon-fury-og\.jpg$/);
+    const n = guideWordCount(g);
+    expect(n).toBeGreaterThanOrEqual(900);
+    expect(n).toBeLessThanOrEqual(1400);
+    const text = allText(g);
+    for (const k of [/vblink download/i, /vblink apk/i, /vblink online/i, /vblink 777/i])
+      expect(text).toMatch(k);
+    const secs = JSON.stringify(g.sections);
+    for (const l of [
+      '/games/dragon-fury',
+      '/rules',
+      '/guides/fire-kirin-official-download',
+      '/guides/how-fish-table-games-work',
+      '/responsible-gaming',
+    ]) {
+      expect(secs, l).toContain('(' + l + ')');
+    }
+    expect(text).not.toMatch(/https?:\/\/|\]\((?!\/)/i);
+    expect(text).not.toMatch(
+      /xyz|\.club|backend|admin|agent|panda master|panda-master|ultra-panda|13 games|sweeps coins|gold coins|no.deposit|play\.google/i,
+    );
+    expect(JSON.stringify(g)).not.toMatch(/ultra-panda|panda-master/);
+    expect(g.onlyGame).toBe('dragon-fury');
+    expect(g.faqs.length).toBeGreaterThanOrEqual(4);
+    // Dragon Fury game page links back in body copy.
+    expect(JSON.stringify(gameExtras['dragon-fury'].sections)).toContain(
+      '(/guides/vblink-now-dragon-fury)',
+    );
   });
 });

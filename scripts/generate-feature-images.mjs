@@ -101,6 +101,13 @@ export const IMAGES = [
     'fishcoins',
   ],
   [
+    'vblink-now-dragon-fury',
+    'GUIDE · NAME CHANGE',
+    'VBlink Is Now Dragon Fury',
+    'single',
+    ['dragon-fury'],
+  ],
+  [
     'sweepstakes-fish-games',
     'GUIDE · FISH GAMES',
     'Sweepstakes Fish Games',

@@ -1175,6 +1175,7 @@ export const guides: Guide[] = [
       'how-fish-table-games-work',
       'game-vault-999-guide',
       'what-is-a-sweepstakes-casino',
+      'vblink-now-dragon-fury',
     ],
     onlyGame: 'fire-kirin',
     relatedGames: ['fire-kirin', 'juwa2', 'orion-stars'],
@@ -1449,9 +1450,7 @@ export const guides: Guide[] = [
       {
         id: 'where-to-find-fish-tables',
         heading: 'Where to find fish tables on 99Sweepstakes',
-        paragraphs: [
-          'These game pages describe fish games or fish tables as part of their lobby:',
-        ],
+        paragraphs: ['These game pages describe fish games or fish tables as part of their lobby:'],
         list: {
           items: [
             '[Fire Kirin](/games/fire-kirin): one of the best-known fish table game platforms, with shooting-style fish games alongside slots.',
@@ -1475,7 +1474,9 @@ export const guides: Guide[] = [
       {
         id: 'getting-started',
         heading: 'Getting started with online fish games',
-        paragraphs: ['Starting a fish game here follows the same steps as any other game on the site:'],
+        paragraphs: [
+          'Starting a fish game here follows the same steps as any other game on the site:',
+        ],
         list: {
           ordered: true,
           items: [
@@ -1542,6 +1543,7 @@ export const guides: Guide[] = [
       'what-is-a-sweepstakes-casino',
       'how-to-cash-out-sweepstakes-games',
       'fire-kirin-how-to-add-money',
+      'vblink-now-dragon-fury',
     ],
     relatedGames: ['fire-kirin', 'orion-stars', 'juwa2'],
     relatedPosts: [
@@ -1552,6 +1554,204 @@ export const guides: Guide[] = [
     ...feature('sweepstakes-fish-games'),
     imageAlt:
       'Cartoon-style pink, gold and cyan fish with bubbles and a gold coin on a purple background, next to the 99Sweepstakes logo and the title Sweepstakes Fish Games',
+  },
+  {
+    slug: 'vblink-now-dragon-fury',
+    title: 'VBlink Is Now Dragon Fury',
+    seoTitle: 'VBlink Download: VBlink Is Now Dragon Fury | 99Sweepstakes',
+    metaDescription:
+      'Looking for a VBlink download, the VBlink APK or VBlink online? VBlink is now Dragon Fury on 99Sweepstakes. Get official access through our team.',
+    summary:
+      'Searched for a VBlink download or the VBlink APK? It is now Dragon Fury on 99Sweepstakes. What changed and how to get official access through our team.',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    readingMinutes: 6,
+    sections: [
+      {
+        id: 'short-version',
+        heading: 'The short version',
+        paragraphs: [
+          'Searched for a VBlink download, a VBlink APK download or a way to play VBlink online? On 99Sweepstakes, V-Blink is now called Dragon Fury, and the old V-Blink page address on this site sends you straight to the Dragon Fury page.',
+          'You do not need to hunt for a file either: our team sets up your Dragon Fury login and tells you the current, official way to open the game. Below: what the rename changed, what a VBlink download search means and how to get access safely. To request a login, use the [Dragon Fury game page](/games/dragon-fury).',
+        ],
+      },
+      {
+        id: 'what-changed',
+        heading: 'What changed when VBlink became Dragon Fury',
+        paragraphs: [
+          'On 99Sweepstakes the change is about names and addresses, not about how you play:',
+        ],
+        list: {
+          items: [
+            'The name. The game is listed as Dragon Fury across the site, with "formerly V-Blink" shown next to it so players who remember VBlink can recognise it.',
+            'The page address. The game page now lives at /games/dragon-fury, and the old V-Blink address redirects there permanently (a 301 redirect), so old bookmarks still open the right page.',
+            'The logo. The game page uses the official Dragon Fury logo, which still carries the VBlink artwork.',
+          ],
+        },
+        after: ['Nothing was split into two games.'],
+      },
+      {
+        id: 'what-stayed-the-same',
+        heading: 'What stayed the same',
+        paragraphs: ['What did not change matters more than the new name:'],
+        list: {
+          items: [
+            'Dragon Fury is still the fast, colourful sweepstakes platform with slots and fish games in one lobby.',
+            'Our team still sets up your login; you do not create the account yourself.',
+            'The minimum deposit is still $10, and the first deposit still gets a 100% bonus.',
+            'The same house rules apply to Dragon Fury as to every other game on the site.',
+            'Support is still available 24/7 through the Play Now form, WhatsApp or support@99sweepstakes.com.',
+          ],
+        },
+      },
+      {
+        id: 'names-you-may-see',
+        heading: 'V-Blink, VBlink, VBlink 777 and Dragon Fury: one game',
+        paragraphs: [
+          'The old name is written several ways: V-Blink on the site, VBlink as many players type it, and VBlink 777 as a common former-name search. On 99Sweepstakes all of these point to Dragon Fury, which is why the game page mentions the former name.',
+          'If you see another spelling elsewhere, do not assume it is a new game. Check the [list of games on 99Sweepstakes](/games) or ask support before you deposit.',
+        ],
+      },
+      {
+        id: 'what-a-download-means',
+        heading: 'What people mean by a VBlink download or VBlink APK',
+        paragraphs: [
+          'A download search usually means someone wants a working way to open the game on a phone. APK stands for Android Package, the file Android phones use to install apps. A file installed outside an app store is trusted only as far as its maker is, so the source matters more than the name on it.',
+          'Many download searches still use the old name. We do not host game files on 99Sweepstakes or link to anyone else’s download pages; the team that sets up your account gives you the current way to open it.',
+        ],
+      },
+      {
+        id: 'getting-access',
+        heading: 'How to get official access through the 99Sweepstakes team',
+        paragraphs: ['The official route starts with a person on our team, not a download button:'],
+        list: {
+          ordered: true,
+          items: [
+            'Open the [Dragon Fury page](/games/dragon-fury) and tap Play Now, or leave your WhatsApp number in the form there.',
+            'Say you want Dragon Fury, mention VBlink if that is the name you know, and tell the team your device, for example an Android phone.',
+            'Our team sets up your login and tells you the current way to open the game on your device.',
+            'If the team gives you an app or link, use exactly that one, not a file you found elsewhere.',
+            'Sign in with the details the team gave you, keep them private, and deposit from $10.',
+          ],
+        },
+        after: [
+          'We do not print install steps that could go out of date. New here? Our [step-by-step guide to getting started](/blog/complete-guide-to-sweepstakes-casinos) covers the first login, deposit and redemption in order.',
+        ],
+      },
+      {
+        id: 'played-before',
+        heading: 'If you played VBlink before',
+        paragraphs: [
+          'Do not assume that details you used somewhere else under the VBlink name will open Dragon Fury on 99Sweepstakes. Contact support, say you knew the game as VBlink, and follow their instructions. Under the account rules, a good activity record keeps processing smooth, and an account flagged as "at risk" needs a mandatory update.',
+        ],
+      },
+      {
+        id: 'unofficial-files',
+        heading: 'Unofficial VBlink APK files and how to spot them',
+        paragraphs: [
+          'Searches for the old name can turn up sites and files that have nothing to do with us. They cannot set up an account here, and we cannot vouch for them. Warning signs include:',
+        ],
+        list: {
+          items: [
+            'Promises of free credits, guaranteed wins or a "hack".',
+            'Requests for your login details, or offers to sell a ready-made account.',
+            'Payment instructions from a download page or from someone you have never dealt with.',
+            'VBlink or Dragon Fury branding with no link back to the team that set up your account.',
+          ],
+        },
+        after: [
+          'Only act on instructions that come through the Play Now form, WhatsApp or the support email on 99Sweepstakes. If you installed a file from elsewhere, do not enter your login into it; contact support instead. The same approach is covered in our guide on [getting Fire Kirin the official way](/guides/fire-kirin-official-download).',
+        ],
+      },
+      {
+        id: 'house-rules',
+        heading: 'Deposits and house rules after the rename',
+        paragraphs: [
+          'One set of house rules covers every game on 99Sweepstakes, Dragon Fury included:',
+        ],
+        list: {
+          items: [
+            'The minimum deposit is $10, and your first deposit gets a 100% bonus.',
+            '100-50 Rule: every deposit gets a 100% bonus, and winnings are shared 50/50 between you and the game.',
+            'No Bonus Rule: no bonus is added, and you can cash out up to 3x your current deposit.',
+            'Each redemption request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, with no back-to-back redemptions.',
+            'Free plays, jackpots and free spins won inside a game redeem at a 10% rate.',
+          ],
+        },
+        after: [
+          'Ask support which bonus rule applies before you pay. The [complete house rules](/rules) list the limits and examples, and [how to cash out sweepstakes games](/guides/how-to-cash-out-sweepstakes-games) explains a redemption request step by step.',
+        ],
+      },
+      {
+        id: 'other-games',
+        heading: 'Other games and where to go next',
+        paragraphs: [
+          'Other games were renamed too: [Ultra Thunder](/games/ultra-thunder) was formerly Ultra Panda, [Royal Treasure](/games/royal-treasure) was formerly Golden Treasure, and [Estar](/games/estar) was formerly E-Game.',
+          'If fish shooting games are new to you, [our explainer on how fish tables work](/guides/how-fish-table-games-work) covers aiming, bullets and fish values, and [our overview of sweepstakes fish games](/guides/sweepstakes-fish-games) shows which game pages offer them. New to the model? [What a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino) explains it in plain English.',
+        ],
+      },
+      {
+        id: 'play-responsibly',
+        heading: 'Play responsibly',
+        paragraphs: [
+          'This is entertainment, not a way to make money. Set a budget, take breaks and stop when it stops being fun. Our [tips for managing your game balance](/blog/top-5-strategies-for-maximizing-sweeps-coins) can help. 99Sweepstakes is for players aged 18+, availability varies by state, and support tools are on our [responsible gaming page](/responsible-gaming).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'where-download',
+        question: 'Where can I get a VBlink download?',
+        answer:
+          'On 99Sweepstakes, VBlink is now Dragon Fury, and we do not host game files here. Tap Play Now on the Dragon Fury page or leave your WhatsApp number, and our team sets up your login and tells you the current official way to open the game.',
+      },
+      {
+        id: 'apk-same',
+        question: 'Is the VBlink APK the same game as Dragon Fury?',
+        answer:
+          'A VBlink APK search is looking for the game formerly called V-Blink, which is now listed as Dragon Fury on 99Sweepstakes. Ask our team for access rather than installing a file from another website.',
+      },
+      {
+        id: 'play-online',
+        question: 'Can I play VBlink online on 99Sweepstakes?',
+        answer:
+          'Yes, under its current name, Dragon Fury. Our team sets up your Dragon Fury login and tells you how to open the game on your device. The minimum deposit is $10.',
+      },
+      {
+        id: 'vblink-777',
+        question: 'Is VBlink 777 the old name of Dragon Fury?',
+        answer:
+          'VBlink 777 is a common way players searched for the game formerly called V-Blink. On 99Sweepstakes that game is now Dragon Fury, and its old V-Blink page address redirects to the Dragon Fury page.',
+      },
+      {
+        id: 'android-apk',
+        question: 'How do I get a VBlink APK download for Android safely?',
+        answer:
+          'Tell our team you use Android when you ask for your Dragon Fury login. They will tell you the current way to open the game on your phone. Only follow instructions that reach you through the contact details on 99Sweepstakes.',
+      },
+      {
+        id: 'rules-changed',
+        question: 'Did the deposit or cash-out rules change when VBlink became Dragon Fury?',
+        answer:
+          'No. The same house rules cover every game on 99Sweepstakes, including the $10 minimum deposit, the 100% first deposit bonus and the redemption rules.',
+      },
+    ],
+    relatedGuides: [
+      'fire-kirin-official-download',
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'what-is-a-sweepstakes-casino',
+    ],
+    onlyGame: 'dragon-fury',
+    relatedGames: ['dragon-fury', 'royal-treasure', 'estar'],
+    relatedPosts: [
+      'complete-guide-to-sweepstakes-casinos',
+      'how-cash-app-withdrawals-work',
+      'top-5-strategies-for-maximizing-sweeps-coins',
+    ],
+    ...feature('vblink-now-dragon-fury'),
+    imageAlt:
+      'Official Dragon Fury logo, still showing the VBlink artwork, in a white frame with gold coins on a purple background, next to the 99Sweepstakes logo and the title VBlink Is Now Dragon Fury',
   },
 ];
 

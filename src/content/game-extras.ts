@@ -776,7 +776,7 @@ export const gameExtras: Record<string, GameExtras> = {
   },
 
   'dragon-fury': {
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-23',
     ogImage: '/images/feature/game-dragon-fury-og.jpg',
     ogImageAlt:
       'Official Dragon Fury game logo, still shown with the VBlink artwork, in a white card with a gold border on a purple background with coin icons, and the title Dragon Fury Login, Formerly VBlink 777, on 99sweepstakes',
@@ -800,7 +800,7 @@ export const gameExtras: Record<string, GameExtras> = {
       {
         heading: 'VBlink 777 is now Dragon Fury',
         paragraphs: [
-          'Dragon Fury is listed on 99Sweepstakes under its current name and official logo, with V-Blink shown once as the former name. If you remember the game as VBlink or VBlink 777, you are in the right place: the fast, colourful slots and fish games are still here, and the old V-Blink page address on this site now redirects to this page.',
+          'Dragon Fury is listed on 99Sweepstakes under its current name and official logo, with V-Blink shown once as the former name. If you remember the game as VBlink or VBlink 777, you are in the right place: the fast, colourful slots and fish games are still here, and the old V-Blink page address on this site now redirects to this page. If you still search under the old name, our guide on [how VBlink became Dragon Fury](/guides/vblink-now-dragon-fury) explains the rename and how official access works.',
         ],
       },
       {

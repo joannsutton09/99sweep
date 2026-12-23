@@ -22,8 +22,8 @@ export const GUIDES_HUB_IMAGE_ALT =
 
 export const guidesHubIntro: string[] = [
   'This page is the starting point for every player guide on 99Sweepstakes. The guides explain how sweepstakes games work, how fish table games play, how to get a login for a particular platform, and how deposits and cash-outs work under our published [game rules](/rules).',
-  'Each guide covers one topic in plain English, so you can jump straight to the question you have instead of reading everything. If you are new, start with the getting started section below. If you already know which game you want, open its page from the game list further down, or follow [our step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos).',
-  'The guides summarise and explain; the [house rules](/rules) are what apply to your account. They set the minimum deposit, the bonuses and how redemptions work, and the same rules apply to every game on the site. For free plays, free spins and bonus terms in one place, see [free spins and bonuses](/free-spin).',
+  'Each guide covers one topic in plain English, so you can jump straight to your question. If you are new, start with getting started below. If you know which game you want, open its page from the game list below, or follow [our step-by-step walkthrough for new players](/blog/complete-guide-to-sweepstakes-casinos).',
+  'The [house rules](/rules) are what apply to your account. They set the minimum deposit, the bonuses and how redemptions work, the same for every game. For free plays, free spins and bonus terms, see [free spins and bonuses](/free-spin).',
 ];
 
 export const guidesHubGroups: GuidesHubGroup[] = [
@@ -47,13 +47,14 @@ export const guidesHubGroups: GuidesHubGroup[] = [
     id: 'platforms-and-logins',
     heading: 'Game platforms and logins',
     context: [
-      'These guides cover individual platforms and how to get access to them. [Compare Juwa 777 with Juwa 2.0](/guides/juwa-777-vs-juwa-2) if you are choosing between the two versions, read the [Game Vault 999 guide](/guides/game-vault-999-guide) before a first session, see [what changed when Ultra Panda became Ultra Thunder](/guides/ultra-panda-now-ultra-thunder), or learn [how to get Fire Kirin the official way](/guides/fire-kirin-official-download) instead of from unofficial download sites.',
+      'These guides cover individual platforms and how to get access to them. [Compare Juwa 777 with Juwa 2.0](/guides/juwa-777-vs-juwa-2) if you are choosing between the two versions, read the [Game Vault 999 guide](/guides/game-vault-999-guide) before a first session, see [what changed when Ultra Panda became Ultra Thunder](/guides/ultra-panda-now-ultra-thunder), or learn [how to get Fire Kirin the official way](/guides/fire-kirin-official-download) instead of from unofficial download sites. Looking for a VBlink download? See [VBlink is now Dragon Fury](/guides/vblink-now-dragon-fury).',
     ],
     guides: [
       'juwa-777-vs-juwa-2',
       'game-vault-999-guide',
       'ultra-panda-now-ultra-thunder',
       'fire-kirin-official-download',
+      'vblink-now-dragon-fury',
     ],
   },
   {
