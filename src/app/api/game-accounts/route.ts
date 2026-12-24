@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { provisionExternalGameAccount } from '@/lib/external-game-api';
+import { encryptSecret, decryptSecret } from '@/lib/crypto-vault';
 
 const createAccountSchema = z.object({
   gameSlug: z.string().min(1).max(100),
@@ -68,7 +69,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ configured: true, accounts: data ?? [] });
+  const accounts = (data ?? []).map((row) => ({
+    ...row,
+    game_password: decryptSecret(row.game_password),
+  }));
+
+  return NextResponse.json({ configured: true, accounts });
 }
 
 /**
@@ -107,7 +113,11 @@ export async function POST(req: NextRequest) {
     .maybeSingle();
 
   if (existing) {
-    return NextResponse.json({ ok: true, alreadyExists: true, account: existing });
+    return NextResponse.json({
+      ok: true,
+      alreadyExists: true,
+      account: { ...existing, game_password: decryptSecret(existing.game_password) },
+    });
   }
 
   const [{ data: game }, { data: profile }] = await Promise.all([
@@ -130,6 +140,8 @@ export async function POST(req: NextRequest) {
     gameSlug,
   });
 
+  const plainPassword = external?.gamePassword || generated.password;
+
   const { data, error } = await supabase
     .from('player_game_accounts')
     .insert({
@@ -138,7 +150,7 @@ export async function POST(req: NextRequest) {
       game_slug: gameSlug,
       external_account_id: external?.externalAccountId ?? null,
       game_username: external?.gameUsername || parsed.data.gameUsername || generated.username,
-      game_password: external?.gamePassword || generated.password,
+      game_password: encryptSecret(plainPassword),
       balance_snapshot: external?.balance ?? 0,
       last_synced_at: new Date().toISOString(),
     })
@@ -151,5 +163,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true, account: data });
+  return NextResponse.json({
+    ok: true,
+    account: { ...data, game_password: plainPassword },
+  });
 }

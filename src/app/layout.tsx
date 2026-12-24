@@ -2,12 +2,10 @@ import type { Metadata } from 'next';
 import { Outfit, Inter } from 'next/font/google';
 import './globals.css';
 import { pageSeo } from '@/content/seo';
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
-import { CookieConsentBanner } from '@/components/compliance/cookie-consent-banner';
+import { AppShell } from '@/components/layout/app-shell';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
 import { AnalyticsBootstrap } from '@/components/analytics/analytics-bootstrap';
-import { SupportChatWidget } from '@/components/support/support-chat-widget';
+import { ToastContainer } from '@/components/ui/toast';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -45,13 +43,8 @@ export default function RootLayout({
         <a href="#main" className="skip-to-content">
           Skip to main content
         </a>
-        <Navbar />
-        <main id="main" role="main" tabIndex={-1} className="pt-[110px]">
-          {children}
-        </main>
-        <Footer />
-        <CookieConsentBanner />
-        <SupportChatWidget />
+        <AppShell>{children}</AppShell>
+        <ToastContainer />
         <AnalyticsBootstrap />
       </body>
     </html>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { executeSpin, getSpinStatus, SPIN_PRIZES, SpinPrize } from '@/lib/spin-engine';
 import { track } from '@/lib/analytics';
@@ -13,13 +13,15 @@ export interface SpinWheelProps {
 }
 
 export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className = '' }) => {
-  const { isLoggedIn, isSupabaseEnabled } = useAuth();
+  const { user, isLoggedIn, isSupabaseEnabled } = useAuth();
+  const isStaffOrAdmin = user?.role === 'admin' || user?.role === 'staff';
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [prize, setPrize] = useState<SpinPrize | null>(null);
   const [cooldownRemaining, setCooldownRemaining] = useState<number>(0);
   const [streak, setStreak] = useState<number>(1);
   const [guestPrompt, setGuestPrompt] = useState(false);
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
   // Sync with spin engine or server /api/spin
   useEffect(() => {
@@ -63,7 +65,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
       setGuestPrompt(true);
       return;
     }
-    if (isSpinning || isCooldown) return;
+    if (isStaffOrAdmin || isSpinning || isCooldown) return;
 
     setGuestPrompt(false);
     setIsSpinning(true);
@@ -91,8 +93,11 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
 
     const prizeIndex = SPIN_PRIZES.findIndex((p) => p.id === wonPrize.id);
     const segmentAngle = 360 / SPIN_PRIZES.length;
-    const targetDegree = 1800 + prizeIndex * segmentAngle + segmentAngle / 2;
-    const totalRotation = rotation + targetDegree;
+    const centerAngle = prizeIndex * segmentAngle + segmentAngle / 2;
+    const targetMod = (360 - centerAngle) % 360;
+    const currentMod = ((rotation % 360) + 360) % 360;
+    const delta = (targetMod - currentMod + 360) % 360;
+    const totalRotation = rotation + 1800 + delta;
 
     setRotation(totalRotation);
 
@@ -108,6 +113,9 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
         setCooldownRemaining(status.cooldownSecondsRemaining);
         setStreak(status.currentStreak);
       }
+      requestAnimationFrame(() => {
+        resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     }, 4000);
   };
 
@@ -198,13 +206,30 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
           <button
             type="button"
             onClick={() => void spin()}
-            disabled={isSpinning || (isLoggedIn && isCooldown)}
+            disabled={isStaffOrAdmin || isSpinning || (isLoggedIn && isCooldown)}
             className="bg-gradient-gold shadow-gold-glow flex h-16 w-16 items-center justify-center rounded-full font-['Outfit'] text-xs font-black text-[var(--on-gold)] transition-transform active:scale-95 disabled:opacity-50 sm:h-20 sm:w-20 sm:text-sm"
           >
-            {!isLoggedIn ? 'LOGIN' : isSpinning ? '...' : isCooldown ? 'COOLDOWN' : 'SPIN'}
+            {isStaffOrAdmin
+              ? 'ADMIN'
+              : !isLoggedIn
+                ? 'LOGIN'
+                : isSpinning
+                  ? '...'
+                  : isCooldown
+                    ? 'COOLDOWN'
+                    : 'SPIN'}
           </button>
         </div>
       </div>
+
+      {isStaffOrAdmin && (
+        <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-center text-sm text-[var(--text-body)]">
+          Staff/Admin accounts cannot spin the player wheel.{' '}
+          <Link href="/admin" className="font-bold text-[var(--accent)] underline">
+            Go to Admin Console
+          </Link>
+        </div>
+      )}
 
       {!isLoggedIn && (
         <div
@@ -224,6 +249,7 @@ export const SpinWheel: React.FC<SpinWheelProps> = ({ onSpinComplete, className 
       {/* Result Display */}
       {prize && (
         <div
+          ref={resultRef}
           className={`mt-8 rounded-full border-2 px-6 py-3 text-center ${
             prize.scAmount > 0 || prize.gcAmount > 0
               ? 'shadow-green-glow border-[var(--success)] bg-[var(--tint-green-bg-result)]'

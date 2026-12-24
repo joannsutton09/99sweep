@@ -1,21 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { AuthCard } from '@/components/auth/auth-card';
 import { TextField } from '@/components/auth/text-field';
 import { PasswordField } from '@/components/auth/password-field';
-import { SocialAuthButton } from '@/components/auth/social-auth-button';
-import { AuthDivider } from '@/components/auth/auth-divider';
 import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { loginSchema } from '@/lib/auth-schemas';
 import { useAuth } from '@/lib/auth-client';
 
-export default function LoginPage() {
+function LoginPageInner() {
   const router = useRouter();
-  const { login, loginWithOAuth } = useAuth();
+  const searchParams = useSearchParams();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,19 +45,12 @@ export default function LoginPage() {
       return;
     }
 
-    router.push('/account');
-  };
-
-  const handleOAuth = async (provider: 'google' | 'apple' | 'facebook') => {
-    setErrors({});
-    const res = await loginWithOAuth(provider);
-    if (!res.ok) {
-      setErrors({ form: res.error || `Unable to continue with ${provider}.` });
-      return;
-    }
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      router.push('/account');
-    }
+    const nextParam = searchParams.get('next');
+    const safeNext =
+      nextParam && nextParam.startsWith('/') && !nextParam.startsWith('/admin')
+        ? nextParam
+        : '/account';
+    router.push(safeNext);
   };
 
   return (
@@ -109,15 +101,6 @@ export default function LoginPage() {
             </div>
           </form>
 
-          <AuthDivider label="or continue with" />
-
-          {/* Social Auth Buttons */}
-          <div className="flex items-center justify-center gap-4">
-            <SocialAuthButton provider="google" onClick={() => void handleOAuth('google')} />
-            <SocialAuthButton provider="apple" onClick={() => void handleOAuth('apple')} />
-            <SocialAuthButton provider="facebook" onClick={() => void handleOAuth('facebook')} />
-          </div>
-
           {/* Footer Navigation */}
           <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">
             Don&apos;t have an account?{' '}
@@ -135,5 +118,13 @@ export default function LoginPage() {
         © 2026 99sweepstakes.com. All rights reserved.
       </footer>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[calc(100vh-110px)]" />}>
+      <LoginPageInner />
+    </Suspense>
   );
 }

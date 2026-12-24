@@ -45,6 +45,8 @@ export interface CoinPackage {
   priceUsd: number;
   goldCoins: number;
   freeSweepsCoins: number;
+  depositCredits?: number;
+  bonusCredits?: number;
   badge?: string;
   isPopular?: boolean;
 }
@@ -56,6 +58,8 @@ export const COIN_PACKAGES: CoinPackage[] = [
     priceUsd: 4.99,
     goldCoins: 5000,
     freeSweepsCoins: 5,
+    depositCredits: 5,
+    bonusCredits: 2,
   },
   {
     id: 'pkg_bronze',
@@ -63,6 +67,8 @@ export const COIN_PACKAGES: CoinPackage[] = [
     priceUsd: 9.99,
     goldCoins: 12000,
     freeSweepsCoins: 10,
+    depositCredits: 10,
+    bonusCredits: 3,
   },
   {
     id: 'pkg_popular',
@@ -70,6 +76,8 @@ export const COIN_PACKAGES: CoinPackage[] = [
     priceUsd: 19.99,
     goldCoins: 30000,
     freeSweepsCoins: 22,
+    depositCredits: 20,
+    bonusCredits: 5,
     badge: 'POPULAR',
     isPopular: true,
   },
@@ -79,6 +87,8 @@ export const COIN_PACKAGES: CoinPackage[] = [
     priceUsd: 49.99,
     goldCoins: 85000,
     freeSweepsCoins: 55,
+    depositCredits: 50,
+    bonusCredits: 15,
     badge: 'BEST VALUE',
   },
   {
@@ -87,6 +97,8 @@ export const COIN_PACKAGES: CoinPackage[] = [
     priceUsd: 99.99,
     goldCoins: 200000,
     freeSweepsCoins: 115,
+    depositCredits: 100,
+    bonusCredits: 35,
     badge: 'HOT',
   },
 ];
@@ -98,16 +110,37 @@ const INITIAL_WALLET: WalletState = {
   sweepsCoinsRedeemable: 0,
 };
 
-const WALLET_KEY = '99s_user_wallet';
-const LEDGER_KEY = '99s_user_ledger';
+const WALLET_KEY_PREFIX = '99s_user_wallet_';
+const LEDGER_KEY_PREFIX = '99s_user_ledger_';
+
+export function getActiveLocalUserId(): string {
+  if (typeof window === 'undefined') return 'anon';
+  try {
+    const raw = localStorage.getItem('99_current_user');
+    if (!raw) return 'anon';
+    const parsed = JSON.parse(raw) as { id?: string } | null;
+    return parsed?.id || 'anon';
+  } catch {
+    return 'anon';
+  }
+}
+
+export function getWalletKey(): string {
+  return `${WALLET_KEY_PREFIX}${getActiveLocalUserId()}`;
+}
+
+export function getLedgerKey(): string {
+  return `${LEDGER_KEY_PREFIX}${getActiveLocalUserId()}`;
+}
 
 export function getLocalWallet(): WalletState {
   if (typeof window === 'undefined') return { ...INITIAL_WALLET };
   try {
-    const raw = localStorage.getItem(WALLET_KEY);
+    const key = getWalletKey();
+    const raw = localStorage.getItem(key);
     if (!raw) {
       const fresh = { ...INITIAL_WALLET };
-      localStorage.setItem(WALLET_KEY, JSON.stringify(fresh));
+      localStorage.setItem(key, JSON.stringify(fresh));
       return fresh;
     }
     return JSON.parse(raw);
@@ -119,7 +152,7 @@ export function getLocalWallet(): WalletState {
 export function saveLocalWallet(wallet: WalletState): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem(WALLET_KEY, JSON.stringify(wallet));
+    localStorage.setItem(getWalletKey(), JSON.stringify(wallet));
     window.dispatchEvent(new Event('99s_wallet_updated'));
   } catch {
     // ignore
@@ -129,7 +162,7 @@ export function saveLocalWallet(wallet: WalletState): void {
 export function getLocalLedger(): LedgerEntry[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = localStorage.getItem(LEDGER_KEY);
+    const raw = localStorage.getItem(getLedgerKey());
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -147,7 +180,7 @@ export function addLedgerEntry(entry: Omit<LedgerEntry, 'id' | 'createdAt'>): Le
     try {
       const history = getLocalLedger();
       history.unshift(fullEntry);
-      localStorage.setItem(LEDGER_KEY, JSON.stringify(history.slice(0, 50)));
+      localStorage.setItem(getLedgerKey(), JSON.stringify(history.slice(0, 50)));
     } catch {
       // ignore
     }
@@ -263,6 +296,70 @@ export function purchasePackage(packageId: string): {
   }
 
   return { success: true, pkg };
+}
+
+/**
+ * Checkout plan in local fallback mode: credits exact depositCredits + bonusCredits.
+ */
+export function checkoutPlanLocal(pkg: CoinPackage): { success: boolean; totalCredits: number } {
+  const deposit = pkg.depositCredits ?? Math.ceil(pkg.priceUsd);
+  const bonus = pkg.bonusCredits ?? pkg.freeSweepsCoins;
+  creditWallet('SC', deposit, 'payment_deposit', false);
+  if (bonus > 0) {
+    creditWallet('SC', bonus, 'free_sc_bonus', false);
+  }
+  return { success: true, totalCredits: deposit + bonus };
+}
+
+/**
+ * Custom deposit in local fallback mode (Min 5).
+ */
+export function depositCustomCreditsLocal(amount: number): { success: boolean; error?: string } {
+  if (!Number.isFinite(amount) || amount < 5) {
+    return { success: false, error: 'Minimum deposit is 5.00 Credits.' };
+  }
+  creditWallet('SC', amount, 'payment_deposit', false);
+  return { success: true };
+}
+
+/**
+ * Withdrawal request in local fallback mode (Min 10, Max 300): freezes/deducts from wallet.
+ */
+export function requestWithdrawal(
+  amountSC: number,
+  method: string,
+  destinationAccount: string,
+): { success: boolean; error?: string; redemptionId?: string } {
+  const MIN_W = 10;
+  const MAX_W = 300;
+  const wallet = getLocalWallet();
+
+  if (!Number.isFinite(amountSC) || amountSC < MIN_W || amountSC > MAX_W) {
+    return { success: false, error: `Withdrawal amount must be between ${MIN_W} and ${MAX_W} Credits.` };
+  }
+  if (wallet.sweepsCoinsRedeemable < amountSC) {
+    return {
+      success: false,
+      error: `Insufficient redeemable balance (${wallet.sweepsCoinsRedeemable.toFixed(2)} Credits available).`,
+    };
+  }
+  if (!destinationAccount || destinationAccount.trim().length < 3) {
+    return { success: false, error: 'Please enter your bank/account username, tag, email, or phone.' };
+  }
+
+  wallet.sweepsCoins = Number((wallet.sweepsCoins - amountSC).toFixed(2));
+  wallet.sweepsCoinsRedeemable = Number((wallet.sweepsCoinsRedeemable - amountSC).toFixed(2));
+
+  addLedgerEntry({
+    currency: 'SC',
+    amount: -amountSC,
+    balanceAfter: wallet.sweepsCoins,
+    reason: 'redemption_request',
+    referenceId: `${method}: ${destinationAccount.trim()}`,
+  });
+  saveLocalWallet(wallet);
+
+  return { success: true, redemptionId: 'rdm_' + Math.random().toString(36).slice(2, 9) };
 }
 
 /**

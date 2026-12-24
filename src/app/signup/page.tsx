@@ -9,8 +9,6 @@ import { PasswordField } from '@/components/auth/password-field';
 import { PasswordStrength } from '@/components/auth/password-strength';
 import { DateField } from '@/components/auth/date-field';
 import { Checkbox } from '@/components/auth/checkbox';
-import { SocialAuthButton } from '@/components/auth/social-auth-button';
-import { AuthDivider } from '@/components/auth/auth-divider';
 import { Button } from '@/components/ui/button';
 import { GlowBackground } from '@/components/ui/glow-background';
 import { signupSchema } from '@/lib/auth-schemas';
@@ -18,7 +16,7 @@ import { useAuth } from '@/lib/auth-client';
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signup, loginWithOAuth } = useAuth();
+  const { signup } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -71,18 +69,6 @@ export default function SignupPage() {
     }
 
     router.push(res.needsEmailVerification ? '/verify-email' : '/account');
-  };
-
-  const handleOAuth = async (provider: 'google' | 'apple' | 'facebook') => {
-    setErrors({});
-    const res = await loginWithOAuth(provider);
-    if (!res.ok) {
-      setErrors({ form: res.error || `Unable to sign up with ${provider}.` });
-      return;
-    }
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      router.push('/account');
-    }
   };
 
   return (
@@ -207,15 +193,6 @@ export default function SignupPage() {
               </Button>
             </div>
           </form>
-
-          <AuthDivider label="or sign up with" />
-
-          {/* Social Auth Buttons */}
-          <div className="flex items-center justify-center gap-4">
-            <SocialAuthButton provider="google" onClick={() => void handleOAuth('google')} />
-            <SocialAuthButton provider="apple" onClick={() => void handleOAuth('apple')} />
-            <SocialAuthButton provider="facebook" onClick={() => void handleOAuth('facebook')} />
-          </div>
 
           {/* Footer Navigation */}
           <div className="mt-8 text-center font-['Inter'] text-[15px] text-[var(--text-body)]">

@@ -74,41 +74,30 @@ export async function POST() {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { data: lastSpin } = await supabase
-    .from('daily_spins')
-    .select('cooldown_until, streak_day')
-    .eq('user_id', user.id)
-    .order('spun_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (lastSpin?.cooldown_until && new Date(lastSpin.cooldown_until).getTime() > Date.now()) {
-    return NextResponse.json(
-      { success: false, error: 'Daily spin cooldown is still active.', cooldownUntil: lastSpin.cooldown_until },
-      { status: 429 },
-    );
-  }
-
-  const newStreak = ((lastSpin?.streak_day ?? 0) % 7) + 1;
-
-  const { error: spinErr } = await supabase.from('daily_spins').insert({
-    user_id: user.id,
-    prize_type: selectedPrize.type,
-    gc_amount: selectedPrize.gcAmount,
-    sc_amount: selectedPrize.scAmount,
-    streak_day: newStreak,
-    cooldown_until: cooldownUntil,
+  const { data: rpcRes, error: rpcErr } = await supabase.rpc('execute_daily_spin', {
+    p_user_id: user.id,
+    p_prize_type: selectedPrize.type,
+    p_sc_amount: selectedPrize.scAmount,
+    p_cooldown_until: cooldownUntil,
   });
 
-  if (spinErr) {
-    return NextResponse.json({ success: false, error: spinErr.message }, { status: 500 });
+  if (rpcErr) {
+    return NextResponse.json({ success: false, error: rpcErr.message }, { status: 500 });
+  }
+
+  const result = rpcRes as { ok?: boolean; error?: string; streak?: number; cooldownUntil?: string } | null;
+  if (!result?.ok) {
+    return NextResponse.json(
+      { success: false, error: result?.error || 'Daily spin cooldown is active.', cooldownUntil: result?.cooldownUntil },
+      { status: 429 },
+    );
   }
 
   return NextResponse.json({
     success: true,
     prize: selectedPrize,
-    streak: newStreak,
-    cooldownUntil,
+    streak: result.streak ?? 1,
+    cooldownUntil: result.cooldownUntil ?? cooldownUntil,
     serverTimestamp: new Date().toISOString(),
   });
 }

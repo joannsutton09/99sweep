@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Copy, Check, Eye, EyeOff, ArrowDownToLine, ArrowUpFromLine, UserPlus, Coins } from 'lucide-react';
 import { useAuth } from '@/lib/auth-client';
+import { useSiteSettings } from '@/lib/use-site-settings';
+import { toast } from '@/components/ui/toast';
 import { addLedgerEntry, getLocalWallet, saveLocalWallet } from '@/lib/wallet-ledger';
 
 interface GameAccountData {
@@ -43,6 +45,8 @@ export function GameAccountPanel({
   gameTitle: string;
 }) {
   const { user, isLoggedIn, isSupabaseEnabled } = useAuth();
+  const siteSettings = useSiteSettings();
+  const minTransfer = siteSettings.minGameTransferCredits;
   const [account, setAccount] = useState<GameAccountData | null>(null);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -105,8 +109,11 @@ export function GameAccountPanel({
           balance_snapshot: Number(res.account.balance_snapshot ?? 0),
         });
         setFeedback({ ok: true, text: `${gameTitle} account created!` });
+        toast.success(`${gameTitle} account created!`);
       } else {
-        setFeedback({ ok: false, text: res?.error || 'Could not create game account.' });
+        const errText = res?.error || 'Could not create game account.';
+        setFeedback({ ok: false, text: errText });
+        toast.error(errText);
       }
       return;
     }
@@ -130,8 +137,10 @@ export function GameAccountPanel({
       }
       setAccount(map[gameSlug]);
       setFeedback({ ok: true, text: `${gameTitle} account ready!` });
+      toast.success(`${gameTitle} account ready!`);
     } catch {
       setFeedback({ ok: false, text: 'Unable to save game account locally.' });
+      toast.error('Unable to save game account locally.');
     } finally {
       setLoading(false);
     }
@@ -141,6 +150,7 @@ export function GameAccountPanel({
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
+      toast.success(field === 'username' ? 'Username copied!' : 'Password copied!');
       setTimeout(() => setCopiedField(null), 1800);
     } catch {
       // ignore
@@ -152,8 +162,9 @@ export function GameAccountPanel({
     setFeedback(null);
 
     const num = Number(amount);
-    if (!Number.isFinite(num) || num < 5) {
-      setFeedback({ ok: false, text: 'Minimum transfer amount is 5 credits.' });
+    if (!Number.isFinite(num) || num < minTransfer) {
+      setFeedback({ ok: false, text: `Minimum transfer amount is ${minTransfer} credits.` });
+      toast.error(`Minimum transfer amount is ${minTransfer} credits.`);
       return;
     }
 
@@ -171,15 +182,17 @@ export function GameAccountPanel({
       setTransferBusy(false);
       if (res?.ok) {
         setAccount((prev) => (prev ? { ...prev, balance_snapshot: Number(res.gameBalance) } : prev));
-        setFeedback({
-          ok: true,
-          text:
-            direction === 'wallet_to_game'
-              ? `Credited ${num.toFixed(2)} into ${gameTitle}.`
-              : `Moved ${num.toFixed(2)} back to your wallet.`,
-        });
+        const okText =
+          direction === 'wallet_to_game'
+            ? `Credited ${num.toFixed(2)} into ${gameTitle}.`
+            : `Moved ${num.toFixed(2)} back to your wallet.`;
+        setFeedback({ ok: true, text: okText });
+        toast.success(okText);
+        window.dispatchEvent(new Event('99s_wallet_updated'));
       } else {
-        setFeedback({ ok: false, text: res?.error || 'Transfer failed.' });
+        const errText = res?.error || 'Transfer failed.';
+        setFeedback({ ok: false, text: errText });
+        toast.error(errText);
       }
       return;
     }
@@ -249,6 +262,25 @@ export function GameAccountPanel({
     }
     setTransferBusy(false);
   };
+
+  if (user?.role === 'admin' || user?.role === 'staff') {
+    return (
+      <div className="mb-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-4 text-left">
+        <p className="text-xs font-bold tracking-wider text-[var(--accent)] uppercase">
+          Staff / Admin Session
+        </p>
+        <p className="mt-1 text-xs text-[var(--text-body)]">
+          Staff and admin accounts cannot create player game accounts or transfer credits.
+        </p>
+        <Link
+          href="/admin"
+          className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-bold text-white"
+        >
+          Open Admin Console
+        </Link>
+      </div>
+    );
+  }
 
   if (!isLoggedIn) {
     return (
@@ -369,17 +401,22 @@ export function GameAccountPanel({
           htmlFor={`credit-amount-${gameSlug}`}
           className="text-[11px] font-semibold text-[var(--text-muted)] uppercase"
         >
-          Transfer Credits (Min 5)
+          Transfer Credits (Min {minTransfer})
         </label>
         <input
           id={`credit-amount-${gameSlug}`}
           type="number"
-          min={5}
+          min={minTransfer}
           step="1"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg-base)] px-3 py-2 text-sm font-bold text-white"
         />
+        {amount.trim() !== '' && (!Number.isFinite(Number(amount)) || Number(amount) < minTransfer) && (
+          <p className="mt-1 text-xs font-semibold text-red-400">
+            Minimum transfer amount is {minTransfer} Credits.
+          </p>
+        )}
         <div className="mt-2 grid grid-cols-2 gap-2">
           <button
             type="button"

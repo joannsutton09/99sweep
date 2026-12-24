@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { validateDobString } from '@/lib/auth-schemas';
 
 export interface DateFieldProps {
@@ -23,6 +23,7 @@ export const DateField: React.FC<DateFieldProps> = ({
   disabled,
 }) => {
   const inputId = id || 'date-of-birth';
+  const [touched, setTouched] = useState(false);
 
   // Format input as MM / DD / YYYY
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,9 +43,25 @@ export const DateField: React.FC<DateFieldProps> = ({
     onChange(formatted);
   };
 
-  const digitsCount = value.replace(/\D/g, '').length;
+  const digits = value.replace(/\D/g, '');
+  const digitsCount = digits.length;
+  let liveError: string | undefined;
+
+  if (digitsCount >= 2) {
+    const mm = Number(digits.slice(0, 2));
+    if (mm < 1 || mm > 12) {
+      liveError = 'Month must be between 01 and 12';
+    }
+  }
+  if (!liveError && digitsCount === 8) {
+    const check = validateDobString(value);
+    if (!check.ok) liveError = check.error;
+  } else if (!liveError && touched && digitsCount < 8) {
+    liveError = 'Please complete date of birth in MM / DD / YYYY format';
+  }
+
   const liveCheck = digitsCount === 8 ? validateDobString(value) : null;
-  const displayError = error || (liveCheck && !liveCheck.ok ? liveCheck.error : undefined);
+  const displayError = error || liveError;
 
   return (
     <div className={`flex w-full flex-col gap-1.5 ${className}`}>
@@ -61,6 +78,7 @@ export const DateField: React.FC<DateFieldProps> = ({
         disabled={disabled}
         value={value}
         onChange={handleInputChange}
+        onBlur={() => setTouched(true)}
         placeholder="MM / DD / YYYY"
         maxLength={14}
         aria-invalid={!!displayError}

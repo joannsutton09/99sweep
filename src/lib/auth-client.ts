@@ -8,6 +8,8 @@ export interface AuthUser {
   id: string;
   fullName: string;
   email: string;
+  role?: 'player' | 'staff' | 'admin';
+  isAffiliate?: boolean;
   dateOfBirth?: string;
   stateCode?: string | null;
   goldCoins: number;
@@ -18,10 +20,60 @@ export interface AuthUser {
 export interface AuthResult {
   ok: boolean;
   error?: string;
+  role?: 'player' | 'staff' | 'admin';
   needsEmailVerification?: boolean;
 }
 
 const LOCAL_USER_KEY = '99_current_user';
+const LOCAL_USERS_MAP_KEY = '99_local_users';
+
+function readLocalUsersMap(): Record<string, AuthUser> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(LOCAL_USERS_MAP_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, AuthUser>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalUsersMap(map: Record<string, AuthUser>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(LOCAL_USERS_MAP_KEY, JSON.stringify(map));
+  } catch {
+    // ignore
+  }
+}
+
+function logClientAudit(
+  actorEmail: string | null | undefined,
+  action: string,
+  entityType: string,
+  actorId?: string | null,
+  details?: Record<string, unknown>,
+) {
+  if (typeof window === 'undefined') return;
+  void fetch('/api/audit-logs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      actorId: actorId ?? null,
+      actorEmail: actorEmail ?? null,
+      actorRole: 'player',
+      action,
+      entityType,
+      details: details ?? {},
+    }),
+  }).catch(() => {});
+}
+
+function dispatchSessionEvents(): void {
+  window.dispatchEvent(new Event('auth-changed'));
+  window.dispatchEvent(new Event('99s_wallet_updated'));
+  window.dispatchEvent(new Event('favorites-changed'));
+  window.dispatchEvent(new Event('99s_spin_updated'));
+}
 
 const subscribe = (callback: () => void) => {
   if (typeof window === 'undefined') return () => {};
@@ -56,7 +108,7 @@ export function useAuth() {
   const supabaseEnabled = isSupabaseConfigured();
   const localUserJson = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [sbUser, setSbUser] = useState<AuthUser | null>(null);
-  const [sbLoading, setSbLoading] = useState<boolean>(() => Boolean(createSupabaseBrowserClient()));
+  const [sbLoading, setSbLoading] = useState<boolean>(supabaseEnabled);
 
   useEffect(() => {
     if (!supabaseEnabled) return;
@@ -77,7 +129,7 @@ export function useAuth() {
       const authUser = session.user;
       const { data: profile } = await supabase
         .from('profiles')
-        .select('full_name, date_of_birth, state_code')
+        .select('full_name, date_of_birth, state_code, role, is_affiliate')
         .eq('id', authUser.id)
         .maybeSingle();
 
@@ -91,6 +143,8 @@ export function useAuth() {
             authUser.email?.split('@')[0] ||
             'Player',
           email: authUser.email || '',
+          role: (profile?.role as 'player' | 'staff' | 'admin' | undefined) || 'player',
+          isAffiliate: Boolean(profile?.is_affiliate),
           dateOfBirth: profile?.date_of_birth || undefined,
           stateCode: profile?.state_code || null,
           goldCoins: 500,
@@ -127,25 +181,76 @@ export function useAuth() {
   const user = supabaseEnabled ? sbUser : localUser;
 
   const login = async (email: string, password?: string): Promise<AuthResult> => {
-    const supabase = createSupabaseBrowserClient();
-    if (supabase && password) {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) return { ok: false, error: error.message };
-      return { ok: true };
+    if ((process.env.NODE_ENV as string) === 'production') {
+      return { ok: false, error: 'Registration service is not configured.' };
     }
 
-    const existing = localUser;
-    const authUser: AuthUser = {
-      id: existing?.id || 'usr_' + Math.random().toString(36).slice(2, 9),
-      fullName: existing?.fullName || email.split('@')[0],
-      email,
-      goldCoins: existing?.goldCoins ?? 500,
-      sweepsCoins: existing?.sweepsCoins ?? 5,
-      createdAt: existing?.createdAt || new Date().toISOString(),
+    const normalizedEmail = email.trim().toLowerCase();
+    const supabase = createSupabaseBrowserClient();
+    if (supabase && password) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
+      if (error) return { ok: false, error: error.message };
+      let role: 'player' | 'staff' | 'admin' = 'player';
+      if (data.user) {
+        const { data: prof } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', data.user.id)
+          .maybeSingle();
+        role = (prof?.role as 'player' | 'staff' | 'admin' | undefined) || 'player';
+      }
+      if (role === 'admin' || role === 'staff') {
+        await supabase.auth.signOut();
+        return {
+          ok: false,
+          error: 'Staff and admin accounts cannot sign in here. Please use /admin/login.',
+        };
+      }
+      logClientAudit(normalizedEmail, 'player_login', 'auth', data.user?.id, { mode: 'supabase' });
+      return { ok: true, role };
+    }
+
+    if ((process.env.NODE_ENV as string) === 'production') {
+      return { ok: false, error: 'Authentication service is not configured.' };
+    }
+
+    // Local development only: check against staff/admin emails first
+    try {
+      const roleRes = await fetch('/api/auth/check-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: normalizedEmail }),
+      });
+      if (roleRes.ok) {
+        const roleJson = (await roleRes.json()) as { isStaffOrAdmin?: boolean };
+        if (roleJson.isStaffOrAdmin) {
+          return {
+            ok: false,
+            error: 'Staff and admin accounts cannot sign in here. Please use /admin/login.',
+          };
+        }
+      }
+    } catch {
+      // ignore network error in offline tests
+    }
+
+    const usersMap = readLocalUsersMap();
+    const existing = usersMap[normalizedEmail];
+    const authUser: AuthUser = existing || {
+      id: 'usr_' + Math.random().toString(36).slice(2, 9),
+      fullName: normalizedEmail.split('@')[0],
+      email: normalizedEmail,
+      role: 'player',
+      goldCoins: 500,
+      sweepsCoins: 5,
+      createdAt: new Date().toISOString(),
     };
+    usersMap[normalizedEmail] = authUser;
+    writeLocalUsersMap(usersMap);
     localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(authUser));
-    window.dispatchEvent(new Event('auth-changed'));
-    return { ok: true };
+    dispatchSessionEvents();
+    logClientAudit(normalizedEmail, 'player_login', 'auth', authUser.id, { mode: 'local' });
+    return { ok: true, role: 'player' };
   };
 
   const loginWithOAuth = async (
@@ -163,7 +268,11 @@ export function useAuth() {
       return { ok: true };
     }
 
-    // Fallback when Supabase env vars are not configured
+    if ((process.env.NODE_ENV as string) === 'production') {
+      return { ok: false, error: 'OAuth authentication is not configured.' };
+    }
+
+    // Local development only when Supabase env vars are not configured
     const authUser: AuthUser = {
       id: 'usr_' + Math.random().toString(36).slice(2, 9),
       fullName: `${provider.charAt(0).toUpperCase() + provider.slice(1)} Player`,
@@ -236,20 +345,38 @@ export function useAuth() {
       }
 
       const needsVerification = emailVerificationRequired && !data.session;
+      logClientAudit(email, 'player_signup', 'auth', data.user?.id, { mode: 'supabase' });
       return { ok: true, needsEmailVerification: needsVerification };
+    }
+
+    if ((process.env.NODE_ENV as string) === 'production') {
+      return { ok: false, error: 'Registration service is not configured.' };
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const usersMap = readLocalUsersMap();
+    if (usersMap[normalizedEmail]) {
+      return {
+        ok: false,
+        error: 'An account with this email already exists. Please sign in instead.',
+      };
     }
 
     const authUser: AuthUser = {
       id: 'usr_' + Math.random().toString(36).slice(2, 9),
       fullName,
-      email,
+      email: normalizedEmail,
+      role: 'player',
       dateOfBirth,
       goldCoins: 500,
       sweepsCoins: 5,
       createdAt: new Date().toISOString(),
     };
+    usersMap[normalizedEmail] = authUser;
+    writeLocalUsersMap(usersMap);
     localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(authUser));
-    window.dispatchEvent(new Event('auth-changed'));
+    dispatchSessionEvents();
+    logClientAudit(normalizedEmail, 'player_signup', 'auth', authUser.id, { mode: 'local' });
     const emailVerificationRequired =
       process.env.NEXT_PUBLIC_EMAIL_VERIFICATION_ENABLED === 'true';
     return { ok: true, needsEmailVerification: emailVerificationRequired };
@@ -282,12 +409,31 @@ export function useAuth() {
   };
 
   const logout = async () => {
+    const prevEmail = user?.email ?? null;
+    const prevId = user?.id ?? null;
     const supabase = createSupabaseBrowserClient();
     if (supabase) {
       await supabase.auth.signOut();
       setSbUser(null);
     }
     localStorage.removeItem(LOCAL_USER_KEY);
+    dispatchSessionEvents();
+    if (prevEmail) {
+      logClientAudit(prevEmail, 'player_logout', 'auth', prevId);
+    }
+  };
+
+  const updateLocalProfile = (patch: Partial<AuthUser>) => {
+    if (supabaseEnabled) {
+      setSbUser((prev) => (prev ? { ...prev, ...patch } : prev));
+      return;
+    }
+    if (!localUser) return;
+    const updated = { ...localUser, ...patch };
+    const usersMap = readLocalUsersMap();
+    usersMap[updated.email.toLowerCase()] = updated;
+    writeLocalUsersMap(usersMap);
+    localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(updated));
     window.dispatchEvent(new Event('auth-changed'));
   };
 
@@ -301,6 +447,7 @@ export function useAuth() {
     signup,
     resetPassword,
     resendVerification,
+    updateLocalProfile,
     logout,
   };
 }

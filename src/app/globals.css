@@ -13,6 +13,33 @@
     color: var(--text-body);
   }
 
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='checkbox']:not(:disabled),
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  .royale-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .royale-scroll::-webkit-scrollbar-track {
+    background: rgba(10, 10, 15, 0.45);
+    border-radius: 9999px;
+  }
+  .royale-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b5cf6, #ec4899);
+    border-radius: 9999px;
+  }
+  .royale-scroll::-webkit-scrollbar-thumb:hover {
+    background: #ffd23f;
+  }
+
   body {
     background-color: var(--bg-base);
     /* Royale atmosphere: bright royal purple with magenta + gold glows (scrolls with page) */
@@ -494,3 +521,76 @@
 .royale-home .simple-hero-point { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
 .royale-home .simple-hero-ic { background: rgba(255,210,63,.14); color: #ffd23f; }
 .royale-home .simple-hero-link { color: #ffd23f; }
+
+/* ==========================================================================
+   Admin Console Light & Dark Theme Tokens
+   ========================================================================== */
+.admin-shell[data-admin-theme="dark"] {
+  --adm-bg: #090d16;
+  --adm-sidebar: #0f172a;
+  --adm-header: rgba(9, 13, 22, 0.92);
+  --adm-card: #111827;
+  --adm-card-alt: #162032;
+  --adm-input: #0b1120;
+  --adm-border: #1e293b;
+  --adm-text: #f8fafc;
+  --adm-text-muted: #94a3b8;
+  --adm-hover: rgba(30, 41, 59, 0.65);
+  --adm-accent: #6366f1;
+}
+
+.admin-shell[data-admin-theme="light"] {
+  --adm-bg: #f1f5f9;
+  --adm-sidebar: #ffffff;
+  --adm-header: rgba(255, 255, 255, 0.92);
+  --adm-card: #ffffff;
+  --adm-card-alt: #f8fafc;
+  --adm-input: #f8fafc;
+  --adm-border: #e2e8f0;
+  --adm-text: #0f172a;
+  --adm-text-muted: #64748b;
+  --adm-hover: #f1f5f9;
+  --adm-accent: #4f46e5;
+
+  /* Override shared dark tokens inside admin light mode */
+  --bg-base: #f8fafc;
+  --bg-input: #ffffff;
+  --surface: #f1f5f9;
+  --border: #e2e8f0;
+  --text-strong: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --accent: #4f46e5;
+  --primary-text: #4338ca;
+  --success: #059669;
+}
+
+.admin-shell[data-admin-theme="light"] .text-white {
+  color: #0f172a;
+}
+.admin-shell[data-admin-theme="light"] .bg-indigo-600.text-white,
+.admin-shell[data-admin-theme="light"] button.bg-indigo-600,
+.admin-shell[data-admin-theme="light"] .bg-rose-500.text-white {
+  color: #ffffff;
+}
+.admin-shell[data-admin-theme="light"] .bg-\[\#111827\] {
+  background-color: #ffffff;
+}
+.admin-shell[data-admin-theme="light"] .bg-\[\#0B0F17\],
+.admin-shell[data-admin-theme="light"] .bg-\[\#0F1623\] {
+  background-color: #f8fafc;
+}
+.admin-shell[data-admin-theme="light"] .border-slate-800,
+.admin-shell[data-admin-theme="light"] .border-slate-700,
+.admin-shell[data-admin-theme="light"] .border-slate-700\/80 {
+  border-color: #e2e8f0;
+}
+.admin-shell[data-admin-theme="light"] .text-slate-100,
+.admin-shell[data-admin-theme="light"] .text-slate-200,
+.admin-shell[data-admin-theme="light"] .text-slate-300 {
+  color: #1e293b;
+}
+.admin-shell[data-admin-theme="light"] .text-slate-400,
+.admin-shell[data-admin-theme="light"] .text-slate-500 {
+  color: #64748b;
+}

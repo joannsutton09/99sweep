@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { homeGames } from '@/content/home-games';
 import { checkLead } from '@/lib/lead-validation';
+import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 
 const gameIds = homeGames.map((g) => g.id) as [string, ...string[]];
 
@@ -83,6 +84,10 @@ async function forwardLead(url: string, token: string, lead: ForwardLead): Promi
 }
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`lead:${clientIpFromRequest(req)}`, 15, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ ok: false, error: 'Too many requests. Please wait.' }, { status: 429 });
+  }
   let body: unknown;
   try {
     body = await req.json();

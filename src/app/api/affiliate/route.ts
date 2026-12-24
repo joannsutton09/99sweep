@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 
 /**
  * /affiliates "Apply Now" form -> existing leads Apps Script (type: 'affiliate'),
@@ -107,6 +108,10 @@ async function forwardAffiliate(
 }
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`affiliate:${clientIpFromRequest(req)}`, 10, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ ok: false, error: 'Too many requests. Please wait.' }, { status: 429 });
+  }
   let body: unknown;
   try {
     body = await req.json();

@@ -51,10 +51,13 @@ export default function AffiliatesPage() {
       <BreadcrumbJsonLd items={breadcrumbItems([pageSeo.affiliates])} />
       <AffiliateWebPageJsonLd />
       <FaqPageJsonLd faqs={affiliateFaqs} />
-      <AffiliatesView />
-      <GuidesStrip
-        heading="Player guides"
-        intro="Want to understand the site before you recommend it? [Browse all sweepstakes guides](/guides) or open one below: each explains a game type or a single platform in plain English."
+      <AffiliatesView
+        guidesSlot={
+          <GuidesStrip
+            heading="Player guides"
+            intro="Want to understand the site before you recommend it? [Browse all sweepstakes guides](/guides) or open one below: each explains a game type or a single platform in plain English."
+          />
+        }
       />
     </div>
   );

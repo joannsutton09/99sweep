@@ -1,7 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
-const MIN_REDEMPTION_SC = 20.0;
+const MIN_WITHDRAWAL = 10.0;
+const MAX_WITHDRAWAL = 300.0;
+const ALLOWED_METHODS = [
+  'cash_app',
+  'chime',
+  'paypal',
+  'zelle',
+  'venmo',
+  'crypto_usdt',
+  'crypto_btc',
+  'bank_transfer',
+];
 
 export async function GET() {
   const supabase = await createSupabaseServerClient();
@@ -18,7 +30,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from('redemptions')
-    .select('id, amount_sc, method, destination_account, status, kyc_status, created_at, processed_at')
+    .select('id, amount_sc, method, destination_account, status, kyc_status, review_notes, created_at, processed_at')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
@@ -33,42 +45,43 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { amountSC, method, destinationAccount } = body;
+    const amount = Number(amountSC);
 
-    if (!amountSC || Number(amountSC) < MIN_REDEMPTION_SC) {
+    if (!Number.isFinite(amount) || amount < MIN_WITHDRAWAL || amount > MAX_WITHDRAWAL) {
       return NextResponse.json(
         {
           success: false,
-          error: `Minimum redemption threshold is ${MIN_REDEMPTION_SC.toFixed(2)} Sweeps Coins.`,
+          error: `Withdrawal amount must be between ${MIN_WITHDRAWAL} and ${MAX_WITHDRAWAL} Credits.`,
         },
         { status: 400 },
       );
     }
 
-    if (!method || !['cash_app', 'crypto_usdt', 'crypto_btc', 'bank_transfer'].includes(method)) {
+    if (!method || !ALLOWED_METHODS.includes(method)) {
       return NextResponse.json(
-        { success: false, error: 'Invalid redemption method selected.' },
+        { success: false, error: 'Invalid bank or payout method selected.' },
         { status: 400 },
       );
     }
 
     if (!destinationAccount || String(destinationAccount).trim().length < 3) {
       return NextResponse.json(
-        { success: false, error: 'Destination account/address is required.' },
+        { success: false, error: 'Account username, tag, email, or phone is required.' },
         { status: 400 },
       );
     }
 
     const supabase = await createSupabaseServerClient();
-    if (!supabase) {
+    const admin = createSupabaseAdminClient();
+    if (!supabase || !admin) {
       const redemptionId = 'rdm_' + Math.random().toString(36).substring(2, 9);
       return NextResponse.json({
         success: true,
         redemptionId,
         status: 'pending',
-        amountSC: Number(amountSC),
+        amountSC: amount,
         method,
-        estimatedProcessing: 'Under 24 Hours',
-        message: 'Redemption request received and queued for KYC verification.',
+        message: 'Withdrawal request submitted and amount reserved.',
       });
     }
 
@@ -79,28 +92,31 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { data: wallet } = await supabase
+    const { data: wallet } = await admin
       .from('wallets')
-      .select('sweeps_coins_redeemable')
+      .select('id, sweeps_coins, sweeps_coins_redeemable')
       .eq('user_id', user.id)
       .maybeSingle();
 
     const redeemable = Number(wallet?.sweeps_coins_redeemable ?? 0);
-    if (redeemable < Number(amountSC)) {
+    if (!wallet || redeemable < amount) {
       return NextResponse.json(
         {
           success: false,
-          error: `Insufficient redeemable balance (${redeemable.toFixed(2)} SC available).`,
+          error: `Insufficient redeemable balance (${redeemable.toFixed(2)} Credits available).`,
         },
         { status: 400 },
       );
     }
 
-    const { data: inserted, error: insertErr } = await supabase
+    const nextSc = Number((Number(wallet.sweeps_coins) - amount).toFixed(2));
+    const nextRedeemable = Number((redeemable - amount).toFixed(2));
+
+    const { data: inserted, error: insertErr } = await admin
       .from('redemptions')
       .insert({
         user_id: user.id,
-        amount_sc: Number(amountSC),
+        amount_sc: amount,
         method,
         destination_account: String(destinationAccount).trim(),
         status: 'pending',
@@ -112,14 +128,39 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: insertErr.message }, { status: 500 });
     }
 
+    // Freeze/deduct amount from wallet + log ledger + notify admin
+    await Promise.all([
+      admin
+        .from('wallets')
+        .update({
+          sweeps_coins: nextSc,
+          sweeps_coins_redeemable: nextRedeemable,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', wallet.id),
+      admin.from('ledger_entries').insert({
+        wallet_id: wallet.id,
+        currency: 'SC',
+        amount: -amount,
+        balance_after: nextSc,
+        reason: 'redemption_request',
+        reference_id: `${method}: ${String(destinationAccount).trim()}`,
+      }),
+      admin.from('notifications').insert({
+        audience: 'admin',
+        title: `New Withdrawal Request (${amount.toFixed(2)} Credits)`,
+        body: `${method} → ${String(destinationAccount).trim()}`,
+        link: '/admin/redemptions',
+      }),
+    ]);
+
     return NextResponse.json({
       success: true,
       redemptionId: inserted.id,
       status: inserted.status,
-      amountSC: Number(amountSC),
+      amountSC: amount,
       method,
-      estimatedProcessing: 'Under 24 Hours',
-      message: 'Redemption request received and queued for review.',
+      message: 'Withdrawal request submitted and credits reserved for payout.',
     });
   } catch {
     return NextResponse.json({ success: false, error: 'Malformed request payload.' }, { status: 400 });

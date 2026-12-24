@@ -44,14 +44,40 @@ export async function GET(req: NextRequest) {
   const from = (page - 1) * perPage;
   const to = from + perPage - 1;
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('referral_code')
-    .eq('id', user.id)
-    .maybeSingle();
+  const [{ data: profile }, { data: settingsRow }] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('referral_code, affiliate_balance, affiliate_withdrawn_total')
+      .eq('id', user.id)
+      .maybeSingle(),
+    supabase
+      .from('affiliate_settings')
+      .select('referrer_bonus, referred_bonus, min_deposit, max_deposit, valid_days')
+      .eq('id', 1)
+      .maybeSingle(),
+  ]);
 
   const referralCode =
     profile?.referral_code || user.id.replace(/-/g, '').slice(0, 7).toUpperCase();
+
+  const settings = {
+    referrerBonus: Number(settingsRow?.referrer_bonus ?? 10),
+    referredBonus: Number(settingsRow?.referred_bonus ?? 10),
+    minDeposit: Number(settingsRow?.min_deposit ?? 10),
+    maxDeposit: Number(settingsRow?.max_deposit ?? 500),
+    validDays: Number(settingsRow?.valid_days ?? 14),
+  };
+
+  const { data: allRefs } = await supabase
+    .from('referrals')
+    .select('deposit_made, reward_amount, status')
+    .eq('referrer_id', user.id);
+
+  const totalReceivedBonus = (allRefs ?? [])
+    .filter((r) => r.deposit_made)
+    .reduce((sum, r) => sum + Number(r.reward_amount ?? 0), 0);
+  const pendingBonus = (allRefs ?? [])
+    .filter((r) => !r.deposit_made && r.status === 'pending_deposit').length * settings.referrerBonus;
 
   const { data, count, error } = await supabase
     .from('referrals')
@@ -74,6 +100,11 @@ export async function GET(req: NextRequest) {
     configured: true,
     referralCode,
     referralUrl: `${siteUrl.replace(/\/+$/, '')}/signup?ref=${referralCode}`,
+    affiliateBalance: Number(profile?.affiliate_balance ?? 0),
+    affiliateWithdrawnTotal: Number(profile?.affiliate_withdrawn_total ?? 0),
+    totalReceivedBonus: Number(totalReceivedBonus.toFixed(2)),
+    pendingBonus: Number(pendingBonus.toFixed(2)),
+    settings,
     items: (data ?? []).map((r) => ({
       id: r.id,
       email: r.referred_email,

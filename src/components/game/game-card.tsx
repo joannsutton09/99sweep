@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Button } from '@/components/ui/button';
 import { GameLogo } from '@/components/game/game-art';
+import { FavoriteButton } from '@/components/game/favorite-button';
 
 export interface GameItem {
   slug: string;
@@ -77,8 +78,13 @@ export const GameCard: React.FC<GameCardProps> = ({
     <GlassCard
       radius={variant === 'home-grid' ? 24 : 20}
       hoverable
-      className={`group flex flex-col justify-between overflow-hidden p-3.5 sm:p-4 ${className}`}
+      className={`group relative flex flex-col justify-between overflow-hidden p-3.5 sm:p-4 ${className}`}
     >
+      <FavoriteButton
+        slug={game.slug}
+        title={game.title}
+        className="absolute top-5 right-5 z-10"
+      />
       <Link href={`/games/${game.slug}`} className="block">
         <GameLogo
           bg={game.tileBg}

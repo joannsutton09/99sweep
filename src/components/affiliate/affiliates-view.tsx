@@ -9,6 +9,8 @@ import { FeatureImage } from '@/components/ui/feature-image';
 import { GuideText } from '@/components/guides/guide-text';
 import { AffiliateLeadModal } from '@/components/affiliate/affiliate-lead-modal';
 import { ReferralDashboard } from '@/components/affiliate/referral-dashboard';
+import { useAuth } from '@/lib/auth-client';
+import { useSiteSettings } from '@/lib/use-site-settings';
 import {
   AFFILIATE_IMAGE,
   AFFILIATE_IMAGE_ALT,
@@ -21,8 +23,42 @@ import {
 
 const linkClass = 'font-bold text-[var(--accent)] underline';
 
-export const AffiliatesView: React.FC = () => {
+export const AffiliatesView: React.FC<{ guidesSlot?: React.ReactNode }> = ({ guidesSlot }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const { user, isLoggedIn, updateLocalProfile } = useAuth();
+  const siteSettings = useSiteSettings();
+
+  const handleApplyClick = async () => {
+    if (!isLoggedIn) {
+      setIsModalOpen(true);
+      return;
+    }
+    setApplying(true);
+    await fetch('/api/affiliates/apply', { method: 'POST' }).catch(() => {});
+    updateLocalProfile({ isAffiliate: true });
+    setApplying(false);
+  };
+
+  if (isLoggedIn && user?.isAffiliate) {
+    return (
+      <>
+        <div className="mx-auto max-w-[1140px] px-6 pt-4">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Affiliate Dashboard' }]} />
+        </div>
+        <div className="py-6 text-center">
+          <Pill tint="green">AFFILIATE PARTNER DASHBOARD</Pill>
+          <h1 className="mt-3 font-['Outfit'] text-4xl font-black text-white sm:text-5xl">
+            Your Referral &amp; Affiliate Hub
+          </h1>
+          <p className="mx-auto mt-2 max-w-[640px] text-sm text-[var(--text-body)]">
+            Share your 7-character code or link below and track every deposit-qualified reward.
+          </p>
+        </div>
+        <ReferralDashboard />
+      </>
+    );
+  }
 
   return (
     <>
@@ -38,11 +74,11 @@ export const AffiliatesView: React.FC = () => {
           </div>
 
           <h1 className="mt-4 font-['Outfit'] text-5xl font-black tracking-tight text-[var(--text-strong)] sm:text-6xl lg:text-[64px]">
-            {affiliateHero.title}
+            {siteSettings.affiliateHeroTitle || affiliateHero.title}
           </h1>
 
           <p className="mx-auto mt-4 max-w-[760px] font-['Inter'] text-lg leading-relaxed text-[var(--text-body)] sm:text-xl">
-            {affiliateHero.description}
+            {siteSettings.affiliateHeroDescription || affiliateHero.description}
           </p>
 
           <div className="mx-auto mt-5 max-w-[860px] space-y-4 text-left font-['Inter'] text-[17px] leading-relaxed text-[var(--text-body)]">
@@ -57,10 +93,11 @@ export const AffiliatesView: React.FC = () => {
             <Button
               variant="success-green"
               size="lg"
-              onClick={() => setIsModalOpen(true)}
+              disabled={applying}
+              onClick={() => void handleApplyClick()}
               className="shadow-[0_0_36px_rgba(25,211,154,0.45)]"
             >
-              {affiliateHero.ctaText}
+              {applying ? 'Activating Affiliate Account...' : affiliateHero.ctaText}
             </Button>
           </div>
 
@@ -73,9 +110,6 @@ export const AffiliatesView: React.FC = () => {
           />
         </div>
       </section>
-
-      {/* Logged-in player's 7-char referral code, URL & paginated history */}
-      <ReferralDashboard />
 
       {/* How It Works */}
       <section className="mx-auto max-w-[1140px] px-6 py-10">
@@ -159,6 +193,9 @@ export const AffiliatesView: React.FC = () => {
           ))}
         </dl>
       </section>
+
+      {/* Guides Strip (hidden for active affiliates) */}
+      {guidesSlot}
 
       {/* Affiliate Lead Modal */}
       <AffiliateLeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

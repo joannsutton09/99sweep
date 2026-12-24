@@ -7,7 +7,11 @@
  * - Automatic wallet ledger crediting
  */
 
-import { creditWallet } from './wallet-ledger';
+import { creditWallet, getActiveLocalUserId } from './wallet-ledger';
+
+function getSpinStateKey(): string {
+  return `99s_spin_state_${getActiveLocalUserId()}`;
+}
 
 export interface SpinPrize {
   id: string;
@@ -75,8 +79,6 @@ export interface SpinStatus {
   lastPrize: SpinPrize | null;
 }
 
-const SPIN_STATE_KEY = '99s_spin_state';
-
 interface StoredSpinState {
   cooldownUntil: string;
   streak: number;
@@ -95,7 +97,7 @@ export function getSpinStatus(): SpinStatus {
   }
 
   try {
-    const raw = localStorage.getItem(SPIN_STATE_KEY);
+    const raw = localStorage.getItem(getSpinStateKey());
     if (!raw) {
       return {
         canSpin: true,
@@ -183,7 +185,7 @@ export function executeSpin(): {
         streak: newStreak,
         lastPrizeId: selectedPrize.id,
       };
-      localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(stateToSave));
+      localStorage.setItem(getSpinStateKey(), JSON.stringify(stateToSave));
       window.dispatchEvent(new Event('99s_spin_updated'));
     } catch {
       // ignore

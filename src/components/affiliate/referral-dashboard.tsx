@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Copy, Check, ShieldCheck, Users } from 'lucide-react';
+import { Copy, Check, ShieldCheck, Users, Wallet, Clock, Award, Info, ArrowRight } from 'lucide-react';
 import { GlassCard } from '@/components/ui/glass-card';
 import { Pill } from '@/components/ui/pill';
+import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/toast';
 import { useAuth } from '@/lib/auth-client';
+import { useSiteSettings } from '@/lib/use-site-settings';
 
 interface ReferralItem {
   id: string;
@@ -16,8 +19,17 @@ interface ReferralItem {
   createdAt: string;
 }
 
+interface ReferralSettings {
+  referrerBonus: number;
+  referredBonus: number;
+  minDeposit: number;
+  maxDeposit: number;
+  validDays: number;
+}
+
 export const ReferralDashboard: React.FC = () => {
   const { user, isLoggedIn, isSupabaseEnabled } = useAuth();
+  const siteSettings = useSiteSettings();
   const [referralCode, setReferralCode] = useState<string>('');
   const [referralUrl, setReferralUrl] = useState<string>('');
   const [items, setItems] = useState<ReferralItem[]>([]);
@@ -26,6 +38,20 @@ export const ReferralDashboard: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [copied, setCopied] = useState<'code' | 'url' | null>(null);
+  const [affiliateBalance, setAffiliateBalance] = useState(0);
+  const [affiliateWithdrawnTotal, setAffiliateWithdrawnTotal] = useState(0);
+  const [totalReceivedBonus, setTotalReceivedBonus] = useState(0);
+  const [pendingBonus, setPendingBonus] = useState(0);
+  const [apiSettings, setApiSettings] = useState<ReferralSettings | null>(null);
+  const settings: ReferralSettings = apiSettings ?? {
+    referrerBonus: siteSettings.referrerBonus,
+    referredBonus: siteSettings.referredBonus,
+    minDeposit: siteSettings.affiliateMinDeposit,
+    maxDeposit: siteSettings.affiliateMaxDeposit,
+    validDays: siteSettings.affiliateValidDays,
+  };
+  const [withdrawAmount, setWithdrawAmount] = useState('10');
+  const [withdrawing, setWithdrawing] = useState(false);
 
   const fallbackCode = user
     ? user.id.replace(/[^A-Za-z0-9]/g, '').slice(0, 7).toUpperCase().padEnd(7, '9')
@@ -36,7 +62,6 @@ export const ReferralDashboard: React.FC = () => {
 
   useEffect(() => {
     if (!isLoggedIn || !user || !isSupabaseEnabled) return;
-
     let cancelled = false;
     fetch(`/api/referrals?page=${page}&perPage=${perPage}`)
       .then((r) => (r.ok ? r.json() : null))
@@ -46,6 +71,11 @@ export const ReferralDashboard: React.FC = () => {
             configured?: boolean;
             referralCode?: string;
             referralUrl?: string;
+            affiliateBalance?: number;
+            affiliateWithdrawnTotal?: number;
+            totalReceivedBonus?: number;
+            pendingBonus?: number;
+            settings?: ReferralSettings;
             items?: ReferralItem[];
             total?: number;
             totalPages?: number;
@@ -54,13 +84,17 @@ export const ReferralDashboard: React.FC = () => {
           if (cancelled || !data) return;
           if (data.referralCode) setReferralCode(data.referralCode);
           if (data.referralUrl) setReferralUrl(data.referralUrl);
+          setAffiliateBalance(Number(data.affiliateBalance ?? 0));
+          setAffiliateWithdrawnTotal(Number(data.affiliateWithdrawnTotal ?? 0));
+          setTotalReceivedBonus(Number(data.totalReceivedBonus ?? 0));
+          setPendingBonus(Number(data.pendingBonus ?? 0));
+          if (data.settings) setApiSettings(data.settings);
           setItems(data.items ?? []);
           setTotal(data.total ?? 0);
           setTotalPages(data.totalPages ?? 1);
         },
       )
       .catch(() => {});
-
     return () => {
       cancelled = true;
     };
@@ -75,9 +109,55 @@ export const ReferralDashboard: React.FC = () => {
     try {
       await navigator.clipboard.writeText(val);
       setCopied(kind);
+      toast.success(kind === 'code' ? 'Referral code copied!' : 'Referral link copied!');
       setTimeout(() => setCopied(null), 2000);
     } catch {
-      // ignore
+      toast.error('Unable to copy to clipboard.');
+    }
+  };
+
+  const parsedWithdraw = Number(withdrawAmount);
+  const withdrawFieldError =
+    withdrawAmount.trim() !== '' && (!Number.isFinite(parsedWithdraw) || parsedWithdraw < 5)
+      ? 'Minimum transfer to wallet is 5.00 Credits.'
+      : withdrawAmount.trim() !== '' && parsedWithdraw > affiliateBalance
+        ? `Insufficient affiliate balance (available: ${affiliateBalance.toFixed(2)} Credits).`
+        : null;
+
+  const handleWithdrawToWallet = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!Number.isFinite(parsedWithdraw) || parsedWithdraw < 5) {
+      toast.error('Minimum transfer to wallet is 5.00 Credits.');
+      return;
+    }
+    if (parsedWithdraw > affiliateBalance) {
+      toast.error('Insufficient affiliate balance.');
+      return;
+    }
+    setWithdrawing(true);
+    try {
+      const res = await fetch('/api/referrals/withdraw', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: parsedWithdraw }),
+      });
+      const json = (await res.json()) as {
+        error?: string;
+        affiliateBalance?: number;
+        affiliateWithdrawnTotal?: number;
+      };
+      if (!res.ok) {
+        toast.error(json.error ?? 'Failed to transfer affiliate bonus.');
+      } else {
+        setAffiliateBalance(Number(json.affiliateBalance ?? 0));
+        setAffiliateWithdrawnTotal(Number(json.affiliateWithdrawnTotal ?? 0));
+        toast.success(`Transferred ${parsedWithdraw.toFixed(2)} Credits to your wallet!`);
+        window.dispatchEvent(new Event('99s_wallet_updated'));
+      }
+    } catch {
+      toast.error('Network error while transferring bonus.');
+    } finally {
+      setWithdrawing(false);
     }
   };
 
@@ -91,9 +171,7 @@ export const ReferralDashboard: React.FC = () => {
               Share Your 7-Character Referral Code
             </h2>
             <p className="mt-1 font-['Inter'] text-sm text-[var(--text-body)]">
-              Friends enter your code on signup. Rewards ($10 bonus, playable &amp; 10% redeemable)
-              are credited only after their qualifying $10+ deposit. Duplicate/self-referrals are
-              blocked automatically.
+              Friends enter your code on signup. Rewards (${settings.referrerBonus.toFixed(2)} for you &amp; ${settings.referredBonus.toFixed(2)} for your friend) are earned when they make a qualifying deposit within {settings.validDays} days.
             </p>
           </div>
           <div className="flex items-center gap-1.5 rounded-full border border-[var(--success)]/30 bg-[var(--success)]/10 px-3 py-1 text-xs font-bold text-[var(--success)]">
@@ -101,6 +179,86 @@ export const ReferralDashboard: React.FC = () => {
             Anti-Fraud Protected
           </div>
         </div>
+
+        {/* Affiliate Balance & Bonus KPIs */}
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-4">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+              <Award className="h-4 w-4 text-[var(--gold)]" />
+              Total Received Bonus
+            </div>
+            <p className="mt-2 font-['Outfit'] text-2xl font-black text-white">
+              {totalReceivedBonus.toFixed(2)}{' '}
+              <span className="text-xs font-bold text-[var(--gold)]">Credits</span>
+            </p>
+            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+              Withdrawn to Wallet: {affiliateWithdrawnTotal.toFixed(2)} Credits
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-4">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+              <Clock className="h-4 w-4 text-[var(--accent)]" />
+              Pending Bonus
+            </div>
+            <p className="mt-2 font-['Outfit'] text-2xl font-black text-white">
+              {pendingBonus.toFixed(2)}{' '}
+              <span className="text-xs font-bold text-[var(--accent)]">Credits</span>
+            </p>
+            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+              Awaiting qualifying deposit within {settings.validDays} days
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--success)]/35 bg-[var(--bg-input)] p-4">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--success)] uppercase">
+              <Wallet className="h-4 w-4" />
+              Available to Withdraw
+            </div>
+            <p className="mt-2 font-['Outfit'] text-2xl font-black text-[var(--success)]">
+              {affiliateBalance.toFixed(2)}{' '}
+              <span className="text-xs font-bold text-white">Credits</span>
+            </p>
+            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+              Move to your main wallet to play or cash out
+            </p>
+          </div>
+        </div>
+
+        {/* Withdraw Affiliate Bonus to Wallet */}
+        <form
+          onSubmit={handleWithdrawToWallet}
+          className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-4"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex-1">
+              <label className="mb-1 block text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                Withdraw Affiliate Bonus to Main Wallet (Min 5.00 Credits)
+              </label>
+              <input
+                type="number"
+                min={5}
+                step="0.01"
+                value={withdrawAmount}
+                onChange={(e) => setWithdrawAmount(e.target.value)}
+                placeholder="Enter amount (min 5)"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono text-sm text-white focus:border-[var(--primary)] focus:outline-none"
+              />
+              {withdrawFieldError && (
+                <p className="mt-1.5 text-xs font-semibold text-red-400">{withdrawFieldError}</p>
+              )}
+            </div>
+            <Button
+              type="submit"
+              variant="primary-gradient"
+              disabled={withdrawing || !!withdrawFieldError || affiliateBalance < 5}
+              className="shrink-0"
+            >
+              {withdrawing ? 'Transferring...' : 'Withdraw to Wallet'}
+              <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Button>
+          </div>
+        </form>
 
         {/* Code + URL Row */}
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -199,7 +357,7 @@ export const ReferralDashboard: React.FC = () => {
                         {row.depositMade ? `+$${row.rewardAmount.toFixed(2)}` : '$0.00'}
                       </td>
                       <td className="px-4 py-3 text-xs text-[var(--text-muted)]">
-                        {new Date(row.createdAt).toLocaleDateString()}
+                        {new Date(row.createdAt).toLocaleString()}
                       </td>
                     </tr>
                   ))}
@@ -233,6 +391,36 @@ export const ReferralDashboard: React.FC = () => {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Referral Rules & Instructions */}
+        <div className="mt-8 rounded-2xl border border-[var(--primary)]/25 bg-[var(--bg-input)] p-5">
+          <h3 className="flex items-center gap-2 font-['Outfit'] text-base font-bold text-white">
+            <Info className="h-4 w-4 text-[var(--accent)]" />
+            How Referral Bonuses Work
+          </h3>
+          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--text-body)] sm:text-sm">
+            <li>
+              <strong className="text-white">1. Share your code or link:</strong> Your friend must enter your 7-character code (or open your referral link) when creating a new account.
+            </li>
+            <li>
+              <strong className="text-white">2. {settings.validDays}-Day Validity Window:</strong> Both players earn the bonus only if the referred player completes a qualifying deposit within{' '}
+              <strong className="text-[var(--gold)]">{settings.validDays} days</strong> of account registration.
+            </li>
+            <li>
+              <strong className="text-white">3. Deposit Limits:</strong> Qualifying deposits must be between{' '}
+              <strong className="text-white">${settings.minDeposit.toFixed(2)}</strong> and{' '}
+              <strong className="text-white">${settings.maxDeposit.toFixed(2)}</strong>.
+            </li>
+            <li>
+              <strong className="text-white">4. Exact Bonus Payouts:</strong> You receive{' '}
+              <strong className="text-[var(--success)]">{settings.referrerBonus.toFixed(2)} Credits</strong> in your Affiliate Balance above, and your referred friend receives{' '}
+              <strong className="text-[var(--success)]">{settings.referredBonus.toFixed(2)} Credits</strong> directly in their wallet.
+            </li>
+            <li>
+              <strong className="text-white">5. Withdraw Anytime:</strong> Transfer your earned Affiliate Balance to your main wallet (min 5.00 Credits) to play any game or request a cash redemption.
+            </li>
+          </ul>
         </div>
       </GlassCard>
     </section>

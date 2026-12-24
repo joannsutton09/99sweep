@@ -66,7 +66,10 @@ export const CookieConsentBanner: React.FC = () => {
     return () => window.removeEventListener('open-cookie-settings', handleOpenSettings);
   }, []);
 
+  const [localDismissed, setLocalDismissed] = useState(false);
+
   const saveConsent = (prefs: CookiePreferences) => {
+    setLocalDismissed(true);
     try {
       localStorage.setItem('99_cookie_consent', JSON.stringify(prefs));
       document.cookie = `99_cookie_consent=${JSON.stringify(prefs)}; path=/; max-age=31536000; SameSite=Lax`;
@@ -94,7 +97,7 @@ export const CookieConsentBanner: React.FC = () => {
     saveConsent(customPreferences);
   };
 
-  const isBannerVisible = consentRaw === 'none' && scrolled;
+  const isBannerVisible = consentRaw === 'none' && scrolled && !localDismissed;
 
   if (!isBannerVisible && !showPreferences) return null;
 
@@ -105,7 +108,7 @@ export const CookieConsentBanner: React.FC = () => {
         <aside
           role="region"
           aria-label="Cookie Consent"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--royale-gold)]/50 bg-[#5826a8] shadow-[0_-8px_24px_rgba(20,4,50,0.4)]"
+          className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--royale-gold)]/50 bg-[#5826a8] shadow-[0_-8px_24px_rgba(20,4,50,0.4)]"
         >
           <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-2 px-4 py-2.5 sm:flex-row sm:gap-4">
             <p className="flex items-center gap-2 font-['Inter'] text-[12px] leading-snug text-[var(--text-body)] sm:text-[13px]">
@@ -151,7 +154,7 @@ export const CookieConsentBanner: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cookie-preferences-title"
-          className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 duration-200"
+          className="animate-in fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 duration-200"
         >
           <GlassCard
             radius={24}
