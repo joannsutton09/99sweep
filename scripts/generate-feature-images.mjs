@@ -129,6 +129,7 @@ export const IMAGES = [
   ['game-dragon-fury', 'GAME · LOGIN & ACCESS', 'Dragon Fury Login, Formerly VBlink 777', 'single', ['dragon-fury']],
   ['game-royal-treasure', 'GAME · LOGIN & ACCESS', 'Royal Treasure 777 Login and Online Play', 'single', ['royal-treasure']],
   ['game-estar', 'GAME · LOGIN & ACCESS', 'Estar 777 Login and Online Play', 'single', ['estar']],
+  ['game-orion-stars', 'GAME · PLAY ONLINE', 'Play Orion Stars Online on 99sweepstakes', 'single', ['orion-stars']],
 ];
 
 /** Logo boxes for the 'versus' motif (square, logo fitted inside without cropping or recolouring). */

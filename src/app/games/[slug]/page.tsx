@@ -17,6 +17,7 @@ import { GuideText } from '@/components/guides/guide-text';
 import { GamePlayNow } from '@/components/game/game-play-now';
 import { GameAccountPanel } from '@/components/game/game-account-panel';
 import { StickyCtaBar } from '@/components/layout/sticky-cta-bar';
+import { FeatureImage } from '@/components/ui/feature-image';
 
 // Decision facts shown next to the CTA. Only true, site-wide facts (see src/content/rules.ts and
 // the game-page copy): no invented numbers, ratings or player counts.
@@ -109,7 +110,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             name: game.title,
             ...(game.formerly ? { alternateName: [game.formerly] } : {}),
             url: `${SITE}/games/${game.slug}`,
-            image: `${SITE}${game.logo}`,
+            image: extras?.heroImage ? `${SITE}${extras.heroImage}` : `${SITE}${game.logo}`,
             description: game.metaDescription,
             ...(extras?.dateModified ? { dateModified: extras.dateModified } : {}),
           }),
@@ -168,6 +169,17 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
           </div>
         </div>
       </section>
+      {/* Optional feature image (only game pages that set heroImage in game-extras.ts). */}
+      {extras?.heroImage && (
+        <div className="mx-auto mt-8 max-w-[900px] px-4 sm:px-6">
+          <FeatureImage
+            src={extras.heroImage}
+            alt={extras.heroImageAlt ?? game.logoAlt}
+            sizes="(max-width: 900px) calc(100vw - 32px), 868px"
+          />
+        </div>
+      )}
+
       <StickyCtaBar
         primaryHref="#hero-cta"
         primaryLabel={`Play ${game.title}`.length > 18 ? 'Play Now' : `Play ${game.title}`}
