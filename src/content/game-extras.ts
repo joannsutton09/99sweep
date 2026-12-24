@@ -19,6 +19,9 @@ export interface GameExtras {
   guides?: string[];
   /** Last real edit of this page's unique copy (YYYY-MM-DD): visible date, schema and sitemap lastmod. */
   dateModified?: string;
+  /** Optional visible 1200x630 feature image (WebP) shown under the game hero. */
+  heroImage?: string;
+  heroImageAlt?: string;
   /** 1200x630 Open Graph image (public path); falls back to the game logo tile. */
   ogImage?: string;
   ogImageAlt?: string;
@@ -136,27 +139,48 @@ export const gameExtras: Record<string, GameExtras> = {
     ],
   },
   'orion-stars': {
+    dateModified: '2026-12-24',
+    ogImage: '/images/feature/game-orion-stars-og.jpg',
+    ogImageAlt:
+      'Official Orion Stars logo in a white card with a gold border on a purple background with stars and coin icons, and the title Play Orion Stars Online on 99sweepstakes',
+    heroImage: '/images/feature/game-orion-stars.webp',
+    heroImageAlt:
+      'Official Orion Stars logo in a white card with a gold border on a purple background with stars and coin icons, next to the heading Play Orion Stars Online on 99sweepstakes',
     intro:
-      'Orion Stars is a space-themed sweepstakes platform that puts fish games, slots and arcade-style titles in one lobby. On 99Sweepstakes our team sets up your Orion Stars login for you, deposits start at $10, and your first deposit gets a 100% bonus under the same published house rules as every other game here.',
+      'Want to play Orion Stars online? On 99Sweepstakes our team sets up your Orion Stars login for you, so you can get into its space-themed lobby of fish games, slots and arcade-style titles. Many players know the platform as Orion Stars 777; it is the same game this page covers. Deposits start at $10, your first deposit gets a 100% bonus, and the same published house rules apply as on every other game here.',
     steps: [
       {
         title: 'Request your Orion Stars login',
-        text: 'Tap Play Now on this page or leave your WhatsApp number, and our team starts your Orion Stars set-up.',
+        text: 'Tap Play Now on this page, or sign in to create your Orion Stars account, and our team starts your Orion Stars set-up.',
       },
       {
-        title: 'Make your first deposit',
-        text: 'Support explains how to add funds. The minimum is $10, and a 100% bonus applies on your first deposit.',
+        title: 'Receive your login and access details',
+        text: 'Our team sends your login together with the current way to open Orion Stars on your device.',
       },
       {
-        title: 'Pick a game type and play',
-        text: 'Choose a fish game, a slot or an arcade title, start with small stakes and keep the redemption rules in mind.',
+        title: 'Deposit from $10 and play',
+        text: 'Your first deposit gets a 100% bonus. Choose a fish game, a slot or an arcade title, and keep the redemption rules in mind.',
       },
     ],
     sections: [
       {
-        heading: 'Orion Stars play online: what is in the lobby',
+        heading: 'Play Orion Stars online on 99Sweepstakes',
         paragraphs: [
-          'Orion Stars is built around a space theme and mixes three kinds of games: fish games, where you aim and fire at targets on screen, slots, where each spin is decided for you, and arcade-style titles. Having all three in one place means you can change pace without asking for a new login.',
+          'To play Orion Stars online through 99Sweepstakes, start from this page: tap Play Now, or sign in to create your Orion Stars account, and our team sets up your login. Once it is ready, you receive your login and the current way to open the game, then make your first deposit and start playing.',
+          'There is no need to compare dozens of sites that use the Orion Stars name. The person who sets up your account is also the person who can answer your questions before you pay: how to open the game, which bonus rule applies to your deposit, and how redemptions work. Support is available 24/7, and you can also reach the team at support@99sweepstakes.com.',
+        ],
+      },
+      {
+        heading: 'Orion Stars 777: the same platform',
+        paragraphs: [
+          'Many players search for Orion Stars 777 instead of plain Orion Stars. On 99Sweepstakes the two names point to the same space-themed lobby, so if you arrived here looking for Orion Stars 777, you are in the right place. The set-up is identical whichever name you use: our team creates your login and tells you how to open the game.',
+          'When you contact the team, it helps to say which name you know the game by, so there is no confusion about which platform you want. If you play more than one game on this site, keep a note of which login belongs to which platform.',
+        ],
+      },
+      {
+        heading: 'What is in the Orion Stars lobby',
+        paragraphs: [
+          'The Orion Stars game is built around a space theme and mixes three kinds of games: fish games, where you aim and fire at targets on screen, slots, where each spin is decided for you, and arcade-style titles. Having all three in one lobby means you can change pace without asking for a new login.',
           'If you have never played a fish game, [our fish table guide](/guides/how-fish-table-games-work) covers aiming, shot strength and why every shot uses credits, hit or miss. To compare Orion Stars with the other platforms that offer fish tables, see our [guide to sweepstakes fish games](/guides/sweepstakes-fish-games).',
         ],
       },
@@ -164,40 +188,75 @@ export const gameExtras: Record<string, GameExtras> = {
         heading: 'Choosing between fish games, slots and arcade titles',
         paragraphs: [
           'Fish games are the hands-on choice: you decide which targets to chase and how much each shot costs, so your balance moves with every decision. Slots are simpler: you set a stake and spin. Arcade-style titles sit in between. A sensible way to start is a short session on one type, watching how quickly your balance changes, before trying the others.',
+          'Because every shot in a fish game spends credits, a fish session can use a balance faster than a slot session at the same pace. If you would rather relax, a slot lets you set a stake and watch the reels. Neither type changes the house rules, so the choice is purely about how you like to play.',
+        ],
+      },
+      {
+        heading: 'Playing Orion Stars online with no download hunt',
+        paragraphs: [
+          'People who search for playing Orion Stars online with no download usually want to start without spending time looking for files. On 99Sweepstakes you do not need to search for anything yourself: when your login is ready, our team tells you the current way to open Orion Stars on your device, whether that is a phone, a tablet or a computer.',
+          'Be careful with pages, files or messages from strangers that promise Orion Stars access. Only use the account options on this page and the support contact listed on this site. If a link or payment request looks unusual, ask support before you open or send anything.',
         ],
       },
       {
         heading: 'How your Orion Stars account is set up here',
         paragraphs: [
-          'You do not register on Orion Stars by yourself through this site. You ask for a login with Play Now or WhatsApp, our team creates it and tells you how to add your first deposit, and support is available 24/7 if anything is unclear. New to how this works overall? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino).',
+          'Your Orion Stars login on this site is set up for you: you start with Play Now or by signing in to create your account, our team sets up the login and tells you how to add your first deposit, and support is available 24/7 if anything is unclear. New to how this works overall? Start with [what a sweepstakes casino is](/guides/what-is-a-sweepstakes-casino).',
+          'Keep your login details to yourself. Our [house rules for accounts and redemptions](/rules) say that an account flagged as "at risk" must be updated, and that keeping a good activity record helps processing stay smooth.',
+        ],
+      },
+      {
+        heading: 'If you cannot sign in to Orion Stars',
+        paragraphs: [
+          'If your Orion Stars login stops working, contact support, which is available 24/7, and say that the problem is with Orion Stars. Describe what the screen shows. Only the team that created your account can check it or send you new details, so do not try a login offered by another website.',
+        ],
+      },
+      {
+        heading: 'Deposits, bonuses and redemptions on Orion Stars',
+        paragraphs: [
+          'The minimum deposit is $10, and your first deposit gets a 100% bonus. After that you play under the 100-50 Rule, where every deposit receives a 100% bonus and winnings are shared 50/50 between you and the game, or under the No Bonus Rule, where you can cash out up to 3x your deposit. Ask support which rule applies before you pay.',
+          'Each redemption request needs a minimum $10 deposit and at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours. Free plays, jackpots and free spins won in the game redeem at 10%. Every limit is written out with examples on [the full rules page](/rules).',
+          'For the request itself, [our step-by-step cash-out guide](/guides/how-to-cash-out-sweepstakes-games) walks through it in order, and [the redemption limits quick reference](/blog/how-cash-app-withdrawals-work) keeps the numbers on one screen. If you like planning a session in advance, [these five balance habits](/blog/top-5-strategies-for-maximizing-sweeps-coins) show how to work around the limits.',
         ],
       },
       {
         heading: 'Rules that apply to Orion Stars',
         paragraphs: [
-          'Orion Stars follows the same house rules as every game on 99Sweepstakes. The [game rules page](/rules) explains the 100-50 Rule, the No Bonus Rule, the redemption requirements and the 10% rate for free plays, jackpots and free spins. Ask support which rule applies to your deposit before you pay.',
-          'Orion Stars is for players aged 18 and over, and availability varies by state.',
+          'Orion Stars follows the same house rules as every game on 99Sweepstakes. There is no separate Orion Stars rulebook, so anything you learn about deposits, bonuses and redemptions here carries over to every other platform on the site.',
+          'Orion Stars is a form of entertainment for players aged 18 and over, and availability varies by state. Set a budget before you deposit, take breaks, and see our [responsible gaming information](/responsible-gaming) if you want help keeping play in check.',
         ],
       },
       {
         heading: 'Similar platforms to try',
         paragraphs: [
-          'If you like fish games, [Fire Kirin](/games/fire-kirin) is a well-known fish table platform and [Juwa 2.0](/games/juwa2) also mixes fish games with slots. Because the rules are identical across the site, you can compare them purely on look and feel. The [all games](/games) page lists every platform we offer.',
+          'If you like fish games, [Fire Kirin](/games/fire-kirin) is a well-known fish table platform and [Juwa 2.0](/games/juwa2) also mixes fish games with slots. The galaxy-themed [Milky Way lobby](/games/milky-way) is another space-style option, and the [Game Vault 999 page](/games/game-vault) explains how that platform works. Because the rules are identical across the site, you can compare them purely on look and feel. The [all games](/games) page lists every platform we offer.',
         ],
       },
     ],
     faqs: [
       {
-        id: 'what-is-orion',
-        question: 'What is Orion Stars?',
+        id: 'orion-play-online',
+        question: 'How can I play Orion Stars online?',
         answer:
-          'Orion Stars is a space-themed sweepstakes platform with fish games, slots and arcade-style titles in one lobby.',
+          'Tap Play Now on this page, or sign in to create your Orion Stars account. Our team sets up your Orion Stars login and tells you the current way to open the game. You then make your first deposit, from $10, and start playing.',
+      },
+      {
+        id: 'orion-777-same',
+        question: 'Is Orion Stars 777 the same as Orion Stars?',
+        answer:
+          'Yes. Orion Stars 777 is a name many players use for the same space-themed platform. On 99Sweepstakes it is set up in the same way, by our team.',
       },
       {
         id: 'orion-login',
         question: 'How do I get an Orion Stars login on 99Sweepstakes?',
         answer:
-          'Tap Play Now on this page or leave your WhatsApp number. Our team sets up your Orion Stars login and explains how to add your first deposit.',
+          'Tap Play Now on this page, or sign in to create your Orion Stars account. Our team sets up your Orion Stars login and explains how to add your first deposit.',
+      },
+      {
+        id: 'orion-lobby',
+        question: 'What kinds of games are in the Orion Stars lobby?',
+        answer:
+          'Orion Stars has fish games, slots and arcade-style titles in one space-themed lobby, so you can switch between them with the same login.',
       },
       {
         id: 'orion-deposit',
@@ -209,7 +268,7 @@ export const gameExtras: Record<string, GameExtras> = {
         id: 'orion-redeem',
         question: 'What do I need before I can redeem on Orion Stars?',
         answer:
-          'Each redemption request needs a minimum $10 deposit and at least 20–25 minutes of gameplay, and back-to-back redemptions are not allowed. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
+          'Each redemption request needs a minimum $10 deposit and at least 20-25 minutes of gameplay, and back-to-back redemptions are not allowed. If you reach the maximum redemption limit, your next redemption is allowed after 24 hours.',
       },
       {
         id: 'orion-rules',
@@ -218,7 +277,12 @@ export const gameExtras: Record<string, GameExtras> = {
           'No. The house rules are the same for every game on 99Sweepstakes. Only the games themselves, such as the fish games and slots, differ between platforms.',
       },
     ],
-    guides: ['how-fish-table-games-work', 'what-is-a-sweepstakes-casino'],
+    guides: [
+      'how-fish-table-games-work',
+      'sweepstakes-fish-games',
+      'how-to-cash-out-sweepstakes-games',
+      'what-is-a-sweepstakes-casino',
+    ],
   },
   juwa: {
     dateModified: '2026-12-03',

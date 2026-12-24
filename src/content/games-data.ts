@@ -107,19 +107,19 @@ export const gamesCatalogue: GameDetailItem[] = [
   }),
   game({
     slug: 'orion-stars',
-    h1: 'Orion Stars: Play Online',
+    h1: 'Play Orion Stars Online',
     title: 'Orion Stars',
     logoFile: 'orion-stars',
     primaryKeyword: 'orion stars play online',
-    secondaryKeywords: [],
-    seoTitle: 'Orion Stars Play Online – Fish Games & Slots | 99Sweepstakes',
+    secondaryKeywords: ['orion stars 777', 'play orion stars online no download'],
+    seoTitle: 'Play Orion Stars Online – Orion Stars 777 | 99Sweepstakes',
     metaDescription:
-      'Orion Stars play online on 99Sweepstakes: space-themed fish games, slots and arcade titles. Claim a 100% first deposit bonus and start playing.',
+      'Play Orion Stars online on 99Sweepstakes: our team sets up your Orion Stars 777 login for its space-themed fish games, slots and arcade titles.',
     description:
       'Play Orion Stars on 99Sweepstakes: space-themed fish games, slots and arcade titles.',
     intro:
       'Want Orion Stars play online without the hassle? 99Sweepstakes sets up your Orion Stars account so you can jump straight into its space-themed fish games, slots and arcade titles. Deposit from $10 and every deposit follows the same simple house rules.',
-    aboutHeading: 'Orion Stars online: fish games and slots',
+    aboutHeading: 'Play Orion Stars online: Orion Stars 777 fish games and slots',
     about:
       'Orion Stars is a space-themed sweepstakes platform known for its fish games, slots and arcade-style titles.',
   }),
