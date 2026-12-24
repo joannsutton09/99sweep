@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 import { COIN_PACKAGES } from '@/lib/wallet-ledger';
 
 const planSchema = z.object({
@@ -15,7 +15,7 @@ const planSchema = z.object({
 });
 
 export async function GET() {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_plans');
   if (!ctx.ok) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
 
   if (!ctx.admin) {
@@ -44,7 +44,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_plans');
   if (!ctx.ok) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   if (!ctx.admin) {
     return NextResponse.json({ ok: false, error: 'Connect Supabase to save plans.' }, { status: 503 });
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_plans');
   if (!ctx.ok) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   if (!ctx.admin) return NextResponse.json({ ok: true });
 
@@ -116,7 +116,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_plans');
   if (!ctx.ok) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   if (!ctx.admin) return NextResponse.json({ ok: true });
 

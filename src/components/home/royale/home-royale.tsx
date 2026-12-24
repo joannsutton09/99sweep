@@ -16,6 +16,7 @@ import { guides, GUIDES_PATH } from '@/content/guides';
 import { homeFaqs } from '@/content/faqs';
 import { StickyCtaBar } from '@/components/layout/sticky-cta-bar';
 import { GameTile, GameBadge } from './game-tile';
+import { DynamicHeroCopy } from './dynamic-hero-copy';
 
 // Hero points: only claims the site already makes (see trust/bonuses below and src/content/rules.ts).
 const heroPoints = [
@@ -98,13 +99,7 @@ export function HomeRoyale() {
         <span className="simple-hero-badge mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold">
           <BadgeCheck className="h-4 w-4" aria-hidden /> Official game agent
         </span>
-        <h1 className="font-['Outfit'] text-[34px] leading-[1.08] font-black tracking-tight text-white sm:text-5xl lg:text-[60px]">
-          99Sweepstakes: play <span className="royale-text-gradient">sweepstakes games</span> online
-        </h1>
-        <p className="text-royale-muted mt-3 max-w-[600px] text-[16px] leading-relaxed sm:mt-4 sm:text-lg">
-          At 99Sweepstakes you get Fire Kirin, Juwa, Orion Stars, Milky Way and more in one place.
-          Pick a game and our team sets up your login, with a 100% bonus on your first deposit.
-        </p>
+        <DynamicHeroCopy />
         <ul
           aria-label="Popular games"
           className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3"

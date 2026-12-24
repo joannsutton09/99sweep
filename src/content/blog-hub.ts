@@ -21,13 +21,13 @@ export const BLOG_HUB_IMAGE_ALT =
   'Sweepstakes Blog: News & Guides feature image with the official 99Sweepstakes logo, stacked gold coins with stars and dollar signs, and sparkles on a purple background';
 
 export const blogHubIntro: string[] = [
-  'Welcome to the 99Sweepstakes sweepstakes blog. Our team publishes short articles about playing on the site: getting a first login, keeping track of your balance, reading redemption limits, understanding RTP and sharing the site with friends. Every article is listed below by topic.',
-  'Each article sticks to what the site itself says and points back to the published [house rules](/rules), which are what apply to your account. For longer explainers on game types and individual platforms, the [player guides](/guides) go into more depth, and the [full list of games](/games) shows every platform you can play.',
-  'New to the site? The featured article below is our step-by-step walkthrough for first-time players, from choosing a game and getting your login to a first deposit and a first redemption.',
+  'Welcome to the 99Sweepstakes blog. Our team publishes short articles on getting a login, managing your balance, reading redemption limits, understanding RTP and sharing the site.',
+  'Each post aligns with our published [house rules](/rules). For deeper explainers see [player guides](/guides), or browse the [full list of games](/games).',
+  'New here? Start with the featured walkthrough below.',
 ];
 
 export const blogHubFeaturedContext =
-  'Start with the featured article. It takes a new player, in order, through picking a game, getting a login from our team, signing in safely, making the $10 minimum first deposit, learning which rules apply and redeeming.';
+  'Start with the featured walkthrough: picking a game, getting your login, signing in, making the $10 minimum deposit and redeeming.';
 
 export const blogHubGroups: BlogHubGroup[] = [
   {

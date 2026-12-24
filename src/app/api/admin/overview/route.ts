@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 
 export async function GET() {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('view_overview');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }
@@ -11,6 +11,8 @@ export async function GET() {
     return NextResponse.json({
       mode: 'cookie',
       actorEmail: ctx.actorEmail,
+      role: ctx.role,
+      permissions: ctx.permissions,
       stats: {
         totalPlayers: 0,
         totalGameAccounts: 0,
@@ -68,6 +70,8 @@ export async function GET() {
   return NextResponse.json({
     mode: 'supabase',
     actorEmail: ctx.actorEmail,
+    role: ctx.role,
+    permissions: ctx.permissions,
     stats: {
       totalPlayers: playersCount.count ?? 0,
       totalGameAccounts: gameAccountsCount.count ?? 0,

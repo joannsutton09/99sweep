@@ -21,7 +21,11 @@ interface StoredTicketState {
   messages: ChatMessage[];
 }
 
-const CHAT_STORAGE_KEY = '99s_support_chat_v2';
+const CHAT_STORAGE_PREFIX = '99s_support_chat_v2_';
+
+function getChatStorageKey(userId?: string): string {
+  return `${CHAT_STORAGE_PREFIX}${userId || 'guest'}`;
+}
 
 const WELCOME_MSG: ChatMessage = {
   id: 'welcome',
@@ -70,12 +74,12 @@ const TOPICS: Array<{
   },
 ];
 
-function loadSavedChat(): StoredTicketState {
+function loadSavedChat(userId?: string): StoredTicketState {
   if (typeof window === 'undefined') {
     return { ticketCode: null, status: 'open', messages: [WELCOME_MSG] };
   }
   try {
-    const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+    const raw = localStorage.getItem(getChatStorageKey(userId));
     if (!raw) return { ticketCode: null, status: 'open', messages: [WELCOME_MSG] };
     const parsed = JSON.parse(raw) as StoredTicketState;
     return {
@@ -93,9 +97,10 @@ export const SupportChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showLiveInput, setShowLiveInput] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<TopicKey>('platform');
-  const [ticketCode, setTicketCode] = useState<string | null>(() => loadSavedChat().ticketCode);
-  const [ticketStatus, setTicketStatus] = useState<string>(() => loadSavedChat().status);
-  const [messages, setMessages] = useState<ChatMessage[]>(() => loadSavedChat().messages);
+  const [ticketCode, setTicketCode] = useState<string | null>(null);
+  const [ticketStatus, setTicketStatus] = useState<string>('open');
+  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
+  const [chatHydrated, setChatHydrated] = useState(false);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -105,23 +110,35 @@ export const SupportChatWidget: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
+  // Hydrate saved chat from localStorage after mount (prevents SSR hydration mismatch & isolates per user)
+  useEffect(() => {
+    queueMicrotask(() => {
+      const saved = loadSavedChat(user?.id);
+      setTicketCode(saved.ticketCode);
+      setTicketStatus(saved.status);
+      setMessages(saved.messages);
+      setChatHydrated(true);
+    });
+  }, [user?.id]);
+
   // Smooth auto-scroll to latest message
   useEffect(() => {
     if (!isOpen) return;
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, isOpen]);
 
-  // Persist chat locally
+  // Persist chat locally (only after hydration)
   useEffect(() => {
+    if (!chatHydrated) return;
     try {
       localStorage.setItem(
-        CHAT_STORAGE_KEY,
+        getChatStorageKey(user?.id),
         JSON.stringify({ ticketCode, status: ticketStatus, messages }),
       );
     } catch {
       // ignore
     }
-  }, [ticketCode, ticketStatus, messages]);
+  }, [chatHydrated, user?.id, ticketCode, ticketStatus, messages]);
 
   // Live poll DB for active ticket & Support Team replies
   useEffect(() => {
@@ -196,7 +213,7 @@ export const SupportChatWidget: React.FC = () => {
     setDetails('');
     setMessages([WELCOME_MSG]);
     try {
-      localStorage.removeItem(CHAT_STORAGE_KEY);
+      localStorage.removeItem(getChatStorageKey(user?.id));
     } catch {
       // ignore
     }

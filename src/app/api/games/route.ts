@@ -9,7 +9,10 @@ import { gamesCatalogue } from '@/content/games-data';
 export async function GET() {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return NextResponse.json({ source: 'static', games: gamesCatalogue });
+    return NextResponse.json(
+      { source: 'static', games: gamesCatalogue },
+      { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' } },
+    );
   }
 
   const { data, error } = await supabase

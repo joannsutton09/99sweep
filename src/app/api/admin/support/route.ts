@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 
 const patchSupportSchema = z.discriminatedUnion('action', [
   z.object({
@@ -25,7 +25,7 @@ const patchSupportSchema = z.discriminatedUnion('action', [
 ]);
 
 export async function GET(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_support');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }
@@ -107,7 +107,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_support');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }

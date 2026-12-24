@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { footerContent } from '@/content/footer';
+import { useSiteSettings } from '@/lib/use-site-settings';
 import { BRAND_FACEBOOK_URL, BRAND_LINKEDIN_URL } from '@/components/seo/json-ld';
 
 const socialLinks = [
@@ -33,6 +34,7 @@ const socialLinks = [
 
 export const Footer: React.FC = () => {
   const pathname = usePathname();
+  const siteSettings = useSiteSettings();
 
   // Hide 4-column footer on auth and blocked pages per design specs
   const isAuthPage =
@@ -112,7 +114,15 @@ export const Footer: React.FC = () => {
           <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[12px] font-black text-[var(--on-gold)]">
             18+
           </span>
-          {footerContent.ageNotice}
+          {siteSettings.footerTagline || footerContent.ageNotice}
+          {siteSettings.supportEmail && (
+            <span className="ml-auto hidden text-xs text-[var(--text-muted)] sm:inline">
+              Support:{' '}
+              <a href={`mailto:${siteSettings.supportEmail}`} className="underline hover:text-white">
+                {siteSettings.supportEmail}
+              </a>
+            </span>
+          )}
         </p>
 
         {/* Bottom Bar */}

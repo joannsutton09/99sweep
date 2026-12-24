@@ -74,7 +74,6 @@ export async function POST(req: NextRequest) {
         .maybeSingle();
 
       if (profile?.role === 'admin' || profile?.role === 'staff') {
-        const token = signAdminToken(email);
         await recordAuditLog({
           actorId: data.user.id,
           actorEmail: email,
@@ -83,14 +82,10 @@ export async function POST(req: NextRequest) {
           entityType: 'auth',
           ipAddress: ip,
         });
-        const res = NextResponse.json({ ok: true, email });
-        res.cookies.set(ADMIN_COOKIE, token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          path: '/',
-          maxAge: ADMIN_COOKIE_MAX_AGE,
-        });
+        // Supabase SSR cookies already hold the staff/admin session; clear any stale root ADMIN_COOKIE
+        // so requireAdmin() always reads live role & permissions from profiles.
+        const res = NextResponse.json({ ok: true, email, role: profile.role });
+        res.cookies.delete(ADMIN_COOKIE);
         return res;
       }
 
@@ -110,6 +105,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE() {
+  const supabase = await createSupabaseServerClient();
+  if (supabase) {
+    await supabase.auth.signOut().catch(() => {});
+  }
   const res = NextResponse.json({ ok: true });
   res.cookies.delete(ADMIN_COOKIE);
   return res;

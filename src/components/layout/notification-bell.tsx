@@ -38,7 +38,11 @@ export const NotificationBell: React.FC<{ audience: 'player' | 'admin' }> = ({ a
     queueMicrotask(() => {
       void loadNotifications();
     });
-    const timer = setInterval(() => void loadNotifications(), 15000);
+    const timer = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        void loadNotifications();
+      }
+    }, 15000);
     return () => clearInterval(timer);
   }, [loadNotifications]);
 

@@ -6,9 +6,13 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, clientIpFromRequest } from '@/lib/rate-limit';
 
 const SUPPORT_COOKIE = '99s_support_session';
+const EPHEMERAL_SUPPORT_SECRET = crypto.randomBytes(32).toString('hex');
 
 function signSupportTicket(code: string): string {
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || '99s-support-session-v1';
+  const secret =
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    EPHEMERAL_SUPPORT_SECRET;
   const sig = crypto.createHmac('sha256', secret).update(code).digest('hex');
   return `${code}.${sig}`;
 }

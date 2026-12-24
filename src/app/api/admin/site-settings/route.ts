@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 import { recordAuditLog } from '@/lib/audit-log';
 import { clientIpFromRequest } from '@/lib/rate-limit';
 import { getDynamicSiteSettings, saveDynamicSiteSettings } from '@/lib/site-settings-server';
 import type { SiteSettings } from '@/lib/site-settings';
 
 export async function GET() {
-  const auth = await requireAdmin();
+  const auth = await requirePermission('manage_settings');
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
   const settings = await getDynamicSiteSettings();
@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  const auth = await requireAdmin();
+  const auth = await requirePermission('manage_settings');
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
   const body = (await req.json().catch(() => null)) as Partial<SiteSettings> | null;

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 
 const patchPlayerSchema = z.discriminatedUnion('action', [
   z.object({
@@ -18,7 +18,7 @@ const patchPlayerSchema = z.discriminatedUnion('action', [
 ]);
 
 export async function GET() {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_players');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }
@@ -64,7 +64,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_players');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }
@@ -144,7 +144,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('manage_players');
   if (!ctx.ok) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   if (!ctx.admin) return NextResponse.json({ ok: true, mode: 'cookie' });
 

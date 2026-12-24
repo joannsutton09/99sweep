@@ -39,7 +39,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   affiliateMinDeposit: 10,
   affiliateMaxDeposit: 500,
   affiliateValidDays: 14,
-  affiliateHeroTitle: 'Earn With the 99Sweepstakes Affiliate Program',
+  affiliateHeroTitle: 'Sweepstakes Affiliate Program',
   affiliateHeroDescription:
     'Invite players with your unique 7-character referral code and earn bonus credits on every qualifying deposit.',
   spinCardTitle: 'Daily Freeplay Wheel',

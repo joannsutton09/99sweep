@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { requireAdmin } from '@/lib/admin-auth';
+import { requirePermission } from '@/lib/admin-auth';
 import { getAuditLogs } from '@/lib/audit-log';
 
 export async function GET(req: NextRequest) {
-  const ctx = await requireAdmin();
+  const ctx = await requirePermission('view_audit_logs');
   if (!ctx.ok) {
     return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   }

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { createServerClient } from '@supabase/ssr';
 import { isStateRestricted } from './config/restricted-states';
 import {
   isProtectedMediaKitPath,
@@ -70,7 +71,28 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  return NextResponse.next();
+  // Refresh Supabase SSR session cookies when configured
+  const response = NextResponse.next({ request });
+  const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const sbKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (sbUrl && sbKey) {
+    const supabase = createServerClient(sbUrl, sbKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            request.cookies.set(name, value);
+            response.cookies.set(name, value, options);
+          });
+        },
+      },
+    });
+    await supabase.auth.getUser().catch(() => {});
+  }
+
+  return response;
 }
 
 export const config = {

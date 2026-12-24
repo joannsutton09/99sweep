@@ -30,8 +30,11 @@ const ALL_PERMISSIONS = [
   'manage_activity',
   'manage_plans',
   'manage_settings',
+  'view_audit_logs',
   'manage_staff',
-];
+] as const;
+
+export type AdminPermission = (typeof ALL_PERMISSIONS)[number];
 
 const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString('hex');
 
@@ -90,15 +93,18 @@ export async function requireAdmin(): Promise<AdminAuthContext> {
   const admin = createSupabaseAdminClient();
 
   if (cookieSession) {
-    return {
-      ok: true,
-      mode: admin ? 'supabase' : 'cookie',
-      admin,
-      actorEmail: cookieSession.email,
-      actorId: 'admin_console',
-      role: 'admin',
-      permissions: ALL_PERMISSIONS,
-    };
+    const expected = getExpectedAdminCredentials();
+    if (expected && cookieSession.email.toLowerCase() === expected.username) {
+      return {
+        ok: true,
+        mode: admin ? 'supabase' : 'cookie',
+        admin,
+        actorEmail: cookieSession.email,
+        actorId: 'admin_console',
+        role: 'admin',
+        permissions: [...ALL_PERMISSIONS],
+      };
+    }
   }
 
   const supabase = await createSupabaseServerClient();
@@ -126,7 +132,7 @@ export async function requireAdmin(): Promise<AdminAuthContext> {
       actorEmail: user.email,
       actorId: user.id,
       role: 'admin',
-      permissions: ALL_PERMISSIONS,
+      permissions: [...ALL_PERMISSIONS],
     };
   }
 
@@ -139,7 +145,7 @@ export async function requireAdmin(): Promise<AdminAuthContext> {
   if (profile?.role === 'admin' || profile?.role === 'staff') {
     const perms = Array.isArray(profile.permissions)
       ? (profile.permissions as string[])
-      : ALL_PERMISSIONS;
+      : [...ALL_PERMISSIONS];
     return {
       ok: true,
       mode: 'supabase',
@@ -152,4 +158,17 @@ export async function requireAdmin(): Promise<AdminAuthContext> {
   }
 
   return { ok: false, status: 403, error: 'Forbidden: Staff or Admin role required.' };
+}
+
+export async function requirePermission(permission: AdminPermission): Promise<AdminAuthContext> {
+  const ctx = await requireAdmin();
+  if (!ctx.ok) return ctx;
+  if (ctx.role === 'admin' || ctx.permissions.includes(permission)) {
+    return ctx;
+  }
+  return {
+    ok: false,
+    status: 403,
+    error: `Forbidden: Missing required permission (${permission}).`,
+  };
 }
