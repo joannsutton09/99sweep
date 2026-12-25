@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { COIN_PACKAGES } from '@/lib/wallet-ledger';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
+import { initiateUApiPayment, isUApiConfiguredAsync } from '@/lib/uapi-client';
 
 export async function GET() {
   const supabase = await createSupabaseServerClient();
@@ -130,24 +131,86 @@ export async function POST(request: NextRequest) {
       .eq('user_id', user.id)
       .maybeSingle();
 
+    const siteOrigin = request.nextUrl.origin.replace(/\/+$/, '');
+    const useGateway = await isUApiConfiguredAsync(siteOrigin);
+    const merchantReference = `99S-${Date.now()}-${user.id.slice(0, 6).toUpperCase()}`;
+
     const { data: tx, error: txErr } = await admin
       .from('payment_transactions')
       .insert({
         user_id: user.id,
         wallet_id: wallet?.id ?? null,
         package_id: resolvedPackageId,
-        gateway_provider: String(paymentMethod),
+        gateway_provider: useGateway ? 'payment_gateway' : String(paymentMethod),
         amount_usd: priceUsd,
         gold_coins_credited: depositCredits,
         sweeps_coins_bonus: bonusCredits,
-        status: 'completed',
-        metadata: { bundleNote: planName, paymentMethod },
+        status: useGateway ? 'pending' : 'completed',
+        metadata: {
+          bundleNote: planName,
+          paymentMethod,
+          merchantReference,
+          siteOrigin,
+        },
       })
       .select('id, status')
       .single();
 
     if (txErr) {
       return NextResponse.json({ success: false, error: txErr.message }, { status: 500 });
+    }
+
+    if (useGateway) {
+      const initRes = await initiateUApiPayment({
+        amount: priceUsd,
+        email: user.email || '',
+        returnUrl: `${siteOrigin}/checkout/callback?ref=${encodeURIComponent(merchantReference)}`,
+        paymentMethod: String(paymentMethod),
+        playerId: user.id,
+        merchantReference,
+        webhookUrl: `${siteOrigin}/api/webhooks/payment`,
+        originOverride: siteOrigin,
+      });
+
+      if (!initRes.ok || !initRes.data?.redirect_url) {
+        await admin
+          .from('payment_transactions')
+          .update({ status: 'failed', updated_at: new Date().toISOString() })
+          .eq('id', tx.id);
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'Unable to initiate checkout payment. Please try again.',
+          },
+          { status: initRes.status >= 400 ? initRes.status : 502 },
+        );
+      }
+
+      await admin
+        .from('payment_transactions')
+        .update({
+          metadata: {
+            bundleNote: planName,
+            paymentMethod,
+            merchantReference: initRes.data.merchant_reference || merchantReference,
+            token: initRes.data.token,
+            siteOrigin,
+          },
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', tx.id);
+
+      return NextResponse.json({
+        success: true,
+        requiresRedirect: true,
+        redirectUrl: initRes.data.redirect_url,
+        token: initRes.data.token,
+        orderId: tx.id,
+        package: { id: packageId, name: planName, priceUsd, depositCredits, bonusCredits },
+        depositCredits,
+        bonusCredits,
+        status: 'pending',
+      });
     }
 
     if (wallet) {

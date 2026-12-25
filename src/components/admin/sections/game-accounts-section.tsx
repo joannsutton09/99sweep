@@ -12,6 +12,7 @@ import type {
 
 export function GameAccountsSection({
   gameAccounts,
+  allowedGames,
   tableFilter,
   setTableFilter,
   perPage,
@@ -23,6 +24,7 @@ export function GameAccountsSection({
   setEditModal,
 }: {
   gameAccounts: GameAccountRow[];
+  allowedGames?: Array<{ code: string; name: string; status: string; source: 'gateway' | 'static' }>;
   tableFilter: string;
   setTableFilter: (v: string) => void;
   perPage: number;
@@ -39,8 +41,30 @@ export function GameAccountsSection({
   );
 
   return (
-    <section className="mt-2">
-      <h2 className="mb-3 font-['Outfit'] text-xl font-black text-white">Player Game Accounts</h2>
+    <section className="mt-2 space-y-5">
+      {allowedGames && allowedGames.length > 0 && (
+        <div className="rounded-xl border border-slate-800 bg-[#111827] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-bold tracking-wider text-slate-300 uppercase">
+              Allowed Games ({allowedGames.length}) —{' '}
+              {allowedGames[0]?.source === 'gateway' ? 'Live API Catalog' : 'Default Static Catalog'}
+            </h3>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {allowedGames.map((g) => (
+              <span
+                key={g.code}
+                className="rounded-lg border border-slate-700/80 bg-[#0B0F17] px-2.5 py-1 text-[11px] font-semibold text-slate-200"
+              >
+                {g.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div>
+        <h2 className="mb-3 font-['Outfit'] text-xl font-black text-white">Player Game Accounts</h2>
       <TableControls
         filterValue={tableFilter}
         onFilterChange={setTableFilter}
@@ -147,6 +171,7 @@ export function GameAccountsSection({
             )}
           </tbody>
         </table>
+      </div>
       </div>
     </section>
   );

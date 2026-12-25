@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { provisionExternalGameAccount } from '@/lib/external-game-api';
+import { getLiveGameAccountBalance, isUApiConfiguredAsync } from '@/lib/uapi-client';
 import { encryptSecret, decryptSecret } from '@/lib/crypto-vault';
 
 const createAccountSchema = z.object({
@@ -51,6 +52,7 @@ export async function GET(req: NextRequest) {
   }
 
   const gameSlug = req.nextUrl.searchParams.get('gameSlug');
+  const shouldSync = req.nextUrl.searchParams.get('sync') === '1';
 
   let query = supabase
     .from('player_game_accounts')
@@ -69,10 +71,36 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  const accounts = (data ?? []).map((row) => ({
-    ...row,
-    game_password: decryptSecret(row.game_password),
-  }));
+  const siteOrigin = req.nextUrl.origin;
+  const gatewayActive = shouldSync ? await isUApiConfiguredAsync(siteOrigin) : false;
+
+  const accounts = await Promise.all(
+    (data ?? []).map(async (row) => {
+      let balanceSnapshot = Number(row.balance_snapshot ?? 0);
+      if (shouldSync && gatewayActive) {
+        const live = await getLiveGameAccountBalance(
+          row.external_account_id || row.game_username,
+          row.game_slug,
+          siteOrigin,
+        );
+        if (live.ok && live.data?.data?.balance !== undefined) {
+          balanceSnapshot = Number(live.data.data.balance);
+          await supabase
+            .from('player_game_accounts')
+            .update({
+              balance_snapshot: balanceSnapshot,
+              last_synced_at: new Date().toISOString(),
+            })
+            .eq('id', row.id);
+        }
+      }
+      return {
+        ...row,
+        balance_snapshot: balanceSnapshot,
+        game_password: decryptSecret(row.game_password),
+      };
+    }),
+  );
 
   return NextResponse.json({ configured: true, accounts });
 }
@@ -133,11 +161,15 @@ export async function POST(req: NextRequest) {
 
   const generated = generateCredentials(firstName);
 
-  // Optionally call external Game API if configured
+  // Provision upstream game account if configured for this domain
   const external = await provisionExternalGameAccount({
     userId: user.id,
     email: user.email || '',
     gameSlug,
+    username: parsed.data.gameUsername || generated.username,
+    password: generated.password,
+    nickname: firstName,
+    originOverride: req.nextUrl.origin,
   });
 
   const plainPassword = external?.gamePassword || generated.password;

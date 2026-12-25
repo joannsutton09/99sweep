@@ -125,6 +125,9 @@ export const AdminDashboard: React.FC<{ section?: AdminSection }> = ({
   const [ledger, setLedger] = useState<LedgerRow[]>([]);
   const [redemptions, setRedemptions] = useState<RedemptionRow[]>([]);
   const [gameAccounts, setGameAccounts] = useState<GameAccountRow[]>([]);
+  const [allowedGames, setAllowedGames] = useState<
+    Array<{ code: string; name: string; status: string; source: 'gateway' | 'static' }>
+  >([]);
   const [affiliateLeads, setAffiliateLeads] = useState<AffiliateLeadRow[]>([]);
   const [referrals, setReferrals] = useState<ReferralRow[]>([]);
   const [tickets, setTickets] = useState<MessengerTicket[]>([]);
@@ -269,6 +272,7 @@ export const AdminDashboard: React.FC<{ section?: AdminSection }> = ({
     setLedger(tRes.ledger ?? []);
     setRedemptions(rRes.redemptions ?? []);
     setGameAccounts(gRes.accounts ?? []);
+    setAllowedGames(gRes.allowedGames ?? []);
     setAffiliateLeads(aRes.leads ?? []);
     setReferrals(aRes.referrals ?? []);
     setTickets(sRes.tickets ?? []);
@@ -857,6 +861,7 @@ export const AdminDashboard: React.FC<{ section?: AdminSection }> = ({
           {activeTab === 'game-accounts' && (
             <GameAccountsSection
               gameAccounts={gameAccounts}
+              allowedGames={allowedGames}
               tableFilter={tableFilter}
               setTableFilter={setTableFilter}
               perPage={perPage}

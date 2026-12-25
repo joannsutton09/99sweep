@@ -25,7 +25,13 @@ function CheckoutContent() {
   const { user, isLoggedIn, isLoading, isSupabaseEnabled } = useAuth();
 
   const [plans, setPlans] = useState<CoinPackage[]>(COIN_PACKAGES);
-  const [method, setMethod] = useState<'card' | 'cash_app' | 'crypto_usdt' | 'bank_transfer'>('card');
+  const [methods, setMethods] = useState<Array<{ code: string; label: string }>>([
+    { code: 'card', label: 'Card' },
+    { code: 'cashapp', label: 'Cash App' },
+    { code: 'chime', label: 'Chime' },
+    { code: 'applepay', label: 'Apple Pay' },
+  ]);
+  const [method, setMethod] = useState<string>('card');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -50,6 +56,16 @@ function CheckoutContent() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { packages?: CoinPackage[] } | null) => {
         if (d?.packages?.length) setPlans(d.packages);
+      })
+      .catch(() => {});
+
+    fetch('/api/payments/methods')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { methods?: Array<{ code: string; label: string }> } | null) => {
+        if (d?.methods?.length) {
+          setMethods(d.methods);
+          setMethod(d.methods[0].code);
+        }
       })
       .catch(() => {});
   }, []);
@@ -86,6 +102,10 @@ function CheckoutContent() {
       setSubmitting(false);
       if (!res?.success) {
         setError(res?.error || 'Payment failed. Please try again.');
+        return;
+      }
+      if (res.requiresRedirect && res.redirectUrl) {
+        window.location.href = res.redirectUrl;
         return;
       }
       setSuccessMsg(
@@ -180,13 +200,14 @@ function CheckoutContent() {
             </label>
             <select
               value={method}
-              onChange={(e) => setMethod(e.target.value as typeof method)}
+              onChange={(e) => setMethod(e.target.value)}
               className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-input)] px-4 py-3 text-sm text-white"
             >
-              <option value="card">Credit / Debit Card</option>
-              <option value="cash_app">Cash App</option>
-              <option value="crypto_usdt">Crypto (USDT / BTC)</option>
-              <option value="bank_transfer">Bank Transfer</option>
+              {methods.map((m) => (
+                <option key={m.code} value={m.code}>
+                  {m.label}
+                </option>
+              ))}
             </select>
           </div>
 

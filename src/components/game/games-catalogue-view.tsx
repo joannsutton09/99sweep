@@ -1,17 +1,41 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SearchInput } from '@/components/ui/search-input';
-import { GameCard } from '@/components/game/game-card';
-import { searchGames } from '@/lib/games';
+import { GameCard, type GameItem } from '@/components/game/game-card';
+import { gamesCatalogue } from '@/content/games-data';
 
 /**
- * Searchable game grid. Play Now goes straight to the game page, where the visitor taps Play Now
- * or leaves a WhatsApp number and our team sets up the login (no demo modal in between).
+ * Searchable game grid. Shows API-allowed games when the Gateway API is configured,
+ * or the default static gamesCatalogue when not configured.
  */
 export const GamesCatalogueView: React.FC = () => {
   const [query, setQuery] = useState('');
-  const games = searchGames(query);
+  const [sourceGames, setSourceGames] = useState<GameItem[]>(gamesCatalogue);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/games')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { source?: string; games?: GameItem[] } | null) => {
+        if (!cancelled && data?.source === 'gateway' && Array.isArray(data.games)) {
+          setSourceGames(data.games);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const q = query.trim().toLowerCase();
+  const games = q
+    ? sourceGames.filter(
+        (g) =>
+          g.title.toLowerCase().includes(q) ||
+          (g.description ?? '').toLowerCase().includes(q),
+      )
+    : sourceGames;
 
   return (
     <>
@@ -19,7 +43,7 @@ export const GamesCatalogueView: React.FC = () => {
         <p className="font-['Inter'] text-[15px] text-[var(--text-body)]" aria-live="polite">
           {query
             ? `${games.length} matching games`
-            : 'Pick a game: our team sets up your login on the game page'}
+            : 'Pick a game: create your login and manage credits right on the game page'}
         </p>
         <div className="w-full sm:w-72">
           <SearchInput

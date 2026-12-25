@@ -1,13 +1,21 @@
 /**
  * External Game & Payment Gateway API Adapter (Server-Only).
- * Bridges your external Game List / Game Accounts API and Payment Gateway
- * with local Supabase mirror tables (player_game_accounts, payment_transactions).
+ * Delegates to the Unified Game API (UApi) v1.0.0 client in src/lib/uapi-client.ts.
  */
+
+import {
+  createUApiAccount,
+  isUApiConfigured,
+} from '@/lib/uapi-client';
 
 export interface ExternalGameAccountPayload {
   userId: string;
   email: string;
   gameSlug: string;
+  username?: string;
+  password?: string;
+  nickname?: string;
+  originOverride?: string;
 }
 
 export interface ExternalGameAccountResponse {
@@ -15,34 +23,36 @@ export interface ExternalGameAccountResponse {
   gameUsername: string;
   gamePassword?: string;
   balance?: number;
+  playerGameUrl?: string;
 }
 
 export function isExternalGameApiConfigured(): boolean {
-  return Boolean(process.env.EXTERNAL_GAME_API_URL && process.env.EXTERNAL_GAME_API_KEY);
+  return isUApiConfigured();
 }
 
 export function isPaymentGatewayConfigured(): boolean {
-  return Boolean(process.env.PAYMENT_GATEWAY_API_URL && process.env.PAYMENT_GATEWAY_API_KEY);
+  return isUApiConfigured();
 }
 
 export async function provisionExternalGameAccount(
   payload: ExternalGameAccountPayload,
 ): Promise<ExternalGameAccountResponse | null> {
-  const baseUrl = process.env.EXTERNAL_GAME_API_URL;
-  const apiKey = process.env.EXTERNAL_GAME_API_KEY;
-  if (!baseUrl || !apiKey) return null;
-
-  const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/accounts`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(10000),
-    cache: 'no-store',
+  const res = await createUApiAccount({
+    gameCodeOrSlug: payload.gameSlug,
+    username: payload.username,
+    password: payload.password,
+    nickname: payload.nickname,
+    originOverride: payload.originOverride,
   });
 
-  if (!res.ok) return null;
-  return (await res.json()) as ExternalGameAccountResponse;
+  if (!res.ok || !res.data?.data) return null;
+
+  const acc = res.data.data;
+  return {
+    externalAccountId: acc.account_id,
+    gameUsername: acc.game_username,
+    gamePassword: acc.game_password,
+    balance: Number(acc.balance ?? 0),
+    playerGameUrl: acc.player_game_url,
+  };
 }

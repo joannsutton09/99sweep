@@ -1,6 +1,12 @@
+import crypto from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import {
+  isUApiConfiguredAsync,
+  transferInUApiWallet,
+  transferOutUApiWallet,
+} from '@/lib/uapi-client';
 
 const MIN_TRANSFER_AMOUNT = 5;
 
@@ -46,7 +52,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle(),
     supabase
       .from('player_game_accounts')
-      .select('id, balance_snapshot')
+      .select('id, external_account_id, game_username, balance_snapshot')
       .eq('user_id', user.id)
       .eq('game_slug', gameSlug)
       .maybeSingle(),
@@ -81,7 +87,28 @@ export async function POST(req: NextRequest) {
     const newRedeemable = Number(
       Math.max(0, walletRedeemable - (amount - deductFromUnplayed)).toFixed(2),
     );
-    const newGameBalance = Number((gameBalance + amount).toFixed(2));
+    const siteOrigin = req.nextUrl.origin;
+    let newGameBalance = Number((gameBalance + amount).toFixed(2));
+    if (await isUApiConfiguredAsync(siteOrigin)) {
+      const uapiRes = await transferInUApiWallet({
+        gameCodeOrSlug: gameSlug,
+        account: account.external_account_id || account.game_username,
+        credits: amount,
+        type: 'transfer_in',
+        notes: `99S wallet_to_game (${user.id.slice(0, 8)})`,
+        idempotencyKey: crypto.randomUUID(),
+        originOverride: siteOrigin,
+      });
+      if (!uapiRes.ok) {
+        return NextResponse.json(
+          { ok: false, error: uapiRes.error || 'Upstream game deposit failed.' },
+          { status: uapiRes.status >= 400 ? uapiRes.status : 502 },
+        );
+      }
+      if (uapiRes.data?.data?.account_balance !== undefined) {
+        newGameBalance = Number(uapiRes.data.data.account_balance);
+      }
+    }
 
     await Promise.all([
       supabase
@@ -126,7 +153,27 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const newGameBalance = Number((gameBalance - amount).toFixed(2));
+  const siteOrigin = req.nextUrl.origin;
+  let newGameBalance = Number((gameBalance - amount).toFixed(2));
+  if (await isUApiConfiguredAsync(siteOrigin)) {
+    const uapiRes = await transferOutUApiWallet({
+      gameCodeOrSlug: gameSlug,
+      account: account.external_account_id || account.game_username,
+      credits: amount,
+      idempotencyKey: crypto.randomUUID(),
+      originOverride: siteOrigin,
+    });
+    if (!uapiRes.ok) {
+      return NextResponse.json(
+        { ok: false, error: uapiRes.error || 'Upstream game withdrawal failed.' },
+        { status: uapiRes.status >= 400 ? uapiRes.status : 502 },
+      );
+    }
+    if (uapiRes.data?.data?.account_balance !== undefined) {
+      newGameBalance = Number(uapiRes.data.data.account_balance);
+    }
+  }
+
   const newWalletSc = Number((walletSc + amount).toFixed(2));
   const newRedeemable = Number((walletRedeemable + amount).toFixed(2));
 
